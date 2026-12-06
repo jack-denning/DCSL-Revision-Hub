@@ -73,6 +73,15 @@ A student who gets everything right answers about 29 questions; one who struggle
   - A skill that wasn't asked is only called weak when its chance of being secure is 35% or less.
   - This stops inference about linked skills from overriding what the student actually showed.
 
+## Tags on the hub
+
+- **Where the data comes from:** each time a section finishes or the report opens, the diagnostic saves `summary` in `localStorage['0606-diagnostic']`. It holds a tag for each tested topic (priority, recommended or secure) and the top priorities and next steps as `{id, name, topic, link}`.
+- **What the hub does with it:**
+  - **Topic and Foundations rows** get a Priority (red), Recommended (amber) or Secure (green) tag. Once a Priority or Recommended topic's booklet reaches 100%, its tag becomes "✓ Worked on".
+  - **A "My priorities" filter chip** shows Priority, then Recommended, then Worked on topics. It's selected by default while any priorities remain.
+  - **The diagnostic card** lists the top priorities. Once all their booklets are complete, it suggests taking the diagnostic again.
+  - **The blue Start here card:** if the student hasn't opened a booklet yet, it points to the first unfinished top priority, linking straight to its section.
+
 ## How the report will balance everything
 
 Each weak skill gets a score: how weak it is × (its direct marks + half its supported marks). Then:

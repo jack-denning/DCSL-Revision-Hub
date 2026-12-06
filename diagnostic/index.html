@@ -380,7 +380,23 @@ a.skill:hover{border-color:#9fb3c8}
     drawPreview(post, sec, item, pick);
   }
 
+  // A small summary the hub reads to tag its topic rows (localStorage '0606-diagnostic' → summary)
+  function saveSummary() {
+    const R = report();
+    if (!R.done.length) return;
+    const topics = {};
+    const byTopic = {};
+    R.done.forEach(id => { const t = SK[id].topic === 'F' ? id : SK[id].topic; (byTopic[t] = byTopic[t] || []).push(id); });
+    for (const [t, ids] of Object.entries(byTopic)) {
+      topics[t] = ids.some(id => R.top.includes(id)) ? 'priority' : ids.some(id => R.later.includes(id)) ? 'recommended' : 'secure';
+    }
+    const brief = id => ({ id, name: SK[id].name, topic: SK[id].topic === 'F' ? id : SK[id].topic, link: DIAG_LINKS[id] || '' });
+    D.summary = { date: D.attempt.date, version: D.attempt.version, topics, top: R.top.map(brief), next: R.later.map(brief) };
+    save();
+  }
+
   function viewSectionDone(sec) {
+    saveSummary();
     who();
     const left = DIAG_SECTIONS.filter(s => hasItems(s) && !(D.attempt.sections[s.id] || {}).done);
     $main.innerHTML = `<div class="card">
@@ -456,6 +472,7 @@ a.skill:hover{border-color:#9fb3c8}
 
   function viewReport() {
     who();
+    saveSummary();
     const R = report();
     const prev = D.previous;
     const was = id => prev && prev.skills[id] ? ` <small>Last time: ${{ secure: 'Secure', shaky: 'Shaky', notyet: 'Not yet' }[prev.skills[id]]}</small>` : '';
