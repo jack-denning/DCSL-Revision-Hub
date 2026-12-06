@@ -85,6 +85,33 @@ a.skill:hover{border-color:#9fb3c8}
 .col details .items{padding:0 8px 8px}
 .col details .skill{border:0;padding:3px 4px;background:none}
 @media (max-width:760px){.cols{grid-template-columns:1fr}.col.strong{order:3}}
+.mapsec{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.mapsec h3{margin:0;font-size:19px}
+.mapkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:13px;color:var(--muted)}
+.mapkey span{display:inline-flex;align-items:center;gap:6px}
+.mapkey i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1.5px solid transparent}
+.smapbox{margin-top:12px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fbfbfc}
+.smap{position:relative}
+.smap .colh{position:absolute;top:10px;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);text-align:center}
+.smap svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.smap path{fill:none;stroke:#c3cad2;stroke-width:1.2;opacity:.55}
+.smap path.up{stroke:#1d2733;stroke-width:2;opacity:.85}
+.smap path.down{stroke:#1f4e79;stroke-width:2;opacity:.85}
+.smap path.dim{opacity:.07}
+.sn{position:absolute;display:flex;flex-direction:column;justify-content:center;padding:4px 8px 4px 10px;border-radius:9px;border:1.5px solid transparent;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:opacity .15s,box-shadow .15s}
+.sn .t{font-size:12px;font-weight:600;line-height:1.2}
+.sn .s{font-size:11px;font-weight:600;margin-top:1px}
+.sn.secure{background:#e9f6ed;border-color:#b9e0c4}.sn.secure .s{color:#1a7f37}
+.sn.top{background:#fdecea;border-color:#b42318;box-shadow:0 0 0 3px rgba(180,35,24,.18)}.sn.top .s{color:#b42318}
+.sn.next{background:#fff5e1;border-color:#ecc56b}.sn.next .s{color:#8a5800}
+.sn.untested{background:#f1f2f4;border-color:#e0e3e7;color:#6b7580}.sn.untested .s{color:#8a939d}
+.sn:hover{box-shadow:0 2px 8px rgba(29,39,51,.15)}
+.sn:focus-visible{outline:3px solid #9fc0e3;outline-offset:2px}
+.sn.sel{outline:2.5px solid var(--ink);outline-offset:2px}
+.sn.dim{opacity:.25}
+.mapinfo{margin-top:12px;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.mapinfo b{font-size:15.5px}
+.mapinfo .ln{margin-top:4px;color:var(--muted)}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .key{min-width:40px;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
 .key:hover{border-color:var(--accent);color:var(--accent)}
@@ -162,9 +189,8 @@ a.skill:hover{border-color:#9fb3c8}
 
   function newAttempt() {
     if (D.attempt && allResponses().length) {
-      const post = DiagModel.posterior(model, allResponses());
-      const done = doneSkills();
-      D.previous = { date: D.attempt.date, version: D.attempt.version, skills: Object.fromEntries(done.map(id => [id, DiagModel.verdict(post[model.ix[id]])])) };
+      const R = report();
+      D.previous = { date: D.attempt.date, version: D.attempt.version, skills: Object.fromEntries(R.done.map(id => [id, R.verdict(id)])) };
     }
     const version = DIAG_VERSIONS.find(v => !D.taken.includes(v)) || DIAG_VERSIONS[D.taken.length % DIAG_VERSIONS.length];
     if (!D.taken.includes(version)) D.taken.push(version);
@@ -368,13 +394,26 @@ a.skill:hover{border-color:#9fb3c8}
   }
 
   // ---------- report (first version: to be refined once all sections exist)
+  // Turning the model's estimates into the report. Two rules keep it honest:
+  //  - a skill the student answered directly is judged mainly on those answers: all right can't be a weakness,
+  //    all wrong or "Don't know" can't be a strength, whatever the linked skills suggest;
+  //  - a skill that wasn't asked is only called weak when the evidence is strong (chance secure 35% or less).
   function report() {
     const post = DiagModel.posterior(model, allResponses());
-    const P = id => post[model.ix[id]];
+    const direct = {};
+    allResponses().forEach(r => (direct[r.skill] = direct[r.skill] || []).push(r.result));
+    const P = id => {
+      let p = post[model.ix[id]];
+      const d = direct[id];
+      if (d && d.every(x => x === 'right')) p = Math.max(p, 0.8);
+      else if (d && d.every(x => x === 'wrong' || x === 'dk')) p = Math.min(p, 0.3);
+      return p;
+    };
+    const isWeak = id => direct[id] ? P(id) < DiagModel.SET.secure : P(id) <= DiagModel.SET.notyet;
     const done = doneSkills();
     const val = id => model.val[model.ix[id]];
-    const weak = new Set(done.filter(id => P(id) < DiagModel.SET.secure));
-    const blockers = id => SK[id].needs.filter(n => P(n) < DiagModel.SET.secure);
+    const weak = new Set(done.filter(isWeak));
+    const blockers = id => SK[id].needs.filter(isWeak);
     const start = [...weak].filter(id => !blockers(id).length).sort((a, b) => (1 - P(b)) * val(b) - (1 - P(a)) * val(a));
     const top = start.slice(0, 3);
     const later = [...weak].filter(id => !top.includes(id));
@@ -383,8 +422,9 @@ a.skill:hover{border-color:#9fb3c8}
       for (let g = 0; g < 8; g++) { const b = blockers(cur).sort((x, y) => P(x) - P(y))[0]; if (!b) break; path.unshift(b); cur = b; }
       return path;
     };
-    const secure = done.filter(id => P(id) >= DiagModel.SET.secure);
-    return { post, P, top, later, secure, chainTo, done };
+    const secure = done.filter(id => !weak.has(id));
+    const verdict = id => !weak.has(id) ? 'secure' : P(id) <= DiagModel.SET.notyet ? 'notyet' : 'shaky';
+    return { post, P, top, later, secure, chainTo, done, verdict };
   }
 
   function skillRow(id, extra, compact) {
@@ -434,6 +474,13 @@ a.skill:hover{border-color:#9fb3c8}
           ${R.later.length ? '<p class="lead">These build on your top priorities, so come back to them afterwards.</p>' : ''}
           <div class="items">${R.later.length ? R.later.map(id => { const before = R.chainTo(id).slice(0, -1); return skillRow(id, `<small>${before.length ? 'After ' + before.map(c => esc(SK[c].name)).join(' → ') : 'Once your top priorities are done'}</small>${was(id)}`, true); }).join('') : '<p class="empty">Nothing else to work on yet.</p>'}</div></section>
       </div>
+      <section class="mapsec">
+        <h3>How your skills connect</h3>
+        <p class="muted small" style="margin:6px 0 0">Each skill builds on the ones to its left, starting from the IGCSE foundations. Your top priorities are outlined in red: fixing them unlocks the skills to their right. Click any skill to see what it needs and what it leads to.</p>
+        <div class="mapkey"><span><i style="background:#e9f6ed;border-color:#b9e0c4"></i>Strength</span><span><i style="background:#fdecea;border-color:#b42318"></i>Top priority</span><span><i style="background:#fff5e1;border-color:#ecc56b"></i>Next step</span><span><i style="background:#f1f2f4;border-color:#e0e3e7"></i>Not tested yet</span></div>
+        <div class="smapbox"><div class="smap" id="smap"><svg id="smapedges"></svg></div></div>
+        <div class="mapinfo" id="mapinfo"><span class="muted">Click a skill on the map.</span></div>
+      </section>
       <div class="row" style="margin-top:20px">
         <button class="btn${left.length ? '' : ' ghost'}" id="secs">Back to the diagnostic</button>
         <button class="btn ghost" id="csv">Download my results</button>
@@ -448,7 +495,72 @@ a.skill:hover{border-color:#9fb3c8}
       if (again.dataset.sure) { newAttempt(); viewSections(); return; }
       again.dataset.sure = 1; again.textContent = 'Click again to start again';
     };
+    drawStudentMap(R);
     drawPreview(R.post);
+  }
+
+  // ---------- the student's own skill map: every skill coloured by their result
+  function drawStudentMap(R) {
+    const map = document.getElementById('smap'), svg = document.getElementById('smapedges'), info = document.getElementById('mapinfo');
+    const done = new Set(R.done), top = new Set(R.top), later = new Set(R.later);
+    const status = id => !done.has(id) ? 'untested' : top.has(id) ? 'top' : later.has(id) ? 'next' : 'secure';
+    const label = { secure: 'Strength', top: 'Top priority', next: 'Next step', untested: 'Not tested yet' };
+    const lvl = id => sw.skills[id].level;
+    const order = ['F', 'alg', 'coord', 'trig', 'disc', 'calc'];
+    const areaKey = id => SK[id].topic === 'F' ? 'F' : topicById[SK[id].topic].area;
+    const NW = 144, NH = 54, GX = 22, GY = 7, TOP = 34, LEFT = 12;
+    const levels = Math.max(...smap.skills.map(s => lvl(s.id))) + 1;
+    const cols = Array.from({ length: levels }, () => []);
+    smap.skills.forEach(s => cols[lvl(s.id)].push(s.id));
+    cols.forEach(c => c.sort((a, b) => order.indexOf(areaKey(a)) - order.indexOf(areaKey(b)) || a.localeCompare(b, 'en', { numeric: true })));
+    const tallest = Math.max(...cols.map(c => c.length));
+    const W = LEFT * 2 + levels * NW + (levels - 1) * GX, H = TOP + tallest * (NH + GY) + 10;
+    map.style.width = W + 'px'; map.style.height = H + 'px';
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    const pos = {}, els = {};
+    cols.forEach((c, i) => {
+      const x = LEFT + i * (NW + GX);
+      map.insertAdjacentHTML('beforeend', `<div class="colh" style="left:${x}px;width:${NW}px">${i === 0 ? 'Foundations' : 'Step ' + i}</div>`);
+      const off = TOP + (tallest - c.length) * (NH + GY) / 2;
+      c.forEach((id, j) => { pos[id] = { x, y: off + j * (NH + GY) }; });
+    });
+    for (const s of smap.skills) {
+      const st = status(s.id), b = document.createElement('button');
+      b.className = 'sn ' + st;
+      b.style.cssText = `left:${pos[s.id].x}px;top:${pos[s.id].y}px;width:${NW}px;height:${NH}px`;
+      b.innerHTML = `<span class="t">${esc(s.name)}</span><span class="s">${label[st]}</span>`;
+      b.setAttribute('aria-label', `${s.name}: ${label[st]}`);
+      b.onclick = () => select(s.id);
+      map.appendChild(b); els[s.id] = b;
+    }
+    const children = Object.fromEntries(smap.skills.map(s => [s.id, []]));
+    smap.skills.forEach(s => s.needs.forEach(n => children[n].push(s.id)));
+    const edges = [];
+    smap.skills.forEach(s => s.needs.forEach(n => {
+      const a = pos[n], b = pos[s.id], x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2, mx = (x1 + x2) / 2;
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      el.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+      svg.appendChild(el); edges.push({ from: n, to: s.id, el });
+    }));
+    const walk = (id, next, acc = new Set()) => { next(id).forEach(n => { if (!acc.has(n)) { acc.add(n); walk(n, next, acc); } }); return acc; };
+    const names = ids => ids.length ? ids.map(i => esc(SK[i].name)).join(', ') : 'nothing: it is a starting point';
+    function select(id) {
+      const up = walk(id, i => SK[i].needs), down = walk(id, i => children[i]);
+      for (const [i, el] of Object.entries(els)) {
+        el.classList.toggle('sel', i === id);
+        el.classList.toggle('dim', i !== id && !up.has(i) && !down.has(i));
+      }
+      edges.forEach(e => e.el.setAttribute('class', up.has(e.from) && (e.to === id || up.has(e.to)) ? 'up' : (e.from === id || down.has(e.from)) && down.has(e.to) ? 'down' : 'dim'));
+      const link = DIAG_LINKS[id];
+      const href = link ? `../booklet.html?t=${link.split('#')[0]}${link.includes('#') ? '#' + link.split('#')[1] : ''}` : null;
+      const st = status(id);
+      info.innerHTML = `<b>${esc(SK[id].name)}</b> · <span class="sn-${st}">${label[st]}</span>${href ? ` · <a href="${href}">Go to the booklet</a>` : ''}
+        <div class="ln">${esc(SK[id].covers)}.</div>
+        <div class="ln"><b style="font-size:14px;color:var(--ink)">Builds on:</b> ${names(SK[id].needs)}</div>
+        <div class="ln"><b style="font-size:14px;color:var(--ink)">Leads to:</b> ${children[id].length ? names(children[id]) : 'nothing further in the course'}</div>`;
+    }
+    // start by showing the student's first top priority, so the map opens on something useful
+    if (R.top.length) select(R.top[0]);
   }
 
   // ---------- export: one row per skill, ready for a spreadsheet (and later a Power Automate flow)
@@ -461,7 +573,7 @@ a.skill:hover{border-color:#9fb3c8}
       if (!(D.attempt.sections[sec.id] || {}).done) continue;
       for (const id of sec.skills.concat(sec.found)) {
         const p = R.P(id);
-        rows.push([D.name, D.attempt.date, D.attempt.version, sec.name, id, SK[id].name, names[DiagModel.verdict(p)], Math.round(100 * p), R.top.includes(id) ? 'Yes' : '', D.previous && D.previous.skills[id] ? names[D.previous.skills[id]] : ''].map(q).join(','));
+        rows.push([D.name, D.attempt.date, D.attempt.version, sec.name, id, SK[id].name, names[R.verdict(id)], Math.round(100 * p), R.top.includes(id) ? 'Yes' : '', D.previous && D.previous.skills[id] ? names[D.previous.skills[id]] : ''].map(q).join(','));
       }
     }
     const blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv' });

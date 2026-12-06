@@ -31,7 +31,7 @@
     { "id": "06b", "topic": "06", "name": "Log and exponential equations", "covers": "Solving equations in logs or powers, including those that become quadratics", "needs": ["06a", "04b"], "errors": ["log₃ x = 4 solved as x = 4³", "Missing the negative root"]},
     { "id": "06c", "topic": "06", "name": "Exponential and log graphs", "covers": "Sketching eˣ and ln x variants with intercepts and asymptotes", "needs": ["06a", "01c"], "errors": ["Asymptote missing or in the wrong place"]},
 
-    { "id": "07a", "topic": "07", "name": "Lines, perpendiculars and areas", "covers": "Parallel and perpendicular lines, perpendicular bisectors, reflections, areas", "needs": ["F5", "F3"], "errors": ["Answer not in the requested integer form"]},
+    { "id": "07a", "topic": "07", "name": "Straight-line problems", "covers": "Parallel and perpendicular lines, perpendicular bisectors, reflections, areas", "needs": ["F5", "F3"], "errors": ["Answer not in the requested integer form"]},
     { "id": "07b", "topic": "07", "name": "Linear law", "covers": "Converting relationships to straight-line form, finding constants from a line", "needs": ["F5", "06a"], "errors": ["Using x when the axis is x² or ln x"]},
 
     { "id": "08a", "topic": "08", "name": "Equation of a circle", "covers": "Centre and radius, including completing the square in x and y", "needs": ["02a", "F5"], "errors": ["Using the diameter as the radius"]},

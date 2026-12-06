@@ -62,7 +62,16 @@ A student who gets everything right answers about 29 questions; one who struggle
 - **During the test:** students enter only their name. There are no hints, no feedback and no timer, and a "Don't know" button. Each question shows the calculator or no-calculator icon.
 - **Storage:** one record per student in `localStorage['0606-diagnostic']`. It holds the name, the versions taken, the current attempt (each answer: item, skill, what was typed, right/wrong/partly/don't know) and the previous attempt's verdicts only, for "Last time". Older attempts are not kept.
 - **Export:** "Download my results" saves a CSV with one row per skill (name, date, version, section, skill, result, chance, Start here, previous result). It's the same shape a Power Automate flow to Excel would send later.
-- **Report:** a first version with Start here, Then and Secure. To be refined once all sections have questions.
+- **Report:** three traffic-light columns:
+  - Strengths, grouped by topic and expandable
+  - Top priorities: the top 3, linked to booklet sections
+  - Next steps, shown as "After X → Y"
+
+  Below them, "How your skills connect" shows the skill map coloured by the student's own results. Clicking a skill shows what it builds on and leads to, with a link to its booklet section. The map opens on the first top priority.
+- **How the report reads the model:**
+  - A skill the student was asked directly is judged mainly on those answers. All right can't be a weakness; all wrong or "Don't know" can't be a strength.
+  - A skill that wasn't asked is only called weak when its chance of being secure is 35% or less.
+  - This stops inference about linked skills from overriding what the student actually showed.
 
 ## How the report will balance everything
 
