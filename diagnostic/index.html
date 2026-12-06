@@ -608,7 +608,9 @@ a.skill:hover{border-color:#9fb3c8}
   }
 
   // ---------- start
-  if (!D.name || !D.attempt) viewName(); else viewSections();
+  if (!D.name || !D.attempt) viewName();
+  else if (location.hash === '#results' && DIAG_SECTIONS.some(s => (D.attempt.sections[s.id] || {}).done)) viewReport();
+  else viewSections();
 })();
 </script>
 </body>

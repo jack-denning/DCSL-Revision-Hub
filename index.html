@@ -36,6 +36,13 @@ main{padding-top:28px;padding-bottom:40px;display:flex;flex-direction:column;gap
 .cont .s{font-size:14px;color:#dbe7f3}
 .go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;background:#fff;color:var(--accent);font-weight:650;font-size:15px;text-decoration:none}
 .go:hover{background:#eef4fa}
+.diag{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 22px}
+.diag .ic{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:#eef4fa;display:grid;place-items:center}
+.diag .tx{flex:1 1 320px;display:flex;flex-direction:column;gap:2px}
+.diag .tx b{font-size:18px}
+.diag .tx span{font-size:14.5px;color:var(--muted)}
+.diag .btn2{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;background:var(--accent);color:#fff;font-weight:650;font-size:15px;text-decoration:none;white-space:nowrap}
+.diag .btn2:hover{background:#173d60}
 .top2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 h2{margin:0;font-size:20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -103,6 +110,12 @@ footer{padding-bottom:36px;font-size:13px;color:var(--faint);display:flex;flex-w
     </div>
   </section>
 
+  <section class="card diag" aria-labelledby="dh">
+    <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+    <div class="tx"><b id="dh">Diagnostic test</b><span id="diagS">Find out which topics to work on first. About 30 short questions in five sections, which you can do in one go or separately.</span></div>
+    <a class="btn2" id="diagGo" href="diagnostic/index.html">Take the diagnostic</a>
+  </section>
+
   <section style="display:flex;flex-direction:column;gap:12px">
     <div class="top2"><h2>Topics</h2></div>
     <div class="chips" id="chips" role="group" aria-label="Filter by area"></div>
@@ -147,6 +160,16 @@ footer{padding-bottom:36px;font-size:13px;color:var(--faint);display:flex;flex-w
     const v = ts.length ? Math.round(ts.reduce((s, t) => s + P[t.id], 0) / ts.length) + '%' : 'coming soon';
     return `<span><i class="sw" style="background:${AREAS[k].color}"></i>${esc(AREAS[k].name)} ${v}</span>`;
   }).join('');
+
+  // diagnostic card: show where the student is up to
+  (function () {
+    const d = read('0606-diagnostic');
+    const secs = d && d.attempt && d.attempt.sections ? Object.values(d.attempt.sections) : [];
+    const done = secs.filter(x => x.done).length, started = secs.some(x => x.responses && x.responses.length);
+    const go = document.getElementById('diagGo'), sub = document.getElementById('diagS');
+    if (done >= 5) { go.textContent = 'See my results'; go.href = 'diagnostic/index.html#results'; sub.textContent = 'You\'ve finished the diagnostic. Your results show which topics to work on first.'; }
+    else if (done || started) { go.textContent = 'Continue the diagnostic'; sub.textContent = `You've finished ${done} of 5 sections. Your answers so far are saved.`; }
+  })();
 
   // continue card
   const last = read('0606-last');
