@@ -77,10 +77,10 @@ input.slot{font:inherit;font-size:16px;width:80px;padding:6px 8px;border:1.5px s
 .choice label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1.5px solid #cfd4da;border-radius:9px;cursor:pointer;background:#fff;max-width:460px}
 .choice input{width:18px;height:18px}
 .choice label:has(input:checked){border-color:var(--accent);background:#eef4fa}
-.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:25;width:min(1120px,calc(100% - 24px));background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(16,24,40,.16)}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:25;width:min(1320px,calc(100% - 24px));background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(16,24,40,.16)}
 .bar .in{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px}
-.keys{display:flex;gap:5px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
-.key{flex:0 0 auto;min-width:36px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
+.keys{display:flex;gap:4px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+.key{flex:0 0 auto;min-width:34px;height:32px;padding:0 7px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
 .key:hover{border-color:var(--accent);color:var(--accent)}
 .helpbtn{flex:0 0 auto;border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;padding:4px 6px;white-space:nowrap}
 .bar .sep{flex:0 0 1px;align-self:stretch;background:var(--line);margin:2px 2px}
@@ -88,8 +88,9 @@ input.slot{font:inherit;font-size:16px;width:80px;padding:6px 8px;border:1.5px s
 .bar .sh{display:none}
 .bar .help{margin:10px 12px 0;max-height:min(50vh,340px);overflow:auto}
 .barpad{height:96px}
-@media (max-width:1000px){.bar .count{display:none}}
-@media (max-width:900px){.bar .lg{display:none}.bar .sh{display:inline}.helpbtn{font-size:0;padding:4px}.helpbtn::before{content:'?';font-size:16px;display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%}}
+@media (max-width:1180px){.bar .count{display:none}}
+@media (max-width:900px){.bar .lg{display:none}.bar .sh{display:inline}}
+@media (max-width:1100px){.helpbtn{font-size:0;padding:4px}.helpbtn::before{content:'?';font-size:16px;display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%}}
 @media (max-width:700px){.bar .save{display:none}}
 @media (max-width:560px){.bar .btn{padding:8px 11px}.bar .in{gap:6px;padding:7px 8px}}
 .count{flex:0 0 auto;font-size:14px;color:var(--muted);white-space:nowrap}
@@ -369,7 +370,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
           <a class="btn ghost save" href="#" title="Your answers are saved as you type">Save for later</a>
           <button class="btn" id="finish"><span class="lg">Finish paper</span><span class="sh">Finish</span></button>
         </div></div>`;
-    const count = () => { const c = document.getElementById('count'); if (c) c.textContent = `${answered(paper, r)} of ${total} parts answered`; };
+    const count = () => { const c = document.getElementById('count'); if (c) c.textContent = `${answered(paper, r)}/${total} answered`; };
     count();
     let last = null, timer = null;
     const persist = () => { clearTimeout(timer); timer = setTimeout(() => { save(); count(); }, 250); };
