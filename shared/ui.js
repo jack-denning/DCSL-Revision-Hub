@@ -475,8 +475,9 @@
         d += `${pen ? 'L' : 'M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`; pen = true;
       }
       const color = fn.color || COL[(fn.c || 1) - 1];
-      s += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${fn.dash ? 1.4 : 2.4}" ${fn.dash ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round"/>`;
-      legend.push([fn.label, color, fn.dash]);
+      const cv = fn.color ? 'cx' : 'c' + (fn.c || 1);   // class lets the black & white theme recolour curves
+      s += `<path d="${d}" class="cv ${cv}" fill="none" stroke="${color}" stroke-width="${fn.dash ? 1.4 : 2.4}" ${fn.dash ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round"/>`;
+      legend.push([fn.label, color, fn.dash, cv]);
     });
     s += `</g>`;
     if (showCurve) (g.pts || []).forEach(([x, y, lab]) => {
@@ -487,7 +488,7 @@
     (o.user || []).forEach(([x, y], i) => { s += `<circle cx="${sx(x)}" cy="${sy(y)}" r="6" class="up ${(o.marks || [])[i] || ''}"/>`; });
     s += `</svg>`;
     const wrap = el('div', 'plotwrap' + (o.user ? ' board' : ''), s);
-    const lg = el('div', 'legend', legend.map(([l, c, dash]) => `<span><i style="border-color:${c};${dash ? 'border-top-style:dashed' : ''}"></i>${esc(l)}</span>`).join('') + (g.lines ? '<span><i class="asyi"></i>asymptote</span>' : ''));
+    const lg = el('div', 'legend', legend.map(([l, c, dash, cv]) => `<span><i class="${cv}" style="border-color:${c};${dash ? 'border-top-style:dashed' : ''}"></i>${esc(l)}</span>`).join('') + (g.lines ? '<span><i class="asyi"></i>asymptote</span>' : ''));
     if (legend.length) wrap.appendChild(lg);
     return wrap;
   }

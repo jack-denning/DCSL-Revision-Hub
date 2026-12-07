@@ -1,0 +1,170 @@
+/* Black & white theme, switched on from the navigation bar (shared/nav.js adds class "mono" to <html>).
+   Black, white and greys, with pale orange highlights. Black areas use pale orange text.
+   Meaning without colour, used everywhere:
+     good / correct / secure   -> white with a black outline
+     partly / recommended      -> pale orange
+     needs work / wrong / top  -> black with pale orange text
+   Every rule is scoped to html.mono, so this file does nothing when the switch is off. */
+
+html.mono{
+  --hl:#ffc68a; --hl-soft:#fff1e0; --hl-edge:#f3a95c; --hl-strong:#e07b16; --hl-text:#8a4b00;
+  --ink:#111; --muted:#555; --faint:#6e6e6e; --accent:#111; --accent-soft:#fff1e0;
+  --bg:#f3f3f3; --card:#fff; --line:#e0e0e0;
+  --ok:#111; --ok-bg:#f0f0f0; --mid:#8a4b00; --mid-bg:#fff1e0; --bad:#111; --bad-bg:#f0f0f0; --warn:#8a4b00;
+}
+html.mono a{color:#111}
+html.mono ::selection{background:var(--hl)}
+
+/* ---------- navigation bar ---------- */
+html.mono .sitenav{background:#111 !important}
+html.mono .sitenav .sn-brand{color:var(--hl) !important}
+html.mono .sitenav a.sn-l{color:#eee !important}
+html.mono .sitenav a.sn-l:hover{background:rgba(255,255,255,.12) !important;color:#fff !important}
+html.mono .sitenav a.sn-l.sn-on{background:var(--hl) !important;color:#111 !important}
+html.mono .sitenav a.sn-l:focus-visible,html.mono .sitenav .sn-theme:focus-visible{outline-color:var(--hl) !important}
+
+/* ---------- shared bits: focus rings, buttons, typed-maths preview ---------- */
+html.mono :focus-visible{outline-color:var(--hl-edge)}
+html.mono .pv .katex,html.mono .pv.look .katex{background:#fafafa !important;border-color:#e3e3e3 !important}
+
+/* ================= hub (index.html) ================= */
+html.mono .saved svg{stroke:#111}
+html.mono .overall .bar{background:#e8e8e8}
+html.mono .overall .bar i:nth-child(1),html.mono .legend span:nth-child(1) .sw{background:#111 !important}
+html.mono .overall .bar i:nth-child(2),html.mono .legend span:nth-child(2) .sw{background:#4a4a4a !important}
+html.mono .overall .bar i:nth-child(3),html.mono .legend span:nth-child(3) .sw{background:#7a7a7a !important}
+html.mono .overall .bar i:nth-child(4),html.mono .legend span:nth-child(4) .sw{background:#a8a8a8 !important}
+html.mono .overall .bar i:nth-child(5),html.mono .legend span:nth-child(5) .sw{background:#d0d0d0 !important}
+html.mono .cont{background:#111}
+html.mono .cont .k,html.mono .cont .t{color:var(--hl)}
+html.mono .cont .s{color:#ddd}
+html.mono .go{background:var(--hl);color:#111}
+html.mono .go:hover{background:#ffd7aa}
+html.mono .diag .ic{background:var(--hl-soft)}
+html.mono .diag .ic svg{stroke:#111}
+html.mono .diag .ic svg [stroke]{stroke:#111}
+html.mono .diag .btn2{background:#111;color:var(--hl)}
+html.mono .diag .btn2:hover{background:#333}
+html.mono .chip{border-color:#cfcfcf}
+html.mono .chip:hover{border-color:#111}
+html.mono .chip.on{background:#111;color:var(--hl);border-color:#111}
+html.mono .chip .sw{background:#888 !important}
+html.mono .chip.on .sw{background:var(--hl) !important}
+html.mono a.row:hover{border-color:#999;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+html.mono .row .fill{background:var(--hl-soft) !important;border-right-color:var(--hl-edge) !important}
+html.mono .row .num{background:#111 !important;color:var(--hl)}
+html.mono .row .nm small{color:#666 !important}
+html.mono .row .st{background:#f0f0f0 !important;color:#111 !important}
+html.mono .dtag.priority{background:#111;color:var(--hl);box-shadow:none}
+html.mono .dtag.recommended{background:var(--hl);color:#111;box-shadow:none}
+html.mono .dtag.secure{background:#fff;color:#111;box-shadow:inset 0 0 0 1.5px #111}
+html.mono .dtag.worked{background:#ececec;color:#555}
+html.mono .reset:hover{color:#111}
+html.mono .reset.confirm{border-color:#111;color:#111}
+
+/* ================= booklets (shared/style.css, ui.js) ================= */
+html.mono .tab.on{color:#111;border-bottom-color:var(--hl-edge)}
+html.mono .tab.on .tab-num{background:#111;color:var(--hl)}
+html.mono .badge.full{background:#111;color:var(--hl)}
+html.mono .toolbar,html.mono .help{background:#fafafa}
+html.mono .key:hover{border-color:#111;color:#111}
+html.mono .key:active{background:var(--hl-soft)}
+html.mono .note{border-left-color:var(--hl-edge);color:#222}
+html.mono .ex{border-left-color:var(--hl-edge)}
+html.mono .in:focus,html.mono .selfin:focus,html.mono .slot:focus{border-color:#111;box-shadow:0 0 0 3px rgba(243,169,92,.45)}
+html.mono .s-correct .icon{background:#fff;color:#111;box-shadow:inset 0 0 0 1.5px #111}
+html.mono .s-partial .icon{background:var(--hl);color:#111}
+html.mono .s-wrong .icon{background:#111;color:var(--hl)}
+html.mono .s-correct .in{border-color:#111}
+html.mono .s-partial .in{border-color:var(--hl-edge)}
+html.mono .s-wrong .in{border-color:var(--hl-strong)}
+html.mono .s-correct .fb{background:#f0f0f0;color:#111}
+html.mono .s-partial .fb{background:var(--hl-soft);color:#111}
+html.mono .s-wrong .fb{background:#111;color:var(--hl)}
+html.mono .s-wrong .fb .katex{color:var(--hl)}
+html.mono .choice.on{border-color:#111;background:var(--hl-soft);color:#111}
+html.mono .s-correct .choice.on{border-color:#111;background:#f0f0f0;color:#111}
+html.mono .s-wrong .choice.on{border-color:#111;background:#111;color:var(--hl)}
+html.mono .slot.ok{border-color:#111;background:#fff}
+html.mono .slot.no{border-color:var(--hl-strong);background:#fff8f0}
+html.mono .slot.bad{border-color:var(--hl-edge)}
+html.mono .btn:hover{border-color:#111;color:#111}
+html.mono .btn.primary{background:#111;border-color:#111;color:var(--hl)}
+html.mono .btn.primary:hover{background:#333;color:var(--hl)}
+html.mono .btn.ghost:hover,html.mono .btn.yes:hover{color:#111;border-color:#111}
+html.mono .btn.confirm{border-color:#111;color:#111}
+html.mono .model{background:#f0f0f0}
+html.mono .model-ans{color:#111}
+html.mono .hintbtn{border-color:var(--hl-edge);background:#fff;color:#111}
+html.mono .hintbtn:hover{background:var(--hl-soft)}
+html.mono .hint{background:var(--hl-soft);border-left-color:var(--hl-edge);color:#111}
+html.mono .hint-k{color:var(--hl-text)}
+html.mono .sc-all{color:#111}
+html.mono .actions{background:rgba(243,243,243,.94)}
+html.mono .pdfbtn{border-color:#cfcfcf}
+html.mono .pdfbtn:hover{border-color:#111}
+html.mono .calc svg line{stroke:var(--hl-strong)}
+/* graphs: curve 1 black, curve 2 orange; plotted points grey, then black if right, orange if wrong */
+html.mono .plot .cv.c1{stroke:#111}
+html.mono .plot .cv.c2{stroke:var(--hl-strong)}
+html.mono .legend i.c1{border-color:#111 !important}
+html.mono .legend i.c2{border-color:var(--hl-strong) !important}
+html.mono .plot .up{fill:#6e6e6e}
+html.mono .plot .up.ok{fill:#111}
+html.mono .plot .up.no{fill:var(--hl-strong)}
+
+/* ================= diagnostic and exam papers (shared page styles) ================= */
+html.mono:is([data-page=diagnostic],[data-page=exam]) .btn{border-color:#111;background:#111;color:var(--hl)}
+html.mono:is([data-page=diagnostic],[data-page=exam]) .btn:hover{background:#333;color:var(--hl)}
+html.mono:is([data-page=diagnostic],[data-page=exam]) .btn.ghost{background:#fff;color:#111;border-color:#cfcfcf}
+html.mono:is([data-page=diagnostic],[data-page=exam]) .btn.ghost:hover{border-color:#111;background:#fff}
+html.mono:is([data-page=diagnostic],[data-page=exam]) .btn:disabled{opacity:.45}
+html.mono input.text:focus,html.mono input.slot:focus{outline-color:var(--hl-edge);border-color:#111}
+html.mono .tag.done{background:#fff;color:#111;box-shadow:inset 0 0 0 1.5px #111}
+html.mono .tag.prog{background:var(--hl-soft);color:#111}
+html.mono:is([data-page=diagnostic],[data-page=exam]) .id[style]{background:#111 !important;color:var(--hl) !important}
+html.mono[data-page=diagnostic] .sec .sw[style]{background:var(--hl-edge) !important}
+
+/* ----- diagnostic ----- */
+html.mono .dots i.on,html.mono .dots i.done{background:#111}
+html.mono a.skill:hover{border-color:#999}
+html.mono .col h3 .light[style*="1a7f37"]{background:#fff !important;box-shadow:inset 0 0 0 2px #111}
+html.mono .col h3 .light[style*="b42318"]{background:#111 !important}
+html.mono .col h3 .light[style*="d99a00"]{background:var(--hl) !important}
+html.mono .col summary .id{background:#111 !important;color:var(--hl) !important}
+html.mono .smap path.up{stroke:#111}
+html.mono .smap path.down{stroke:var(--hl-strong)}
+html.mono .sn.secure{background:#fff;border-color:#111}
+html.mono .sn.secure .s{color:#111}
+html.mono .sn.top{background:#111;border-color:#111;color:var(--hl);box-shadow:0 0 0 3px rgba(243,169,92,.55)}
+html.mono .sn.top .s,html.mono .sn.top .t{color:var(--hl)}
+html.mono .sn.next{background:var(--hl-soft);border-color:var(--hl-edge)}
+html.mono .sn.next .s{color:var(--hl-text)}
+html.mono .mapkey i[style*="e9f6ed"]{background:#fff !important;border-color:#111 !important}
+html.mono .mapkey i[style*="fdecea"]{background:#111 !important;border-color:#111 !important}
+html.mono .mapkey i[style*="fff5e1"]{background:var(--hl-soft) !important;border-color:var(--hl-edge) !important}
+html.mono .sn.untested{background:#f1f1f1;border-color:#e0e0e0;color:#6e6e6e}
+html.mono .pbar i[style*="1a7f37"]{background:#111 !important}
+html.mono .pbar i[style*="c58a00"]{background:var(--hl-edge) !important}
+html.mono .pbar i[style*="b42318"]{background:var(--hl-strong) !important}
+
+/* ----- exam papers ----- */
+html.mono .pcard .ic{background:var(--hl-soft)}
+html.mono .pcard .ic svg [stroke]:not([stroke="none"]){stroke:#111}
+html.mono .rec i[style]{background:#111 !important;color:var(--hl) !important}
+html.mono .rec:hover,html.mono .recrow:hover{border-color:#999}
+html.mono .choice label:has(input:checked){border-color:#111;background:var(--hl-soft)}
+html.mono .choice input{accent-color:#111}
+html.mono .trow .tb{background:#e8e8e8}
+html.mono .trow .tb i[style*="1a7f37"]{background:#111 !important}
+html.mono .trow .tb i[style*="d99a00"]{background:var(--hl-edge) !important}
+html.mono .trow .tb i[style*="b42318"]{background:var(--hl-strong) !important}
+html.mono .rp .mk.full{color:#111}
+html.mono .rp .mk.part{color:var(--hl-text)}
+html.mono .rp .mk.none{color:var(--hl-strong)}
+html.mono[data-page=exam] .bar{background:rgba(255,255,255,.97)}
+html.mono .tmr-pill{color:#111}
+html.mono .tmr-pill.run{background:#111;color:var(--hl);border-color:#111}
+html.mono .tmr-pill.run .t{color:var(--hl)}
+html.mono .tmr-pill.run .dot{background:var(--hl)}
+html.mono .tmr.over .tmr-time,html.mono .tmr.over .tmr-pill .t{color:var(--hl-strong)}
