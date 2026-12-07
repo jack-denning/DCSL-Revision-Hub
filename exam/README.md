@@ -47,12 +47,13 @@ Copy a paper's structure with a new `id` and `version` (e.g. `P1B` or `M1B`, `ve
 ## How it works
 
 - **Sitting a paper:** all questions are on one page, with marks in brackets after each part. Answers save on the device as students type, so they can stop and come back. A sticky bar at the bottom has the symbol keys, "How to type answers" and the count of parts answered.
+- **Timer (optional):** a floating "Timer" button in the top corner (bottom corner on phones) opens a countdown from the paper's time (2 hours, or `minutes` on a paper). Students start, pause, resume and reset it (reset needs a second click), and can minimise it to a small pill that keeps showing the time. When it reaches zero it says "Time's up" and counts on in red (+0:42), but never ends the paper. Its state is saved with the attempt (`timer: {ms, at, open}`), so it survives a refresh, and it pauses when the paper is finished. "Try again" resets it.
 - **Finishing:** "Finish paper" warns if parts are unanswered (click again to finish anyway).
 - **Marking:** final answers only. A right answer gets full marks; a partly right answer (e.g. one of two solutions, or a value not in the requested form) gets half the marks, rounded down. Students are told that the real exam also gives method marks.
 - **Results:**
   - the score
   - topics to follow up: up to 3 topics where most marks were lost, each linked to the booklet section for the skill that lost the most marks
   - marks by topic
-  - a question-by-question review showing the student's answer, the correct answer and the marks
+  - a question-by-question review showing each question, the student's answer, the correct answer and the marks
 - **Home page:** for each finished paper, the score and topics to follow up, with buttons to see the breakdown or try again.
 - **Storage:** `localStorage['0606-exams']` = `{schema, papers: {P1A: {answers, finished, date, result}}}`. Only the latest attempt at each paper is kept. Exam results do not change the diagnostic tags on the hub.

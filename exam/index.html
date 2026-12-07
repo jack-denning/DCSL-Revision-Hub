@@ -111,8 +111,26 @@ input.slot{font:inherit;font-size:16px;width:80px;padding:6px 8px;border:1.5px s
 .rp .mk.full{color:var(--ok)} .rp .mk.part{color:var(--warn)} .rp .mk.none{color:var(--bad)}
 .rp .yours{grid-column:2 / 4;font-size:14px;color:var(--muted)}
 .rp .yours b{color:var(--ink);font-weight:600}
+.rstem{margin:6px 0 2px;font-size:15px}
+.rp .rqq{font-size:15px}
 details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6px 0}
 @media (max-width:640px){.wrap{padding-left:14px;padding-right:14px}.card{padding:18px}.q{grid-template-columns:26px 1fr}.trow{grid-template-columns:40px 1fr 56px}.trow .tb{grid-column:1 / 4}.big .score{font-size:44px}}
+
+/* floating timer (optional; students start, pause and reset it) */
+.tmr{position:fixed;right:16px;top:64px;z-index:30;font-family:inherit}
+.tmr-pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:600 14px/1 inherit;color:var(--accent);cursor:pointer;box-shadow:0 4px 14px rgba(16,24,40,.12)}
+.tmr-pill .t{font-variant-numeric:tabular-nums;color:var(--ink)}
+.tmr-pill.run .dot{width:8px;height:8px;border-radius:50%;background:#1a7f37}
+.tmr-box{width:228px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px 14px;box-shadow:0 8px 28px rgba(16,24,40,.16)}
+.tmr-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650;color:var(--muted)}
+.tmr-min{border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:0 2px}
+.tmr-time{font-size:34px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.5px;margin:6px 0 2px;color:var(--ink)}
+.tmr-note{font-size:12.5px;color:var(--muted);min-height:16px}
+.tmr.over .tmr-time,.tmr.over .tmr-pill .t{color:#b42318}
+.tmr-btns{display:flex;gap:8px;margin-top:10px}
+.tmr-btns .btn{padding:8px 12px;font-size:14px;flex:1 1 auto}
+@media (max-width:640px){.tmr{top:auto;bottom:120px;right:10px}.tmr-box{width:210px}}
+@media print{.tmr{display:none}}
 </style>
 </head>
 <body>
@@ -124,6 +142,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
 </header>
 <main class="wrap" id="main"><div class="card"><p class="muted">Loading…</p></div></main>
 <div id="barslot"></div>
+<div id="timerslot"></div>
 
 <script src="../topics.js"></script>
 <script src="../shared/katex/katex.min.js"></script>
@@ -199,11 +218,49 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
     save();
   }
 
+
+  // ---------- optional floating timer: counts down from the paper's time; students start, pause and reset it.
+  // State is kept with the attempt (r.timer = {ms: time used before the current run, at: start of the current run or null}),
+  // so it survives a refresh or coming back later. It never finishes the paper by itself.
+  let tick = null;
+  function stopTimer() { clearInterval(tick); tick = null; document.getElementById('timerslot').innerHTML = ''; }
+  const fmt = ms => { const t = Math.floor(Math.abs(ms) / 1000), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(sec).padStart(2, '0'); };
+  function mountTimer(paper, r) {
+    const slot = document.getElementById('timerslot');
+    const LIMIT = (paper.minutes || 120) * 60000;
+    const T = (r.timer = r.timer || { ms: 0, at: null, open: false });
+    const used = () => T.ms + (T.at ? Date.now() - T.at : 0);
+    const draw = () => {
+      const left = LIMIT - used(), over = left < 0, running = !!T.at, started = used() > 0;
+      const shown = (over ? '+' : '') + fmt(left);
+      slot.innerHTML = `<div class="tmr${over ? ' over' : ''}" role="timer" aria-live="off">${T.open
+        ? `<div class="tmr-box"><div class="tmr-top"><span>Time left</span><button type="button" class="tmr-min" data-a="min" aria-label="Minimise the timer" title="Minimise">−</button></div>
+            <div class="tmr-time">${shown}</div>
+            <div class="tmr-note">${over ? "Time's up. You can keep going." : running ? 'Running' : started ? 'Paused' : `${paper.time} for this paper`}</div>
+            <div class="tmr-btns"><button type="button" class="btn" data-a="go">${running ? 'Pause' : started ? 'Resume' : 'Start'}</button>
+              <button type="button" class="btn ghost" data-a="reset"${started ? '' : ' disabled'}>${T.sure ? 'Sure?' : 'Reset'}</button></div></div>`
+        : `<button type="button" class="tmr-pill${running ? ' run' : ''}" data-a="open" aria-label="Show the timer">${running ? '<span class="dot"></span>' : '⏱'}${started ? `<span class="t">${shown}</span>` : 'Timer'}</button>`}</div>`;
+    };
+    const persist = () => { save(); draw(); };
+    slot.onclick = e => {
+      const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+      if (a === 'open') T.open = true;
+      if (a === 'min') T.open = false;
+      if (a === 'go') { if (T.at) { T.ms = used(); T.at = null; } else T.at = Date.now(); }
+      if (a !== 'reset') T.sure = false;
+      if (a === 'reset') { if (!T.sure) { T.sure = true; draw(); return; } T.ms = 0; T.at = null; T.sure = false; }
+      persist();
+    };
+    draw();
+    tick = setInterval(() => { if (T.at) draw(); }, 1000);
+  }
+
   // ---------- views (hash routing: #P1A = sit the paper, #P1A/results = breakdown)
   function route() {
     const [id, sub] = location.hash.slice(1).split('/');
     const paper = EXAM_PAPERS.find(p => p.id === id);
-    $bar.innerHTML = '';
+    $bar.innerHTML = ''; stopTimer();
     if (!paper) return viewHome();
     if (sub === 'results' && rec(paper.id).finished) return viewResults(paper);
     if (rec(paper.id).finished) return viewResults(paper);
@@ -279,6 +336,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
           ${paper.calc ? '<li>You may use a calculator. Give non-exact answers correct to 3 significant figures, or 1 decimal place for angles in degrees, unless the question says otherwise.</li>' : '<li>Calculators must not be used. Give exact answers, simplified fully.</li>'}
           <li>The number of marks is shown in brackets [ ] after each part. Online, marks are for the final answer only.</li>
           <li>Your answers are saved on this device as you type. Press <b>Finish paper</b> at the bottom when you're done.</li>
+          <li>If you want to time yourself, open the <b>Timer</b> in the corner. You can start, pause and reset it, and it won't end the paper when time runs out.</li>
         </ul>
         <p class="small" style="margin-top:10px"><a href="#">← Back to the exam papers</a></p>
       </div>
@@ -298,7 +356,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
           <button type="button" class="helpbtn" id="helpbtn" aria-expanded="false">How to type answers</button></div>
         <span class="count" id="count"></span><button class="btn" id="finish">Finish paper</button>
       </div><div class="wrap"><div class="help" id="help" hidden>${AnswerBox.HELP}</div></div></div>`;
-    const count = () => { document.getElementById('count').textContent = `${answered(paper, r)} of ${total} parts answered`; };
+    const count = () => { const c = document.getElementById('count'); if (c) c.textContent = `${answered(paper, r)} of ${total} parts answered`; };
     count();
     let last = null, timer = null;
     const persist = () => { clearTimeout(timer); timer = setTimeout(() => { save(); count(); }, 250); };
@@ -349,10 +407,12 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
         document.querySelectorAll('#finish, #finish2').forEach(b => { b.dataset.sure = 1; b.textContent = `${left} part${left > 1 ? 's' : ''} not answered: finish anyway?`; });
         return;
       }
+      if (r.timer && r.timer.at) { r.timer.ms += Date.now() - r.timer.at; r.timer.at = null; }
       mark(paper); location.hash = paper.id + '/results';
     };
     const f1 = document.getElementById('finish'), f2 = document.getElementById('finish2');
     f1.onclick = finish(f1); f2.onclick = finish(f2);
+    mountTimer(paper, r);
   }
 
   function viewResults(paper) {
@@ -385,11 +445,12 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
           <span class="tb"><i style="width:${Math.round(100 * s.got / s.marks)}%;background:${col(s.got / s.marks)}"></i></span><span class="tm">${s.got} / ${s.marks}</span></div>`).join('')}</div>
       </div>
       <div class="card review"><h3>Question by question</h3>
-        <details class="rv"><summary>Show every answer and the correct answers</summary>
-        ${paper.questions.map(q => `<div class="rq"><b>Question ${q.n}</b>
+        <details class="rv"><summary>Show every question, your answers and the correct answers</summary>
+        ${paper.questions.map(q => `<div class="rq"><b>Question ${q.n}</b>${q.stem ? `<p class="rstem">${md(q.stem)}</p>` : ''}
           ${q.parts.map(pt => { const key = partKey(q, pt), s = res.parts[key]; return `<div class="rp"><span>${pt.l ? '(' + esc(pt.l) + ')' : ''}</span>
-            <span>Answer: ${tex(pt.show)}</span><span class="mk ${status(s)}">${s.got} / ${s.marks}</span>
-            <span class="yours">You wrote: <b>${yours(pt, key)}</b></span></div>`; }).join('')}</div>`).join('')}
+            <span class="rqq">${md(pt.q)}</span><span class="mk ${status(s)}">${s.got} / ${s.marks}</span>
+            <span class="yours">You wrote: <b>${yours(pt, key)}</b></span>
+            <span class="yours">Correct answer: <b>${tex(pt.show)}</b></span></div>`; }).join('')}</div>`).join('')}
         </details>
       </div>
       <div class="row"><a class="btn" href="#">Back to the exam papers</a><button class="btn ghost" id="again">Try this paper again</button></div>`;
