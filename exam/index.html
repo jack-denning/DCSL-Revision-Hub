@@ -250,7 +250,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
   function answerHTML(pt, key, val) {
     const p = pt.part;
     if (p.t === 'choice') return `<div class="choice" role="radiogroup">${p.opts.map((o, i) => `<label><input type="radio" name="${esc(key)}" value="${i}" data-key="${esc(key)}"${String(val) === String(i) ? ' checked' : ''}>${md(o)}</label>`).join('')}</div>`;
-    if (p.t === 'fill') return `<div class="fill">${p.pieces.map(pc => pc.tex != null ? tex(pc.tex) : `<input class="slot" data-key="${esc(key)}" data-slot="${pc.s}" autocomplete="off" spellcheck="false" aria-label="Answer box ${pc.s + 1}" value="${esc((val || [])[pc.s] || '')}">`).join('')}</div>`;
+    if (p.t === 'fill') return `<div class="fill">${p.pieces.map(pc => pc.tex != null ? tex(pc.tex) : `<input class="slot" data-key="${esc(key)}" data-slot="${pc.s}" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Answer box ${pc.s + 1}" value="${esc((val || [])[pc.s] || '')}">`).join('')}</div><div class="pv"></div>`;
     return `<input class="text" data-key="${esc(key)}" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Answer to part ${esc(key)}" value="${esc(val || '')}">
       <div class="pv"></div>${pt.type && EXAM_TYPING[pt.type] ? `<div class="typing">${esc(EXAM_TYPING[pt.type])}</div>` : ''}`;
   }
@@ -303,11 +303,19 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
       inp._refresh = refresh;
     });
     $main.querySelectorAll('input.slot').forEach(inp => {
-      inp.addEventListener('focus', () => { last = inp; });
-      inp.addEventListener('input', () => {
+      const pv = inp.closest('.fill').nextElementSibling, slot = partByKey[inp.dataset.key].part.slots[+inp.dataset.slot];
+      const refresh = () => {
+        const v = inp.value;
+        if (v && AnswerBox.NEEDS_MATHS.test(v)) { let res = null; try { res = Engine.previewSlot(v, slot); } catch (e) {} pv.innerHTML = res && !res.error ? tex(res.tex) : ''; }
+        else pv.innerHTML = '';
+      };
+      inp.addEventListener('focus', () => { last = inp; refresh(); });
+      inp.addEventListener('input', e => {
+        AnswerBox.tidy(inp, e); refresh();
         const k = inp.dataset.key, a = (r.answers[k] = Array.isArray(r.answers[k]) ? r.answers[k] : []);
         a[+inp.dataset.slot] = inp.value; persist();
       });
+      inp._refresh = refresh;
     });
     $main.querySelectorAll('input[type=radio]').forEach(inp => inp.addEventListener('change', () => { r.answers[inp.dataset.key] = inp.value; persist(); }));
     document.querySelectorAll('#keys .key').forEach(b => {
