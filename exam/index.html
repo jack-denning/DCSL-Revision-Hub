@@ -77,14 +77,23 @@ input.slot{font:inherit;font-size:16px;width:80px;padding:6px 8px;border:1.5px s
 .choice label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1.5px solid #cfd4da;border-radius:9px;cursor:pointer;background:#fff;max-width:460px}
 .choice input{width:18px;height:18px}
 .choice label:has(input:checked){border-color:var(--accent);background:#eef4fa}
-.bar{position:sticky;bottom:0;z-index:5;background:rgba(244,245,247,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
-.bar .in{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:12px}
-.keys{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}
-.key{min-width:40px;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:25;width:min(1120px,calc(100% - 24px));background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(16,24,40,.16)}
+.bar .in{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px}
+.keys{display:flex;gap:5px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+.key{flex:0 0 auto;min-width:36px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
 .key:hover{border-color:var(--accent);color:var(--accent)}
-.helpbtn{border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;padding:4px 2px}
-.count{font-size:14px;color:var(--muted);white-space:nowrap}
-.help{font-size:13.5px;color:var(--muted);background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.helpbtn{flex:0 0 auto;border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;padding:4px 6px;white-space:nowrap}
+.bar .sep{flex:0 0 1px;align-self:stretch;background:var(--line);margin:2px 2px}
+.bar .btn{flex:0 0 auto;padding:8px 14px;font-size:14.5px;white-space:nowrap}
+.bar .sh{display:none}
+.bar .help{margin:10px 12px 0;max-height:min(50vh,340px);overflow:auto}
+.barpad{height:96px}
+@media (max-width:1000px){.bar .count{display:none}}
+@media (max-width:900px){.bar .lg{display:none}.bar .sh{display:inline}.helpbtn{font-size:0;padding:4px}.helpbtn::before{content:'?';font-size:16px;display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%}}
+@media (max-width:700px){.bar .save{display:none}}
+@media (max-width:560px){.bar .btn{padding:8px 11px}.bar .in{gap:6px;padding:7px 8px}}
+.count{flex:0 0 auto;font-size:14px;color:var(--muted);white-space:nowrap}
+.help{font-size:13.5px;color:var(--muted);background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .help table{border-collapse:collapse}
 .help td{padding:2px 14px 2px 0;vertical-align:top}
 .help td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
@@ -129,7 +138,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
 .tmr.over .tmr-time,.tmr.over .tmr-pill .t{color:#b42318}
 .tmr-btns{display:flex;gap:8px;margin-top:10px}
 .tmr-btns .btn{padding:8px 12px;font-size:14px;flex:1 1 auto}
-@media (max-width:640px){.tmr{top:auto;bottom:120px;right:10px}.tmr-box{width:210px}}
+@media (max-width:640px){.tmr{top:auto;bottom:76px;right:10px}.tmr-box{width:210px}}
 @media print{.tmr{display:none}}
 </style>
 </head>
@@ -240,7 +249,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
             <div class="tmr-note">${over ? "Time's up. You can keep going." : running ? 'Running' : started ? 'Paused' : `${paper.time} for this paper`}</div>
             <div class="tmr-btns"><button type="button" class="btn" data-a="go">${running ? 'Pause' : started ? 'Resume' : 'Start'}</button>
               <button type="button" class="btn ghost" data-a="reset"${started ? '' : ' disabled'}>${T.sure ? 'Sure?' : 'Reset'}</button></div></div>`
-        : `<button type="button" class="tmr-pill${running ? ' run' : ''}" data-a="open" aria-label="Show the timer">${running ? '<span class="dot"></span>' : '⏱'}${started ? `<span class="t">${shown}</span>` : 'Timer'}</button>`}</div>`;
+        : `<button type="button" class="tmr-pill${running ? ' run' : ''}" data-a="open" aria-label="Show the timer">${running ? '<span class="dot"></span>' : '<span aria-hidden="true">⏱</span>'}${started ? `<span class="t">${shown}</span>` : 'Timer'}</button>`}</div>`;
     };
     const persist = () => { save(); draw(); };
     slot.onclick = e => {
@@ -335,7 +344,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
           ${paper.set === 'mock' ? '<li>This mock paper covers every topic except differentiation, integration and kinematics.</li>' : ''}
           ${paper.calc ? '<li>You may use a calculator. Give non-exact answers correct to 3 significant figures, or 1 decimal place for angles in degrees, unless the question says otherwise.</li>' : '<li>Calculators must not be used. Give exact answers, simplified fully.</li>'}
           <li>The number of marks is shown in brackets [ ] after each part. Online, marks are for the final answer only.</li>
-          <li>Your answers are saved on this device as you type. Press <b>Finish paper</b> at the bottom when you're done.</li>
+          <li>Your answers are saved on this device as you type. When you're done, press <b>Finish paper</b> in the bar at the bottom of the screen. After that your answers are locked.</li>
           <li>If you want to time yourself, open the <b>Timer</b> in the corner. You can start, pause and reset it, and it won't end the paper when time runs out.</li>
         </ul>
         <p class="small" style="margin-top:10px"><a href="#">← Back to the exam papers</a></p>
@@ -347,15 +356,19 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
             <span class="pl">${pt.l ? '(' + esc(pt.l) + ')' : ''}</span><span class="pq">${md(pt.q)}</span><span class="pm">[${pt.marks}]</span>
             <div class="ans">${answerHTML(pt, key, r.answers[key])}</div></div>`; }).join('')}
         </div></section>`).join('')}
-      <div class="card"><h3>Finished?</h3><p class="small muted">Check your answers, then press Finish paper to see your score. You can't change your answers afterwards, but you can try the paper again.</p>
-        <div class="row"><button class="btn" id="finish2">Finish paper</button><a class="btn ghost" href="#">Save and come back later</a></div></div>`;
+      <div class="barpad"></div>`;
     const keys = (paper.calc ? ['x2', 'pow', 'sqrt', 'exp', 'ln', 'sin', 'cos', 'tan', 'pi', 'br', 'le', 'ge', 'c'] : ['x2', 'pow', 'sqrt', 'exp', 'ln', 'logb', 'pi', 'br', 'le', 'ge', 'pm', 'c'])
       .filter(k => !(paper.set === 'mock' && k === 'c'));   // no + c key without integration
-    $bar.innerHTML = `<div class="bar"><div class="wrap in">
-        <div class="keys" id="keys">${keys.map(k => `<button type="button" class="key" tabindex="-1" data-k="${k}">${esc(AnswerBox.KEYSETS[k][0])}</button>`).join('')}
-          <button type="button" class="helpbtn" id="helpbtn" aria-expanded="false">How to type answers</button></div>
-        <span class="count" id="count"></span><button class="btn" id="finish">Finish paper</button>
-      </div><div class="wrap"><div class="help" id="help" hidden>${AnswerBox.HELP}</div></div></div>`;
+    $bar.innerHTML = `<div class="bar" role="region" aria-label="Answer tools">
+        <div class="help" id="help" hidden>${AnswerBox.HELP}</div>
+        <div class="in">
+          <div class="keys" id="keys">${keys.map(k => `<button type="button" class="key" tabindex="-1" data-k="${k}">${esc(AnswerBox.KEYSETS[k][0])}</button>`).join('')}</div>
+          <button type="button" class="helpbtn" id="helpbtn" aria-expanded="false" aria-label="How to type answers" title="How to type answers">How to type answers</button>
+          <span class="sep"></span>
+          <span class="count" id="count"></span>
+          <a class="btn ghost save" href="#" title="Your answers are saved as you type">Save for later</a>
+          <button class="btn" id="finish"><span class="lg">Finish paper</span><span class="sh">Finish</span></button>
+        </div></div>`;
     const count = () => { const c = document.getElementById('count'); if (c) c.textContent = `${answered(paper, r)} of ${total} parts answered`; };
     count();
     let last = null, timer = null;
@@ -400,18 +413,23 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
     });
     const hb = document.getElementById('helpbtn'), hp = document.getElementById('help');
     hb.onclick = () => { hp.hidden = !hp.hidden; hb.setAttribute('aria-expanded', !hp.hidden); };
-    const finish = btn => () => {
+    const fb = document.getElementById('finish');
+    let undo = null;
+    fb.onclick = () => {
       save();
-      const left = total - answered(paper, r);
-      if (left && !btn.dataset.sure) {
-        document.querySelectorAll('#finish, #finish2').forEach(b => { b.dataset.sure = 1; b.textContent = `${left} part${left > 1 ? 's' : ''} not answered: finish anyway?`; });
+      if (!fb.dataset.sure) {
+        const left = total - answered(paper, r);
+        fb.dataset.sure = 1;
+        const label = fb.innerHTML;
+        fb.innerHTML = left ? `<span class="lg">${left} part${left > 1 ? 's' : ''} not answered: finish anyway?</span><span class="sh">${left} blank: finish?</span>`
+          : '<span class="lg">Sure? Your answers will lock</span><span class="sh">Sure?</span>';
+        clearTimeout(undo); undo = setTimeout(() => { delete fb.dataset.sure; fb.innerHTML = label; }, 6000);
         return;
       }
+      clearTimeout(undo);
       if (r.timer && r.timer.at) { r.timer.ms += Date.now() - r.timer.at; r.timer.at = null; }
       mark(paper); location.hash = paper.id + '/results';
     };
-    const f1 = document.getElementById('finish'), f2 = document.getElementById('finish2');
-    f1.onclick = finish(f1); f2.onclick = finish(f2);
     mountTimer(paper, r);
   }
 
