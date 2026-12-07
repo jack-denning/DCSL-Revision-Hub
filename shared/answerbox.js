@@ -28,10 +28,10 @@ const AnswerBox = (function () {
   const NEEDS_MATHS = /[\/^√]|sqrt|log_|[⁰¹²³⁴⁵⁶⁷⁸⁹]{2}/i;
   const KEYSETS = {
     x2: ['x²', '²'], pow: ['xⁿ', '^'], sqrt: ['√', '√()', 1], exp: ['eˣ', 'e^('], ln: ['ln', 'ln('], lg: ['lg', 'lg('], logb: ['logₐ', 'log_'],
-    br: ['( )', '()', 1], le: ['⩽', '⩽'], ge: ['⩾', '⩾'], pm: ['±', '±'], pi: ['π', 'π'], sin: ['sin', 'sin('], cos: ['cos', 'cos('], tan: ['tan', 'tan('],
+    br: ['( )', '()', 1], le: ['⩽', '⩽'], ge: ['⩾', '⩾'], ne: ['≠', '≠'], pm: ['±', '±'], pi: ['π', 'π'], sin: ['sin', 'sin('], cos: ['cos', 'cos('], tan: ['tan', 'tan('],
     deg: ['°', '°'], i: ['i', 'i'], j: ['j', 'j'], c: ['+ c', ' + c'], fact: ['n!', '!'], frac: ['a/b', '/']
   };
-  const DEFAULT_KEYS = ['x2', 'pow', 'sqrt', 'exp', 'ln', 'lg', 'logb', 'br', 'le', 'ge', 'pm'];
+  const DEFAULT_KEYS = ['x2', 'pow', 'sqrt', 'exp', 'ln', 'lg', 'logb', 'br', 'le', 'ge', 'ne', 'pm'];
   const HELP = `<table>
     <tr><td>Fractions</td><td><code>1/8</code> · <code>(x+2)/5</code></td></tr>
     <tr><td>Powers</td><td><code>x^2</code> · <code>e^(2x+1)</code> · <code>2^-3</code></td></tr>

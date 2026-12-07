@@ -156,7 +156,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
 <script src="../topics.js"></script>
 <script src="../shared/katex/katex.min.js"></script>
 <script src="../shared/engine.js?v=2026-12-05g"></script>
-<script src="../shared/answerbox.js?v=2026-12-07a"></script>
+<script src="../shared/answerbox.js?v=2026-12-07b"></script>
 <script src="../diagnostic/items.js?v=2026-12-07a"></script>
 <script src="papers.js?v=2026-12-07b"></script>
 <script>
@@ -357,7 +357,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
             <div class="ans">${answerHTML(pt, key, r.answers[key])}</div></div>`; }).join('')}
         </div></section>`).join('')}
       <div class="barpad"></div>`;
-    const keys = (paper.calc ? ['x2', 'pow', 'sqrt', 'exp', 'ln', 'sin', 'cos', 'tan', 'pi', 'br', 'le', 'ge', 'c'] : ['x2', 'pow', 'sqrt', 'exp', 'ln', 'logb', 'pi', 'br', 'le', 'ge', 'pm', 'c'])
+    const keys = (paper.calc ? ['x2', 'pow', 'sqrt', 'exp', 'ln', 'sin', 'cos', 'tan', 'pi', 'br', 'le', 'ge', 'ne', 'c'] : ['x2', 'pow', 'sqrt', 'exp', 'ln', 'logb', 'pi', 'br', 'le', 'ge', 'ne', 'pm', 'c'])
       .filter(k => !(paper.set === 'mock' && k === 'c'));   // no + c key without integration
     $bar.innerHTML = `<div class="bar" role="region" aria-label="Answer tools">
         <div class="help" id="help" hidden>${AnswerBox.HELP}</div>

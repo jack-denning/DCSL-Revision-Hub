@@ -411,10 +411,10 @@
   // a booklet can choose its own keys with keys: [...] in its WORKSHEET; each key is [label, text to insert, cursor steps back]
   const KEYSETS = {
     x2: ['x²', '²'], pow: ['xⁿ', '^'], sqrt: ['√', '√()', 1], exp: ['eˣ', 'e^('], ln: ['ln', 'ln('], lg: ['lg', 'lg('], logb: ['logₐ', 'log_'],
-    br: ['( )', '()', 1], ge: ['⩾', '⩾'], pm: ['±', '±'], pi: ['π', 'π'], sin: ['sin', 'sin('], cos: ['cos', 'cos('], tan: ['tan', 'tan('],
+    br: ['( )', '()', 1], ge: ['⩾', '⩾'], ne: ['≠', '≠'], pm: ['±', '±'], pi: ['π', 'π'], sin: ['sin', 'sin('], cos: ['cos', 'cos('], tan: ['tan', 'tan('],
     deg: ['°', '°'], i: ['i', 'i'], j: ['j', 'j'], a: ['a', 'a'], b: ['b', 'b'], c: ['+ c', ' + c'], fact: ['n!', '!'], frac: ['a/b', '/']
   };
-  const KEYS = (W.keys || ['x2', 'pow', 'sqrt', 'exp', 'ln', 'lg', 'logb', 'br', 'ge', 'pm']).map(k => KEYSETS[k]);
+  const KEYS = (W.keys || ['x2', 'pow', 'sqrt', 'exp', 'ln', 'lg', 'logb', 'br', 'ge', 'ne', 'pm']).map(k => KEYSETS[k]);
   const keysEl = document.getElementById('keys');
   KEYS.forEach(([label, ins, back]) => {
     const b = el('button', 'key', esc(label)); b.type = 'button'; b.tabIndex = -1;
