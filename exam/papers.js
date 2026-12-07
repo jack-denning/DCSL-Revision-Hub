@@ -1,6 +1,7 @@
 /* Exam-style papers. Each paper matches the format of a real 0606 paper (80 marks, 2 hours) and the
    spread of topics in recent Paper 1 (non-calculator) or Paper 2 (calculator) papers.
-   Add versions B, C, ... as new entries with the same structure.
+   Add versions B, C, ... as new entries with the same structure. Papers with set: 'mock' are the Mock Exam Practice
+   papers, which leave out differentiation, integration and kinematics; the others are the full-syllabus papers.
    Every part: marks, the skill it tests (skill-map.json), 'part' checked by shared/engine.js, and 'show',
    the answer shown in the review afterwards. Online, marks are given for the final answer only. */
 
@@ -112,6 +113,113 @@ const EXAM_PAPERS = [
     { n: 13, parts: [
       { l: '', q: 'Find the coordinates of the points where the line $y=x+1$ meets the circle $x^2+y^2=25$.', marks: 3, skill: '08b', part: { t: 'points', a: ['(3,4)', '(-4,-3)'] }, show: '(3,\\,4),\\ (-4,\\,-3)', type: 'points' } ] }
   ]
+},
+/* ---------- Mock Exam Practice: the same format, but without differentiation, integration or kinematics
+   (14a to 14d). The other topics' marks are scaled up in proportion to the real papers to fill the 80 marks. */
+{
+  id: 'M1A', set: 'mock', paper: 1, version: 'A', calc: false, title: 'Mock Exam Practice: Paper 1', time: '2 hours', total: 80,
+  questions: [
+    { n: 1, parts: [
+      { l: 'a', q: 'Solve $|2x+1|=|x-4|$.', marks: 3, skill: '04a', part: { t: 'list', a: ['-5', '1'] }, show: 'x=-5,\\ x=1', type: 'list' },
+      { l: 'b', q: 'Solve $x^{\\frac23}-5x^{\\frac13}+4=0$.', marks: 3, skill: '04b', part: { t: 'list', a: ['1', '64'] }, show: 'x=1,\\ x=64', type: 'list' } ] },
+    { n: 2, parts: [
+      { l: 'a', q: 'Write $2x^2-12x+7$ in the form $a(x+b)^2+c$, where $a$, $b$ and $c$ are constants.', marks: 3, skill: '02a',
+        part: { t: 'expr', a: '2(x-3)^2-11', form: { re: '^-?\\d*\\(x[+-]\\d+\\)\\^\\(?2\\)?[+-]\\d+$', msg: 'not written in the form a(x + b)² + c' } }, show: '2(x-3)^2-11' },
+      { l: 'b', q: 'Hence write down the coordinates of the minimum point of the curve $y=2x^2-12x+7$.', marks: 1, skill: '02a', part: { t: 'point', a: '(3,-11)' }, show: '(3,\\,-11)', type: 'point' } ] },
+    { n: 3, stem: 'The polynomial $p(x)=x^3+ax^2+bx-10$ has a factor $x+2$. When $p(x)$ is divided by $x-1$ the remainder is $-24$.', parts: [
+      { l: 'a', q: 'Find the values of $a$ and $b$.', marks: 4, skill: '03a',
+        part: { t: 'fill', pieces: [{ tex: 'a=' }, { s: 0 }, { tex: ',\\quad b=' }, { s: 1 }], slots: [{ a: '-2' }, { a: '-13' }] }, show: 'a=-2,\\ b=-13' },
+      { l: 'b', q: 'Hence solve the equation $p(x)=0$.', marks: 3, skill: '03b', part: { t: 'list', a: ['-2', '-1', '5'] }, show: 'x=-2,\\ x=-1,\\ x=5', type: 'list' } ] },
+    { n: 4, parts: [
+      { l: 'a', q: 'Solve $\\lg(x+3)+\\lg x=1$.', marks: 3, skill: '06b', part: { t: 'list', a: ['2'], reject: { '-5': 'did not reject x = −5 (lg x needs x > 0)' } }, show: 'x=2' },
+      { l: 'b', q: 'Given that $\\log_a2=x$ and $\\log_a3=y$, write $\\log_a18$ in terms of $x$ and $y$.', marks: 2, skill: '06a', part: { t: 'expr', a: 'x+2y', vars: ['x', 'y'] }, show: 'x+2y', type: 'in terms of x and y' },
+      { l: 'c', q: 'Solve $\\log_2x+\\log_4x=6$.', marks: 3, skill: '06b', part: { t: 'num', a: '16' }, show: 'x=16' } ] },
+    { n: 5, stem: 'The points $A$ and $B$ have coordinates $(-1,\\,3)$ and $(5,\\,7)$.', parts: [
+      { l: 'a', q: 'Find the equation of the perpendicular bisector of $AB$, giving your answer in the form $ax+by=c$, where $a$, $b$ and $c$ are integers.', marks: 3, skill: '07a', part: { t: 'eqn', a: '3x+2y=16' }, show: '3x+2y=16', type: 'line' },
+      { l: 'b', q: 'Find the equation of the circle that has $AB$ as a diameter.', marks: 3, skill: '08a', part: { t: 'eqn', a: '(x-2)^2+(y-5)^2=13' }, show: '(x-2)^2+(y-5)^2=13', type: 'circle' },
+      { l: 'c(i)', q: 'The line $y=x+8$ meets the circle at the points $P$ and $Q$. Find the coordinates of $P$ and $Q$.', marks: 3, skill: '08b', part: { t: 'points', a: ['(-1,7)', '(0,8)'] }, show: '(-1,\\,7),\\ (0,\\,8)', type: 'points' },
+      { l: 'c(ii)', q: 'Find the exact length of $PQ$.', marks: 1, skill: '08b', part: { t: 'num', a: 'sqrt(2)', exact: true }, show: '\\sqrt2' } ] },
+    { n: 6, stem: 'The functions $f$ and $g$ are defined by $f(x)=\\dfrac{2x+1}{x-3}$ for $x>3$, and $g(x)=x^2+2$ for $x\\geqslant0$.', parts: [
+      { l: 'a', q: 'Find the range of $g$.', marks: 1, skill: '01a', part: { t: 'ineq', a: 'g(x)>=2' }, show: 'g(x)\\geqslant2', type: 'range' },
+      { l: 'b', q: 'Find $gg(1)$.', marks: 1, skill: '01b', part: { t: 'num', a: '11' }, show: '11' },
+      { l: 'c', q: 'Find $f^{-1}(x)$.', marks: 3, skill: '01c', part: { t: 'expr', a: '(3x+1)/(x-2)', dom: [3, 6] }, show: 'f^{-1}(x)=\\dfrac{3x+1}{x-2}' },
+      { l: 'd', q: 'Solve $fg(x)=3$.', marks: 3, skill: '01b', part: { t: 'list', a: ['2sqrt(2)'], exact: true, reject: { '-2sqrt(2)': 'did not reject x = −2√2 (the domain of g is x ⩾ 0)' } }, show: 'x=2\\sqrt2' } ] },
+    { n: 7, parts: [
+      { l: 'a', q: 'The first three terms in the expansion of $(1+ax)^n$, in ascending powers of $x$, are $1+20x+160x^2$. Find the values of the constants $n$ and $a$.', marks: 4, skill: '12a',
+        part: { t: 'fill', pieces: [{ tex: 'n=' }, { s: 0 }, { tex: ',\\quad a=' }, { s: 1 }], slots: [{ a: '5' }, { a: '4' }] }, show: 'n=5,\\ a=4' },
+      { l: 'b', q: 'The second term of a geometric progression is 12 and the fourth term is 3. All the terms are positive. Find the sum to infinity of the progression.', marks: 3, skill: '12c', part: { t: 'num', a: '48' }, show: '48' },
+      { l: 'c', q: 'The third term of an arithmetic progression is 11 and the tenth term is 32. Find the sum of the first 20 terms.', marks: 3, skill: '12b', part: { t: 'num', a: '670' }, show: '670' } ] },
+    { n: 8, stem: 'A sector of a circle has radius 6 cm and area $15\\text{ cm}^2$.', parts: [
+      { l: 'a', q: 'Find the angle of the sector, in radians.', marks: 2, skill: '09a', part: { t: 'num', a: '5/6', exact: true }, show: '\\tfrac56' },
+      { l: 'b', q: 'Find the arc length of the sector.', marks: 1, skill: '09a', part: { t: 'num', a: '5' }, show: '5\\text{ cm}' } ] },
+    { n: 9, parts: [
+      { l: '', q: 'The line $2x+y=7$ meets the curve $xy=6$ at the points $A$ and $B$. Find the coordinates of $A$ and $B$.', marks: 3, skill: '05a', part: { t: 'points', a: ['(3/2,4)', '(2,3)'] }, show: '(\\tfrac32,\\,4),\\ (2,\\,3)', type: 'points' } ] },
+    { n: 10, parts: [
+      { l: 'a', q: 'Solve $\\tan2x=\\sqrt3$ for $0\\leqslant x\\leqslant\\pi$ radians, giving your answers in terms of $\\pi$.', marks: 3, skill: '10c', part: { t: 'list', a: ['pi/6', '2pi/3'], exact: true }, show: 'x=\\tfrac{\\pi}{6},\\ \\tfrac{2\\pi}{3}', type: 'list' },
+      { l: 'b', q: 'The angle $\\theta$ is acute and $\\sin\\theta=\\frac13$. Find the exact value of $\\sec\\theta$.', marks: 2, skill: '10b', part: { t: 'num', a: '3sqrt(2)/4', exact: true }, show: '\\tfrac{3\\sqrt2}{4}' },
+      { l: 'c', q: 'Write down the period, in degrees, of $y=3\\tan2x$.', marks: 1, skill: '10a', part: { t: 'num', a: '90' }, show: '90^\\circ' } ] },
+    { n: 11, parts: [
+      { l: '', q: 'The vectors $\\mathbf{a}$ and $\\mathbf{b}$ are $\\mathbf{a}=3\\mathbf{i}-4\\mathbf{j}$ and $\\mathbf{b}=-\\mathbf{i}+2\\mathbf{j}$. Find the exact value of $|2\\mathbf{a}+\\mathbf{b}|$.', marks: 2, skill: '13a', part: { t: 'num', a: 'sqrt(61)', exact: true }, show: '\\sqrt{61}' } ] },
+    { n: 12, stem: '$\\overrightarrow{OA}=\\mathbf{a}$ and $\\overrightarrow{OB}=\\mathbf{b}$. The point $P$ lies on $AB$ such that $AP:PB=1:2$, and $M$ is the midpoint of $OB$.', parts: [
+      { l: 'a', q: 'Find $\\overrightarrow{OP}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$.', marks: 2, skill: '13b', part: { t: 'expr', a: '2a/3+b/3', vars: ['a', 'b'] }, show: '\\tfrac23\\mathbf{a}+\\tfrac13\\mathbf{b}', type: 'in terms of a and b' },
+      { l: 'b', q: 'The lines $OP$ and $AM$ meet at $X$, where $\\overrightarrow{OX}=\\lambda\\overrightarrow{OP}$. Find the value of $\\lambda$.', marks: 4, skill: '13b', part: { t: 'num', a: '3/4' }, show: '\\lambda=\\tfrac34' } ] },
+    { n: 13, stem: 'The curve $y=e^{2x}-4$ meets the $x$-axis at $A$ and the $y$-axis at $B$.', parts: [
+      { l: 'a', q: 'Find the exact $x$-coordinate of $A$.', marks: 2, skill: '06c', part: { t: 'num', a: 'ln(2)', exact: true }, show: '\\ln2' },
+      { l: 'b', q: 'Find the $y$-coordinate of $B$.', marks: 1, skill: '06c', part: { t: 'num', a: '-3' }, show: '-3' },
+      { l: 'c', q: 'The curve has an asymptote $y=k$. Write down the value of $k$.', marks: 1, skill: '06c', part: { t: 'num', a: '-4' }, show: '-4' } ] },
+    { n: 14, parts: [
+      { l: 'a', q: 'Find the number of different arrangements of the 6 letters of the word ORANGE.', marks: 1, skill: '11a', part: { t: 'num', a: '720' }, show: '720' },
+      { l: 'b', q: 'Find the number of these arrangements in which the three vowels are next to each other.', marks: 2, skill: '11a', part: { t: 'num', a: '144' }, show: '144' } ] }
+  ]
+},
+{
+  id: 'M2A', set: 'mock', paper: 2, version: 'A', calc: true, title: 'Mock Exam Practice: Paper 2', time: '2 hours', total: 80,
+  questions: [
+    { n: 1, parts: [
+      { l: 'a', q: 'Solve $|x^2-5|=4$.', marks: 3, skill: '04a', part: { t: 'list', a: ['3', '-3', '1', '-1'] }, show: 'x=\\pm1,\\ \\pm3', type: 'list' },
+      { l: 'b', q: 'Solve $(x-1)(x+2)(x-5)>0$.', marks: 2, skill: '04c', part: { t: 'ineqs', a: ['-2<x<1', 'x>5'] }, show: '-2<x<1,\\ x>5', type: 'ineq' },
+      { l: 'c', q: 'Find the set of values of $k$ for which the equation $x^2+(k-2)x+4=0$ has no real roots.', marks: 3, skill: '02b', part: { t: 'ineq', a: '-2<k<6' }, show: '-2<k<6', type: 'ineq k' } ] },
+    { n: 2, stem: 'The variables $x$ and $y$ are related by the equation $y=ax^n$, where $a$ and $n$ are constants. When $\\lg y$ is plotted against $\\lg x$, a straight line is obtained that passes through the points $(0.3,\\,1.2)$ and $(1.5,\\,3.6)$.', parts: [
+      { l: 'a', q: 'Find the value of $n$.', marks: 2, skill: '07b', part: { t: 'num', a: '2' }, show: 'n=2' },
+      { l: 'b', q: 'Find the value of $a$.', marks: 2, skill: '07b', part: { t: 'num', a: '3.98107' }, show: 'a=3.98', type: 'sf' } ] },
+    { n: 3, parts: [
+      { l: 'a', q: 'Solve $6\\cos^2x+\\sin x-5=0$ for $0^\\circ\\leqslant x\\leqslant360^\\circ$.', marks: 5, skill: '10c', part: { t: 'list', a: ['30', '150', '199.471', '340.529'] }, show: 'x=30^\\circ,\\ 150^\\circ,\\ 199.5^\\circ,\\ 340.5^\\circ', type: 'list' },
+      { l: 'b', q: 'Solve $3\\tan(y+1)=5$ for $0\\leqslant y\\leqslant2\\pi$ radians.', marks: 4, skill: '10c', part: { t: 'list', a: ['0.0303768', '3.17197'], letter: 'y' }, show: 'y=0.0304,\\ 3.17', type: 'list' },
+      { l: 'c', q: 'The angle $\\theta$ is obtuse and $\\operatorname{cosec}\\theta=4$. Find the exact value of $\\cot\\theta$.', marks: 2, skill: '10b', part: { t: 'num', a: '-sqrt(15)', exact: true }, show: '-\\sqrt{15}' },
+      { l: 'd', q: 'The curve $y=a\\sin bx+c$, where $a$ and $b$ are positive, has a maximum value of 7, a minimum value of $-1$ and a period of $120^\\circ$. Find the values of $a$, $b$ and $c$.', marks: 3, skill: '10a',
+        part: { t: 'fill', pieces: [{ tex: 'a=' }, { s: 0 }, { tex: ',\\quad b=' }, { s: 1 }, { tex: ',\\quad c=' }, { s: 2 }], slots: [{ a: '4' }, { a: '3' }, { a: '3' }] }, show: 'a=4,\\ b=3,\\ c=3' } ] },
+    { n: 4, parts: [
+      { l: 'a', q: 'In the expansion of $(2+kx)^6$, where $k$ is a non-zero constant, the coefficient of $x^2$ is 4 times the coefficient of $x$. Find the value of $k$.', marks: 3, skill: '12a', part: { t: 'num', a: '16/5' }, show: 'k=3.2' },
+      { l: 'b', q: 'Hence find the coefficient of $x^3$ in this expansion.', marks: 2, skill: '12a', part: { t: 'num', a: '5242.88' }, show: '5242.88' },
+      { l: 'c', q: 'The fifth term of an arithmetic progression is 23 and the sum of the first 10 terms is 255. Find the first term and the common difference.', marks: 4, skill: '12b',
+        part: { t: 'fill', pieces: [{ tex: '\\text{first term}=' }, { s: 0 }, { tex: ',\\quad\\text{common difference}=' }, { s: 1 }], slots: [{ a: '3' }, { a: '5' }] }, show: '3,\\ 5' },
+      { l: 'd(i)', q: 'A geometric progression has first term 50 and common ratio 0.8. Find the sum to infinity.', marks: 1, skill: '12c', part: { t: 'num', a: '250' }, show: '250' },
+      { l: 'd(ii)', q: 'Find the 10th term of this progression.', marks: 2, skill: '12c', part: { t: 'num', a: '6.7108864' }, show: '6.71', type: 'sf' },
+      { l: 'd(iii)', q: 'Find the least number of terms for which the sum is greater than 240.', marks: 3, skill: '12c', part: { t: 'num', a: '15' }, show: '15' } ] },
+    { n: 5, stem: 'Six boys and four girls stand in a line.', parts: [
+      { l: 'a', q: 'Find the number of different arrangements in which the four girls all stand together.', marks: 2, skill: '11a', part: { t: 'num', a: '120960' }, show: '120\\,960' },
+      { l: 'b', q: 'Find the number of different arrangements in which no two girls stand next to each other.', marks: 3, skill: '11a', part: { t: 'num', a: '604800' }, show: '604\\,800' },
+      { l: 'c', q: 'A team of 5 is chosen from the ten children. Find the number of teams that contain more girls than boys.', marks: 3, skill: '11b', part: { t: 'num', a: '66' }, show: '66' } ] },
+    { n: 6, stem: 'The functions $f$ and $g$ are defined by $f(x)=4-3e^{-x}$ for $x\\geqslant0$, and $g(x)=x^2+1$ for $x\\in\\mathbb{R}$.', parts: [
+      { l: 'a', q: 'Find the range of $f$.', marks: 2, skill: '01a', part: { t: 'ineq', a: '1<=f(x)<4' }, show: '1\\leqslant f(x)<4', type: 'range' },
+      { l: 'b', q: 'Find $f^{-1}(x)$.', marks: 3, skill: '01c', part: { t: 'expr', a: 'ln(3/(4-x))', dom: [1.5, 3.5] }, show: 'f^{-1}(x)=\\ln\\left(\\dfrac{3}{4-x}\\right)' },
+      { l: 'c', q: 'Solve $fg(x)=3.5$.', marks: 2, skill: '01b', part: { t: 'list', a: ['0.889809', '-0.889809'] }, show: 'x=\\pm0.890', type: 'list' } ] },
+    { n: 7, stem: 'The points $A$ and $B$ lie on a circle with centre $O$ and radius 8 cm, and angle $AOB=1.2$ radians. The tangent to the circle at $A$ meets the line $OB$, extended, at $C$. The region $R$ is bounded by the lines $AC$ and $CB$ and the minor arc $AB$.', parts: [
+      { l: 'a', q: 'Find the length of $AC$.', marks: 2, skill: '09b', part: { t: 'num', a: '20.5772' }, show: '20.6\\text{ cm}', type: 'sf' },
+      { l: 'b', q: 'Find the perimeter of $R$.', marks: 3, skill: '09b', part: { t: 'num', a: '44.2548' }, show: '44.3\\text{ cm}', type: 'sf' },
+      { l: 'c', q: 'Find the area of $R$.', marks: 2, skill: '09b', part: { t: 'num', a: '43.9089' }, show: '43.9\\text{ cm}^2', type: 'sf' } ] },
+    { n: 8, parts: [
+      { l: '', q: 'The line through the point $P(-2,\\,5)$ that is perpendicular to the line $3x-4y=12$ meets the $x$-axis at $Q$. Find the coordinates of $Q$.', marks: 3, skill: '07a', part: { t: 'point', a: '(7/4,0)' }, show: '(1.75,\\,0)', type: 'point' } ] },
+    { n: 9, parts: [
+      { l: '', q: 'The line $y=2x-2$ meets the circle $(x-3)^2+(y+1)^2=20$ at the points $P$ and $Q$. Find the length of $PQ$.', marks: 4, skill: '08b', part: { t: 'num', a: '7.74597' }, show: '7.75', type: 'sf' } ] },
+    { n: 10, parts: [
+      { l: 'a', q: 'Find the remainder when $2x^3-3x^2+4x-5$ is divided by $2x-1$.', marks: 2, skill: '03a', part: { t: 'num', a: '-7/2' }, show: '-3.5' },
+      { l: 'b', q: 'Solve $5^{2x-1}=40$.', marks: 2, skill: '06b', part: { t: 'num', a: '1.64601' }, show: 'x=1.65', type: 'sf' },
+      { l: 'c', q: 'The line $y=2x+1$ meets the curve $y=x^2-2$ at the points $A$ and $B$. Find the coordinates of $A$ and $B$.', marks: 2, skill: '05a', part: { t: 'points', a: ['(3,7)', '(-1,-1)'] }, show: '(3,\\,7),\\ (-1,\\,-1)', type: 'points' } ] },
+    { n: 11, stem: 'At 09:00, ship $A$ is at the point with position vector $(3\\mathbf{i}+4\\mathbf{j})$ km and ship $B$ is at the point with position vector $(-2\\mathbf{i}+14\\mathbf{j})$ km. Ship $A$ moves with velocity $(5\\mathbf{i}-2\\mathbf{j})\\text{ km h}^{-1}$ and ship $B$ moves with velocity $(8\\mathbf{i}-6\\mathbf{j})\\text{ km h}^{-1}$.', parts: [
+      { l: 'a', q: 'Find the speed of ship $B$.', marks: 1, skill: '13c', part: { t: 'num', a: '10' }, show: '10\\text{ km h}^{-1}' },
+      { l: 'b', q: 'Find the distance between the two ships at 11:00.', marks: 3, skill: '13c', part: { t: 'num', a: '2.23607' }, show: '2.24\\text{ km}', type: 'sf' } ] }
+  ]
 }
 ];
 
@@ -127,7 +235,10 @@ const EXAM_TYPING = {
   plusc: 'Remember + c.',
   'in terms of a': 'Type your answer in terms of a.',
   'in terms of a and b': 'Type your answer in terms of a and b.',
-  'in terms of x': 'Type your answer in terms of x.'
+  'in terms of x': 'Type your answer in terms of x.',
+  'in terms of x and y': 'Type your answer in terms of x and y.',
+  circle: 'Type the equation, e.g. (x − 1)^2 + (y + 2)^2 = 9.',
+  'ineq k': 'Type an inequality in k, e.g. k > 3 or 1 < k < 4.'
 };
 
 if (typeof module !== 'undefined') module.exports = { EXAM_SCHEMA, EXAM_PAPERS, EXAM_TYPING };

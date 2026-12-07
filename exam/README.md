@@ -13,10 +13,36 @@
 | --- | --- | --- | --- |
 | P1A (Paper 1, version A) | No | 14 | 80 |
 | P2A (Paper 2, version A) | Yes | 13 | 80 |
+| M1A (Mock Exam Practice, Paper 1, version A) | No | 14 | 80 |
+| M2A (Mock Exam Practice, Paper 2, version A) | Yes | 11 | 80 |
 
 Topic marks follow the average of the 11 real Paper 1s and 11 real Paper 2s in `diagnostic/paper-tags.json`. Paper 1 leans on integration, logs, series and vectors. Paper 2 leans on trigonometry, series, applications of calculus, kinematics and permutations.
 
-To add a version, copy a paper's structure with a new `id` (e.g. `P1B`) and `version: 'B'`. The home page groups versions under Paper 1 and Paper 2 automatically.
+### Mock Exam Practice
+
+The papers with `set: 'mock'` (ids `M1A`, `M2A`, …) leave out differentiation, integration and kinematics (14a–14d), which classes haven't covered by the mocks. The other topics fill the 80 marks in proportion to their marks on the real papers (average marks with calculus removed, scaled up from about 58 to 80):
+
+| Topic | Paper 1 target → M1A | Paper 2 target → M2A |
+| --- | --- | --- |
+| 01 Functions | 8.4 → 8 | 7.4 → 7 |
+| 02 Quadratic functions | 4.1 → 4 | 3.1 → 3 |
+| 03 Factors of polynomials | 7.0 → 7 | 1.3 → 2 |
+| 04 Equations, inequalities and graphs | 6.7 → 6 | 4.9 → 5 |
+| 05 Simultaneous equations | 1.8 → 3 | 0.5 → 2 |
+| 06 Logs and exponentials | 12.3 → 12 | 1.4 → 2 |
+| 07 Straight-line graphs | 1.6 → 3 | 8.0 → 7 |
+| 08 Circles | 6.9 → 7 | 3.4 → 4 |
+| 09 Circular measure | 2.8 → 3 | 7.3 → 7 |
+| 10 Trigonometry | 6.4 → 6 | 15.3 → 14 |
+| 11 Permutations and combinations | 3.0 → 3 | 8.4 → 8 |
+| 12 Series | 9.8 → 10 | 14.9 → 15 |
+| 13 Vectors | 9.2 → 8 | 4.0 → 4 |
+
+On the home page the mock papers have their own section, "Mock Exam Practice", below the full papers. They have no "+ c" key, and their instructions say which topics are left out.
+
+### Adding versions
+
+Copy a paper's structure with a new `id` and `version` (e.g. `P1B` or `M1B`, `version: 'B'`), keeping `set: 'mock'` for mock papers. The home page groups versions under Paper 1 and Paper 2 in the right section automatically.
 
 ## How it works
 

@@ -29,6 +29,10 @@ p{margin:8px 0}
 .btn.ghost:hover{border-color:var(--accent)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 /* home */
+.set{margin-top:26px}
+.sethead{margin:0 4px 12px}
+.sethead h2{margin:0 0 2px}
+.sethead p{margin:0}
 .papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .pcard{display:flex;flex-direction:column;gap:12px}
 .pcard .top{display:flex;align-items:center;gap:12px}
@@ -126,7 +130,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
 <script src="../shared/engine.js?v=2026-12-05g"></script>
 <script src="../shared/answerbox.js?v=2026-12-07a"></script>
 <script src="../diagnostic/items.js?v=2026-12-07a"></script>
-<script src="papers.js?v=2026-12-07a"></script>
+<script src="papers.js?v=2026-12-07b"></script>
 <script>
 (async function () {
   const KEY = '0606-exams';
@@ -220,14 +224,15 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
       { paper: 1, name: 'Paper 1', sub: 'Non-calculator · 2 hours · 80 marks', calc: false },
       { paper: 2, name: 'Paper 2', sub: 'Calculator · 2 hours · 80 marks', calc: true }
     ];
-    $main.innerHTML = `<div class="card">
-        <h2>Practise under exam conditions</h2>
-        <p>Each paper matches the real exam: the same length, marks and mix of topics. Work through it like the real thing, with your working on paper, and type your final answers here. Your answers are saved as you go, so you can stop and come back.</p>
-        <p class="small muted">When you finish, you'll get your score, a breakdown by topic and the topics to follow up on. Online, marks are given for the final answer only; in the real exam you also earn marks for your working.</p>
-      </div>
+    const SETS = [
+      { id: 'exam', name: 'Full exam papers', blurb: 'The whole syllabus, with the same length, marks and mix of topics as the real exam.' },
+      { id: 'mock', name: 'Mock Exam Practice', blurb: 'Every topic except differentiation, integration and kinematics, which we have not covered yet. The other topics take up their marks, in the same proportions as the real papers.' }
+    ];
+    const setHTML = set => `<section class="set" id="set-${set.id}">
+      <div class="sethead"><h2>${set.name}</h2><p class="small muted">${set.blurb}</p></div>
       <div class="papers">${groups.map(g => `<section class="card pcard">
         <div class="top"><span class="ic">${calcIcon(g.calc)}</span><div><h2 style="margin:0">${g.name}</h2><div class="sub">${g.sub}</div></div></div>
-        ${EXAM_PAPERS.filter(p => p.paper === g.paper).map(p => {
+        ${EXAM_PAPERS.filter(p => (p.set || 'exam') === set.id && p.paper === g.paper).map(p => {
           const r = D.papers[p.id];
           const n = r ? answered(p, r) : 0, total = allParts(p).length;
           if (r && r.finished) {
@@ -240,7 +245,13 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
           return `<div class="ver"><div class="vh"><b>Version ${esc(p.version)}</b>${n ? `<span class="tag prog">${n} of ${total} parts answered</span>` : '<span class="tag">Not started</span>'}</div>
             <div class="row"><a class="btn${n ? '' : ' ghost'}" href="#${p.id}">${n ? 'Continue' : 'Start'} paper</a></div></div>`;
         }).join('')}
-      </section>`).join('')}</div>`;
+      </section>`).join('')}</div></section>`;
+    $main.innerHTML = `<div class="card">
+        <h2>Practise under exam conditions</h2>
+        <p>Each paper matches the format of the real exam: 2 hours and 80 marks. Work through it like the real thing, with your working on paper, and type your final answers here. Your answers are saved as you go, so you can stop and come back.</p>
+        <p class="small muted">When you finish, you'll get your score, a breakdown by topic and the topics to follow up on. Online, marks are given for the final answer only; in the real exam you also earn marks for your working.</p>
+      </div>
+      ${SETS.filter(set => EXAM_PAPERS.some(p => (p.set || 'exam') === set.id)).map(setHTML).join('')}`;
     $main.querySelectorAll('[data-again]').forEach(b => b.onclick = () => {
       if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Click again to clear your answers'; return; }
       D.papers[b.dataset.again] = { answers: {}, finished: false, result: null }; save(); location.hash = b.dataset.again;
@@ -264,6 +275,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
         <div class="info"><span><b>${paper.time}</b> suggested</span><span><b>${paper.total}</b> marks</span><span><b>${paper.questions.length}</b> questions</span></div></div></div>
         <ul class="rules">
           <li>Answer all the questions. Do your working on paper and type your final answers in the boxes.</li>
+          ${paper.set === 'mock' ? '<li>This mock paper covers every topic except differentiation, integration and kinematics.</li>' : ''}
           ${paper.calc ? '<li>You may use a calculator. Give non-exact answers correct to 3 significant figures, or 1 decimal place for angles in degrees, unless the question says otherwise.</li>' : '<li>Calculators must not be used. Give exact answers, simplified fully.</li>'}
           <li>The number of marks is shown in brackets [ ] after each part. Online, marks are for the final answer only.</li>
           <li>Your answers are saved on this device as you type. Press <b>Finish paper</b> at the bottom when you're done.</li>
@@ -279,7 +291,8 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
         </div></section>`).join('')}
       <div class="card"><h3>Finished?</h3><p class="small muted">Check your answers, then press Finish paper to see your score. You can't change your answers afterwards, but you can try the paper again.</p>
         <div class="row"><button class="btn" id="finish2">Finish paper</button><a class="btn ghost" href="#">Save and come back later</a></div></div>`;
-    const keys = paper.calc ? ['x2', 'pow', 'sqrt', 'exp', 'ln', 'sin', 'cos', 'tan', 'pi', 'br', 'le', 'ge', 'c'] : ['x2', 'pow', 'sqrt', 'exp', 'ln', 'logb', 'pi', 'br', 'le', 'ge', 'pm', 'c'];
+    const keys = (paper.calc ? ['x2', 'pow', 'sqrt', 'exp', 'ln', 'sin', 'cos', 'tan', 'pi', 'br', 'le', 'ge', 'c'] : ['x2', 'pow', 'sqrt', 'exp', 'ln', 'logb', 'pi', 'br', 'le', 'ge', 'pm', 'c'])
+      .filter(k => !(paper.set === 'mock' && k === 'c'));   // no + c key without integration
     $bar.innerHTML = `<div class="bar"><div class="wrap in">
         <div class="keys" id="keys">${keys.map(k => `<button type="button" class="key" tabindex="-1" data-k="${k}">${esc(AnswerBox.KEYSETS[k][0])}</button>`).join('')}
           <button type="button" class="helpbtn" id="helpbtn" aria-expanded="false">How to type answers</button></div>
