@@ -140,6 +140,7 @@ a.skill:hover{border-color:#9fb3c8}
 </style>
 </head>
 <body>
+<script src="../shared/nav.js" data-base="../" data-active="diagnostic"></script>
 <header>
   <div class="wrap hd">
     <div><a class="course" href="../index.html">Additional Mathematics 0606</a><h1>Diagnostic test</h1></div>
@@ -154,6 +155,7 @@ a.skill:hover{border-color:#9fb3c8}
 <script src="../topics.js"></script>
 <script src="../shared/katex/katex.min.js"></script>
 <script src="../shared/engine.js?v=2026-12-05g"></script>
+<script src="../shared/answerbox.js?v=2026-12-07a"></script>
 <script src="items.js?v=2026-12-05g"></script>
 <script src="estimate.js?v=2026-12-05g"></script>
 <script>
@@ -211,49 +213,8 @@ a.skill:hover{border-color:#9fb3c8}
     ? '<svg width="20" height="22" viewBox="0 0 20 22" aria-label="Calculator allowed" role="img"><rect x="2" y="1" width="16" height="20" rx="2" fill="none" stroke="#1d2733" stroke-width="1.6"/><rect x="5" y="4" width="10" height="4" fill="#1d2733"/><g fill="#1d2733"><rect x="5" y="11" width="2.4" height="2.4"/><rect x="8.8" y="11" width="2.4" height="2.4"/><rect x="12.6" y="11" width="2.4" height="2.4"/><rect x="5" y="15" width="2.4" height="2.4"/><rect x="8.8" y="15" width="2.4" height="2.4"/><rect x="12.6" y="15" width="2.4" height="2.4"/></g></svg>'
     : '<svg width="22" height="22" viewBox="0 0 22 22" aria-label="No calculator" role="img"><rect x="3" y="1" width="16" height="20" rx="2" fill="none" stroke="#1d2733" stroke-width="1.6"/><rect x="6" y="4" width="10" height="4" fill="#1d2733"/><g fill="#1d2733"><rect x="6" y="11" width="2.4" height="2.4"/><rect x="9.8" y="11" width="2.4" height="2.4"/><rect x="13.6" y="11" width="2.4" height="2.4"/><rect x="6" y="15" width="2.4" height="2.4"/><rect x="9.8" y="15" width="2.4" height="2.4"/><rect x="13.6" y="15" width="2.4" height="2.4"/></g><line x1="1" y1="21" x2="21" y2="1" stroke="#b42318" stroke-width="1.8"/></svg>';
 
-  // ---------- answer box: the same tidying, symbol keys and maths preview as the booklets (shared/ui.js)
-  const SUPD = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
-  const PLAIN = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
-  function tidyEnd(pre) {
-    let m;
-    if ((m = pre.match(/\^(\d)$/))) return pre.slice(0, -2) + SUPD[m[1]];
-    if (/\^-$/.test(pre)) return pre.slice(0, -2) + '⁻';
-    if ((m = pre.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻](\d)$/))) return pre.slice(0, -1) + SUPD[m[1]];
-    if ((m = pre.match(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)([a-zA-Z(.\/])$/))) return pre.slice(0, -(m[1].length + 1)) + '^' + [...m[1]].map(c => PLAIN[c]).join('') + m[2];
-    if (/sqrt$/i.test(pre)) return pre.slice(0, -4) + '√';
-    if (/(^|[^a-z])pi$/i.test(pre)) return pre.slice(0, -2) + 'π';
-    if (/>=$/.test(pre)) return pre.slice(0, -2) + '⩾';
-    if (/<=$/.test(pre)) return pre.slice(0, -2) + '⩽';
-    if (/!=$/.test(pre)) return pre.slice(0, -2) + '≠';
-    if (/\+-$/.test(pre)) return pre.slice(0, -2) + '±';
-    if (/\*$/.test(pre) && !/\*\*$/.test(pre)) return pre.slice(0, -1) + '×';
-    return null;
-  }
-  function tidy(inp, e) {
-    if (!e || e.inputType !== 'insertText' || inp.selectionStart !== inp.selectionEnd) return;
-    const c = inp.selectionStart, pre = inp.value.slice(0, c), post = inp.value.slice(c);
-    const t = tidyEnd(pre);
-    if (t === null || t === pre) return;
-    inp.value = t + post; inp.setSelectionRange(t.length, t.length);
-  }
-  const NEEDS_MATHS = /[\/^√]|sqrt|log_|[⁰¹²³⁴⁵⁶⁷⁸⁹]{2}/i;
-  const KEYSETS = {
-    x2: ['x²', '²'], pow: ['xⁿ', '^'], sqrt: ['√', '√()', 1], exp: ['eˣ', 'e^('], ln: ['ln', 'ln('], lg: ['lg', 'lg('], logb: ['logₐ', 'log_'],
-    br: ['( )', '()', 1], le: ['⩽', '⩽'], ge: ['⩾', '⩾'], pm: ['±', '±'], pi: ['π', 'π'], sin: ['sin', 'sin('], cos: ['cos', 'cos('], tan: ['tan', 'tan('],
-    deg: ['°', '°'], i: ['i', 'i'], j: ['j', 'j'], c: ['+ c', ' + c'], fact: ['n!', '!'], frac: ['a/b', '/']
-  };
-  const DEFAULT_KEYS = ['x2', 'pow', 'sqrt', 'exp', 'ln', 'lg', 'logb', 'br', 'le', 'ge', 'pm'];
-  const HELP = `<table>
-    <tr><td>Fractions</td><td><code>1/8</code> · <code>(x+2)/5</code></td></tr>
-    <tr><td>Powers</td><td><code>x^2</code> · <code>e^(2x+1)</code> · <code>2^-3</code></td></tr>
-    <tr><td>Roots</td><td><code>sqrt(30)</code> or <code>√30</code> · <code>2±√3</code></td></tr>
-    <tr><td>Logs</td><td><code>ln5</code> · <code>lg(40)</code> · <code>log_2(7)</code> for log<sub>2</sub>7</td></tr>
-    <tr><td>Several answers</td><td>separate with commas: <code>x = 2, -4</code></td></tr>
-    <tr><td>Coordinates</td><td><code>(3, 4)</code> · several points: <code>(3, 4), (-4, -3)</code></td></tr>
-    <tr><td>Inequalities</td><td><code>x &gt;= 3</code> · <code>-2 &lt; x &lt; 5</code> · <code>x &lt; -2 or x &gt; 3</code></td></tr>
-    <tr><td>Factorised form</td><td><code>(x-1)(x+2)(x-3)</code></td></tr>
-  </table>
-  <p style="margin:8px 0 0">As you type, <code>x^2</code> becomes x², <code>sqrt</code> becomes √ and <code>&gt;=</code> becomes ⩾. Fractions, roots and longer powers are also shown as written maths under the box, so you can check them.</p>`;
+  // ---------- answer box helpers: shared/answerbox.js (same behaviour as the booklets)
+  const { tidy, NEEDS_MATHS, KEYSETS, DEFAULT_KEYS, HELP } = AnswerBox;
 
   // ---------- choosing the next question in a section
   function plan(sec) {

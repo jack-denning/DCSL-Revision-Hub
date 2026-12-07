@@ -15,7 +15,10 @@ Open `index.html` (the hub) to see every topic and your progress. Each booklet o
 | `booklets/` | One file per booklet: questions, answers, hints, worked examples |
 | `pdfs/` | The printable learning booklets |
 | `tools/foundations/` | Builds the seven Foundations booklets (F1–F7), web and PDF, from `specs.py` |
-| `diagnostic/` | Past-paper analysis, the skill map and groundwork for the diagnostic test |
+| `diagnostic/` | Past-paper analysis, the skill map and the diagnostic test |
+| `exam/` | Exam-style papers with marking and a breakdown (see `exam/README.md`) |
+| `shared/nav.js` | The Practice · Diagnostic · Exam style bar at the top of every page |
+| `shared/answerbox.js` | Typing tidy-up, symbol keys and help for the diagnostic and exam pages |
 
 ## Adding a booklet
 
