@@ -341,8 +341,10 @@ const Engine = (() => {
     const c = readConst(part.a).v;
     const m = numMatch(r.v, c);
     for (const w of part.wrong || []) { const wm = numMatch(r.v, readConst(w.v).v); if ((wm === 'exact' || (w.sf && wm === '3sf')) && m !== 'exact') return R('wrong', w.msg); }
-    if (m === 'exact') return R('correct');
-    if (m === '3sf') return part.exact ? R('partial', 'Right value. Now give it exactly, without rounding.') : R('correct');
+    // optional form check (e.g. "7.00", "a single logarithm"), tested once the value is right
+    const formOK = () => !part.form || (typeof part.form.re === 'string' ? new RegExp(part.form.re) : part.form.re).test(s.replace(/\s+/g, ''));
+    if (m === 'exact') return formOK() ? R('correct') : R('partial', part.form.msg);
+    if (m === '3sf') return part.exact ? R('partial', 'Right value. Now give it exactly, without rounding.') : formOK() ? R('correct') : R('partial', part.form.msg);
     if (m === 'close') return R('partial', 'Very close. Check your rounding: give your answer to 3 significant figures.');
     return R('wrong');
   }

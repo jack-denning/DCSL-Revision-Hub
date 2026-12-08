@@ -3,9 +3,11 @@
    One row per department AA SL revision booklet (Topics 1–21, plus 4B), matching the PDFs students already have.
    refs = syllabus sections (AA guide, first assessment 2021), as listed on each booklet's front page.
    Aimed at students at the end of the course; a version that follows the teaching order may come later.
-   To add a booklet: put its file in aa-sl/booklets/ and its PDF in aa-sl/pdfs/, then fill in "file" and "pdf". */
-const SITE_VERSION = '2026-12-08a';
+   To add a booklet: write its spec in aa-sl/tools/specs_*.py, run python3 aa-sl/tools/build.py and node aa-sl/tools/test.js,
+   copy its PDF into aa-sl/pdfs/, then fill in "file" and "pdf" below. */
+const SITE_VERSION = '2026-12-08b';
 const STORE = 'aasl-';
+const COURSE_SHORT = 'AA SL';
 
 const AREAS = {
   num:   { name: 'Number and algebra',          color: '#1f5fa8', tint: '#dbe8f6' },
@@ -16,9 +18,9 @@ const AREAS = {
 };
 
 const TOPICS = [
-  { id: '1', num: '1', name: 'Exponents, logarithms and standard form', area: 'num', refs: 'SL 1.1, 1.5, 1.7' },
-  { id: '2', num: '2', name: 'Sequences, series and financial applications', area: 'num', refs: 'SL 1.2, 1.3, 1.4, 1.8' },
-  { id: '3', num: '3', name: 'The binomial theorem and proof', area: 'num', refs: 'SL 1.6, 1.9' },
+  { id: '1', num: '1', name: 'Exponents, logarithms and standard form', area: 'num', refs: 'SL 1.1, 1.5, 1.7', file: 'booklets/01-exponents-logarithms.js', pdf: 'pdfs/AA-SL-01-exponents-logarithms-standard-form.pdf' },
+  { id: '2', num: '2', name: 'Sequences, series and financial applications', area: 'num', refs: 'SL 1.2, 1.3, 1.4, 1.8', file: 'booklets/02-sequences-series-finance.js', pdf: 'pdfs/AA-SL-02-sequences-series-financial-applications.pdf' },
+  { id: '3', num: '3', name: 'The binomial theorem and proof', area: 'num', refs: 'SL 1.6, 1.9', file: 'booklets/03-binomial-proof.js', pdf: 'pdfs/AA-SL-03-binomial-theorem-and-proof.pdf' },
   { id: '4', num: '4', name: 'Straight lines and functions', area: 'fun', refs: 'SL 2.1, 2.2, 2.5' },
   { id: '4B', num: '4B', name: 'Straight lines and functions: further practice', area: 'fun', refs: 'SL 2.1–2.5' },
   { id: '5', num: '5', name: 'Graphs, key features and transformations', area: 'fun', refs: 'SL 2.3, 2.4, 2.11' },
@@ -44,9 +46,9 @@ const TOPICS = [
 const FOUNDATION_AREA = { name: 'Foundations', color: '#4b5563', tint: '#e5e7eb' };
 
 const FOUNDATIONS = [
-  { id: 'B1', num: 'B1', name: 'Number' },
-  { id: 'B2', num: 'B2', name: 'Indices and surds' },
-  { id: 'B3', num: 'B3', name: 'Algebraic manipulation' },
+  { id: 'B1', num: 'B1', name: 'Number', file: 'booklets/B1-number.js', pdf: 'pdfs/IB-Bridging-B1-number.pdf' },
+  { id: 'B2', num: 'B2', name: 'Indices and surds', file: 'booklets/B2-indices-surds.js', pdf: 'pdfs/IB-Bridging-B2-indices-and-surds.pdf' },
+  { id: 'B3', num: 'B3', name: 'Algebraic manipulation', file: 'booklets/B3-algebraic-manipulation.js', pdf: 'pdfs/IB-Bridging-B3-algebraic-manipulation.pdf' },
   { id: 'B4', num: 'B4', name: 'Rearranging and substitution' },
   { id: 'B5', num: 'B5', name: 'Linear equations, inequalities and sets' },
   { id: 'B6', num: 'B6', name: 'Quadratics' },

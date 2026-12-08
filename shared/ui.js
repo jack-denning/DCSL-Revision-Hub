@@ -1,14 +1,17 @@
 /* ===== Page UI ===== */
 (() => {
   const W = WORKSHEET;
-  const STORE_KEY = '0606-answers-' + W.id;
+  // Other courses (e.g. aa-sl/) set STORE and COURSE_SHORT in their topics.js; 0606 has neither.
+  const PREFIX = typeof STORE !== 'undefined' ? STORE : '0606-';
+  const SHORT = typeof COURSE_SHORT !== 'undefined' ? COURSE_SHORT : '0606';
+  const STORE_KEY = PREFIX + 'answers-' + W.id;
   const state = { values: {}, self: {}, status: {}, unlocked: {}, checked: {} };
   try { Object.assign(state, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); state.status = {}; state.unlocked = state.unlocked || {}; state.checked = state.checked || {}; } catch (e) {}
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify({ values: state.values, self: state.self, unlocked: state.unlocked, checked: state.checked })); } catch (e) {} };
 
   // page header
   const TOPIC = W.topic.replace(/:\s*learning booklet$/i, '');
-  document.title = `${W.num} ${TOPIC} · 0606`;
+  document.title = `${W.num} ${TOPIC} · ${SHORT}`;
   const setText = (id, t) => { const n = document.getElementById(id); if (n) n.textContent = t; };
   setText('tnum', W.num); setText('ttitle', TOPIC);
   const pdfLink = document.getElementById('pdf'); if (pdfLink && W.pdf) pdfLink.href = W.pdf;
@@ -372,7 +375,7 @@
     const ids = Object.keys(registry);
     const c = ids.filter(id => state.status[id] === 'correct').length;
     const tried = ids.filter(id => state.checked[id]).length;
-    try { localStorage.setItem('0606-progress-' + W.id, JSON.stringify({ c, t: ids.length, tried, at: Date.now() })); } catch (e) {}
+    try { localStorage.setItem(PREFIX + 'progress-' + W.id, JSON.stringify({ c, t: ids.length, tried, at: Date.now() })); } catch (e) {}
   }
   function partsOf(secId) { return Object.keys(registry).filter(id => registry[id].secId === secId); }
   function checkSection(secId) {
@@ -416,7 +419,7 @@
   function show(id) {
     if (!panels[id]) id = W.sections[0].id;
     const sec = W.sections.find(x => x.id === id);
-    try { localStorage.setItem('0606-last', JSON.stringify({ t: W.id, sec: id, title: sec ? `${sec.num} ${sec.title}` : '' })); } catch (e) {}
+    try { localStorage.setItem(PREFIX + 'last', JSON.stringify({ t: W.id, sec: id, title: sec ? `${sec.num} ${sec.title}` : '' })); } catch (e) {}
     Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== id; tabBtns[k].classList.toggle('on', k === id); tabBtns[k].setAttribute('aria-selected', k === id); });
     window.scrollTo(0, 0);
     try { tabBtns[id].scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
@@ -434,7 +437,7 @@
   /* ---------- symbol keys ---------- */
   // a booklet can choose its own keys with keys: [...] in its WORKSHEET; each key is [label, text to insert, cursor steps back]
   const KEYSETS = {
-    x2: ['x²', '²'], pow: ['xⁿ', '^'], sqrt: ['√', '√()', 1], exp: ['eˣ', 'e^('], ln: ['ln', 'ln('], lg: ['lg', 'lg('], logb: ['logₐ', 'log_'],
+    x2: ['x²', '²'], pow: ['xⁿ', '^'], sqrt: ['√', '√()', 1], exp: ['eˣ', 'e^('], ln: ['ln', 'ln('], lg: ['lg', 'lg('], log: ['log', 'log('], abs: ['|x|', '||', 1], logb: ['logₐ', 'log_'],
     br: ['( )', '()', 1], ge: ['⩾', '⩾'], ne: ['≠', '≠'], pm: ['±', '±'], pi: ['π', 'π'], sin: ['sin', 'sin('], cos: ['cos', 'cos('], tan: ['tan', 'tan('],
     deg: ['°', '°'], i: ['i', 'i'], j: ['j', 'j'], a: ['a', 'a'], b: ['b', 'b'], c: ['+ c', ' + c'], fact: ['n!', '!'], frac: ['a/b', '/']
   };

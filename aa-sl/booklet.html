@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AA SL revision</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css?v=2026-12-08a">
+</head>
+<body>
+<script src="../shared/nav.js" data-base="../" data-home="" data-active="practice" data-brand="Mathematics: Analysis and Approaches SL" data-links="practice"></script>
+<header class="top">
+  <div class="top-in">
+    <div class="titlebar">
+      <a class="back" href="index.html">← All topics</a>
+      <h1><span class="n" id="tnum"></span><span id="ttitle">Loading…</span></h1>
+      <a class="pdfbtn" id="pdf" href="#" target="_blank" rel="noopener">PDF booklet</a>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+  </div>
+  <div class="toolbar"><div class="toolbar-in" id="keys"><button class="helpbtn" id="helpbtn" aria-expanded="false" type="button">How to type answers</button></div>
+    <div class="help" id="help" hidden>
+      <table>
+        <tr><td>Fractions</td><td><code>1/8</code> · <code>3/2</code> · <code>(x+2)/5</code></td></tr>
+        <tr><td>Powers</td><td><code>x^2</code> · <code>e^(2x+1)</code> · <code>2^-3</code></td></tr>
+        <tr><td>Roots</td><td><code>sqrt(30)</code> or <code>√30</code> · <code>2±√3</code> · cube root <code>cbrt(x-1)</code></td></tr>
+        <tr><td>Logs</td><td><code>ln5</code> · <code>log(40)/log(5)</code> · <code>log_2(7)</code> for log<sub>2</sub>7</td></tr>
+        <tr><td>Several answers</td><td>separate with commas: <code>x = 2, -4</code></td></tr>
+        <tr><td>Coordinates</td><td><code>(3, 4)</code> · several points: <code>(3, 4), (-4, -3)</code></td></tr>
+        <tr><td>Inequalities</td><td><code>x &gt;= 3</code> · <code>-2 &lt; x &lt; 5</code> · <code>x &lt; -2 or x &gt; 3</code> · <code>x != 3</code></td></tr>
+        <tr><td>Factorised form</td><td><code>(x-1)(x+2)(x-3)</code></td></tr>
+        <tr><td>Trigonometry</td><td><code>sin(2x)</code> · <code>cos^2 x</code> · <code>tan x</code> · <code>π/3</code> or <code>pi/3</code> · angles: <code>30, 150</code></td></tr>
+        <tr><td>Integrals</td><td>finish with <code>+ c</code>: <code>x^3/3 + 2x + c</code></td></tr>
+        <tr><td>Factorials</td><td><code>5!</code> · <code>10!/(3!7!)</code></td></tr>
+      </table>
+      <p style="margin:8px 0 0">As you type, the box tidies your answer: <code>x^2</code> becomes x², <code>sqrt</code> becomes √ and <code>&gt;=</code> becomes ⩾. Fractions, roots and longer powers are also shown as written maths under the box, so you can check them. Press <b>Enter</b> to check a single answer. If an answer is wrong, a <b>Need a hint?</b> button appears under it.</p>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer>Answers are checked by value, so any equivalent form is accepted unless the question asks for an exact answer or a particular form. Your answers and progress are saved in this browser.</footer>
+<script src="../shared/katex/katex.min.js"></script>
+<script src="../shared/engine.js?v=2026-12-08a"></script>
+<script src="topics.js"></script>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get('t');
+  var t = TOPICS.concat(typeof FOUNDATIONS !== 'undefined' ? FOUNDATIONS : []).find(function (x) { return x.id === id && x.file; });
+  if (!t) {
+    document.getElementById('ttitle').textContent = 'Booklet not found';
+    document.getElementById('pdf').hidden = true;
+    document.getElementById('main').innerHTML = '<p class="missing">This booklet isn’t available yet. <a href="index.html">Back to all topics</a></p>';
+    return;
+  }
+  var s = document.createElement('script');
+  s.src = t.file + '?v=' + SITE_VERSION;
+  s.onload = function () {
+    var u = document.createElement('script');
+    u.src = '../shared/ui.js?v=' + SITE_VERSION;
+    document.body.appendChild(u);
+  };
+  s.onerror = function () { document.getElementById('main').innerHTML = '<p class="missing">This booklet could not be loaded. Check that <code>' + t.file + '</code> has been uploaded.</p>'; };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

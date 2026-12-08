@@ -4,7 +4,18 @@ IB Mathematics: Analysis and Approaches SL. Lives at `aa-sl/` and is not linked 
 
 - Reuses `../shared/` (engine, ui, nav, styles). `nav.js` takes `data-home`, `data-brand` and `data-links` for this course; the 0606 pages are unchanged.
 - Progress keys start with `aasl-` (`STORE` in `topics.js`), so the 0606 Reset never touches them and this hub's Reset never touches 0606.
-- Booklet pages, the diagnostic and the exam papers are not built yet. Before booklets go in, `shared/ui.js` needs the storage prefix and title suffix made configurable (they are hard-coded to `0606-`).
+- `booklet.html?t=<id>` shows any booklet (same page design as 0606). `shared/ui.js` reads `STORE` and `COURSE_SHORT` from `aa-sl/topics.js`, so progress is saved under `aasl-` keys; 0606 has neither and is unchanged.
+- The diagnostic and exam papers are not built yet.
+
+## Building booklets
+
+- Content lives in `tools/specs_topics.py` (Topics 1–21) and `tools/specs_bridging.py` (B1–B10), in the same format as the 0606 Foundations specs. Each PDF section is a tab (rules box, worked example, the PDF's questions with the same numbers), and the PDF's Section A/B questions form the last tab.
+- `python3 aa-sl/tools/build.py` writes `booklets/*.js` after checking every `chk` value against its answer. `node aa-sl/tools/test.js` checks that every part accepts its own answer and that typical typed answers are marked as expected.
+- The PDFs in `pdfs/` are the department's own booklets (the revision and bridging sets), unchanged.
+- **Calculator instructions are for the TI-Nspire CX** (non-CAS): Numerical Solve (menu → Algebra), Analyze Graph → Intersection, Finance Solver (menu → Finance), Combinations (menu → Probability). In calculator instructions write "enter", not "type": the page turns sentences with "type" into typing examples for the answer box.
+- Number answers can now carry a `form` check, as expressions already could (e.g. "7.00", a single logarithm, prime factors).
+
+Built so far: Topics 1–3 and B1–B3.
 
 ## Booklets (agreed 8 Dec 2026)
 
