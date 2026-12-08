@@ -1,0 +1,792 @@
+{
+ "papers": {
+  "P1": 10,
+  "P2": 10
+ },
+ "variants_left_out": [
+  "Nov 2024 TZ2 P1",
+  "Nov 2024 TZ2 P2"
+ ],
+ "booklets": {
+  "1": {
+   "name": "Exponents, logarithms and standard form",
+   "marks": 47,
+   "marks_P1": 41,
+   "marks_P2": 6,
+   "share": 0.0294,
+   "per_P1": 4.1,
+   "per_P2": 0.6,
+   "papers_with_topic": 9,
+   "marks_also_used_in": 84
+  },
+  "2": {
+   "name": "Sequences, series and financial applications",
+   "marks": 146,
+   "marks_P1": 68,
+   "marks_P2": 78,
+   "share": 0.0912,
+   "per_P1": 6.8,
+   "per_P2": 7.8,
+   "papers_with_topic": 13,
+   "marks_also_used_in": 21
+  },
+  "3": {
+   "name": "The binomial theorem and proof",
+   "marks": 37,
+   "marks_P1": 16,
+   "marks_P2": 21,
+   "share": 0.0231,
+   "per_P1": 1.6,
+   "per_P2": 2.1,
+   "papers_with_topic": 8,
+   "marks_also_used_in": 25
+  },
+  "4": {
+   "name": "Straight lines and functions",
+   "marks": 77,
+   "marks_P1": 62,
+   "marks_P2": 15,
+   "share": 0.0481,
+   "per_P1": 6.2,
+   "per_P2": 1.5,
+   "papers_with_topic": 13,
+   "marks_also_used_in": 57
+  },
+  "4B": {
+   "name": "Straight lines and functions: further practice",
+   "marks": 0,
+   "marks_P1": 0,
+   "marks_P2": 0,
+   "share": 0.0,
+   "per_P1": 0.0,
+   "per_P2": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 0
+  },
+  "5": {
+   "name": "Graphs, key features and transformations",
+   "marks": 63,
+   "marks_P1": 32,
+   "marks_P2": 31,
+   "share": 0.0394,
+   "per_P1": 3.2,
+   "per_P2": 3.1,
+   "papers_with_topic": 12,
+   "marks_also_used_in": 96
+  },
+  "6": {
+   "name": "Quadratic functions",
+   "marks": 77,
+   "marks_P1": 72,
+   "marks_P2": 5,
+   "share": 0.0481,
+   "per_P1": 7.2,
+   "per_P2": 0.5,
+   "papers_with_topic": 11,
+   "marks_also_used_in": 33
+  },
+  "7": {
+   "name": "Rational, exponential and logarithmic functions",
+   "marks": 81,
+   "marks_P1": 43,
+   "marks_P2": 38,
+   "share": 0.0506,
+   "per_P1": 4.3,
+   "per_P2": 3.8,
+   "papers_with_topic": 13,
+   "marks_also_used_in": 41
+  },
+  "8": {
+   "name": "3D geometry and right-angled trigonometry",
+   "marks": 61,
+   "marks_P1": 15,
+   "marks_P2": 46,
+   "share": 0.0381,
+   "per_P1": 1.5,
+   "per_P2": 4.6,
+   "papers_with_topic": 10,
+   "marks_also_used_in": 39
+  },
+  "9": {
+   "name": "Sine and cosine rules, radians, arcs and sectors",
+   "marks": 132,
+   "marks_P1": 44,
+   "marks_P2": 88,
+   "share": 0.0825,
+   "per_P1": 4.4,
+   "per_P2": 8.8,
+   "papers_with_topic": 14,
+   "marks_also_used_in": 31
+  },
+  "10": {
+   "name": "Unit circle, exact values and identities",
+   "marks": 29,
+   "marks_P1": 29,
+   "marks_P2": 0,
+   "share": 0.0181,
+   "per_P1": 2.9,
+   "per_P2": 0.0,
+   "papers_with_topic": 5,
+   "marks_also_used_in": 93
+  },
+  "11": {
+   "name": "Trigonometric functions and equations",
+   "marks": 86,
+   "marks_P1": 43,
+   "marks_P2": 43,
+   "share": 0.0537,
+   "per_P1": 4.3,
+   "per_P2": 4.3,
+   "papers_with_topic": 12,
+   "marks_also_used_in": 34
+  },
+  "12": {
+   "name": "Sampling and presenting data",
+   "marks": 27,
+   "marks_P1": 10,
+   "marks_P2": 17,
+   "share": 0.0169,
+   "per_P1": 1.0,
+   "per_P2": 1.7,
+   "papers_with_topic": 8,
+   "marks_also_used_in": 5
+  },
+  "13": {
+   "name": "Averages, spread, correlation and regression",
+   "marks": 65,
+   "marks_P1": 12,
+   "marks_P2": 53,
+   "share": 0.0406,
+   "per_P1": 1.2,
+   "per_P2": 5.3,
+   "papers_with_topic": 11,
+   "marks_also_used_in": 5
+  },
+  "14": {
+   "name": "Probability",
+   "marks": 92,
+   "marks_P1": 56,
+   "marks_P2": 36,
+   "share": 0.0575,
+   "per_P1": 5.6,
+   "per_P2": 3.6,
+   "papers_with_topic": 14,
+   "marks_also_used_in": 33
+  },
+  "15": {
+   "name": "Discrete random variables and the binomial distribution",
+   "marks": 101,
+   "marks_P1": 23,
+   "marks_P2": 78,
+   "share": 0.0631,
+   "per_P1": 2.3,
+   "per_P2": 7.8,
+   "papers_with_topic": 12,
+   "marks_also_used_in": 26
+  },
+  "16": {
+   "name": "The normal distribution",
+   "marks": 64,
+   "marks_P1": 6,
+   "marks_P2": 58,
+   "share": 0.04,
+   "per_P1": 0.6,
+   "per_P2": 5.8,
+   "papers_with_topic": 9,
+   "marks_also_used_in": 38
+  },
+  "17": {
+   "name": "Introduction to differentiation",
+   "marks": 64,
+   "marks_P1": 43,
+   "marks_P2": 21,
+   "share": 0.04,
+   "per_P1": 4.3,
+   "per_P2": 2.1,
+   "papers_with_topic": 15,
+   "marks_also_used_in": 22
+  },
+  "18": {
+   "name": "Chain, product and quotient rules",
+   "marks": 53,
+   "marks_P1": 25,
+   "marks_P2": 28,
+   "share": 0.0331,
+   "per_P1": 2.5,
+   "per_P2": 2.8,
+   "papers_with_topic": 13,
+   "marks_also_used_in": 80
+  },
+  "19": {
+   "name": "Stationary points, inflexion and optimisation",
+   "marks": 125,
+   "marks_P1": 82,
+   "marks_P2": 43,
+   "share": 0.0781,
+   "per_P1": 8.2,
+   "per_P2": 4.3,
+   "papers_with_topic": 15,
+   "marks_also_used_in": 15
+  },
+  "20": {
+   "name": "Integration and areas",
+   "marks": 89,
+   "marks_P1": 57,
+   "marks_P2": 32,
+   "share": 0.0556,
+   "per_P1": 5.7,
+   "per_P2": 3.2,
+   "papers_with_topic": 16,
+   "marks_also_used_in": 73
+  },
+  "21": {
+   "name": "Kinematics",
+   "marks": 73,
+   "marks_P1": 16,
+   "marks_P2": 57,
+   "share": 0.0456,
+   "per_P1": 1.6,
+   "per_P2": 5.7,
+   "papers_with_topic": 10,
+   "marks_also_used_in": 22
+  },
+  "B1": {
+   "name": "Number",
+   "marks": 0,
+   "marks_P1": 0,
+   "marks_P2": 0,
+   "share": 0.0,
+   "per_P1": 0.0,
+   "per_P2": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 3
+  },
+  "B2": {
+   "name": "Indices and surds",
+   "marks": 0,
+   "marks_P1": 0,
+   "marks_P2": 0,
+   "share": 0.0,
+   "per_P1": 0.0,
+   "per_P2": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 36
+  },
+  "B3": {
+   "name": "Algebraic manipulation",
+   "marks": 2,
+   "marks_P1": 2,
+   "marks_P2": 0,
+   "share": 0.0013,
+   "per_P1": 0.2,
+   "per_P2": 0.0,
+   "papers_with_topic": 1,
+   "marks_also_used_in": 40
+  },
+  "B4": {
+   "name": "Rearranging and substitution",
+   "marks": 0,
+   "marks_P1": 0,
+   "marks_P2": 0,
+   "share": 0.0,
+   "per_P1": 0.0,
+   "per_P2": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 34
+  },
+  "B5": {
+   "name": "Linear equations, inequalities and sets",
+   "marks": 2,
+   "marks_P1": 2,
+   "marks_P2": 0,
+   "share": 0.0013,
+   "per_P1": 0.2,
+   "per_P2": 0.0,
+   "papers_with_topic": 1,
+   "marks_also_used_in": 62
+  },
+  "B6": {
+   "name": "Quadratics",
+   "marks": 0,
+   "marks_P1": 0,
+   "marks_P2": 0,
+   "share": 0.0,
+   "per_P1": 0.0,
+   "per_P2": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 109
+  },
+  "B7": {
+   "name": "Straight lines and coordinates",
+   "marks": 3,
+   "marks_P1": 1,
+   "marks_P2": 2,
+   "share": 0.0019,
+   "per_P1": 0.1,
+   "per_P2": 0.2,
+   "papers_with_topic": 2,
+   "marks_also_used_in": 11
+  },
+  "B8": {
+   "name": "Functions and graphs",
+   "marks": 0,
+   "marks_P1": 0,
+   "marks_P2": 0,
+   "share": 0.0,
+   "per_P1": 0.0,
+   "per_P2": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 0
+  },
+  "B9": {
+   "name": "Trigonometry and mensuration",
+   "marks": 2,
+   "marks_P1": 0,
+   "marks_P2": 2,
+   "share": 0.0013,
+   "per_P1": 0.0,
+   "per_P2": 0.2,
+   "papers_with_topic": 1,
+   "marks_also_used_in": 4
+  },
+  "B10": {
+   "name": "Data, probability and rates",
+   "marks": 2,
+   "marks_P1": 0,
+   "marks_P2": 2,
+   "share": 0.0013,
+   "per_P1": 0.0,
+   "per_P2": 0.2,
+   "papers_with_topic": 1,
+   "marks_also_used_in": 4
+  }
+ },
+ "sections": {
+  "1.equations": {
+   "marks_P1": 11,
+   "marks_P2": 3,
+   "per_paper_P1": 1.1,
+   "per_paper_P2": 0.3
+  },
+  "1.logs": {
+   "marks_P1": 30,
+   "marks_P2": 3,
+   "per_paper_P1": 3.0,
+   "per_paper_P2": 0.3
+  },
+  "2.arithmetic": {
+   "marks_P1": 29,
+   "marks_P2": 34,
+   "per_paper_P1": 2.9,
+   "per_paper_P2": 3.4
+  },
+  "2.finance": {
+   "marks_P1": 1,
+   "marks_P2": 20,
+   "per_paper_P1": 0.1,
+   "per_paper_P2": 2.0
+  },
+  "2.geometric": {
+   "marks_P1": 34,
+   "marks_P2": 14,
+   "per_paper_P1": 3.4,
+   "per_paper_P2": 1.4
+  },
+  "2.infinity": {
+   "marks_P1": 4,
+   "marks_P2": 10,
+   "per_paper_P1": 0.4,
+   "per_paper_P2": 1.0
+  },
+  "3.expansions": {
+   "marks_P1": 7,
+   "marks_P2": 1,
+   "per_paper_P1": 0.7,
+   "per_paper_P2": 0.1
+  },
+  "3.proof": {
+   "marks_P1": 4,
+   "marks_P2": 2,
+   "per_paper_P1": 0.4,
+   "per_paper_P2": 0.2
+  },
+  "3.terms": {
+   "marks_P1": 5,
+   "marks_P2": 18,
+   "per_paper_P1": 0.5,
+   "per_paper_P2": 1.8
+  },
+  "4.composite": {
+   "marks_P1": 15,
+   "marks_P2": 0,
+   "per_paper_P1": 1.5,
+   "per_paper_P2": 0.0
+  },
+  "4.functions": {
+   "marks_P1": 1,
+   "marks_P2": 6,
+   "per_paper_P1": 0.1,
+   "per_paper_P2": 0.6
+  },
+  "4.inverse": {
+   "marks_P1": 35,
+   "marks_P2": 8,
+   "per_paper_P1": 3.5,
+   "per_paper_P2": 0.8
+  },
+  "4.lines": {
+   "marks_P1": 11,
+   "marks_P2": 1,
+   "per_paper_P1": 1.1,
+   "per_paper_P2": 0.1
+  },
+  "5.features": {
+   "marks_P1": 9,
+   "marks_P2": 28,
+   "per_paper_P1": 0.9,
+   "per_paper_P2": 2.8
+  },
+  "5.transformations": {
+   "marks_P1": 23,
+   "marks_P2": 3,
+   "per_paper_P1": 2.3,
+   "per_paper_P2": 0.3
+  },
+  "6.discriminant": {
+   "marks_P1": 16,
+   "marks_P2": 5,
+   "per_paper_P1": 1.6,
+   "per_paper_P2": 0.5
+  },
+  "6.equations": {
+   "marks_P1": 11,
+   "marks_P2": 0,
+   "per_paper_P1": 1.1,
+   "per_paper_P2": 0.0
+  },
+  "6.forms": {
+   "marks_P1": 45,
+   "marks_P2": 0,
+   "per_paper_P1": 4.5,
+   "per_paper_P2": 0.0
+  },
+  "7.explog": {
+   "marks_P1": 8,
+   "marks_P2": 15,
+   "per_paper_P1": 0.8,
+   "per_paper_P2": 1.5
+  },
+  "7.rational": {
+   "marks_P1": 25,
+   "marks_P2": 11,
+   "per_paper_P1": 2.5,
+   "per_paper_P2": 1.1
+  },
+  "7.solving": {
+   "marks_P1": 10,
+   "marks_P2": 12,
+   "per_paper_P1": 1.0,
+   "per_paper_P2": 1.2
+  },
+  "8.angles": {
+   "marks_P1": 0,
+   "marks_P2": 2,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 0.2
+  },
+  "8.distance": {
+   "marks_P1": 0,
+   "marks_P2": 12,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 1.2
+  },
+  "8.rightangled": {
+   "marks_P1": 7,
+   "marks_P2": 22,
+   "per_paper_P1": 0.7,
+   "per_paper_P2": 2.2
+  },
+  "8.volume": {
+   "marks_P1": 8,
+   "marks_P2": 10,
+   "per_paper_P1": 0.8,
+   "per_paper_P2": 1.0
+  },
+  "9.cosine": {
+   "marks_P1": 22,
+   "marks_P2": 32,
+   "per_paper_P1": 2.2,
+   "per_paper_P2": 3.2
+  },
+  "9.radians": {
+   "marks_P1": 19,
+   "marks_P2": 36,
+   "per_paper_P1": 1.9,
+   "per_paper_P2": 3.6
+  },
+  "9.sine": {
+   "marks_P1": 3,
+   "marks_P2": 20,
+   "per_paper_P1": 0.3,
+   "per_paper_P2": 2.0
+  },
+  "10.identities": {
+   "marks_P1": 23,
+   "marks_P2": 0,
+   "per_paper_P1": 2.3,
+   "per_paper_P2": 0.0
+  },
+  "10.unitcircle": {
+   "marks_P1": 6,
+   "marks_P2": 0,
+   "per_paper_P1": 0.6,
+   "per_paper_P2": 0.0
+  },
+  "11.analytic": {
+   "marks_P1": 23,
+   "marks_P2": 0,
+   "per_paper_P1": 2.3,
+   "per_paper_P2": 0.0
+  },
+  "11.graphs": {
+   "marks_P1": 7,
+   "marks_P2": 23,
+   "per_paper_P1": 0.7,
+   "per_paper_P2": 2.3
+  },
+  "11.modelling": {
+   "marks_P1": 13,
+   "marks_P2": 16,
+   "per_paper_P1": 1.3,
+   "per_paper_P2": 1.6
+  },
+  "11.technology": {
+   "marks_P1": 0,
+   "marks_P2": 4,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 0.4
+  },
+  "12.boxplots": {
+   "marks_P1": 8,
+   "marks_P2": 12,
+   "per_paper_P1": 0.8,
+   "per_paper_P2": 1.2
+  },
+  "12.cumfreq": {
+   "marks_P1": 0,
+   "marks_P2": 4,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 0.4
+  },
+  "12.sampling": {
+   "marks_P1": 2,
+   "marks_P2": 1,
+   "per_paper_P1": 0.2,
+   "per_paper_P2": 0.1
+  },
+  "13.averages": {
+   "marks_P1": 11,
+   "marks_P2": 18,
+   "per_paper_P1": 1.1,
+   "per_paper_P2": 1.8
+  },
+  "13.changes": {
+   "marks_P1": 1,
+   "marks_P2": 0,
+   "per_paper_P1": 0.1,
+   "per_paper_P2": 0.0
+  },
+  "13.regression": {
+   "marks_P1": 0,
+   "marks_P2": 35,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 3.5
+  },
+  "14.combined": {
+   "marks_P1": 27,
+   "marks_P2": 12,
+   "per_paper_P1": 2.7,
+   "per_paper_P2": 1.2
+  },
+  "14.conditional": {
+   "marks_P1": 28,
+   "marks_P2": 16,
+   "per_paper_P1": 2.8,
+   "per_paper_P2": 1.6
+  },
+  "14.samplespace": {
+   "marks_P1": 1,
+   "marks_P2": 8,
+   "per_paper_P1": 0.1,
+   "per_paper_P2": 0.8
+  },
+  "15.binomial": {
+   "marks_P1": 4,
+   "marks_P2": 50,
+   "per_paper_P1": 0.4,
+   "per_paper_P2": 5.0
+  },
+  "15.drv": {
+   "marks_P1": 19,
+   "marks_P2": 28,
+   "per_paper_P1": 1.9,
+   "per_paper_P2": 2.8
+  },
+  "16.inverse": {
+   "marks_P1": 0,
+   "marks_P2": 8,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 0.8
+  },
+  "16.probabilities": {
+   "marks_P1": 0,
+   "marks_P2": 18,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 1.8
+  },
+  "16.properties": {
+   "marks_P1": 6,
+   "marks_P2": 3,
+   "per_paper_P1": 0.6,
+   "per_paper_P2": 0.3
+  },
+  "16.unknown": {
+   "marks_P1": 0,
+   "marks_P2": 29,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 2.9
+  },
+  "17.differentiating": {
+   "marks_P1": 12,
+   "marks_P2": 0,
+   "per_paper_P1": 1.2,
+   "per_paper_P2": 0.0
+  },
+  "17.increasing": {
+   "marks_P1": 5,
+   "marks_P2": 9,
+   "per_paper_P1": 0.5,
+   "per_paper_P2": 0.9
+  },
+  "17.limit": {
+   "marks_P1": 0,
+   "marks_P2": 2,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 0.2
+  },
+  "17.tangents": {
+   "marks_P1": 26,
+   "marks_P2": 10,
+   "per_paper_P1": 2.6,
+   "per_paper_P2": 1.0
+  },
+  "18.chain": {
+   "marks_P1": 9,
+   "marks_P2": 9,
+   "per_paper_P1": 0.9,
+   "per_paper_P2": 0.9
+  },
+  "18.productquotient": {
+   "marks_P1": 11,
+   "marks_P2": 10,
+   "per_paper_P1": 1.1,
+   "per_paper_P2": 1.0
+  },
+  "18.second": {
+   "marks_P1": 3,
+   "marks_P2": 5,
+   "per_paper_P1": 0.3,
+   "per_paper_P2": 0.5
+  },
+  "18.standard": {
+   "marks_P1": 2,
+   "marks_P2": 4,
+   "per_paper_P1": 0.2,
+   "per_paper_P2": 0.4
+  },
+  "19.inflexion": {
+   "marks_P1": 14,
+   "marks_P2": 5,
+   "per_paper_P1": 1.4,
+   "per_paper_P2": 0.5
+  },
+  "19.maxmin": {
+   "marks_P1": 22,
+   "marks_P2": 2,
+   "per_paper_P1": 2.2,
+   "per_paper_P2": 0.2
+  },
+  "19.optimisation": {
+   "marks_P1": 46,
+   "marks_P2": 36,
+   "per_paper_P1": 4.6,
+   "per_paper_P2": 3.6
+  },
+  "20.definite": {
+   "marks_P1": 29,
+   "marks_P2": 17,
+   "per_paper_P1": 2.9,
+   "per_paper_P2": 1.7
+  },
+  "20.indefinite": {
+   "marks_P1": 11,
+   "marks_P2": 12,
+   "per_paper_P1": 1.1,
+   "per_paper_P2": 1.2
+  },
+  "20.inspection": {
+   "marks_P1": 17,
+   "marks_P2": 3,
+   "per_paper_P1": 1.7,
+   "per_paper_P2": 0.3
+  },
+  "21.differentiating": {
+   "marks_P1": 0,
+   "marks_P2": 20,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 2.0
+  },
+  "21.distance": {
+   "marks_P1": 9,
+   "marks_P2": 12,
+   "per_paper_P1": 0.9,
+   "per_paper_P2": 1.2
+  },
+  "21.integrating": {
+   "marks_P1": 7,
+   "marks_P2": 25,
+   "per_paper_P1": 0.7,
+   "per_paper_P2": 2.5
+  },
+  "B3.simplify": {
+   "marks_P1": 2,
+   "marks_P2": 0,
+   "per_paper_P1": 0.2,
+   "per_paper_P2": 0.0
+  },
+  "B5.linquad": {
+   "marks_P1": 2,
+   "marks_P2": 0,
+   "per_paper_P1": 0.2,
+   "per_paper_P2": 0.0
+  },
+  "B7.gradient": {
+   "marks_P1": 1,
+   "marks_P2": 2,
+   "per_paper_P1": 0.1,
+   "per_paper_P2": 0.2
+  },
+  "B9.bearings": {
+   "marks_P1": 0,
+   "marks_P2": 2,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 0.2
+  },
+  "B10.rates": {
+   "marks_P1": 0,
+   "marks_P2": 2,
+   "per_paper_P1": 0.0,
+   "per_paper_P2": 0.2
+  }
+ }
+}

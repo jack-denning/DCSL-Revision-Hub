@@ -1,0 +1,39 @@
+{
+ "about": "Section codes for every AA SL booklet, in PDF order. Past-paper tags use booklet.section (e.g. '17.tangents'). Built booklets use these section ids; booklets still to build should use them too.",
+ "topics": {
+  "1":  {"name": "Exponents, logarithms and standard form", "sections": {"standard": "Standard form", "exponents": "Laws of exponents", "logs": "Laws of logarithms", "equations": "Exponential and logarithmic equations"}},
+  "2":  {"name": "Sequences, series and financial applications", "sections": {"arithmetic": "Arithmetic sequences and series", "geometric": "Geometric sequences and series", "infinity": "Sum to infinity", "finance": "Financial applications"}},
+  "3":  {"name": "The binomial theorem and proof", "sections": {"expansions": "Binomial expansions", "terms": "Specific terms", "proof": "Proof"}},
+  "4":  {"name": "Straight lines and functions", "sections": {"lines": "Straight lines", "functions": "Functions, domain and range", "inverse": "Inverse functions", "composite": "Composite functions"}},
+  "4B": {"name": "Straight lines and functions: further practice", "sections": {"lines": "Straight lines", "sketching": "Functions and sketching", "technology": "Graphs with technology", "composite": "Composite and identity functions"}},
+  "5":  {"name": "Graphs, key features and transformations", "sections": {"features": "Key features using technology", "transformations": "Transformations"}},
+  "6":  {"name": "Quadratic functions", "sections": {"forms": "Forms of a quadratic", "equations": "Equations and inequalities", "discriminant": "The discriminant"}},
+  "7":  {"name": "Rational, exponential and logarithmic functions", "sections": {"rational": "Rational functions", "explog": "Exponential and logarithmic functions", "solving": "Solving equations"}},
+  "8":  {"name": "3D geometry and right-angled trigonometry", "sections": {"distance": "Distance and midpoint in 3D", "volume": "Volume and surface area", "angles": "Angles in 3D", "rightangled": "Right-angled triangle problems"}},
+  "9":  {"name": "Sine and cosine rules, radians, arcs and sectors", "sections": {"sine": "The sine rule", "cosine": "The cosine rule and area", "radians": "Radians, arcs and sectors"}},
+  "10": {"name": "Unit circle, exact values and identities", "sections": {"unitcircle": "The unit circle and exact values", "identities": "Identities"}},
+  "11": {"name": "Trigonometric functions and equations", "sections": {"graphs": "Amplitude, period and transformations", "modelling": "Modelling", "analytic": "Solving equations analytically", "technology": "Solving equations with technology"}},
+  "12": {"name": "Sampling and presenting data", "sections": {"sampling": "Data and sampling", "boxplots": "Outliers and box plots", "cumfreq": "Cumulative frequency and histograms"}},
+  "13": {"name": "Averages, spread, correlation and regression", "sections": {"averages": "Averages and spread", "changes": "Effect of changes", "regression": "Correlation and regression"}},
+  "14": {"name": "Probability", "sections": {"samplespace": "Sample spaces and expected numbers", "combined": "Combined events", "conditional": "Conditional probability"}},
+  "15": {"name": "Discrete random variables and the binomial distribution", "sections": {"drv": "Discrete random variables", "binomial": "The binomial distribution"}},
+  "16": {"name": "The normal distribution", "sections": {"properties": "Properties of the normal distribution", "probabilities": "Normal probabilities", "inverse": "Inverse normal", "standardise": "Standardisation", "unknown": "Unknown mean or standard deviation"}},
+  "17": {"name": "Introduction to differentiation", "sections": {"limit": "The derivative as a limit", "differentiating": "Differentiating ax^n", "increasing": "Increasing and decreasing functions", "tangents": "Tangents and normals"}},
+  "18": {"name": "Chain, product and quotient rules", "sections": {"standard": "Standard derivatives", "chain": "The chain rule", "productquotient": "Product and quotient rules", "second": "Second derivatives and graphs"}},
+  "19": {"name": "Stationary points, inflexion and optimisation", "sections": {"maxmin": "Maximum and minimum points", "inflexion": "Points of inflexion", "optimisation": "Optimisation"}},
+  "20": {"name": "Integration and areas", "sections": {"indefinite": "Indefinite integrals", "inspection": "Inspection and substitution", "definite": "Definite integrals and areas"}},
+  "21": {"name": "Kinematics", "sections": {"differentiating": "Differentiating", "integrating": "Integrating", "distance": "Displacement and distance"}}
+ },
+ "foundations": {
+  "B1":  {"name": "Number", "sections": {"rational": "Rational and irrational numbers", "rounding": "Rounding and errors", "standard": "Standard form", "modulus": "The modulus", "primes": "Prime factors, HCF and LCM"}},
+  "B2":  {"name": "Indices and surds", "sections": {"laws": "Laws of indices", "negative": "Zero and negative indices", "fractional": "Fractional indices", "equations": "Equations with the unknown in the index", "surds": "Surds", "rationalise": "Rationalising the denominator"}},
+  "B3":  {"name": "Algebraic manipulation", "sections": {"expand": "Expanding brackets", "factorise": "Factorising", "simplify": "Simplifying algebraic fractions", "addsub": "Adding and subtracting algebraic fractions"}},
+  "B4":  {"name": "Rearranging and substitution", "sections": {"substitution": "Substitution", "rearranging": "Rearranging formulae", "twice": "When the subject appears twice", "formulae": "Using IB formulae"}},
+  "B5":  {"name": "Linear equations, inequalities and sets", "sections": {"linear": "Linear equations", "simultaneous": "Simultaneous linear equations", "linquad": "One linear and one quadratic equation", "inequalities": "Linear inequalities and interval notation", "sets": "Sets and Venn diagrams"}},
+  "B6":  {"name": "Quadratics", "sections": {"factorising": "Solving by factorising", "formula": "The quadratic formula", "completing": "Completing the square", "discriminant": "The discriminant", "inequalities": "Quadratic inequalities"}},
+  "B7":  {"name": "Straight lines and coordinates", "sections": {"gradient": "Gradient, midpoint and distance", "equations": "Equations of lines", "parallel": "Parallel and perpendicular lines", "intersections": "Intersections of lines"}},
+  "B8":  {"name": "Functions and graphs", "sections": {"notation": "Function notation", "domain": "Domain and range", "composite": "Composite and inverse functions", "keygraphs": "Key graphs and using a GDC", "transformations": "Transformations of graphs"}},
+  "B9":  {"name": "Trigonometry and mensuration", "sections": {"rightangled": "Right-angled triangles", "exact": "Exact values", "nonright": "Triangles without a right angle", "bearings": "Bearings", "arcs": "Arcs and sectors", "volume": "Volume and surface area"}},
+  "B10": {"name": "Data, probability and rates", "sections": {"averages": "Averages and spread", "probability": "Probability", "venntree": "Venn diagrams and tree diagrams", "ratio": "Ratio, percentages and proportion", "rates": "Speed and other rates"}}
+ }
+}

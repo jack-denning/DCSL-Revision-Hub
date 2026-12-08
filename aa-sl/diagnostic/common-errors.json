@@ -1,0 +1,252 @@
+{
+ "about": "Common student errors noted in the IB subject reports (May 2025, Nov 2025, May 2026), summarised in our own words and filed by booklet section. Use them for hints, 'wrong answer' messages and diagnostic distractors.",
+ "general": [
+  "Show working for GDC answers: write the equation or setup used, then the result.",
+  "Show-that questions: work forwards from the given information to the result; don't substitute the given answer and work backwards.",
+  "Keep full or stored values through long calculations; round to 3 s.f. (or the stated accuracy) only at the end.",
+  "Check the calculator is in the right angle mode: radians for most calculus and trig models, degrees when the question uses °.",
+  "Give answers in the form asked: equations for asymptotes (y = 2, not HA = 2), ranges as f(x) ⩾ …, percentages as percentages, the stated number of s.f.",
+  "Read 'during which year' vs 'after how many years' carefully."
+ ],
+ "sections": {
+  "1.logs": [
+   "Change of base when the bases are powers of each other (log_25 vs log_5)",
+   "Writing a number as a product of primes before using the laws (24 = 2³ × 3)",
+   "Adding logs gives the log of the product (ln 3 + ln 4 = ln 12, not ln 7)",
+   "Power law with a negative or fractional index"
+  ],
+  "1.equations": [
+   "After combining logs, handling fractional powers when solving",
+   "Using log base 10 when ln is needed (or vice versa) is fine only if consistent"
+  ],
+  "2.arithmetic": [
+   "Confusing S_n with u_n; u_1 = S_1 and u_n = S_n − S_{n−1}",
+   "Using the S_n formula for a sum of two separate terms",
+   "Recognising a growing pattern (cards, seats) as an arithmetic series"
+  ],
+  "2.geometric": [
+   "u_8/u_6 = r², not 2r",
+   "r = u_2/u_1, not u_1/u_2",
+   "Expanding or simplifying S_n expressions incorrectly",
+   "n vs n − 1 in the nth term (height after the 5th bounce)"
+  ],
+  "2.infinity": [
+   "Stating why there is no sum to infinity: |r| ⩾ 1",
+   "Rejecting values with |r| ⩾ 1 from a quadratic in r"
+  ],
+  "2.finance": [
+   "Quarterly means 4 times a year (not every 4 months)",
+   "k in (1 + k)^4 is the quarterly rate as a decimal (0.01), not 4 or 0.04",
+   "Give r as defined (6.35%, not 0.0635 or −6.35)",
+   "Find the time the target is reached, then decide which year that falls in"
+  ],
+  "3.terms": [
+   "Put brackets round each term: (2x)^r, (mx)^r",
+   "Both signs of k when the coefficient involves k²",
+   "Number of terms in (x + k)^11 is 12"
+  ],
+  "3.proof": [
+   "Write the full LHS and work step by step to the RHS; don't cancel as scratch work"
+  ],
+  "4.inverse": [
+   "f^{-1} is not the reciprocal 1/f",
+   "Domain of f^{-1} is the range of f",
+   "Collect the y terms and factorise when y appears twice",
+   "Use f^{-1}(a) = b ⇔ f(b) = a"
+  ],
+  "4.composite": [
+   "Recognise when to apply an inverse to undo a composite"
+  ],
+  "5.transformations": [
+   "Name the transformation (translation, stretch, reflection) and give direction and size, e.g. '4 units up'",
+   "Horizontal stretches (f(2x)) are the hardest to identify",
+   "Order matters when describing two transformations"
+  ],
+  "5.features": [
+   "Use the GDC (Zero, Intersection, Maximum) for equations with no algebraic route instead of manipulating by hand"
+  ],
+  "6.forms": [
+   "Use the given factorised form instead of expanding",
+   "Write the range as f(x) ⩾ k or y ⩾ k",
+   "Write down h and k from the vertex already found"
+  ],
+  "6.discriminant": [
+   "State the inequality (Δ > 0, Δ < 0) and solve the quadratic inequality correctly, ideally with a sketch",
+   "Roots of the same sign need the constant term positive too"
+  ],
+  "7.rational": [
+   "Asymptotes as equations (x = 3, y = −2)",
+   "Range from the horizontal asymptote after a transformation"
+  ],
+  "7.explog": [
+   "The long-term value of a model is the limit as t → ∞",
+   "Initial value: substitute t = 0 into the whole model (5 + 20e^0 = 25)"
+  ],
+  "7.solving": [
+   "Quadratics in e^x or 3^x: substitute, solve, then take logs; reject impossible values (e^x > 0)"
+  ],
+  "8.distance": [
+   "Signs when substituting negative coordinates",
+   "Use the 3D formula, not 2D",
+   "Radius is half the diameter"
+  ],
+  "8.volume": [
+   "Hemisphere total surface area includes the flat circle",
+   "Formulas are in the formula booklet: copy them carefully (r³ for volume)"
+  ],
+  "8.angles": [
+   "Identify the right-angled triangle that contains the required angle"
+  ],
+  "8.rightangled": [
+   "Don't round tan values early in multi-step problems",
+   "Angle of depression 0.94° is not 94°"
+  ],
+  "9.sine": [
+   "Ambiguous case: both possible angles",
+   "Calculator mode (degrees) for triangle problems"
+  ],
+  "9.cosine": [
+   "Substitute the correct sides for the required angle",
+   "Use the value of cos θ, not 'cos(1/5)'",
+   "Exact sin θ from cos θ via sin²θ + cos²θ = 1",
+   "Compare a distance with the radius, not the diameter"
+  ],
+  "9.radians": [
+   "Sector formulas need the angle in radians (convert 210° first)",
+   "Perimeter includes two radii",
+   "Square the radius in the area formula",
+   "Distinguish the two radii when there are concentric circles"
+  ],
+  "10.unitcircle": [
+   "Exact values for π/6, π/4, π/3 and their multiples (e.g. cos 60° = 1/2)"
+  ],
+  "10.identities": [
+   "Choose the right form of cos 2x",
+   "cos⁴x − sin⁴x is a difference of squares"
+  ],
+  "11.graphs": [
+   "Period of tan(bx) is π/b, not 2π/b",
+   "Sign of a for a cosine that starts at a minimum (a = −5)",
+   "Converting between sine and cosine forms is a horizontal translation"
+  ],
+  "11.modelling": [
+   "Watch the degree symbol (c = 90 with degrees, not π/2)",
+   "a is the amplitude (half the range), not the diameter"
+  ],
+  "11.analytic": [
+   "Find all solutions in the interval, not just the first",
+   "Final answer is x (or θ), not the value of sin x"
+  ],
+  "12.boxplots": [
+   "25% of the data lies between each pair of quartiles",
+   "The outlier boundary itself is not an outlier",
+   "Use a ruler and draw the box plot, not a histogram"
+  ],
+  "12.cumfreq": [
+   "Median at n/2 of the total frequency, not half the axis scale",
+   "Frequencies from differences of cumulative frequencies"
+  ],
+  "13.averages": [
+   "Mid-interval values (157.5, not 157)",
+   "Median of a frequency table depends on the frequencies, not the list of values",
+   "Set the GDC to one-variable stats with the frequency list",
+   "Mode is the value, not its frequency"
+  ],
+  "13.regression": [
+   "Use the GDC regression, not two points",
+   "The mean point lies on both regression lines; find it from the x̄ given, not from one data value",
+   "Use x on y to estimate x from y",
+   "Extrapolation is unreliable"
+  ],
+  "14.combined": [
+   "Don't assume independence: P(A ∩ B) = P(A)P(B) only if independent",
+   "At least one = 1 − P(none)",
+   "Use frequencies vs probabilities consistently in Venn diagrams"
+  ],
+  "14.conditional": [
+   "P(A | B) = P(A ∩ B)/P(B): the intersection on top, not P(A)P(B)",
+   "Don't reverse the condition",
+   "Show independence numerically: compare P(A ∩ B) with P(A)P(B)"
+  ],
+  "15.drv": [
+   "E(X) for a table is Σ x P(X = x), not np and not the average of the values",
+   "Probabilities sum to 1 (not E(X) = 1)",
+   "X < 3a or X > 1.5 means listing the possible values"
+  ],
+  "15.binomial": [
+   "Cumulative vs single probability (binomcdf vs binompdf)",
+   "P(X ⩾ 13) = 1 − P(X ⩽ 12)",
+   "Standard deviation is √(np(1 − p))",
+   "Recognise binomial situations hidden in context (with p from a normal or tree)",
+   "Don't combine two different probabilities into one p"
+  ],
+  "16.inverse": [
+   "Use the inverse normal and the correct tail; watch the sign of z",
+   "Don't put probabilities into z = (x − μ)/σ"
+  ],
+  "16.unknown": [
+   "Two conditions give two z equations; solve simultaneously",
+   "Conditional normal: find the unconditional tail probability first"
+  ],
+  "16.properties": [
+   "About 68% lies within one standard deviation of the mean"
+  ],
+  "17.tangents": [
+   "Gradient = tan(angle with the x-axis)",
+   "Normal gradient is −1/f′(a); evaluate f′(a) to a number",
+   "A line through P: check with the coordinates of P"
+  ],
+  "17.increasing": [
+   "Increasing where f′(x) > 0, not where f′(x) = 0",
+   "Don't confuse zeros of f with zeros of f′"
+  ],
+  "18.standard": [
+   "Use the GDC to evaluate a derivative at a point on Paper 2"
+  ],
+  "18.chain": [
+   "Chain rule factor: d/dx(sin 4x) = 4cos 4x",
+   "Brackets in the quotient rule numerator"
+  ],
+  "18.productquotient": [
+   "Use the power rule for 4x³/3 instead of the quotient rule",
+   "Product rule needs both terms, and the chain rule on sin 2x"
+  ],
+  "19.maxmin": [
+   "Justify: state f″(a) > 0 (or the sign change of f′)",
+   "Use the given positive value"
+  ],
+  "19.inflexion": [
+   "y-coordinate from h(x), not h″(x)",
+   "No inflexion if f″ doesn't change sign"
+  ],
+  "19.optimisation": [
+   "Read GDC coordinates the right way round (r vs A)",
+   "Restrictions on x (x < 2) when minimising distance"
+  ],
+  "20.indefinite": [
+   "Integrate, then use the point to find c; don't substitute into f′",
+   "∫e^{2x} dx = ½e^{2x}",
+   "Find the function, then evaluate (population at t = 4)"
+  ],
+  "20.inspection": [
+   "∫e^{−t} dt = −e^{−t}",
+   "Reverse chain rule with a composite (cos(x/2) → 2 sin(x/2))"
+  ],
+  "20.definite": [
+   "Areas between curves: top minus bottom, with the intersection points as limits",
+   "A sketch helps decide the limits and signs"
+  ],
+  "21.integrating": [
+   "Displacement needs limits or s(0) = 0 to find c; evaluate ln 1 = 0",
+   "Integrate the velocity of the right object"
+  ],
+  "21.distance": [
+   "Distance travelled uses |v|; displacement uses v",
+   "Maximum speed is the largest |v|, which may be at a negative velocity",
+   "Changes direction where v changes sign"
+  ],
+  "21.differentiating": [
+   "Initial velocity can be negative: keep the sign"
+  ]
+ }
+}

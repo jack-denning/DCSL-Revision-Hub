@@ -15,7 +15,9 @@ IB Mathematics: Analysis and Approaches SL. Lives at `aa-sl/` and is not linked 
 - **Calculator instructions are for the TI-Nspire CX** (non-CAS): Numerical Solve (menu → Algebra), Analyze Graph → Intersection, Finance Solver (menu → Finance), Combinations (menu → Probability). In calculator instructions write "enter", not "type": the page turns sentences with "type" into typing examples for the answer box.
 - Number answers can now carry a `form` check, as expressions already could (e.g. "7.00", a single logarithm, prime factors).
 
-Built so far: Topics 1–3 and B1–B3.
+Built so far: Topics 1–3 and B1–B3. All 32 PDFs are in `pdfs/` (named `AA-SL-NN-….pdf` and `IB-Bridging-BN-….pdf`), so the remaining booklets can be built without re-uploading. Use the section ids in `diagnostic/sections.json`.
+
+Past-paper tags, topic weightings, grade boundaries and common errors are in `diagnostic/` (see its README).
 
 ## Booklets (agreed 8 Dec 2026)
 
