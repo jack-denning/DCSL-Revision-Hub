@@ -5,7 +5,7 @@
    Aimed at students at the end of the course; a version that follows the teaching order may come later.
    To add a booklet: write its spec in aa-sl/tools/specs_*.py, run python3 aa-sl/tools/build.py and node aa-sl/tools/test.js,
    copy its PDF into aa-sl/pdfs/, then fill in "file" and "pdf" below. */
-const SITE_VERSION = '2026-12-08b';
+const SITE_VERSION = '2026-12-09a';
 const STORE = 'aasl-';
 const COURSE_SHORT = 'AA SL';
 
@@ -21,11 +21,11 @@ const TOPICS = [
   { id: '1', num: '1', name: 'Exponents, logarithms and standard form', area: 'num', refs: 'SL 1.1, 1.5, 1.7', file: 'booklets/01-exponents-logarithms.js', pdf: 'pdfs/AA-SL-01-exponents-logarithms-standard-form.pdf' },
   { id: '2', num: '2', name: 'Sequences, series and financial applications', area: 'num', refs: 'SL 1.2, 1.3, 1.4, 1.8', file: 'booklets/02-sequences-series-finance.js', pdf: 'pdfs/AA-SL-02-sequences-series-financial-applications.pdf' },
   { id: '3', num: '3', name: 'The binomial theorem and proof', area: 'num', refs: 'SL 1.6, 1.9', file: 'booklets/03-binomial-proof.js', pdf: 'pdfs/AA-SL-03-binomial-theorem-and-proof.pdf' },
-  { id: '4', num: '4', name: 'Straight lines and functions', area: 'fun', refs: 'SL 2.1, 2.2, 2.5' },
-  { id: '4B', num: '4B', name: 'Straight lines and functions: further practice', area: 'fun', refs: 'SL 2.1–2.5' },
-  { id: '5', num: '5', name: 'Graphs, key features and transformations', area: 'fun', refs: 'SL 2.3, 2.4, 2.11' },
-  { id: '6', num: '6', name: 'Quadratic functions', area: 'fun', refs: 'SL 2.6, 2.7' },
-  { id: '7', num: '7', name: 'Rational, exponential and logarithmic functions', area: 'fun', refs: 'SL 2.8, 2.9, 2.10' },
+  { id: '4', num: '4', name: 'Straight lines and functions', area: 'fun', refs: 'SL 2.1, 2.2, 2.5', file: 'booklets/04-straight-lines-functions.js', pdf: 'pdfs/AA-SL-04-straight-lines-and-functions.pdf' },
+  { id: '4B', num: '4B', name: 'Straight lines and functions: further practice', area: 'fun', refs: 'SL 2.1–2.5', file: 'booklets/04B-straight-lines-functions-further.js', pdf: 'pdfs/AA-SL-04B-straight-lines-and-functions-further-practice.pdf' },
+  { id: '5', num: '5', name: 'Graphs, key features and transformations', area: 'fun', refs: 'SL 2.3, 2.4, 2.11', file: 'booklets/05-graphs-transformations.js', pdf: 'pdfs/AA-SL-05-graphs-key-features-and-transformations.pdf' },
+  { id: '6', num: '6', name: 'Quadratic functions', area: 'fun', refs: 'SL 2.6, 2.7', file: 'booklets/06-quadratic-functions.js', pdf: 'pdfs/AA-SL-06-quadratic-functions.pdf' },
+  { id: '7', num: '7', name: 'Rational, exponential and logarithmic functions', area: 'fun', refs: 'SL 2.8, 2.9, 2.10', file: 'booklets/07-rational-exp-log-functions.js', pdf: 'pdfs/AA-SL-07-rational-exponential-and-logarithmic-functions.pdf' },
   { id: '8', num: '8', name: '3D geometry and right-angled trigonometry', area: 'geo', refs: 'SL 3.1, 3.3' },
   { id: '9', num: '9', name: 'Sine and cosine rules, radians, arcs and sectors', area: 'geo', refs: 'SL 3.2, 3.4, 3.5' },
   { id: '10', num: '10', name: 'Unit circle, exact values and identities', area: 'geo', refs: 'SL 3.5, 3.6' },
@@ -49,9 +49,9 @@ const FOUNDATIONS = [
   { id: 'B1', num: 'B1', name: 'Number', file: 'booklets/B1-number.js', pdf: 'pdfs/IB-Bridging-B1-number.pdf' },
   { id: 'B2', num: 'B2', name: 'Indices and surds', file: 'booklets/B2-indices-surds.js', pdf: 'pdfs/IB-Bridging-B2-indices-and-surds.pdf' },
   { id: 'B3', num: 'B3', name: 'Algebraic manipulation', file: 'booklets/B3-algebraic-manipulation.js', pdf: 'pdfs/IB-Bridging-B3-algebraic-manipulation.pdf' },
-  { id: 'B4', num: 'B4', name: 'Rearranging and substitution' },
-  { id: 'B5', num: 'B5', name: 'Linear equations, inequalities and sets' },
-  { id: 'B6', num: 'B6', name: 'Quadratics' },
+  { id: 'B4', num: 'B4', name: 'Rearranging and substitution', file: 'booklets/B4-rearranging-substitution.js', pdf: 'pdfs/IB-Bridging-B4-rearranging-and-substitution.pdf' },
+  { id: 'B5', num: 'B5', name: 'Linear equations, inequalities and sets', file: 'booklets/B5-linear-equations-inequalities-sets.js', pdf: 'pdfs/IB-Bridging-B5-linear-equations-inequalities-and-sets.pdf' },
+  { id: 'B6', num: 'B6', name: 'Quadratics', file: 'booklets/B6-quadratics.js', pdf: 'pdfs/IB-Bridging-B6-quadratics.pdf' },
   { id: 'B7', num: 'B7', name: 'Straight lines and coordinates' },
   { id: 'B8', num: 'B8', name: 'Functions and graphs' },
   { id: 'B9', num: 'B9', name: 'Trigonometry and mensuration' },

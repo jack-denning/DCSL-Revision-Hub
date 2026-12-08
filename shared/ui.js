@@ -104,6 +104,7 @@
       qd.appendChild(el('div', 'qn', `<span>${q.n}</span><span class="calc" title="${q.calc ? 'Calculator allowed' : 'No calculator'}">${q.calc ? CALC : NOCALC}</span>`));
       const body = el('div', 'qbody');
       if (q.stem) body.appendChild(el('div', 'stem', rich(q.stem)));
+      if (q.graph) { const g = el('div', 'notegraph'); g.appendChild(plot(GRAPHS[q.graph], 'q' + q.n)); body.appendChild(g); }   // a graph given in the question
       const partsEl = el('div', 'parts');
       let prevL = null;
       q.parts.forEach((p, pi) => {
@@ -183,7 +184,7 @@
     if (['num', 'expr', 'list', 'ineq', 'ineqs', 'point', 'points', 'line', 'eqn', 'vec'].includes(p.t)) {
       const wrap = el('div', 'inwrap');
       const inp = el('input', 'in');
-      inp.placeholder = (p.t === 'expr' && p.vars) ? `Your answer, in terms of ${p.vars.join(' and ')}` : PLACEHOLDER[p.t];
+      inp.placeholder = p.ph ? p.ph : (p.t === 'expr' && p.vars) ? `Your answer, in terms of ${p.vars.join(' and ')}` : PLACEHOLDER[p.t];
       inp.setAttribute('aria-label', `Question ${q.n} ${p.l ? '(' + p.l + ')' : ''} answer`);
       inp.value = state.values[id] || '';
       hookInput(inp, id, secId, () => { state.values[id] = inp.value; save(); setStatus(id, null); updatePreview(id, inp.value); });

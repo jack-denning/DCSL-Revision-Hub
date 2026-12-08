@@ -9,13 +9,17 @@ IB Mathematics: Analysis and Approaches SL. Lives at `aa-sl/` and is not linked 
 
 ## Building booklets
 
-- Content lives in `tools/specs_topics.py` (Topics 1–21) and `tools/specs_bridging.py` (B1–B10), in the same format as the 0606 Foundations specs. Each PDF section is a tab (rules box, worked example, the PDF's questions with the same numbers), and the PDF's Section A/B questions form the last tab.
+- Content lives in `tools/specs_topics.py` (Topics 1–3), `tools/specs_topics_4_7.py` (Topics 4, 4B, 5, 6, 7), `tools/specs_bridging.py` (B1–B3) and `tools/specs_bridging_4_6.py` (B4–B6), in the same format as the 0606 Foundations specs. Later batches go in new `specs_*` files, imported at the top of `tools/build.py`. Each PDF section is a tab (rules box, worked example, the PDF's questions with the same numbers), and the PDF's Section A/B questions form the last tab.
 - `python3 aa-sl/tools/build.py` writes `booklets/*.js` after checking every `chk` value against its answer. `node aa-sl/tools/test.js` checks that every part accepts its own answer and that typical typed answers are marked as expected.
 - The PDFs in `pdfs/` are the department's own booklets (the revision and bridging sets), unchanged.
 - **Calculator instructions are for the TI-Nspire CX** (non-CAS): Numerical Solve (menu → Algebra), Analyze Graph → Intersection, Finance Solver (menu → Finance), Combinations (menu → Probability). In calculator instructions write "enter", not "type": the page turns sentences with "type" into typing examples for the answer box.
 - Number answers can now carry a `form` check, as expressions already could (e.g. "7.00", a single logarithm, prime factors).
+- **Sketch questions** are `graph` parts, as on the 0606 hub: students tap the grid to place the key points and the correct graph appears once they are right. A booklet's `graphs` dict gives each curve as a JavaScript expression in x (`build.py` turns it into a function); `pts` are the key points, `keys` says what they are, `lines` are asymptotes, `snap` sets the grid. A `graph` on a question shows a given graph under its stem (e.g. Topic 5 Q8); a `graph` on a worked example draws it there.
+- **Other letters** in answers (formulas in B4, e.g. T, l, g, A, P, E, u_1, S_n): list them in the part's `vars`. The checker then reads those letters for that part only. A capital listed alone also accepts its small letter, except E (a small e is the number e).
+- **Interval notation**: inequality answers also read [a, b], ]a, b[, [a, b[ and (a, b), with ∞ or inf. `"interval": True` asks for interval notation (an inequality with the right values gets "now write it in interval notation"). `ph` sets an answer box's placeholder.
+- **Sets** can be typed with braces, {6, 12}, in list answers.
 
-Built so far: Topics 1–3 and B1–B3. All 32 PDFs are in `pdfs/` (named `AA-SL-NN-….pdf` and `IB-Bridging-BN-….pdf`), so the remaining booklets can be built without re-uploading. Use the section ids in `diagnostic/sections.json`.
+Built so far: Topics 1–7 (with 4B) and B1–B6. All 32 PDFs are in `pdfs/` (named `AA-SL-NN-….pdf` and `IB-Bridging-BN-….pdf`), so the remaining booklets can be built without re-uploading. Use the section ids in `diagnostic/sections.json`.
 
 Past-paper tags, topic weightings, grade boundaries and common errors are in `diagnostic/` (see its README).
 

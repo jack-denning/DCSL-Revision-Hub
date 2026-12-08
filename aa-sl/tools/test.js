@@ -6,19 +6,41 @@ const path = require('path');
 const Engine = require('../../shared/engine.js');
 const dir = path.join(__dirname, '..', 'booklets');
 
-const books = {};
+const books = {}, graphs = {};
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js'))) {
-  const W = new Function(fs.readFileSync(path.join(dir, f), 'utf8') + '; return WORKSHEET;')();
-  books[W.id] = W;
+  const [W, G] = new Function(fs.readFileSync(path.join(dir, f), 'utf8') + '; return [WORKSHEET, GRAPHS];')();
+  books[W.id] = W; graphs[W.id] = G;
+}
+// a model set of plotted points: the key points moved to the nearest grid point, plus points on the curve if needed
+function modelPlot(G) {
+  const sn = Engine.plotSnap(G), r = (v, st) => +(Math.round(v / st) * st).toFixed(4);
+  const pts = (G.pts || []).map(k => [r(k[0], sn.x), r(k[1], sn.y)]);
+  const fn = G.fns.find(f => !f.dash), [a, b] = fn.dom || G.x;
+  for (let x = Math.ceil(a / sn.x) * sn.x; pts.length < 3 && x <= b; x += sn.x) {
+    const y = fn.f(x), yy = r(y, sn.y);
+    if (isFinite(y) && Math.abs(y - yy) < sn.y / 4 && !pts.some(p => p[0] === r(x, sn.x))) pts.push([r(x, sn.x), yy]);
+  }
+  return pts;
 }
 
 let fails = 0, n = 0;
 const parts = {};
 for (const [id, w] of Object.entries(books)) {
   for (const sec of w.sections) for (const q of sec.qs) for (const p of q.parts) {
-    parts[`${id}.${q.n}${p.l}`] = p;
+    // parts that share a letter (one PDF letter asking for two things) are keyed 4.4b, 4.4b2, 4.4b3, ...
+    let key = `${id}.${q.n}${p.l}`, k = 2; while (parts[key]) key = `${id}.${q.n}${p.l}${k++}`;
+    parts[key] = p;
     n++;
     if (p.t === 'self') continue;
+    if (p.t === 'graph') {
+      const G = graphs[id][p.g];
+      if (!G) { fails++; console.log(`FAIL ${id} Q${q.n}${p.l}: no graph "${p.g}"`); continue; }
+      const r = Engine.checkPlot(modelPlot(G), G);
+      if (r.status !== 'correct') { fails++; console.log(`FAIL own plot ${id} Q${q.n}${p.l}:`, JSON.stringify(modelPlot(G)), r.status, r.msg); }
+      for (const k of G.pts || []) if (!G.fns.some(f => !f.dash && Math.abs(f.f(k[0]) - k[1]) < 0.02 * Math.max(1, Math.abs(k[1])))) { fails++; console.log(`FAIL ${id} Q${q.n}${p.l}: key point ${k} is not on a curve`); }
+      continue;
+    }
+    if (q.graph && !graphs[id][q.graph]) { fails++; console.log(`FAIL ${id} Q${q.n}: no graph "${q.graph}"`); }
     let input;
     if (p.t === 'fill') input = p.slots.map(s => s.a);
     else if (p.t === 'choice') input = String(p.a);
@@ -101,6 +123,79 @@ const typed = [
   ['B3.7', '2, -3', 'correct'], ['B3.8a', '2x(x-3)(x+3)', 'correct'], ['B3.8b', '0, 3, -3', 'correct'], ['B3.8b', '3, -3', 'partial'],
   ['B3.9a', 'x^3-3x+2', 'correct'], ['B3.9b', '2', 'correct'], ['B3.10b', '±3', 'correct'],
   ['B3.11a', ['(x-3)(x+2)', '(x-3)(x+3)'], 'correct'], ['B3.11a', ['(x+2)(x-3)', '(x+3)(x-3)'], 'correct'], ['B3.11a', ['x^2-x-6', '(x-3)(x+3)'], 'partial'], ['B3.11d', '1', 'correct'],
+  // Topics 4-7
+  ['4.1', ['0.75', '3', '-4'], 'correct'], ['4.1', ['3/4', '3', '4'], 'partial'],
+  ['4.2a', 'y = 2x − 5', 'correct'], ['4.2a', 'y+1=2(x-2)', 'partial'], ['4.2a', 'y=2x+5', 'wrong'], ['4.2b', 'y=-3x+7', 'correct'], ['4.2b', '3x+y=7', 'correct'],
+  ['4.2c', '5x-2y-20=0', 'correct'], ['4.2c', '-5x+2y+20=0', 'correct'], ['4.2c', 'y=5x/2-10', 'partial'], ['4.3', '(2, 3)', 'correct'], ['4.3', '(3, 2)', 'wrong'],
+  ['4.4a2', '±3', 'correct'], ['4.4b', 'x ≥ 2', 'correct'], ['4.4b2', 'f(x) ≥ 0', 'correct'], ['4.4b', 'x>2', 'wrong'], ['4.4c', 'x ≠ −3', 'correct'], ['4.4c2', 'g(x) ≠ 0', 'correct'], ['4.4d', 'h(x) >= -4', 'correct'],
+  ['4.5a', '(2x+1)/3', 'correct'], ['4.5a', '2/(3x-1)', 'wrong'], ['4.5b', '∛(4−x)', 'correct'], ['4.5b', '(4-x)^(1/3)', 'correct'], ['4.5c', '2/(x-3)+1', 'correct'], ['4.5c', '(x-1)/(x-3)', 'correct'],
+  ['4.6a', '2', 'correct'], ['4.6b', '0.5', 'correct'], ['4.7a', '8', 'correct'], ['4.7b', '9x²−6x+3', 'correct'], ['4.7b', '(3x-1)^2+2', 'partial'], ['4.7b', '3x^2+5', 'wrong'], ['4.7c', '±√7', 'correct'], ['4.7c', '2.65, -2.65', 'partial'],
+  ['4.8b', '(x-2)/(5-2x)', 'correct'], ['4.8b', '-(x-2)/(2x-5)', 'correct'],
+  ['4.9a', '2', 'correct'], ['4.9b', 'y = -0.5x + 12.5', 'correct'], ['4.9b', 'x+2y=25', 'correct'], ['4.9b', 'y=-x/2+11', 'wrong'], ['4.9c', '(25, 0)', 'correct'],
+  ['4.10a', 'x+1', 'correct'], ['4.10b', '(x-3)/2', 'correct'], ['4.10c', '7', 'correct'], ['4.11a', 'f(x) ≥ 1', 'correct'], ['4.11b', '3+√(x−1)', 'correct'], ['4.11b', '3-sqrt(x-1)', 'wrong'],
+  ['4.11c', '5', 'correct'], ['4.11c', '5, 2', 'partial'], ['4.11d', '4x²−28x+50', 'correct'], ['4.11d2', 'x >= 3.5', 'correct'], ['4.11d2', 'x>=7/2', 'correct'],
+  ['4B.1', '3x - 4y + 1 = 0', 'correct'], ['4B.2a', '3, -2', 'correct'], ['4B.2b', '2/5', 'correct'], ['4B.2b', '0.4', 'correct'],
+  ['4B.3a', 'C = 1200d + 5000', 'correct'], ['4B.3a', '1200d+5000', 'correct'], ['4B.3c', '5', 'correct'], ['4B.3c2', 0, 'correct'], ['4B.3c2', 1, 'wrong'],
+  ['4B.5a', '2', 'correct'], ['4B.5b', '2+√(x−3)', 'correct'], ['4B.5b2', 'x>=3', 'correct'], ['4B.6b', '-2 ≤ f(x) ≤ 8', 'correct'], ['4B.6d3', '5', 'correct'], ['4B.6d', '-2 <= x <= 3', 'correct'], ['4B.6d2', '3 ≤ f⁻¹(x) ≤ 6', 'correct'],
+  ['4B.7b2', '0 ≤ d ≤ 50', 'correct'], ['4B.7b', '0 ≤ t ≤ 36', 'correct'], ['4B.8a2', '(0.279, 3.13), (2.39, 0.792)', 'correct'], ['4B.8b', '-11<=f(x)<=7', 'correct'], ['4B.8c', '-0.481, 1.31, 3.17', 'correct'], ['4B.8d', '0.792 < k < 3.13', 'correct'],
+  ['4B.9a', ['1', '2'], 'correct'], ['4B.9a', ['2', '1'], 'wrong'], ['4B.9b', '(0, -1), (-1/2, 0)', 'correct'], ['4B.9c2', 'g(x) ≠ 2', 'correct'], ['4B.9d', '(-2.25, 1.08), (0.480, -3.77), (2.77, 3.69)', 'correct'],
+  ['4B.10a3', '-2.21, 2.52', 'correct'], ['4B.10a2', '(0.141, 5.75)', 'correct'], ['4B.10b', '-1.69, 1.38', 'correct'],
+  ['4B.11b', '(x+4)/(x-1)', 'correct'], ['4B.12a', '(3, -2), (-3, 4)', 'correct'], ['4B.12a', '(3, -2)', 'partial'], ['4B.12b', '(x+2)/3', 'correct'],
+  ['4B.13a', '√(x²+2x−1)', 'correct'], ['4B.13b', 'x <= -1-√2 or x >= -1+√2', 'correct'], ['4B.13b', 'x < -1-√2 or x > -1+√2', 'partial'],
+  ['4B.13c', 'x-1+2√(x-1)', 'correct'], ['4B.13c2', 'x >= 1', 'correct'], ['4B.14b', ['2', '3'], 'correct'], ['4B.14c', '(2x+3)/(x-3)', 'correct'], ['4B.14d', 'f(x) ≠ 3', 'correct'],
+  ['4B.15b', '2.48', 'correct'], ['4B.15d', '-2.15', 'correct'], ['4B.16a', '0.5', 'correct'], ['4B.16b', ['4.55', '9'], 'correct'], ['4B.16c', '18.5', 'correct'], ['4B.16e', '6.63', 'correct'],
+  ['4B.16f', '(16.6, 1.66)', 'correct'], ['4B.16d2', '0 ≤ h(x) ≤ 4.55', 'correct'], ['4B.16d', '0 ≤ x ≤ 18.5', 'correct'],
+  ['5.1a', '-1, 2, 3', 'correct'], ['5.1a2', '(0, 6)', 'correct'], ['5.1b2', '(2.54, -0.879)', 'correct'], ['5.1b', '(0.131, 6.06)', 'correct'], ['5.2', '(-2.86, 0.137), (2.44, 5.44)', 'correct'],
+  ['5.33', 'y = 0', 'correct'], ['5.33', 'x = 0', 'wrong'], ['5.32', '(1, 0.368)', 'correct'], ['5.32', '(1, 1/e)', 'correct'],
+  ['5.4a', '0', 'correct'], ['5.4a', '1', 'wrong'], ['5.4f', '1', 'correct'], ['5.5a', '(5, 13)', 'correct'], ['5.5b', '(2, 4)', 'correct'], ['5.5b', '(8, 4)', 'partial'], ['5.5c', '(12, -5)', 'correct'],
+  ['5.7', '-x^2+8x-14', 'correct'], ['5.7', '-(x-4)^2+2', 'partial'], ['5.7', '-x^2+8x-16', 'wrong'],
+  ['5.8a', '-2', 'correct'], ['5.9b', '(-1, 0), (1.50, 1.25)', 'correct'], ['5.9c', '-1 < x < 1.50', 'correct'], ['5.9c', '-1 < x < 1.5', 'correct'],
+  ['5.10a', '(1, -4)', 'correct'], ['5.10c', '(-1, 7)', 'correct'], ['5.10d', '-x²-2x+6', 'correct'], ['5.10e', '-1±√7', 'correct'], ['5.10e', '1.65, -3.65', 'partial'],
+  ['6.1a', '6', 'correct'], ['6.1b', 'x = 2', 'correct'], ['6.1c', '2(x-1)(x-3)', 'correct'], ['6.1c', '(2x-2)(x-3)', 'partial'], ['6.1d', '2(x−2)²−2', 'correct'], ['6.1d', '2x^2-8x+6', 'partial'],
+  ['6.2a', '(x+3)²−8', 'correct'], ['6.2b', '3(x-2)^2-7', 'correct'], ['6.2b', '3(x-2)^2+1', 'wrong'], ['6.2c', '-(x-2)^2+5', 'correct'], ['6.2c', '5-(x-2)^2', 'partial'],
+  ['6.3a', 'y = 2(x+1)(x-4)', 'correct'], ['6.3a', '2x^2-6x-8', 'correct'], ['6.3b', '2(x-3)^2+5', 'correct'],
+  ['6.4a', '4, -3', 'correct'], ['6.4b', '1/2, -3', 'correct'], ['6.4c', '3±√5', 'correct'], ['6.4c', '5.24, 0.764', 'partial'], ['6.5', '2.59, -0.257', 'correct'],
+  ['6.6a', '-3<x<5', 'correct'], ['6.6a', '-3<=x<=5', 'wrong'], ['6.6b', 'x <= -1/2 or x >= 2', 'correct'], ['6.6b', '-1/2 <= x <= 2', 'wrong'], ['6.6c', '-3<x<2', 'correct'],
+  ['6.7a', '2', 'correct'], ['6.7b', '1', 'correct'], ['6.8a', '±2', 'correct'], ['6.8b', '-6 < k < 6', 'correct'], ['6.8c', 'k < -3 or k > 5', 'correct'], ['6.9', '4, -4', 'correct'],
+  ['6.10a', '-2', 'correct'], ['6.10b', '-2 ± √6/2', 'correct'], ['6.10b', '-2±sqrt(1.5)', 'correct'], ['6.11', 'k<0 or k>4', 'correct'], ['6.12a', '11.5', 'correct'], ['6.12b', '2.96', 'correct'],
+  ['6.13a', '(x-2)^2-1', 'correct'], ['6.13b', '2, -10', 'correct'], ['6.13c', '(3, 0)', 'correct'], ['6.13d', '-10<m<2', 'correct'],
+  ['7.2a', ['3', '2'], 'correct'], ['7.2a2', '(-1/2, 0), (0, -1/3)', 'correct'], ['7.2a2', '(-0.5, 0), (0, -0.333)', 'correct'], ['7.2c', ['1/2', '0'], 'correct'], ['7.2c', ['0.5', '0'], 'correct'], ['7.2c2', '(0, -4)', 'correct'],
+  ['7.32', 'x ≠ 2', 'wrong'], ['7.32', 'x ≠ 1', 'correct'], ['7.33', 'f⁻¹(x) ≠ 2', 'correct'], ['7.3', '(2x+1)/(x-1)', 'correct'], ['7.4a', 'y = -3', 'correct'], ['7.4a2', '(0, -2), (ln3, 0)', 'correct'], ['7.4a2', '(0, -2), (1.10, 0)', 'partial'], ['7.4c', 'x = 1', 'correct'], ['7.4d2', '(0, 0)', 'correct'],
+  ['7.5a', 'e^(xln2)', 'correct'], ['7.5a', '2^x', 'partial'], ['7.5b', '½ln(x+1)', 'correct'], ['7.5b', 'ln(x+1)/2', 'correct'], ['7.5b2', 'x > -1', 'correct'],
+  ['7.6a', '0, ln4', 'correct'], ['7.6a', 'ln1, ln4', 'correct'], ['7.6b', '3', 'correct'], ['7.6b', '3, -2', 'partial'], ['7.6c', '4', 'correct'],
+  ['7.7a', '-1.68, 0.834', 'correct'], ['7.7b', '-1.92, 0.740', 'correct'], ['7.8a', '90', 'correct'], ['7.8b', '62.5', 'correct'], ['7.8c', '12.5', 'correct'], ['7.8d', ['20'], 'correct'],
+  ['7.9a', ['4', '2'], 'correct'], ['7.9b', '(-3/4, 0)', 'correct'], ['7.9b', '(-0.75, 0)', 'correct'], ['7.9c', '(2x+3)/(x-4)', 'correct'], ['7.10', '0, 1', 'correct'],
+  ['7.11a', 'e^x - 3', 'correct'], ['7.11b', ['-3', '-2'], 'correct'], ['7.11c', '-2.86, 1.24', 'correct'], ['7.11d', 'x+1', 'correct'], ['7.11d', 'e^(ln(x+3))-2', 'partial'], ['7.11d2', 'x>-3', 'correct'],
+  // B4-B6
+  ['B4.1b', '-4', 'correct'], ['B4.1b', '4', 'wrong'], ['B4.1h', '√13', 'correct'], ['B4.1h', '3.61', 'partial'], ['B4.2b', '-1.25', 'correct'], ['B4.3c', '-5/4', 'correct'], ['B4.3d', '-0.446', 'correct'],
+  ['B4.4a', 'a = (v − u)/t', 'correct'], ['B4.4a', '(v-u)/t', 'correct'], ['B4.4a', 'v-u/t', 'wrong'], ['B4.4b', '(y-c)/m', 'correct'], ['B4.4c', '√(A/π)', 'correct'], ['B4.4c', 'sqrt(a/pi)', 'correct'],
+  ['B4.4d', 'P/2 - l', 'correct'], ['B4.4d', '(P-2l)/2', 'correct'], ['B4.4e', '√(2E/m)', 'correct'], ['B4.4f', '3V/(πr²)', 'correct'], ['B4.4g', '(5y+2)/3', 'correct'],
+  ['B4.4h', 'gT²/(4π²)', 'correct'], ['B4.4h', 'g(T/(2π))^2', 'correct'], ['B4.4i', 'y²−4', 'correct'],
+  ['B4.5a', '(d-b)/(a-c)', 'correct'], ['B4.5a', '(b-d)/(c-a)', 'correct'], ['B4.5b', 'y/(3-y)', 'correct'], ['B4.5c', '(3y+1)/(y-2)', 'correct'], ['B4.5d', 'q(p+r)/(p-r)', 'correct'],
+  ['B4.5e', '(1-y)/(1+y)', 'correct'], ['B4.5f', 'ab/(a-b)', 'correct'], ['B4.5f', 'ab/(b-a)', 'wrong'],
+  ['B4.6a', '(u_n − u_1)/d + 1', 'correct'], ['B4.6a', '(uₙ-u₁)/d+1', 'invalid'], ['B4.6a', '(u_n-u₁+d)/d', 'correct'], ['B4.6b', '1 - u_1/S', 'correct'], ['B4.6c', 'S_n/n - (n-1)d/2', 'correct'],
+  ['B4.6c', '(2S_n/n-(n-1)d)/2', 'correct'], ['B4.6d', 'l/r', 'correct'], ['B4.6d2', '2.5', 'correct'], ['B4.7a', '2821.20', 'correct'], ['B4.7a', '2821.2', 'correct'], ['B4.7b', 'A/(1+r/100)^n', 'correct'],
+  ['B4.8a', '5', 'correct'], ['B4.8b', '(2y+1)/(3-y)', 'correct'], ['B4.9a', '1.74', 'correct'], ['B4.9b', '9.8T²/(4π²)', 'correct'], ['B4.9c', '0.993', 'correct'],
+  ['B4.10b', '100((A/P)^(1/n)-1)', 'correct'], ['B4.10c', '3.33', 'correct'], ['B4.10d', '21', 'correct'], ['B4.10d', '20', 'wrong'],
+  ['B5.1c', '-1/2', 'correct'], ['B5.1c', '-0.5', 'correct'], ['B5.1e', '13/5', 'correct'], ['B5.1e', '2.6', 'correct'], ['B5.2a', ['3', '2'], 'correct'], ['B5.2b', ['5', '-4'], 'correct'], ['B5.3', ['12', '5'], 'correct'],
+  ['B5.4a', '(3, 4), (-2, -1)', 'correct'], ['B5.4a', '(4, 3), (-1, -2)', 'wrong'], ['B5.4c', '(-3, 4), (4, -3)', 'correct'],
+  ['B5.5a', ']-∞, 5[', 'correct'], ['B5.5a', ']-inf, 5[', 'correct'], ['B5.5a', '(-∞, 5)', 'correct'], ['B5.5a', 'x < 5', 'partial'], ['B5.5a', ']-∞, 5]', 'wrong'],
+  ['B5.5b', ']−∞, −2]', 'correct'], ['B5.5b', 'x ∈ ]−∞, −2]', 'correct'], ['B5.5c', ']-3, ∞[', 'correct'], ['B5.5d', '[-3, 4[', 'correct'], ['B5.5d', '[-3, 4)', 'correct'], ['B5.5d', '[-3, 4]', 'wrong'],
+  ['B5.6a', '-1 <= x < 4', 'correct'], ['B5.6a2', '-1, 0, 1, 2, 3', 'correct'], ['B5.6a2', '-1, 0, 1, 2, 3, 4', 'partial'], ['B5.6b', '8', 'correct'], ['B5.6b', '7', 'wrong'],
+  ['B5.7a', '{6, 12}', 'correct'], ['B5.7a', '6, 12', 'correct'], ['B5.7b', '{2, 3, 4, 6, 8, 9, 10, 12}', 'correct'], ['B5.7c', '1, 2, 4, 5, 7, 8, 10, 11', 'correct'], ['B5.7e', '{1,5,7,11}', 'correct'],
+  ['B5.8a', '10', 'correct'], ['B5.8b', '12', 'correct'], ['B5.8b2', 0, 'correct'], ['B5.9', ']-∞, -4[', 'correct'], ['B5.9', 'x<-4', 'partial'],
+  ['B5.10a', '(1, 1), (3, 5)', 'correct'], ['B5.10b', '2√5', 'correct'], ['B5.10b', '√20', 'correct'], ['B5.10b', '4.47', 'partial'],
+  ['B5.11a', '{2, 3, 5, 7, 11, 13}', 'correct'], ['B5.11a', '1, 2, 3, 5, 7, 11, 13', 'wrong'], ['B5.11a2', '3, 6, 9, 12, 15', 'correct'], ['B5.11b', '{3}', 'correct'], ['B5.11c', ['10', '5'], 'correct'],
+  ['B5.12a', ['3.5', '4.5'], 'correct'], ['B5.12b', '8', 'correct'], ['B5.12c', '0, 1, 2, 3, 4, 5', 'correct'],
+  ['B6.1b', '0, 7', 'correct'], ['B6.1b', '7', 'partial'], ['B6.1c', '±4', 'correct'], ['B6.1e', '±3/2', 'correct'], ['B6.1g', '4, -2/3', 'correct'], ['B6.1i', '±1, ±2', 'correct'],
+  ['B6.2a', '-3±√5', 'correct'], ['B6.2b', '(3±√41)/4', 'correct'], ['B6.2c', '(-1±√13)/6', 'correct'], ['B6.2c', '0.434, -0.768', 'partial'], ['B6.3', '2.37, -1.02', 'correct'],
+  ['B6.4a', '(x+3)²+2', 'correct'], ['B6.4a2', '(-3, 2)', 'correct'], ['B6.4b', '(x-5/2)^2-21/4', 'correct'], ['B6.4b', '(x-2.5)^2-5.25', 'correct'], ['B6.4b2', '(2.5, -5.25)', 'correct'],
+  ['B6.4c', '2(x-3)^2-11', 'correct'], ['B6.4d', '-(x-2)^2+5', 'correct'], ['B6.5', '-4±√13', 'correct'],
+  ['B6.6a', '0', 'correct'], ['B6.6c', '2', 'correct'], ['B6.7a', '±6', 'correct'], ['B6.7b', 'p < 2', 'correct'], ['B6.7b', 'p <= 2', 'wrong'],
+  ['B6.8a', '-2<x<3', 'correct'], ['B6.8b', 'x <= 0 or x >= 4', 'correct'], ['B6.8b', 'x >= 4', 'partial'], ['B6.8c', 'x < -3/2 or x > 1', 'correct'], ['B6.8d', '-3 ≤ x ≤ 3', 'correct'],
+  ['B6.8e', '-2-√3 < x < -2+√3', 'correct'], ['B6.8f', 'x<1 or x>3', 'correct'], ['B6.8f', '1<x<3', 'wrong'],
+  ['B6.9a', '2(x-2)^2-3', 'correct'], ['B6.9b', '(2, -3)', 'correct'], ['B6.9c', 'f(x) ≥ −3', 'correct'], ['B6.10', 'k < -2 or k > 6', 'correct'],
+  ['B6.11a', '8.85', 'correct'], ['B6.11b', '2.57', 'correct'], ['B6.12b', '5, 15', 'correct'], ['B6.12c', ['100', '10'], 'correct'], ['B6.12d', '4 ≤ x ≤ 16', 'correct'],
 ];
 for (const [key, input, want] of typed) {
   const p = parts[key];

@@ -10,6 +10,21 @@ const Engine = (() => {
   const VARS = ['x', 'y', 'p', 'q', 't', 'i', 'j', 'a', 'b'];
   // longest first, so "tan" is not read as t·a·n and "cosec" not as cos·e·c
   const WORDS = ['sqrt', 'cbrt', 'exp', 'abs', 'log', 'lg', 'ln', 'pi', 'e', ...TRIG, ...VARS].sort((a, b) => b.length - a.length);
+  const LONGWORDS = WORDS.filter(w => w.length > 1);
+  // Other letters a part may use (its "vars", e.g. ['T', 'l', 'g'] or ['u_n', 'u_1']), set while that part is read.
+  // A letter matches either case unless both cases are listed (or the other case is e); u_1 needs the underscore.
+  let EXTRA = null;
+  function withVars(vars, fn) {
+    const extra = (vars || []).filter(v => !VARS.includes(v));
+    if (!extra.length) return fn();
+    const map = {};
+    for (const v of extra) {
+      map[v] = v;
+      if (v.length === 1) for (const o of [v.toLowerCase(), v.toUpperCase()]) if (o !== v && !(vars || []).includes(o) && o !== 'e' && !map[o]) map[o] = v;
+    }
+    const was = EXTRA; EXTRA = map;
+    try { return fn(); } finally { EXTRA = was; }
+  }
 
   const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
   class ReadError extends Error {}
@@ -48,6 +63,11 @@ const Engine = (() => {
         let j = i; while (j < s.length && /[a-z]/i.test(s[j])) j++;
         let w = s.slice(i, j).toLowerCase(); let first = true;
         while (w.length) {
+          if (EXTRA && !LONGWORDS.some(W => w.startsWith(W))) {
+            const c0 = s[j - w.length], sub = w.length === 1 && s[j] === '_' && s[j + 1] ? c0 + '_' + s[j + 1] : null;
+            if (sub && EXTRA[sub]) { t.push({ k: 'var', v: EXTRA[sub], sp: first ? sp : false }); j += 2; w = ''; break; }
+            if (EXTRA[c0]) { t.push({ k: 'var', v: EXTRA[c0], sp: first ? sp : false }); w = w.slice(1); first = false; continue; }
+          }
           const m = WORDS.find(W => w.startsWith(W));
           if (!m) throw err(`I don't recognise "${s.slice(i, j)}".`);
           const k = VARS.includes(m) ? 'var' : (m === 'e' || m === 'pi') ? 'const' : 'fn';
@@ -264,8 +284,19 @@ const Engine = (() => {
   }
 
   /* ---- inequality reading ---- */
+  // interval notation (IB): [a, b], ]a, b[, [a, b[ or (a, b), with ∞ or inf for an open end
+  const INFTY = /^([+-]?)\s*(∞|inf|infinity)$/i;
+  function readEnd(t) { const m = t.trim().match(INFTY); if (m) return { v: m[1] === '-' ? -Infinity : Infinity }; const r = readConst(t); return { v: r.v, t: tex(r.tree) }; }
+  function readInterval(s) {
+    const m = s.replace(/^[a-z]\s*(∈|\bin\b)\s*/i, '').match(/^([\[\]\(])\s*([^,]+?)\s*,\s*([^,]+?)\s*([\[\]\)])$/);
+    if (!m) return null;
+    const a = readEnd(m[2]), b = readEnd(m[3]);
+    if (!(a.v < b.v)) throw err('In interval notation the smaller number comes first, e.g. ]−3, 4].');
+    return { lo: a.v, loInc: m[1] === '[' && isFinite(a.v), hi: b.v, hiInc: m[4] === ']' && isFinite(b.v), ne: null, label: '', interval: true, loT: a.t, hiT: b.t };
+  }
   function readIneq(raw) {
     let s = normalise(raw).replace(/\s+/g, ' ').trim();
+    const iv = readInterval(s); if (iv) return iv;
     s = s.replace(/,?\s*\b[a-z]\s*(∈|\bin\b)\s*(r|ℝ)\b\s*,?/gi, ' ').trim();
     const parts = s.split(/(<=|>=|!=|<|>)/).map(x => x.trim());
     const isConst = str => { try { readConst(str); return true; } catch (e) { return false; } };
@@ -319,7 +350,7 @@ const Engine = (() => {
 
   /* ---- list reading (x = ±4, 1 ± √2, ...) ---- */
   function splitList(raw) {
-    const s = normalise(raw);
+    const s = normalise(raw).replace(/[{}]/g, ' ');   // a set may be typed with braces: {6, 12}
     const items = s.split(/,|;|\bor\b|\band\b/i).map(x => afterEquals(x).trim()).filter(Boolean);
     const out = [];
     const expand = it => {
@@ -408,7 +439,8 @@ const Engine = (() => {
     return { equal: ok >= 5 && bad === 0, close: ok + close >= 5 && bad === close && bad > 0 };
   }
   const listVars = vs => vs.length === 1 ? vs[0] : vs.slice(0, -1).join(', ') + ' and ' + vs[vs.length - 1];
-  function checkExpr(input, part) {
+  function checkExpr(input, part) { return withVars(part.vars, () => checkExpr1(input, part)); }
+  function checkExpr1(input, part) {
     let s = afterEquals(normalise(input));
     let missingC = false;
     if (part.plusC) {
@@ -449,7 +481,8 @@ const Engine = (() => {
     const valuesMatch = same(r.lo, a.lo) && same(r.hi, a.hi) && ((r.ne === null && a.ne === null) || (r.ne !== null && a.ne !== null && same(r.ne, a.ne)));
     if (valuesMatch) {
       const incOk = (r.loInc === a.loInc || !isFinite(a.lo)) && (r.hiInc === a.hiInc || !isFinite(a.hi));
-      if (!incOk) return R('wrong', 'Right boundary value. Check whether it should be included (> or ⩾).');
+      if (!incOk) return R('wrong', r.interval ? 'Right end values. Check which way each bracket faces: [ includes the end, ] at the start (or [ at the end) leaves it out.' : 'Right boundary value. Check whether it should be included (> or ⩾).');
+      if (part.interval && !r.interval) return R('partial', 'Right. Now write it in interval notation, e.g. ]−3, 4] or ]−∞, 2].');
       return R('correct');
     }
     return R('wrong');
@@ -704,7 +737,7 @@ const Engine = (() => {
         case 'expr': {
           let s = afterEquals(normalise(input)), c = '';
           const m = part.plusC && s.match(/^(.*?)\s*\+\s*([ckCKA])\s*$/); if (m) { s = m[1]; c = ' + ' + m[2]; }
-          return { tex: tex(parse(s)) + c };
+          return { tex: withVars(part.vars, () => tex(parse(s))) + c };
         }
         case 'list': {
           const items = splitList(input);
@@ -727,7 +760,7 @@ const Engine = (() => {
   function previewSlot(input, slot) {
     if (!input || !String(input).trim()) return null;
     try {
-      const t = parse(afterEquals(normalise(input)));
+      const t = withVars(slot.vars, () => parse(afterEquals(normalise(input))));
       if (slot.t !== 'expr' && hasVar(t)) return { error: 'This box needs a number.' };
       return { tex: tex(t) };
     } catch (e) { return { error: e instanceof ReadError ? e.message : "I can't read that yet." }; }
