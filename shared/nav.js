@@ -6,11 +6,16 @@
   const me = document.currentScript;
   const base = (me && me.dataset.base) || '';
   const active = (me && me.dataset.active) || '';
+  // Optional, for other courses in subfolders (e.g. aa-sl/): data-home is the path to that course's pages
+  // (defaults to data-base), data-brand its name, data-links which links to show (e.g. "practice").
+  const home = (me && me.dataset.home !== undefined) ? me.dataset.home : base;
+  const brand = (me && me.dataset.brand) || 'Additional Mathematics 0606';
+  const only = me && me.dataset.links ? me.dataset.links.split(',') : null;
   const links = [
-    { k: 'practice', label: 'Practice', href: base + 'index.html' },
-    { k: 'diagnostic', label: 'Diagnostic', href: base + 'diagnostic/index.html' },
-    { k: 'exam', label: 'Exam style', href: base + 'exam/index.html' }
-  ];
+    { k: 'practice', label: 'Practice', href: home + 'index.html' },
+    { k: 'diagnostic', label: 'Diagnostic', href: home + 'diagnostic/index.html' },
+    { k: 'exam', label: 'Exam style', href: home + 'exam/index.html' }
+  ].filter(l => !only || only.includes(l.k));
   // ---------- Black & white theme: remembered on this device (key 'theme-0606', which Reset doesn't clear).
   // The class goes on <html> straight away; the page stays hidden until the theme stylesheet has loaded, so it never flashes.
   const THEME_KEY = 'theme-0606', THEME_V = '2026-12-08a';
@@ -51,7 +56,7 @@ html.mono:not(.theme-ready) body{visibility:hidden}
   const nav = document.createElement('nav');
   nav.className = 'sitenav';
   nav.setAttribute('aria-label', 'Site');
-  nav.innerHTML = `<div class="sn-in"><a class="sn-brand" href="${base}index.html">Additional Mathematics 0606</a>` +
+  nav.innerHTML = `<div class="sn-in"><a class="sn-brand" href="${home}index.html">${brand}</a>` +
     links.map(l => `<a class="sn-l${l.k === active ? ' sn-on' : ''}" href="${l.href}"${l.k === active ? ' aria-current="page"' : ''}>${l.label}</a>`).join('') +
     `<button type="button" class="sn-theme" aria-pressed="${mono}" aria-label="Black and white colours" title="Switch to black and white colours"><span class="sn-sw"><i></i></span><span class="sn-tl">Black &amp; white</span></button></div>`;
   nav.querySelector('.sn-theme').addEventListener('click', e => {
