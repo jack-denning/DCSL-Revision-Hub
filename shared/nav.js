@@ -13,7 +13,7 @@
   ];
   // ---------- Black & white theme: remembered on this device (key 'theme-0606', which Reset doesn't clear).
   // The class goes on <html> straight away; the page stays hidden until the theme stylesheet has loaded, so it never flashes.
-  const THEME_KEY = 'theme-0606', THEME_V = '2026-12-07a';
+  const THEME_KEY = 'theme-0606', THEME_V = '2026-12-08a';
   let mono = false;
   try { mono = localStorage.getItem(THEME_KEY) === 'mono'; } catch (e) {}
   const root = document.documentElement;

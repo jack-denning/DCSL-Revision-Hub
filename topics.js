@@ -1,6 +1,6 @@
 /* The list of topics shown on the hub.
    To add a booklet: put its file in booklets/ and its PDF in pdfs/, then fill in "file" and "pdf" on its line below. */
-const SITE_VERSION = '2026-12-07b';
+const SITE_VERSION = '2026-12-08a';
 
 const AREAS = {
   alg:   { name: 'Algebra and functions',        color: '#1f5fa8', tint: '#dbe8f6' },

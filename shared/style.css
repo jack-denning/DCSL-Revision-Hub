@@ -141,7 +141,9 @@ footer{max-width:960px;margin:0 auto;padding:6px 20px 30px;color:var(--faint);fo
 }
 
 /* ===== additions for the logs booklet ===== */
-.note .dm{margin:8px 0;overflow-x:auto;text-align:center}
+.note .dm{margin:8px 0;text-align:center}
+.note .dmrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35em 2.2em;margin:.3em 0}
+.note .dmrow>span{max-width:100%}
 .note .katex-display{margin:.4em 0}
 .notegraph{margin:-6px 0 18px}
 .notegraph .plotwrap{margin:0 auto}
@@ -223,3 +225,7 @@ a.course:hover{text-decoration:underline}
 /* typeset maths under a box, only for fractions, roots and longer powers */
 .pv.look{color:var(--ink,#1d2329);padding-top:4px}
 .pv.look .katex{display:inline-block;font-size:1.18em;background:#f3f6fa;border:1px solid #e3e8ef;border-radius:6px;padding:5px 10px;line-height:1.2}
+
+/* typing examples in instructions: what to type, in a keyboard chip, then how it looks */
+.typed kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#f1f4f8;border:1px solid #d5dde7;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink);white-space:pre}
+.typed-as{color:var(--muted);white-space:nowrap}

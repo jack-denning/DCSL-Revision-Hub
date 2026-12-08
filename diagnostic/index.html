@@ -137,6 +137,9 @@ a.skill:hover{border-color:#9fb3c8}
 .pv-btns button:hover{background:#fff6d6}
 @media (max-width:900px){.layout{flex-direction:column}.preview{position:static;flex:none;width:100%;max-height:none}}
 @media (max-width:600px){.wrap{padding-left:14px;padding-right:14px}.card{padding:18px}.q{font-size:17px}}
+/* typing examples in instructions: what to type, in a keyboard chip, then how it looks */
+.typed kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#f1f4f8;border:1px solid #d5dde7;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink);white-space:pre}
+.typed-as{color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -154,7 +157,7 @@ a.skill:hover{border-color:#9fb3c8}
 
 <script src="../topics.js"></script>
 <script src="../shared/katex/katex.min.js"></script>
-<script src="../shared/engine.js?v=2026-12-05g"></script>
+<script src="../shared/engine.js?v=2026-12-08a"></script>
 <script src="../shared/answerbox.js?v=2026-12-07b"></script>
 <script src="items.js?v=2026-12-05g"></script>
 <script src="estimate.js?v=2026-12-05g"></script>
@@ -205,9 +208,7 @@ a.skill:hover{border-color:#9fb3c8}
 
   // ---------- maths rendering
   function md(s) {
-    return String(s).split(/(\$[^$]*\$)/).map(ch => ch.startsWith('$') && ch.length > 1
-      ? katex.renderToString(ch.slice(1, -1), { throwOnError: false, displayMode: false })
-      : esc(ch)).join('');
+    return Engine.typingHTML(s, t => katex.renderToString(t, { throwOnError: false, displayMode: false }), esc);
   }
   const calcIcon = calc => calc
     ? '<svg width="20" height="22" viewBox="0 0 20 22" aria-label="Calculator allowed" role="img"><rect x="2" y="1" width="16" height="20" rx="2" fill="none" stroke="#1d2733" stroke-width="1.6"/><rect x="5" y="4" width="10" height="4" fill="#1d2733"/><g fill="#1d2733"><rect x="5" y="11" width="2.4" height="2.4"/><rect x="8.8" y="11" width="2.4" height="2.4"/><rect x="12.6" y="11" width="2.4" height="2.4"/><rect x="5" y="15" width="2.4" height="2.4"/><rect x="8.8" y="15" width="2.4" height="2.4"/><rect x="12.6" y="15" width="2.4" height="2.4"/></g></svg>'
@@ -295,7 +296,7 @@ a.skill:hover{border-color:#9fb3c8}
       <div class="q"><span class="ic">${calcIcon(item.calc)}</span><div>${md(item.q)}${eqs}</div></div>
       <input class="text" id="ans" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Your answer" placeholder="Your answer">
       <div class="pv" id="pv" aria-live="polite"></div>
-      ${item.type ? `<div class="typing">${esc(item.type)}</div>` : ''}
+      ${item.type ? `<div class="typing">${md(item.type)}</div>` : ''}
       <div class="keys" id="keys">${(item.keys || sec.keys || DEFAULT_KEYS).map(k => `<button type="button" class="key" tabindex="-1" data-k="${k}">${esc(KEYSETS[k][0])}</button>`).join('')}<button type="button" class="helpbtn" id="helpbtn" aria-expanded="false">How to type answers</button></div>
       <div class="help" id="help" hidden>${HELP}</div>
       <div class="row" style="margin-top:16px"><button class="btn" id="sub">Submit answer</button><button class="btn ghost" id="dk">Don't know</button></div>

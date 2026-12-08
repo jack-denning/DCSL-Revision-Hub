@@ -168,3 +168,7 @@ html.mono .tmr-pill.run{background:#111;color:var(--hl);border-color:#111}
 html.mono .tmr-pill.run .t{color:var(--hl)}
 html.mono .tmr-pill.run .dot{background:var(--hl)}
 html.mono .tmr.over .tmr-time,html.mono .tmr.over .tmr-pill .t{color:var(--hl-strong)}
+
+/* typing examples (all pages) */
+html.mono .typed kbd{background:#f3f3f3;border-color:#cfcfcf}
+html.mono[data-page=diagnostic] svg line[stroke="#b42318"]{stroke:var(--hl-strong)}

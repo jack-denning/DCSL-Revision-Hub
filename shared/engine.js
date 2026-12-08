@@ -758,11 +758,116 @@ const Engine = (() => {
     const marks = pts.map(([x, y]) => onCurve(x, y) ? 'ok' : 'no');
     const wrong = marks.filter(m => m === 'no').length;
     const missing = keys.filter(k => !pts.some(([x, y]) => nearKey(x, y, k))).length;
-    if (wrong) return { status: 'wrong', marks, msg: `${wrong} of your points ${wrong > 1 ? 'are' : 'is'} not on the graph (shown in red). Check ${wrong > 1 ? 'them' : 'it'} with the equation.` };
+    if (wrong) return { status: 'wrong', marks, msg: `${wrong} of your points ${wrong > 1 ? 'are' : 'is'} not on the graph (highlighted). Check ${wrong > 1 ? 'them' : 'it'} with the equation.` };
     if (missing) return { status: 'partial', marks, msg: `All your points are on the graph. There ${missing > 1 ? 'are' : 'is'} still ${missing} key point${missing > 1 ? 's' : ''} to plot: look for ${where}.` };
     if (pts.length < MIN_PTS) return { status: 'partial', marks, msg: `Your key point${keys.length > 1 ? 's are' : ' is'} right. Plot ${MIN_PTS - pts.length > 1 ? MIN_PTS - pts.length + ' more points' : 'one more point'} on the graph to show its shape.` };
     return { status: 'correct', marks, msg: `Well done! Your points are all on the graph.` };
   }
-  return { check, preview, previewSlot, parse, ev, normalise, tex, readConst, checkPlot, plotSnap };
+
+  /* ---------- typing examples in instructions ("Type a root like sqrt3/2.") ----------
+     markTyping(text) finds the examples in "Type ..." sentences and returns a list of pieces:
+     plain strings, and {typed, shown, tex} for each example. shown is how the answer box tidies it
+     as it is typed (x^2 -> x², sqrt -> √, pi -> π, >= -> ⩾); tex is the typeset answer, given only when the
+     example has a fraction or a power that stays as ^, so students can see what it will look like. */
+  const SUPT = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  const PLAINT = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+  function tidyStep(pre) {   // the same rules as the answer boxes, applied as each character is typed
+    let m;
+    if ((m = pre.match(/\^(\d)$/))) return pre.slice(0, -2) + SUPT[m[1]];
+    if (/\^-$/.test(pre)) return pre.slice(0, -2) + '⁻';
+    if ((m = pre.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻](\d)$/))) return pre.slice(0, -1) + SUPT[m[1]];
+    if ((m = pre.match(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)([a-zA-Z(.\/])$/))) return pre.slice(0, -(m[1].length + 1)) + '^' + [...m[1]].map(c => PLAINT[c]).join('') + m[2];
+    if (/sqrt$/i.test(pre)) return pre.slice(0, -4) + '√';
+    if (/(^|[^a-z])pi$/i.test(pre)) return pre.slice(0, -2) + 'π';
+    if (/>=$/.test(pre)) return pre.slice(0, -2) + '⩾';
+    if (/<=$/.test(pre)) return pre.slice(0, -2) + '⩽';
+    if (/!=$/.test(pre)) return pre.slice(0, -2) + '≠';
+    if (/\+-$/.test(pre)) return pre.slice(0, -2) + '±';
+    return null;
+  }
+  function tidyTyped(raw) { let out = ''; for (const ch of raw) { out += ch; const t = tidyStep(out); if (t !== null) out = t; } return out; }
+  function typedTex(raw) {
+    if (!/\/|\^(?!\d(?![\d.\/a-zA-Z(]))/.test(raw) || /…|[<>]|^\^$/.test(raw)) return null;
+    const tries = /=/.test(raw) ? [{ t: 'eqn' }] : [{ t: 'expr', vars: ['x', 'y', 'a', 'b', 'i', 'j', 'k', 't'], plusC: /\+\s*c\b/.test(raw) }, { t: 'num', exact: true }];
+    for (const part of tries) { try { const r = preview(raw, part); if (r && !r.error && r.tex) return r.tex; } catch (e) {} }
+    return null;
+  }
+  const ENGLISH = /^(a|an|the|your|all|each|both|it|its|use|using|three|two|one|this|that|them|and|for|in|natural|between|separated|answer|answers|numbers?|solutions?|vectors?|fractions?|roots?|powers?)\b/i;
+  const looksTyped = z => /[\d^\/=<>√π()±+\-−×!|]/.test(z) || /^(pi|e|ln\w*|lg\w*|log\w*|sin|cos|tan|sec|cosec|cot|cbrt)\b/i.test(z);
+  function markTyping(text) {
+    text = String(text);
+    if (!/\b[Tt]ype\b/.test(text)) return [text];
+    const pieces = []; let last = 0;
+    // sentences that contain "type"; "e.g." and decimal points don't end a sentence
+    const re = /(?:^|(?<=[.!?:(]\s*)|(?<=,\s))(?:[^.!?]|!(?==))*?\b[Tt]ype\b(?:[^.!?]|!(?==)|\.(?=\S)|\.(?=\s?[a-z0-9(])|(?<=\.\.)\.\s)*[.!?]?/g;
+    let m;
+    while ((m = re.exec(text))) {
+      if (!m[0]) { re.lastIndex++; continue; }
+      const sent = m[0], start = m.index;
+      const zones = [];   // [from, to] inside sent
+      const trig = /\b(e\.g\.|like|as|with)\s+/g; let t, hasTrig = false;
+      const cut = (from) => {   // a zone ends at the next trigger, a sentence end, or ", " + an English word
+        const rest = sent.slice(from);
+        const e = rest.search(/,?\s+(e\.g\.|like)\s|,\s+(separated|then|giving|with|using|e\.g\.)\b|,\s*$|(?<![.…])\.(?![.])\s*$|(?<![.…])\.(?![.])\s/);
+        let to = from + (e < 0 ? rest.length : e);
+        // a closing bracket that isn't part of the example, as in "(type 1/2)."
+        const z = sent.slice(from, to), bal = (z.match(/\(/g) || []).length - (z.match(/\)/g) || []).length;
+        if (bal < 0 && z.endsWith(')')) to -= 1;
+        return to;
+      };
+      while ((t = trig.exec(sent))) {
+        if (!/\b[Tt]ype\b/.test(sent.slice(0, t.index))) continue;
+        hasTrig = true; const from = t.index + t[0].length; zones.push([from, cut(from)]);
+      }
+      if (!hasTrig) { const k = sent.search(/\b[Tt]ype\s+/); const from = k + sent.slice(k).match(/^[Tt]ype\s+/)[0].length; zones.push([from, cut(from)]); }
+      const quotedOr = /"or"/.test(sent);
+      // "Type π as pi", "<= or >= for ⩽": the sentence explains the keys, so show exactly what to type
+      const rawMode = /\b[Tt]ype\s+([^\sA-Za-z0-9]{1,2}|§)\s+as\b/.test(sent) || /\sfor\s+[⩽⩾<>≠]/.test(sent) || /\(or type\b/.test(sent);
+      zones.sort((a, b) => a[0] - b[0]);
+      let pos = 0; const out = [];
+      zones.forEach(([from, to]) => {
+        if (from < pos) return;
+        let zone = sent.slice(from, to);
+        // "type "or" between them": the quoted word is what to type
+        const q = zone.match(/^"([^"]+)"/);
+        out.push(sent.slice(pos, from));
+        if (q) { out.push({ raw: q[1], keep: true }); out.push(zone.slice(q[0].length)); pos = to; return; }
+        const alts = quotedOr ? [zone] : zone.split(/(\s+or\s+|,\s+and\s+|\s+and\s+(?=[<>]))/);
+        alts.forEach((a, i) => {
+          if (i % 2 === 1) { out.push(a); return; }
+          const tail = a.match(/\s+(for|between|key|in terms)\b.*$/); const core = tail ? a.slice(0, tail.index) : a;
+          if (core && looksTyped(core) && !ENGLISH.test(core)) {
+            // "5sqrt2 or 5√2" look the same once tidied: show one of them
+            const prev = out[out.length - 2];
+            if (!rawMode && prev && typeof prev === 'object' && tidyTyped(prev.raw) === tidyTyped(core) && /^\s+or\s+$/.test(out[out.length - 1])) out.pop();
+            else out.push({ raw: core, keep: rawMode });
+            if (tail) out.push(tail[0]);
+          }
+          else out.push(a);
+        });
+        pos = to;
+      });
+      out.push(sent.slice(pos));
+      pieces.push(text.slice(last, start)); out.forEach(o => pieces.push(o)); last = start + sent.length;
+    }
+    pieces.push(text.slice(last));
+    return pieces.filter(p => p !== '').map(p => typeof p === 'string' ? p : (() => {
+      const raw = p.raw.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      return p.keep ? { typed: true, raw, shown: raw, tex: null } : { typed: true, raw, shown: tidyTyped(raw), tex: typedTex(raw) };
+    })());
+  }
+
+  // typingHTML(text, math, escape): the text as HTML, with each typing example as a keyboard chip
+  // (and its typeset form, if useful). math(tex) renders maths; escape(plain) prepares plain text.
+  // $...$ is maths as usual, and \$ is a dollar sign.
+  const escH = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function typingHTML(text, math, escape) {
+    const segs = [];
+    const t = String(text == null ? '' : text).replace(/\\\$/g, '').replace(/\$[^$]+\$/g, m => '' + (segs.push(m.slice(1, -1)) - 1) + '');
+    const back = x => x.replace(/(\d+)/g, (_, i) => math(segs[+i])).replace(//g, '$');
+    return markTyping(t).map(p => typeof p === 'string' ? back(escape(p))
+      : `<span class="typed"><kbd>${escH(p.shown)}</kbd>${p.tex ? `<span class="typed-as"> → ${math(p.tex)}</span>` : ''}</span>`).join('');
+  }
+  return { check, preview, previewSlot, parse, ev, normalise, tex, readConst, checkPlot, plotSnap, markTyping, tidyTyped, typingHTML };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;

@@ -49,3 +49,16 @@ Students asked for an alternative to the blue colour scheme, so the top bar has 
 - **Graphs:** curve 1 is black and curve 2 is orange. `ui.js` tags curves with the classes `cv c1` / `cv c2` for this.
 - **New pages or components:** if a colour is hard-coded in a page or set inline from code, add a matching `html.mono` rule to `theme-mono.css`.
 - The teacher skill map (`diagnostic/skill-map.html`) keeps its topic colours, which it needs to show the areas. Only its top bar changes.
+
+## How maths and typing instructions are shown (8 Dec 2026)
+
+- **Typing examples** in "Type …" instructions (e.g. "Type a root like sqrt3/2.") are found when the page is drawn by `Engine.markTyping` / `Engine.typingHTML` in `shared/engine.js`. They are used by the booklets (`rich()` in ui.js), the diagnostic and the exam papers.
+  - Each example shows in a keyboard chip, tidied the way the answer box tidies it (x^2 → x², sqrt → √, pi → π).
+  - If the example has a fraction or a power that stays as ^, the typeset version follows it: `sqrt3/2` → √3⁄2.
+  - Sentences that explain the keys themselves ("Type π as pi", "<= or >= for ⩽ and ⩾", "(or type !=)") show the exact keys.
+  - New content needs nothing special: write "Type …, e.g. …" as before.
+- **`\$`** in booklet text is a dollar sign.
+- **Graph labels** ("y = x² − 6x + 5") are typeset when shown in "Plot …" questions and graph keys (`labelTex` in ui.js).
+- **Rules boxes:** formula lines in `<div class="dm">` are split at their top-level `\qquad` / `\quad` gaps into separate formulas that wrap (`wrapRules` in ui.js), so rules boxes never scroll.
+- **Worked examples** start closed.
+- **Hints:** a hint button disappears once its question part is answered correctly.

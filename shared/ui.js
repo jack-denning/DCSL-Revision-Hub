@@ -17,7 +17,30 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const K = (tex, display) => { try { return katex.renderToString(tex, { throwOnError: false, displayMode: !!display }); } catch (e) { return esc(tex); } };
   // text with $…$ maths; plain HTML tags such as <b>, <br> and <div> are allowed through
-  const rich = s => String(s || '').split(/(\$[^$]+\$)/).map(t => t.startsWith('$') && t.endsWith('$') && t.length > 1 ? K(t.slice(1, -1)) : t).join('');
+  // text with $maths$; \$ is a dollar sign, and typing examples ("Type a root like sqrt3/2") become keyboard chips
+  const rich = s => Engine.typingHTML(s || '', K, t => t);
+  // graph labels are written as plain text ("y = x² − 6x + 5", "y = e²ˣ − 4"): show them as typeset maths
+  const SUPL = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', 'ˣ': 'x', 'ʸ': 'y' };
+  const labelTex = l => String(l).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣʸ]+/g, m => '^{' + [...m].map(c => SUPL[c]).join('') + '}')
+    .replace(/−/g, '-').replace(/\b(ln|lg|sin|cos|tan)\b\s*/g, '\\$1 ');
+  const labelHTML = l => K(labelTex(l));
+  // Rules boxes: a line such as "$a^m\times a^n=a^{m+n}\qquad a^m\div a^n=a^{m-n}$" is split at its top-level
+  // \qquad / \quad gaps into separate formulas that wrap onto the next line, so the rules never need a scroll bar.
+  function splitFormula(tex) {
+    const disp = /^\s*\\displaystyle\s*/.test(tex), body = tex.replace(/^\s*\\displaystyle\s*/, '');
+    const out = []; let depth = 0, cur = '';
+    for (let i = 0; i < body.length; i++) {
+      const ch = body[i];
+      if (ch === '{') depth++; else if (ch === '}') depth--;
+      const m = depth === 0 && body.slice(i).match(/^\\q?quad(?![a-zA-Z])\s*/);
+      if (m) { out.push(cur); cur = ''; i += m[0].length - 1; continue; }
+      cur += ch;
+    }
+    out.push(cur);
+    return out.map(x => x.trim()).filter(Boolean).map(x => (disp ? '\\displaystyle ' : '') + x);
+  }
+  const wrapRules = html => String(html || '').replace(/(<div class="dm[^"]*">)([\s\S]*?)(<\/div>)/g, (all, open, inner, close) =>
+    open + inner.replace(/\$([^$]+)\$/g, (m, tex) => `<span class="dmrow">${splitFormula(tex).map(f => `<span>$${f}$</span>`).join('')}</span>`) + close);
 
   const CALC = '<svg viewBox="0 0 24 24" fill="none" stroke="#3d4650" stroke-width="1.6"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="7.5" y="5" width="9" height="4" rx=".6"/><g fill="#3d4650" stroke="none"><circle cx="9" cy="12.5" r="1"/><circle cx="12" cy="12.5" r="1"/><circle cx="15" cy="12.5" r="1"/><circle cx="9" cy="15.7" r="1"/><circle cx="12" cy="15.7" r="1"/><circle cx="15" cy="15.7" r="1"/><circle cx="9" cy="18.9" r="1"/><circle cx="12" cy="18.9" r="1"/><circle cx="15" cy="18.9" r="1"/></g></svg>';
   const NOCALC = CALC.replace('</svg>', '<line x1="3" y1="22" x2="21" y2="2" stroke="#c0392b" stroke-width="2"/></svg>').replace(/#3d4650/g, '#8a939d');
@@ -35,7 +58,7 @@
 
   function buildExample(ex) {
     exNo++;
-    const d = el('details', 'ex'); d.open = true;
+    const d = el('details', 'ex');   // starts closed; students open the examples they need
     d.appendChild(el('summary', '', `Worked example ${exNo}${ex.title ? ' ' + esc(ex.title) : ''}`));
     const inner = el('div', 'ex-in');
     if (ex.q) inner.appendChild(el('div', 'ex-q', rich(ex.q)));
@@ -67,7 +90,7 @@
 
     const panel = el('section', 'panel'); panel.id = 'panel-' + sec.id; panel.setAttribute('role', 'tabpanel');
     panel.appendChild(el('h2', 'sec-title', `<span class="sec-num">${sec.num}</span>${esc(sec.title)}`));
-    if (sec.note) panel.appendChild(el('div', 'note', rich(sec.note)));
+    if (sec.note) panel.appendChild(el('div', 'note', rich(wrapRules(sec.note))));
     if (sec.noteGraph) { const g = el('div', 'notegraph'); g.appendChild(plot(GRAPHS[sec.noteGraph], 'n' + sec.id)); panel.appendChild(g); }
     const exs = sec.examples || [];
     exs.filter(e => !e.at).forEach(e => panel.appendChild(buildExample(e)));
@@ -146,7 +169,7 @@
     row.appendChild(el('div', 'pl', showLabel ? `(${p.l})` : ''));
     const pb = el('div', 'pbody');
     const head = el('div', 'phead');
-    const pq = el('div', 'pq', (p.t === 'graph' ? (p.q ? rich(p.q) : `Plot ${esc(GRAPHS[p.g].fns[0].label || 'the graph')}`) + ' by tapping the grid to place its key points.' : rich(p.q)) + (p.marks ? ` <span class="marks">[${p.marks}]</span>` : ''));
+    const pq = el('div', 'pq', (p.t === 'graph' ? (p.q ? rich(p.q) : (GRAPHS[p.g].fns[0].label ? `Plot ${labelHTML(GRAPHS[p.g].fns[0].label)}` : 'Plot the graph')) + ' by tapping the grid to place its key points.' : rich(p.q)) + (p.marks ? ` <span class="marks">[${p.marks}]</span>` : ''));
     head.appendChild(pq);
     const ctrl = el('div', 'pctrl');
     head.appendChild(ctrl);
@@ -322,6 +345,7 @@
     if (icon) { icon.textContent = ICON[res.status]; icon.title = LABEL[res.status]; }
     if (r.slots && res.slots) res.slots.forEach((st, i) => { const s = r.slots[i]; if (!s) return; if (st === 'correct') s.classList.add('ok'); else if (st === 'wrong') s.classList.add('no'); else if (st === 'invalid') s.classList.add('bad'); });
     if ((res.status === 'wrong' || res.status === 'partial') && r.hintBar) { r.hintBar.hidden = false; state.unlocked[id] = 1; save(); }
+    if (res.status === 'correct' && r.hintBar) { r.hintBar.hidden = true; r.hintBox.hidden = true; r.hintBtn.textContent = '💡 Need a hint?'; }
     if (r.part.t === 'self') { r.fb.innerHTML = res.status === 'empty' ? `<span class="fb-k">${LABEL.empty}</span> ${rich(res.msg)}` : ''; return; }
     const txt = res.msg ? rich(res.msg) : (res.status === 'wrong' ? 'Have another go.' : '');
     r.fb.innerHTML = ((res.status === 'correct' && r.part.t !== 'graph') || (res.status === 'empty' && !res.msg)) ? '' : `<span class="fb-k">${LABEL[res.status]}</span> ${txt}`;
@@ -488,7 +512,7 @@
     (o.user || []).forEach(([x, y], i) => { s += `<circle cx="${sx(x)}" cy="${sy(y)}" r="6" class="up ${(o.marks || [])[i] || ''}"/>`; });
     s += `</svg>`;
     const wrap = el('div', 'plotwrap' + (o.user ? ' board' : ''), s);
-    const lg = el('div', 'legend', legend.map(([l, c, dash, cv]) => `<span><i class="${cv}" style="border-color:${c};${dash ? 'border-top-style:dashed' : ''}"></i>${esc(l)}</span>`).join('') + (g.lines ? '<span><i class="asyi"></i>asymptote</span>' : ''));
+    const lg = el('div', 'legend', legend.map(([l, c, dash, cv]) => `<span><i class="${cv}" style="border-color:${c};${dash ? 'border-top-style:dashed' : ''}"></i>${l ? labelHTML(l) : ''}</span>`).join('') + (g.lines ? '<span><i class="asyi"></i>asymptote</span>' : ''));
     if (legend.length) wrap.appendChild(lg);
     return wrap;
   }

@@ -141,6 +141,9 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
 .tmr-btns .btn{padding:8px 12px;font-size:14px;flex:1 1 auto}
 @media (max-width:640px){.tmr{top:auto;bottom:76px;right:10px}.tmr-box{width:210px}}
 @media print{.tmr{display:none}}
+/* typing examples in instructions: what to type, in a keyboard chip, then how it looks */
+.typed kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#f1f4f8;border:1px solid #d5dde7;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink);white-space:pre}
+.typed-as{color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -156,7 +159,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
 
 <script src="../topics.js"></script>
 <script src="../shared/katex/katex.min.js"></script>
-<script src="../shared/engine.js?v=2026-12-05g"></script>
+<script src="../shared/engine.js?v=2026-12-08a"></script>
 <script src="../shared/answerbox.js?v=2026-12-07b"></script>
 <script src="../diagnostic/items.js?v=2026-12-07a"></script>
 <script src="papers.js?v=2026-12-07b"></script>
@@ -174,7 +177,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
   const topicName = t => t.startsWith('F') ? SK[t].name : topicById[t].name;
   const topicNum = t => t.startsWith('F') ? t : topicById[t].num;
   const linkFor = skill => { const l = DIAG_LINKS[skill]; return l ? `../booklet.html?t=${l.split('#')[0]}${l.includes('#') ? '#' + l.split('#')[1] : ''}` : null; };
-  const md = s => String(s).split(/(\$[^$]*\$)/).map(ch => ch.startsWith('$') && ch.length > 1 ? katex.renderToString(ch.slice(1, -1), { throwOnError: false }) : esc(ch)).join('');
+  const md = s => Engine.typingHTML(s, t => katex.renderToString(t, { throwOnError: false }), esc);
   const tex = s => katex.renderToString(s, { throwOnError: false });
   const partKey = (q, pt) => q.n + pt.l;
   const allParts = paper => paper.questions.flatMap(q => q.parts.map(pt => ({ q, pt, key: partKey(q, pt) })));
@@ -330,7 +333,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
     if (p.t === 'choice') return `<div class="choice" role="radiogroup">${p.opts.map((o, i) => `<label><input type="radio" name="${esc(key)}" value="${i}" data-key="${esc(key)}"${String(val) === String(i) ? ' checked' : ''}>${md(o)}</label>`).join('')}</div>`;
     if (p.t === 'fill') return `<div class="fill">${p.pieces.map(pc => pc.tex != null ? tex(pc.tex) : `<input class="slot" data-key="${esc(key)}" data-slot="${pc.s}" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Answer box ${pc.s + 1}" value="${esc((val || [])[pc.s] || '')}">`).join('')}</div><div class="pv"></div>`;
     return `<input class="text" data-key="${esc(key)}" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Answer to part ${esc(key)}" value="${esc(val || '')}">
-      <div class="pv"></div>${pt.type && EXAM_TYPING[pt.type] ? `<div class="typing">${esc(EXAM_TYPING[pt.type])}</div>` : ''}`;
+      <div class="pv"></div>${pt.type && EXAM_TYPING[pt.type] ? `<div class="typing">${md(EXAM_TYPING[pt.type])}</div>` : ''}`;
   }
 
   function viewPaper(paper) {
