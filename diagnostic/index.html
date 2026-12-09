@@ -159,6 +159,7 @@ a.skill:hover{border-color:#9fb3c8}
 <script src="../shared/katex/katex.min.js"></script>
 <script src="../shared/engine.js?v=2026-12-08a"></script>
 <script src="../shared/answerbox.js?v=2026-12-07b"></script>
+<script src="../shared/qfig.js?v=2026-12-09a"></script>
 <script src="items.js?v=2026-12-05g"></script>
 <script src="estimate.js?v=2026-12-05g"></script>
 <script>
@@ -293,7 +294,7 @@ a.skill:hover{border-color:#9fb3c8}
     const eqs = item.eqs ? `<span class="eqs">${item.eqs.map(e => md('$' + e + '$')).join('')}</span>` : '';
     $main.innerHTML = `<div class="card">
       <div class="qhead"><span><b>${esc(sec.name)}</b> · Question ${n}</span><span class="dots" aria-hidden="true">${Array.from({ length: sec.cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span></div>
-      <div class="q"><span class="ic">${calcIcon(item.calc)}</span><div>${md(item.q)}${eqs}</div></div>
+      <div class="q"><span class="ic">${calcIcon(item.calc)}</span><div>${md(item.q)}${QFig.html(item.fig)}${eqs}</div></div>
       <input class="text" id="ans" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Your answer" placeholder="Your answer">
       <div class="pv" id="pv" aria-live="polite"></div>
       ${item.type ? `<div class="typing">${md(item.type)}</div>` : ''}

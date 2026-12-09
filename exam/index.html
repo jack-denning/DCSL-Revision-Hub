@@ -161,6 +161,7 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
 <script src="../shared/katex/katex.min.js"></script>
 <script src="../shared/engine.js?v=2026-12-08a"></script>
 <script src="../shared/answerbox.js?v=2026-12-07b"></script>
+<script src="../shared/qfig.js?v=2026-12-09a"></script>
 <script src="../diagnostic/items.js?v=2026-12-07a"></script>
 <script src="papers.js?v=2026-12-07b"></script>
 <script>
@@ -355,9 +356,9 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
       </div>
       ${paper.questions.map(q => `<section class="card q" aria-label="Question ${q.n}">
         <div class="qn">${q.n}</div>
-        <div>${q.stem ? `<p class="stem">${md(q.stem)}</p>` : ''}
+        <div>${q.stem ? `<p class="stem">${md(q.stem)}</p>` : ''}${QFig.html(q.fig)}
           ${q.parts.map(pt => { const key = partKey(q, pt); return `<div class="pt">
-            <span class="pl">${pt.l ? '(' + esc(pt.l) + ')' : ''}</span><span class="pq">${md(pt.q)}</span><span class="pm">[${pt.marks}]</span>
+            <span class="pl">${pt.l ? '(' + esc(pt.l) + ')' : ''}</span><span class="pq">${md(pt.q)}${QFig.html(pt.fig)}</span><span class="pm">[${pt.marks}]</span>
             <div class="ans">${answerHTML(pt, key, r.answers[key])}</div></div>`; }).join('')}
         </div></section>`).join('')}
       <div class="barpad"></div>`;
@@ -468,9 +469,9 @@ details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6p
       </div>
       <div class="card review"><h3>Question by question</h3>
         <details class="rv"><summary>Show every question, your answers and the correct answers</summary>
-        ${paper.questions.map(q => `<div class="rq"><b>Question ${q.n}</b>${q.stem ? `<p class="rstem">${md(q.stem)}</p>` : ''}
+        ${paper.questions.map(q => `<div class="rq"><b>Question ${q.n}</b>${q.stem ? `<p class="rstem">${md(q.stem)}</p>` : ''}${QFig.html(q.fig)}
           ${q.parts.map(pt => { const key = partKey(q, pt), s = res.parts[key]; return `<div class="rp"><span>${pt.l ? '(' + esc(pt.l) + ')' : ''}</span>
-            <span class="rqq">${md(pt.q)}</span><span class="mk ${status(s)}">${s.got} / ${s.marks}</span>
+            <span class="rqq">${md(pt.q)}${QFig.html(pt.fig)}</span><span class="mk ${status(s)}">${s.got} / ${s.marks}</span>
             <span class="yours">You wrote: <b>${yours(pt, key)}</b></span>
             <span class="yours">Correct answer: <b>${tex(pt.show)}</b></span></div>`; }).join('')}</div>`).join('')}
         </details>

@@ -55,6 +55,17 @@ def I(skill, calc, q, part, type=None, **chk):
     return it
 
 
+# Diagrams (drawn by figs_assess.py) for the n-th item of a skill
+FIGS = {('14.speed', 1): 'd-speed', ('20.similar', 2): 'd-parallel', ('21.facts', 1): 'd-line', ('21.facts', 2): 'd-isosceles',
+        ('22.angles', 1): 'd-centre', ('22.angles', 2): 'd-cyclic', ('22.chords', 1): 'd-tangent', ('22.chords', 2): 'd-chord',
+        ('23.area', 1): 'd-trapezium', ('23.area', 2): 'd-semicircle', ('23.circles', 1): 'd-sector9', ('23.circles', 2): 'd-sector7',
+        ('24.prisms', 2): 'd-prism', ('24.cones', 1): 'd-cone', ('24.compound', 1): 'd-cylhemi', ('24.compound', 2): 'd-frustum',
+        ('25.sohcahtoa', 1): 'd-soh1', ('25.sohcahtoa', 2): 'd-soh2', ('25.exact', 2): 'd-exact', ('25.problems', 1): 'd-cliff', ('25.problems', 2): 'd-bearing',
+        ('26.sine', 1): 'd-sine1', ('26.sine', 2): 'd-sine2', ('26.cosine', 1): 'd-cos1', ('26.cosine', 2): 'd-cos2',
+        ('27.lengths', 1): 'd-cuboid', ('27.lengths', 2): 'd-pyramid', ('27.angles', 1): 'd-cuboid', ('27.angles', 2): 'd-pyramid',
+        ('28.describing', 1): 'd-enlarge', ('29.geometry', 1): 'd-midpoint', ('29.geometry', 2): 'd-quarter'}
+
+
 def tab(rows, head=None):
     """A small table in KaTeX: rows is a list of lists of strings."""
     cols = len(rows[0])
@@ -287,7 +298,7 @@ ITEMS = [
       {'t': 'num', 'a': '4', 'wrong': [{'v': '9', 'msg': 'that is direct proportion; inverse means y = k/√x'}]}, chk=12 / 3),
 
     # ---------------- 14 Graphs in practical situations
-    I('14.speed', False, 'A car accelerates at a constant rate from rest to 24 m/s in 8 seconds. It then travels at 24 m/s for 12 seconds. Find the total distance travelled.',
+    I('14.speed', False, 'The diagram shows the speed–time graph of a car for the first 20 seconds of its journey. Find the total distance travelled in these 20 seconds.',
       {'t': 'num', 'a': '384', 'wrong': [{'v': '480', 'msg': 'the car was speeding up for the first 8 seconds: use the area under the speed–time graph'}]}, 'Type the number of metres only.', chk=0.5 * 8 * 24 + 12 * 24),
     I('14.speed', False, 'A cyclist slows down at a constant rate from 15 m/s to 6 m/s in 3 seconds. Find the deceleration.',
       {'t': 'num', 'a': '3'}, 'Type the number of m/s² only.', chk=(15 - 6) / 3),
@@ -445,13 +456,13 @@ ITEMS = [
       {'t': 'num', 'a': num(_area), 'wrong': [{'v': num(_area * 2), 'msg': 'the area is ½ab sin C', 'sf': True}]}, SF3, chk=_area),
 
     # ---------------- 27 3D
-    I('27.lengths', True, 'A cuboid measures 8 cm by 5 cm by 4 cm. Find the length of a diagonal from one corner to the opposite corner.',
+    I('27.lengths', True, 'The diagram shows a cuboid measuring 8 cm by 5 cm by 4 cm. Find the length of the diagonal $AG$.',
       {'t': 'num', 'a': num(math.sqrt(105))}, SF3, chk=math.sqrt(64 + 25 + 16)),
-    I('27.lengths', True, 'A pyramid has a square base of side 6 cm. Its vertex is 9 cm vertically above the centre of the base. Find the length of a sloping edge.',
+    I('27.lengths', True, 'The pyramid $VABCD$ has a square base of side 6 cm. Its vertex $V$ is 9 cm vertically above the centre of the base. Find the length of the sloping edge $VA$.',
       {'t': 'num', 'a': num(math.sqrt(99))}, SF3, chk=math.sqrt(18 + 81)),
-    I('27.angles', True, 'A cuboid has a base 8 cm by 5 cm and height 4 cm. Find the angle between a diagonal of the cuboid and its base.',
+    I('27.angles', True, 'The diagram shows a cuboid with base 8 cm by 5 cm and height 4 cm. Find the angle between the diagonal $AG$ and the base $ABCD$.',
       {'t': 'num', 'a': num(math.atan(4 / math.sqrt(89)) / D)}, DEG, chk=math.atan2(4, math.sqrt(89)) / D),
-    I('27.angles', True, 'A pyramid has a square base of side 6 cm. Its vertex is 9 cm vertically above the centre of the base. Find the angle between a sloping edge and the base.',
+    I('27.angles', True, 'The pyramid $VABCD$ has a square base of side 6 cm. Its vertex $V$ is 9 cm vertically above the centre of the base. Find the angle between the edge $VA$ and the base.',
       {'t': 'num', 'a': num(math.atan(9 / math.sqrt(18)) / D)}, DEG, chk=math.atan2(9, math.sqrt(18)) / D),
 
     # ---------------- 28 Transformations
@@ -459,8 +470,8 @@ ITEMS = [
       {'t': 'point', 'a': '(-2,3)'}, PTS, pchk=[-2, 3]),
     I('28.images', False, 'The point $(4,\\,1)$ is rotated $90^\\circ$ anticlockwise about the origin. Find the coordinates of its image.',
       {'t': 'point', 'a': '(-1,4)'}, PTS, pchk=[-1, 4]),
-    I('28.describing', False, 'Triangle $P$ has vertices $(1,1)$, $(3,1)$ and $(1,2)$. Triangle $Q$ has vertices $(-1,-1)$, $(3,-1)$ and $(-1,1)$. $Q$ is an enlargement of $P$ with scale factor 2. Find the centre of enlargement.',
-      {'t': 'point', 'a': '(3,3)'}, PTS, pchk=[3, 3]),
+    I('28.describing', False, 'The diagram shows triangles $P$ and $Q$. $Q$ is an enlargement of $P$ with scale factor 2. Find the centre of enlargement.',
+      {'t': 'point', 'a': '(1,0)'}, PTS, pchk=[1, 0]),
     I('28.describing', False, 'A translation maps the point $(2,\\,5)$ to $(-1,\\,9)$. Find the vector of the translation.',
       {'t': 'vec', 'a': '(-3, 4)'}, VEC, chk=[-3, 4]),
 
@@ -510,3 +521,9 @@ ITEMS = [
     I('32.histograms', False, 'In a histogram, the bar for $20<t\\leqslant30$ has height 3.2 and the bar for $30<t\\leqslant50$ has height 1.5. Find the total frequency for these two classes.',
       {'t': 'num', 'a': '62', 'wrong': [{'v': '4.7', 'msg': 'the heights are frequency densities: multiply each by its class width'}]}, chk=3.2 * 10 + 1.5 * 20),
 ]
+
+_n = {}
+for _it in ITEMS:
+    _n[_it['skill']] = _n.get(_it['skill'], 0) + 1
+    if (_it['skill'], _n[_it['skill']]) in FIGS:
+        _it['fig'] = FIGS[(_it['skill'], _n[_it['skill']])]

@@ -24,6 +24,8 @@ Open `index.html` (the hub) to see every topic and your progress. Each booklet o
 | `aa-sl/` | IB Mathematics: Analysis and Approaches SL (see `aa-sl/README.md`) |
 | `shared/theme-mono.css` | The Black & white colour scheme (black, white and greys with pale orange highlights). Every rule is scoped to `html.mono`, so it does nothing when the switch is off |
 | `shared/answerbox.js` | Typing tidy-up, symbol keys and help for the diagnostic and exam pages |
+| `shared/qfig.js` | Diagrams in diagnostic and exam questions, on every hub. A question, stem, part or diagnostic item with `fig: {src, alt, w, cap}` shows the picture (`src` relative to the page, `alt` a text description, `w` its natural width, `cap` e.g. `NOT TO SCALE`). It also lets wide KaTeX tables scroll sideways on a phone |
+| `tools/svgfig.py` | Python helper for drawing those diagrams as SVG: triangles, angle and right-angle marks, labels, circles, grids and axes, graphs, 3D sketches. Used by `0580/tools/figs_assess.py` |
 
 ## Adding a booklet
 

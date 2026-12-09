@@ -31,6 +31,16 @@ def value(s):
     return _value(re.sub(r'(^|[\s=(,+\-*])(\d+)\s+(\d+)/(\d+)', r'\1(\2+\3/\4)', str(s)))
 from assess_maths import deriv  # noqa: E402
 import specs_diagnostic as SD  # noqa: E402
+import figs_assess as FA  # noqa: E402
+USED_FIGS = set()
+
+
+def fig(name, folder):
+    """Draw a diagram and return {src, alt, w, cap} for the page (see shared/qfig.js)."""
+    if FA.FIGS[name][0] != folder:
+        sys.exit(f'figure {name} belongs in {FA.FIGS[name][0]}, not {folder}')
+    USED_FIGS.add((folder, name))
+    return FA.make(name)
 
 ENGINE_KEYS = {'t', 'a', 'exact', 'vars', 'form', 'wrong', 'hints', 'reject', 'pieces', 'slots', 'opts', 'dom', 'plusC', 'noX',
                'through', 'interval', 'within', 'simplest', 'approx'}
@@ -126,6 +136,8 @@ def build_diagnostic():
             d['type'] = it['type']
         if it.get('eqs'):
             d['eqs'] = it['eqs']
+        if it.get('fig'):
+            d['fig'] = fig(it['fig'], 'diagnostic')
         items.append(d)
     if bad:
         sys.exit(f'{bad} diagnostic checks failed')
@@ -170,6 +182,8 @@ def build_exam():
                 d = {'l': p['l'], 'q': p['q'], 'marks': p['marks'], 'skill': p['skill'], 'part': part, 'show': p['show']}
                 if p.get('type'):
                     d['type'] = p['type']
+                if p.get('fig'):
+                    d['fig'] = fig(p['fig'], 'exam')
                 total += p['marks']
                 parts.append(d)
             qd = {'n': q['n']}
@@ -177,6 +191,8 @@ def build_exam():
                 qd['section'] = q['section']
             if q.get('stem'):
                 qd['stem'] = q['stem']
+            if q.get('fig'):
+                qd['fig'] = fig(q['fig'], 'exam')
             qd['parts'] = parts
             qs.append(qd)
         if total != P['total']:
@@ -199,6 +215,17 @@ def build_exam():
     print('wrote 0580/exam/papers.js:', ', '.join(f"{p['id']} {sum(pt['marks'] for q in p['questions'] for pt in q['parts'])} marks" for p in papers))
 
 
+def tidy_figs():
+    """Remove diagram files that no question uses any more."""
+    for folder in ('diagnostic', 'exam'):
+        for f in (SITE / folder / 'figs').glob('*.svg'):
+            if (folder, f.stem) not in USED_FIGS:
+                f.unlink()
+                print('removed unused', folder + '/figs/' + f.name)
+    print(len(USED_FIGS), 'diagrams')
+
+
 if __name__ == '__main__':
     build_diagnostic()
     build_exam()
+    tidy_figs()

@@ -30,3 +30,7 @@ Re-run `make_tags.py`, `weights.py` and `skills.py` after adding papers to `tags
 - **Paper 2 (no calculator)** leans on algebraic manipulation (8), indices and standard form (2), coordinate geometry (18), vectors (29), surds (7), probability (30), types of number and sets (1), fractions and recurring decimals (3) and transformations (28).
 - **Paper 4 (calculator)** leans on trigonometry with the sine and cosine rules and trig graphs (26), percentages and growth (6), statistics (31), algebra (8, 9), functions (17), mensuration (23, 24) and graphs of functions (15).
 - The skills used most often inside other topics: linear equations and formulas (9), Pythagoras (25), ratio (5), quadratics (10), algebra (8) and surds (7).
+
+## Diagrams
+
+32 diagnostic questions (30 drawings) have a diagram (geometry, trigonometry, 3D, vectors, transformations, a speed–time graph). They are drawn as SVG by `0580/tools/figs_assess.py`; `FIGS` in `specs_diagnostic.py` maps (skill, item number) to a figure, and the build saves them to `diagnostic/figs/` and removes any that are no longer used.

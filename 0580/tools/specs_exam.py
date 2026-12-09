@@ -48,10 +48,12 @@ def P(l, q, marks, skill, part, show, type=None, **chk):
     return d
 
 
-def Q(n, parts, stem=None):
+def Q(n, parts, stem=None, fig=None):
     d = {'n': n, 'parts': parts}
     if stem:
         d['stem'] = stem
+    if fig:
+        d['fig'] = fig
     return d
 
 
@@ -126,7 +128,7 @@ P2A = {
             P('a', 'Triangle $T$ is reflected in the line $x=-1$. Find the coordinates of the vertices of the image.', 2, '28.images', {'t': 'points', 'a': ['(-3, 1)', '(-6, 1)', '(-3, 3)']}, '(-3,1),\\ (-6,1),\\ (-3,3)', 'points'),
             P('b', 'Triangle $T$ is rotated $90^\\circ$ clockwise about the origin. Find the coordinates of the vertices of the image.', 2, '28.images', {'t': 'points', 'a': ['(1, -1)', '(1, -4)', '(3, -1)']}, '(1,-1),\\ (1,-4),\\ (3,-1)', 'points'),
             P('c', 'Triangle $T$ is enlarged with scale factor $-\\tfrac12$ and centre $(1,\\,1)$. Find the coordinates of the vertices of the image.', 2, '28.images', {'t': 'points', 'a': ['(1, 1)', '(-0.5, 1)', '(1, 0)']}, '(1,1),\\ (-\\tfrac12,1),\\ (1,0)', 'points')],
-          stem='Triangle $T$ has vertices $(1,\\,1)$, $(4,\\,1)$ and $(1,\\,3)$.'),
+          stem='The diagram shows triangle $T$ on a coordinate grid.'),
         Q(17, [
             P('a', 'Each interior angle of a regular polygon is 5 times its exterior angle. Find the number of sides of the polygon.', 3, '21.polygons', {'t': 'num', 'a': '12'}, '12', chk=360 / 30),
             P('b', '$A$, $B$, $C$ and $D$ lie on a circle. Angle $ABC=104^\\circ$. Find angle $ADC$.', 1, '22.angles', {'t': 'num', 'a': '76'}, '76^\\circ', 'num', chk=180 - 104),
@@ -201,7 +203,7 @@ P4A = {
             P('a', 'Find the acceleration during the first 8 seconds.', 1, '14.speed', {'t': 'num', 'a': '2.5'}, '2.5\\text{ m/s}^2', 'num', chk=20 / 8),
             P('b', 'Find the total distance travelled.', 3, '14.speed', {'t': 'num', 'a': '800'}, '800\\text{ m}', 'num', chk=0.5 * 8 * 20 + 30 * 20 + 0.5 * 12 * 20),
             P('c', 'Find the average speed for the whole journey.', 1, '5.rates', {'t': 'num', 'a': '16'}, '16\\text{ m/s}', 'num', chk=800 / 50)],
-          stem='A car starts from rest and accelerates at a constant rate to 20 m/s in 8 seconds. It travels at 20 m/s for 30 seconds, then slows down at a constant rate and stops after a further 12 seconds.'),
+          stem='The diagram shows the speed–time graph of a car\'s journey.'),
         Q(4, [
             P('a', 'Find the upper bound of the perimeter of the rectangle.', 2, '4.bounds', {'t': 'num', 'a': '28.4'}, '28.4\\text{ cm}', 'num', chk=2 * (8.45 + 5.75)),
             P('b', 'Find the lower bound of the area of the rectangle.', 2, '4.bounds', {'t': 'num', 'a': '47.1775'}, '47.1775\\text{ cm}^2', 'num', chk=8.35 * 5.65)],
@@ -254,7 +256,7 @@ P4A = {
         Q(16, [
             P('a', 'Find the probability that Ravi is late on Monday.', 3, '30.combined', {'t': 'num', 'a': '0.225'}, '0.3\\times0.4+0.7\\times0.15=0.225', chk=0.3 * 0.4 + 0.7 * 0.15),
             P('b', 'Ravi is late on Monday. Find the probability that it rained.', 2, '30.conditional', {'t': 'num', 'a': '8/15'}, '\\dfrac{0.12}{0.225}=\\dfrac{8}{15}', chk=0.12 / 0.225)],
-          stem='The probability that it rains on Monday is 0.3. If it rains, the probability that Ravi is late for school is 0.4. If it does not rain, the probability that he is late is 0.15.'),
+          stem='The tree diagram shows the probability that it rains on Monday, and the probability that Ravi is late for school.'),
         Q(17, [
             P('a', '$\\overrightarrow{OP}=\\mathbf p$ and $\\overrightarrow{OQ}=\\mathbf q$. $R$ is the point on $PQ$ such that $PR:RQ=2:3$. Find $\\overrightarrow{OR}$ in terms of $\\mathbf p$ and $\\mathbf q$.', 2, '29.geometry',
               {'t': 'expr', 'a': '3p/5+2q/5', 'vars': ['p', 'q'], 'noX': True}, '\\tfrac35\\mathbf p+\\tfrac25\\mathbf q', 'pq', vx={'p': 1.3, 'q': 0.4}, chk=0.6 * 1.3 + 0.16),
@@ -283,7 +285,7 @@ P4A = {
         Q(25, [
             P('a', 'Calculate the distance $PR$.', 2, '25.pythagoras', {'t': 'num', 'a': num(_pr)}, f'{_pr:.3g}\\text{{ km}}', 'sf', chk=_pr),
             P('b', 'Calculate the bearing of $R$ from $P$.', 3, '25.problems', {'t': 'num', 'a': num(_brg)}, f'{_brg:.1f}^\\circ', 'deg', chk=_brg)],
-          stem='A boat sails 8 km from $P$ to $Q$ on a bearing of $070^\\circ$. It then sails 5 km from $Q$ to $R$ on a bearing of $160^\\circ$.'),
+          stem='A boat sails 8 km from $P$ to $Q$ on a bearing of $070^\\circ$. It then sails 5 km from $Q$ to $R$ on a bearing of $160^\\circ$, as shown in the diagram.'),
         Q(26, [
             P('', 'Change 72 km/h into metres per second.', 1, '5.rates', {'t': 'num', 'a': '20'}, '20\\text{ m/s}', 'num', chk=72000 / 3600)]),
         Q(27, [
@@ -347,7 +349,7 @@ M2A = {
             P('a', 'Triangle $S$ is translated by the vector $\\begin{pmatrix}-4\\\\3\\end{pmatrix}$. Find the coordinates of the vertices of the image.', 2, '28.images', {'t': 'points', 'a': ['(-2, 4)', '(1, 4)', '(1, 6)']}, '(-2,4),\\ (1,4),\\ (1,6)', 'points'),
             P('b', 'Triangle $S$ is reflected in the line $y=x$. Find the coordinates of the vertices of the image.', 2, '28.images', {'t': 'points', 'a': ['(1, 2)', '(1, 5)', '(3, 5)']}, '(1,2),\\ (1,5),\\ (3,5)', 'points'),
             P('c', 'Triangle $S$ is mapped onto the triangle with vertices $(-1,\\,2)$, $(-1,\\,5)$ and $(-3,\\,5)$ by a rotation. Find the centre of the rotation.', 2, '28.describing', {'t': 'point', 'a': '(0,0)'}, '(0,\\,0)', 'point', pchk=[0, 0])],
-          stem='Triangle $S$ has vertices $(2,\\,1)$, $(5,\\,1)$ and $(5,\\,3)$.'),
+          stem='The diagram shows triangle $S$ on a coordinate grid.'),
         Q(16, [
             P('a', 'The sum of the interior angles of a polygon is $1800^\\circ$. Find the number of sides.', 2, '21.polygons', {'t': 'num', 'a': '12'}, '12', chk=1800 / 180 + 2),
             P('b', '$A$, $B$ and $C$ lie on a circle with centre $O$. $AC$ is a diameter and angle $BAC=27^\\circ$. Find angle $BCA$.', 2, '22.angles', {'t': 'num', 'a': '63'}, '63^\\circ', 'num', chk=90 - 27),
@@ -418,10 +420,10 @@ M4A = {
             P('b', 'A car costs \\$25 000. Its value falls by 15% each year. Find its value after 6 years.', 2, '6.growth', {'t': 'num', 'a': f'{_m_dep:.2f}', 'within': 0.006}, f'\\${_m_dep:.2f}', 'money', chk=_m_dep, rel=1e-4),
             P('c', 'The price of a phone increased by 6% to \\$742. Find the price before the increase.', 2, '6.reverse', {'t': 'num', 'a': '700'}, '\\$700', 'num', chk=742 / 1.06)]),
         Q(3, [
-            P('a', 'Find the deceleration during the last 15 seconds.', 2, '14.speed', {'t': 'num', 'a': '1.2'}, '1.2\\text{ m/s}^2', 'num', chk=18 / 15),
+            P('a', 'Find the deceleration of the cyclist at the end of the journey.', 2, '14.speed', {'t': 'num', 'a': '1.2'}, '1.2\\text{ m/s}^2', 'num', chk=18 / 15),
             P('b', 'Find the total distance travelled.', 3, '14.speed', {'t': 'num', 'a': '459'}, '459\\text{ m}', 'num', chk=0.5 * 12 * 18 + 12 * 18 + 0.5 * 15 * 18),
             P('c', 'A train travels 312 km in 2 hours 40 minutes. Find its average speed in km/h.', 2, '5.rates', {'t': 'num', 'a': '117', 'wrong': [{'v': num(312 / 2.4), 'msg': '40 minutes is 2/3 of an hour, not 0.4', 'sf': True}]}, '117\\text{ km/h}', 'num', chk=312 / (8 / 3))],
-          stem='A cyclist starts from rest and accelerates at a constant rate to 18 m/s in 12 seconds. She travels at 18 m/s for 12 seconds, then slows down at a constant rate and stops after a further 15 seconds.'),
+          stem='The diagram shows the speed–time graph of a cyclist\'s journey.'),
         Q(4, [
             P('', 'A runner runs 110 m, correct to the nearest 10 m, in 12.5 seconds, correct to the nearest 0.1 second. Find the lower bound of the runner\'s average speed.', 3, '4.bounds',
               {'t': 'num', 'a': num(105 / 12.55), 'wrong': [{'v': num(105 / 12.45), 'msg': 'for the lowest speed, divide the lowest distance by the highest time', 'sf': True}]}, f'{105 / 12.55:.4g}\\text{{ m/s}}', 'sf', chk=105 / 12.55)]),
@@ -512,6 +514,26 @@ DROP = {
 }
 
 
+# Diagrams (drawn by figs_assess.py), by the question number or question + part before trimming.
+FIGS = {
+    'P2A': {'15': 'p2a-vectors', '16': 'p2a-grid-T', '17c': 'p2a-tangents', '18a': 'p2a-sector', '18b': 'p2a-cone', '19a': 'p2a-tri30'},
+    'P4A': {'3': 'p4a-speed', '10': 'p4a-triangle', '12': 'p4a-cuboid', '13b': 'p4a-sector', '16': 'p4a-tree', '17a': 'p4a-vectors', '25': 'p4a-bearing'},
+    'M2A': {'14': 'm2a-vectors', '15': 'm2a-grid-S', '16b': 'm2a-diameter', '17a': 'm2a-sector', '17b': 'm2a-cylinder', '18c': 'm2a-right', '24': 'm2a-parallel'},
+    'M4A': {'3': 'm4a-speed', '10': 'm4a-triangle', '12': 'm4a-pyramid', '13b': 'm4a-frustum', '17a': 'm4a-vectors', '24': 'm4a-tower'},
+}
+
+
+def add_figs(paper):
+    for q in paper['questions']:
+        if str(q['n']) in FIGS.get(paper['id'], {}):
+            q['fig'] = FIGS[paper['id']][str(q['n'])]
+        for p in q['parts']:
+            k = f"{q['n']}{p['l']}"
+            if p['l'] and k in FIGS.get(paper['id'], {}):
+                p['fig'] = FIGS[paper['id']][k]
+    return paper
+
+
 def trim(paper):
     """Drop the listed parts, then number the questions 1, 2, 3, ... and letter the parts a, b, c, ..."""
     drop = set(DROP.get(paper['id'], []))
@@ -530,4 +552,4 @@ def trim(paper):
     return paper
 
 
-PAPERS = [trim(p) for p in (P2A, P4A, M2A, M4A)]
+PAPERS = [trim(add_figs(p)) for p in (P2A, P4A, M2A, M4A)]

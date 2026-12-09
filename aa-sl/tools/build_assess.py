@@ -117,6 +117,8 @@ def build_diagnostic():
             d['type'] = it['type']
         if it.get('eqs'):
             d['eqs'] = it['eqs']
+        if it.get('fig'):
+            d['fig'] = it['fig']  # {src, alt, w, cap}: see shared/qfig.js
         items.append(d)
     if bad:
         sys.exit(f'{bad} diagnostic checks failed')
@@ -161,6 +163,8 @@ def build_exam():
                 d = {'l': p['l'], 'q': p['q'], 'marks': p['marks'], 'skill': p['skill'], 'part': part, 'show': p['show']}
                 if p.get('type'):
                     d['type'] = p['type']
+                if p.get('fig'):
+                    d['fig'] = p['fig']
                 total += p['marks']
                 parts.append(d)
             qd = {'n': q['n']}
@@ -168,6 +172,8 @@ def build_exam():
                 qd['section'] = q['section']
             if q.get('stem'):
                 qd['stem'] = q['stem']
+            if q.get('fig'):
+                qd['fig'] = q['fig']
             qd['parts'] = parts
             qs.append(qd)
         if total != P['total']:

@@ -460,6 +460,12 @@ const EXAM_PAPERS = [
    {
     "n": 14,
     "stem": "$OABC$ is a parallelogram. $\\overrightarrow{OA}=\\mathbf a$ and $\\overrightarrow{OC}=\\mathbf c$. $M$ is the midpoint of $AB$. $N$ is the point on $OB$ such that $ON:NB=2:1$.",
+    "fig": {
+     "src": "figs/p2a-vectors.svg",
+     "alt": "Parallelogram OABC. OA is labelled a and OC is labelled c. M is the midpoint of AB and N is a point on the diagonal OB, joined to M.",
+     "w": 345,
+     "cap": "NOT TO SCALE"
+    },
     "parts": [
      {
       "l": "a",
@@ -522,7 +528,12 @@ const EXAM_PAPERS = [
    },
    {
     "n": 15,
-    "stem": "Triangle $T$ has vertices $(1,\\,1)$, $(4,\\,1)$ and $(1,\\,3)$.",
+    "stem": "The diagram shows triangle $T$ on a coordinate grid.",
+    "fig": {
+     "src": "figs/p2a-grid-T.svg",
+     "alt": "A coordinate grid from x = −7 to 6 and y = −5 to 4 with triangle T drawn on it.",
+     "w": 414
+    },
     "parts": [
      {
       "l": "a",
@@ -588,7 +599,13 @@ const EXAM_PAPERS = [
        ]
       },
       "show": "132^\\circ",
-      "type": "num"
+      "type": "num",
+      "fig": {
+       "src": "figs/p2a-tangents.svg",
+       "alt": "A circle with centre O. Tangents from P touch the circle at A and B. Angle APB is 48°.",
+       "w": 275,
+       "cap": "NOT TO SCALE"
+      }
      }
     ]
    },
@@ -607,7 +624,13 @@ const EXAM_PAPERS = [
        "exact": true
       },
       "show": "15\\pi\\text{ cm}^2",
-      "type": "pi"
+      "type": "pi",
+      "fig": {
+       "src": "figs/p2a-sector.svg",
+       "alt": "A sector with radius 6 cm and angle 150°.",
+       "w": 198,
+       "cap": "NOT TO SCALE"
+      }
      },
      {
       "l": "b",
@@ -626,7 +649,13 @@ const EXAM_PAPERS = [
        ]
       },
       "show": "24\\pi\\text{ cm}^2",
-      "type": "pi"
+      "type": "pi",
+      "fig": {
+       "src": "figs/p2a-cone.svg",
+       "alt": "A cone with base radius 3 cm and slant height 5 cm.",
+       "w": 143,
+       "cap": "NOT TO SCALE"
+      }
      }
     ]
    },
@@ -644,7 +673,13 @@ const EXAM_PAPERS = [
        "exact": true
       },
       "show": "6\\sqrt3\\text{ cm}",
-      "type": "exact"
+      "type": "exact",
+      "fig": {
+       "src": "figs/p2a-tri30.svg",
+       "alt": "Right-angled triangle ABC with the right angle at B. Angle A is 30° and AC is 12 cm.",
+       "w": 263,
+       "cap": "NOT TO SCALE"
+      }
      },
      {
       "l": "b",
@@ -974,7 +1009,12 @@ const EXAM_PAPERS = [
    },
    {
     "n": 3,
-    "stem": "A car starts from rest and accelerates at a constant rate to 20 m/s in 8 seconds. It travels at 20 m/s for 30 seconds, then slows down at a constant rate and stops after a further 12 seconds.",
+    "stem": "The diagram shows the speed–time graph of a car's journey.",
+    "fig": {
+     "src": "figs/p4a-speed.svg",
+     "alt": "Speed–time graph. The speed rises in a straight line from 0 m/s at 0 s to 20 m/s at 8 s, stays at 20 m/s until 38 s, then falls in a straight line to 0 m/s at 50 s.",
+     "w": 415
+    },
     "parts": [
      {
       "l": "a",
@@ -1244,6 +1284,12 @@ const EXAM_PAPERS = [
    {
     "n": 10,
     "stem": "In triangle $ABC$, $AB=9.2$ cm, $AC=12.5$ cm and angle $BAC=64^\\circ$.",
+    "fig": {
+     "src": "figs/p4a-triangle.svg",
+     "alt": "Triangle ABC with AB = 9.2 cm, AC = 12.5 cm and angle BAC = 64°.",
+     "w": 297,
+     "cap": "NOT TO SCALE"
+    },
     "parts": [
      {
       "l": "a",
@@ -1306,6 +1352,12 @@ const EXAM_PAPERS = [
    {
     "n": 12,
     "stem": "$ABCDEFGH$ is a cuboid with base $ABCD$. $AB=12$ cm, $BC=5$ cm and the height $CG=7$ cm.",
+    "fig": {
+     "src": "figs/p4a-cuboid.svg",
+     "alt": "Cuboid ABCDEFGH with base ABCD. AB = 12 cm, BC = 5 cm and CG = 7 cm. The diagonal AG and the base diagonal AC are drawn.",
+     "w": 353,
+     "cap": "NOT TO SCALE"
+    },
     "parts": [
      {
       "l": "a",
@@ -1358,7 +1410,13 @@ const EXAM_PAPERS = [
        "a": "9pi"
       },
       "show": "28.3\\text{ cm}",
-      "type": "sf"
+      "type": "sf",
+      "fig": {
+       "src": "figs/p4a-sector.svg",
+       "alt": "A sector with radius 15 cm and angle 108°.",
+       "w": 181,
+       "cap": "NOT TO SCALE"
+      }
      }
     ]
    },
@@ -1419,7 +1477,12 @@ const EXAM_PAPERS = [
    },
    {
     "n": 16,
-    "stem": "The probability that it rains on Monday is 0.3. If it rains, the probability that Ravi is late for school is 0.4. If it does not rain, the probability that he is late is 0.15.",
+    "stem": "The tree diagram shows the probability that it rains on Monday, and the probability that Ravi is late for school.",
+    "fig": {
+     "src": "figs/p4a-tree.svg",
+     "alt": "Tree diagram. Rain 0.3, no rain 0.7. After rain: late 0.4, not late 0.6. After no rain: late 0.15, not late 0.85.",
+     "w": 349
+    },
     "parts": [
      {
       "l": "a",
@@ -1463,7 +1526,13 @@ const EXAM_PAPERS = [
        "noX": true
       },
       "show": "\\tfrac35\\mathbf p+\\tfrac25\\mathbf q",
-      "type": "pq"
+      "type": "pq",
+      "fig": {
+       "src": "figs/p4a-vectors.svg",
+       "alt": "Triangle OPQ. OP is labelled p and OQ is labelled q. R is a point on PQ.",
+       "w": 289,
+       "cap": "NOT TO SCALE"
+      }
      },
      {
       "l": "b",
@@ -1539,7 +1608,13 @@ const EXAM_PAPERS = [
    },
    {
     "n": 20,
-    "stem": "A boat sails 8 km from $P$ to $Q$ on a bearing of $070^\\circ$. It then sails 5 km from $Q$ to $R$ on a bearing of $160^\\circ$.",
+    "stem": "A boat sails 8 km from $P$ to $Q$ on a bearing of $070^\\circ$. It then sails 5 km from $Q$ to $R$ on a bearing of $160^\\circ$, as shown in the diagram.",
+    "fig": {
+     "src": "figs/p4a-bearing.svg",
+     "alt": "A boat sails 8 km from P to Q on a bearing of 070°, then 5 km from Q to R on a bearing of 160°. North lines are drawn at P and Q.",
+     "w": 238,
+     "cap": "NOT TO SCALE"
+    },
     "parts": [
      {
       "l": "a",
@@ -2034,6 +2109,12 @@ const EXAM_PAPERS = [
    {
     "n": 14,
     "stem": "$\\overrightarrow{OA}=\\mathbf a$ and $\\overrightarrow{OB}=\\mathbf b$. $P$ is the point on $AB$ such that $AP:PB=3:2$.",
+    "fig": {
+     "src": "figs/m2a-vectors.svg",
+     "alt": "Triangle OAB. OA is labelled a and OB is labelled b. P is a point on AB.",
+     "w": 285,
+     "cap": "NOT TO SCALE"
+    },
     "parts": [
      {
       "l": "a",
@@ -2079,7 +2160,12 @@ const EXAM_PAPERS = [
    },
    {
     "n": 15,
-    "stem": "Triangle $S$ has vertices $(2,\\,1)$, $(5,\\,1)$ and $(5,\\,3)$.",
+    "stem": "The diagram shows triangle $S$ on a coordinate grid.",
+    "fig": {
+     "src": "figs/m2a-grid-S.svg",
+     "alt": "A coordinate grid from x = −5 to 6 and y = −2 to 7 with triangle S drawn on it.",
+     "w": 358
+    },
     "parts": [
      {
       "l": "a",
@@ -2139,7 +2225,13 @@ const EXAM_PAPERS = [
        "a": "63"
       },
       "show": "63^\\circ",
-      "type": "num"
+      "type": "num",
+      "fig": {
+       "src": "figs/m2a-diameter.svg",
+       "alt": "A circle with centre O. AC is a diameter and B is on the circle. Angle BAC is 27°.",
+       "w": 225,
+       "cap": "NOT TO SCALE"
+      }
      }
     ]
    },
@@ -2163,7 +2255,13 @@ const EXAM_PAPERS = [
        ]
       },
       "show": "16+2\\pi\\text{ cm}",
-      "type": "pi"
+      "type": "pi",
+      "fig": {
+       "src": "figs/m2a-sector.svg",
+       "alt": "A sector with radius 8 cm and angle 45°.",
+       "w": 118,
+       "cap": "NOT TO SCALE"
+      }
      },
      {
       "l": "b",
@@ -2176,7 +2274,13 @@ const EXAM_PAPERS = [
        "exact": true
       },
       "show": "66\\pi\\text{ cm}^2",
-      "type": "pi"
+      "type": "pi",
+      "fig": {
+       "src": "figs/m2a-cylinder.svg",
+       "alt": "A cylinder with radius 3 cm and height 8 cm.",
+       "w": 167,
+       "cap": "NOT TO SCALE"
+      }
      }
     ]
    },
@@ -2347,6 +2451,12 @@ const EXAM_PAPERS = [
    },
    {
     "n": 24,
+    "fig": {
+     "src": "figs/m2a-parallel.svg",
+     "alt": "Triangle ABC with D on AB and E on AC. DE is parallel to BC. AD = 6 cm, DB = 3 cm and BC = 12 cm.",
+     "w": 294,
+     "cap": "NOT TO SCALE"
+    },
     "parts": [
      {
       "l": "",
@@ -2484,11 +2594,16 @@ const EXAM_PAPERS = [
    },
    {
     "n": 3,
-    "stem": "A cyclist starts from rest and accelerates at a constant rate to 18 m/s in 12 seconds. She travels at 18 m/s for 12 seconds, then slows down at a constant rate and stops after a further 15 seconds.",
+    "stem": "The diagram shows the speed–time graph of a cyclist's journey.",
+    "fig": {
+     "src": "figs/m4a-speed.svg",
+     "alt": "Speed–time graph. The speed rises in a straight line from 0 m/s at 0 s to 18 m/s at 12 s, stays at 18 m/s until 24 s, then falls in a straight line to 0 m/s at 39 s.",
+     "w": 387
+    },
     "parts": [
      {
       "l": "a",
-      "q": "Find the deceleration during the last 15 seconds.",
+      "q": "Find the deceleration of the cyclist at the end of the journey.",
       "marks": 2,
       "skill": "14.speed",
       "part": {
@@ -2720,6 +2835,12 @@ const EXAM_PAPERS = [
    {
     "n": 10,
     "stem": "In triangle $ABC$, $AB=14$ cm, $BC=9$ cm and angle $ABC=118^\\circ$.",
+    "fig": {
+     "src": "figs/m4a-triangle.svg",
+     "alt": "Triangle ABC with AB = 14 cm, BC = 9 cm and angle ABC = 118°.",
+     "w": 277,
+     "cap": "NOT TO SCALE"
+    },
     "parts": [
      {
       "l": "a",
@@ -2782,6 +2903,12 @@ const EXAM_PAPERS = [
    {
     "n": 12,
     "stem": "A pyramid has a square base of side 10 cm. Its vertex is 12 cm vertically above the centre of the base.",
+    "fig": {
+     "src": "figs/m4a-pyramid.svg",
+     "alt": "A pyramid with a square base ABCD of side 10 cm. The vertex V is 12 cm vertically above the centre of the base.",
+     "w": 264,
+     "cap": "NOT TO SCALE"
+    },
     "parts": [
      {
       "l": "a",
@@ -2834,7 +2961,13 @@ const EXAM_PAPERS = [
        "a": "1172.86125734"
       },
       "show": "1173\\text{ cm}^3",
-      "type": "sf"
+      "type": "sf",
+      "fig": {
+       "src": "figs/m4a-frustum.svg",
+       "alt": "A cone of radius 8 cm and height 20 cm. A small cone of height 10 cm is cut from the top, leaving a frustum.",
+       "w": 301,
+       "cap": "NOT TO SCALE"
+      }
      }
     ]
    },
@@ -2928,7 +3061,13 @@ const EXAM_PAPERS = [
        "noX": true
       },
       "show": "\\tfrac12\\mathbf b-\\tfrac12\\mathbf a",
-      "type": "ab"
+      "type": "ab",
+      "fig": {
+       "src": "figs/m4a-vectors.svg",
+       "alt": "Triangle OAB. OA is labelled a and OB is labelled b. M is the midpoint of OA, N is the midpoint of OB, and MN is drawn.",
+       "w": 293,
+       "cap": "NOT TO SCALE"
+      }
      }
     ]
    },
@@ -2998,6 +3137,12 @@ const EXAM_PAPERS = [
    },
    {
     "n": 21,
+    "fig": {
+     "src": "figs/m4a-tower.svg",
+     "alt": "A vertical tower 60 m tall. From the top, the angles of depression of two boats in a line with the tower are 52° and 35°.",
+     "w": 325,
+     "cap": "NOT TO SCALE"
+    },
     "parts": [
      {
       "l": "",
