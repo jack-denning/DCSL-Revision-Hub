@@ -128,6 +128,15 @@ const typed = [
   ['17.4c', '2x^2-5', 'correct'], ['17.4d', '(2x+1)^2-3', 'correct'], ['17.4d', '4x^2+4x-2', 'correct'], ['17.5', '1/(x+1)', 'correct'], ['17.5', '2/(2x+2)', 'correct'], ['17.52', '(3x+1)/(x-1)', 'correct'],
   ['17.6a', '0, -4', 'correct'], ['17.7c', '(x+3)/4', 'correct'], ['17.8', '(3x+1)/(x-2)', 'correct'], ['17.9a', '1/(3x-1)', 'correct'], ['17.9b2', '0.85, -1.18', 'correct'],
   ['17.10a', '(x+3)^2-4', 'correct'], ['17.10b', 'f(x) >= -4', 'correct'], ['17.10c', '-3+√(x+4)', 'correct'], ['17.10c', 'sqrt(x+4)-3', 'correct'],
+  // 18 Coordinate geometry
+  ['18.1b', '-3/2', 'correct'], ['18.1b', '-1.5', 'correct'], ['18.2c', ['sqrt34', '2.5', '0.5'], 'correct'], ['18.2c', ['5.83', '2.5', '0.5'], 'correct'],
+  ['18.3b', ['-5/4', '2'], 'correct'], ['18.4a', 'y=3x-1', 'correct'], ['18.4c', 'x+2y=4', 'correct'], ['18.4c', 'y = -0.5x + 2', 'correct'], ['18.4c', 'y=-x/2+2', 'correct'], ['18.4d', 'y=-2', 'correct'],
+  ['18.5', 'y = -3/2x + 2', 'correct'], ['18.5', 'y=-1.5x+2', 'correct'], ['18.5', '3x+2y=4', 'correct'], ['18.5', 'y=-2/3x+2', 'wrong'], ['18.7', 'y=4x-3', 'correct'],
+  ['18.8a', '-2/3', 'correct'], ['18.8b', 'y=0.5x-1', 'correct'], ['18.8c', '3x+2y=3', 'correct'], ['18.8c', 'y=-1.5x+1.5', 'correct'],
+  ['18.9c', 'y=-3x+19', 'correct'], ['18.9d', '2√10', 'correct'], ['18.9d', '√40', 'partial'], ['18.10d', '3y=4x-7', 'correct'], ['18.10d', 'y=4/3x-7/3', 'correct'], ['18.11', '(3, 3)', 'correct'],
+  // 19 Bearings
+  ['19.2a', ['2', '2'], 'correct'], ['19.2e', ['0', '2'], 'correct'], ['19.42', '58', 'correct'], ['19.42', '57', 'correct'], ['19.7a', '245', 'correct'], ['19.7a', '245°', 'correct'],
+  ['19.8', ['135', '7.07'], 'correct'], ['19.8', ['135', '5√2'], 'correct'], ['19.9c', '106.9', 'correct'], ['19.10b', '0.75', 'correct'],
 ];
 for (const [key, input, want] of typed) {
   const p = parts[key];
