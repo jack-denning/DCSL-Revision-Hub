@@ -105,6 +105,17 @@ const typed = [
   ['10.4a', '-0.44, -4.56', 'correct'], ['10.4b', '2.35, -0.85', 'correct'], ['10.5', '(3±√7)/2', 'correct'], ['10.6', ['9', '4'], 'correct'], ['10.7', '5', 'correct'], ['10.7', '-3', 'wrong'],
   ['10.8a', '(3,4), (-4,-3)', 'correct'], ['10.8c', '(3, 4), (4, 3)', 'correct'], ['10.8c', '(3, 4)', 'partial'],
   ['10.9a', '(3x-4)(2x+3)', 'correct'], ['10.9b', '4/3, -3/2', 'correct'], ['10.11b', '4.39, 0.11', 'correct'], ['10.12b', '(2, 1)', 'correct'], ['10.13a', '1, 3', 'correct'], ['10.13b', ['20', '2'], 'correct'],
+  // 11 Inequalities
+  ['11.1a', '-2 < x <= 3', 'correct'], ['11.1a', '-2<x⩽3', 'correct'], ['11.1a', '-2 <= x <= 3', 'wrong'], ['11.1b', 'x <= 1', 'correct'], ['11.1b', 'x < 1', 'wrong'],
+  ['11.2a', '-3, -2, -1, 0, 1', 'correct'], ['11.2a', '-2, -1, 0, 1', 'partial'], ['11.3b', 'x <= -3', 'correct'], ['11.3b', 'x >= -3', 'wrong'], ['11.3c', '-1/3 <= x < 3', 'correct'],
+  ['11.4', '3', 'correct'], ['11.6b', '(1, 2), (1, 3), (2, 2)', 'correct'], ['11.7a', 'x>=-3', 'correct'], ['11.9a', '-3 <= x < 3', 'correct'], ['11.10', '0.5 < x < 6', 'correct'],
+  // 12 Sequences
+  ['12.1a', ['23', '27'], 'correct'], ['12.2a', '3n+2', 'correct'], ['12.2b', '24-4n', 'correct'], ['12.2b', '-4n+24', 'correct'], ['12.2c', '5n-8', 'correct'],
+  ['12.3b', '1', 'correct'], ['12.4a', '5n+1', 'correct'], ['12.5b', '2n^2+1', 'correct'], ['12.5b', '2n²+1', 'correct'], ['12.5e', '3×2^(n-1)', 'correct'], ['12.5e', '1.5×2^n', 'correct'],
+  ['12.6a', 'n(n+1)', 'correct'], ['12.6a', 'n^2+n', 'correct'], ['12.7b', 'n^2+2n+4', 'correct'], ['12.8d', '(1/2)^n', 'correct'], ['12.8d', '1/2^n', 'correct'], ['12.8d', '2^-n', 'correct'], ['12.10', '5n-2', 'correct'],
+  // 13 Proportion
+  ['13.1a', '4x', 'correct'], ['13.1a', 'y = 4x', 'correct'], ['13.2a', '2x^2', 'correct'], ['13.3a', '4sqrt(x)', 'correct'], ['13.3a', '4√x', 'correct'], ['13.3c', '2.25', 'correct'],
+  ['13.6a', '20/x^2', 'correct'], ['13.6a', '20x^-2', 'correct'], ['13.8a', '720/d^2', 'correct'], ['13.8a', 'F = 720/d²', 'correct'], ['13.9a', '108', 'correct'],
 ];
 for (const [key, input, want] of typed) {
   const p = parts[key];
