@@ -66,6 +66,39 @@
     return open + inner.replace(/\$([^$]+)\$/g, (m, tex) => `<span class="dmrow">${ruleCards(splitFormula(tex))}</span>`) + close;
   });
 
+  // Rules boxes: the words under the formulas are shown as bullet points, one per sentence, so each point is
+  // separate. Maths ($…$) and tags are kept whole; abbreviations such as "e.g." and "s.f." don't end a sentence.
+  // A lead-in ending with a colon ("From the formula booklet:") stays as a line above the list.
+  const ABBR = /(?:\b(?:e\.g|i\.e|etc|s\.f|d\.p|cf|approx|vs|no|fig|eq|max|min)|\b[A-Za-z])\.$/i;
+  function sentences(html) {
+    // calculator instructions always start a new point, even after maths with no full stop
+    const chunks = String(html).split(/\s+(?=On the TI-Nspire)/);
+    if (chunks.length > 1) return chunks.flatMap(c => sentences1(c));
+    return sentences1(html);
+  }
+  function sentences1(html) {
+    const keep = [];
+    const t = html.replace(/\$[^$]*\$|<[^>]+>/g, m => { keep.push(m); return `\u0001${keep.length - 1}\u0002`; });
+    const out = []; let cur = '';
+    const parts = t.split(/(?<=[.!?])\s+/);
+    parts.forEach((p, i) => {
+      cur += (cur ? ' ' : '') + p;
+      const next = parts[i + 1];
+      const startsNew = next != null && /^(?:[A-Z"“‘(]|\u0001)/.test(next);
+      if (next == null || (startsNew && !ABBR.test(cur.replace(/\u0001\d+\u0002/g, '#')))) { out.push(cur); cur = ''; }
+    });
+    if (cur) out.push(cur);
+    return out.map(x => x.replace(/\u0001(\d+)\u0002/g, (m, k) => keep[k]).trim()).filter(Boolean);
+  }
+  const bulletNotes = html => String(html || '').replace(/<div class="kp">([\s\S]*?)<\/div>/g, (all, inner) => {
+    const ss = sentences(inner);
+    let lead = '', tail = '';
+    if (ss.length > 1 && /:\s*$/.test(ss[0]) && ss[0].length < 60) lead = ss.shift();
+    if (ss.length > 1 && /:\s*$/.test(ss[ss.length - 1]) && ss[ss.length - 1].length < 60) tail = ss.pop();   // introduces the formulas below
+    if (ss.length < 2) return all;
+    return `<div class="kp">${lead ? `<div class="kpl-lead">${lead}</div>` : ''}<ul class="kpl">${ss.map(x => `<li>${x}</li>`).join('')}</ul>${tail ? `<div class="kpl-lead">${tail}</div>` : ''}</div>`;
+  });
+
   const CALC = '<svg viewBox="0 0 24 24" fill="none" stroke="#3d4650" stroke-width="1.6"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="7.5" y="5" width="9" height="4" rx=".6"/><g fill="#3d4650" stroke="none"><circle cx="9" cy="12.5" r="1"/><circle cx="12" cy="12.5" r="1"/><circle cx="15" cy="12.5" r="1"/><circle cx="9" cy="15.7" r="1"/><circle cx="12" cy="15.7" r="1"/><circle cx="15" cy="15.7" r="1"/><circle cx="9" cy="18.9" r="1"/><circle cx="12" cy="18.9" r="1"/><circle cx="15" cy="18.9" r="1"/></g></svg>';
   const NOCALC = CALC.replace('</svg>', '<line x1="3" y1="22" x2="21" y2="2" stroke="#c0392b" stroke-width="2"/></svg>').replace(/#3d4650/g, '#8a939d');
 
@@ -114,7 +147,7 @@
 
     const panel = el('section', 'panel'); panel.id = 'panel-' + sec.id; panel.setAttribute('role', 'tabpanel');
     panel.appendChild(el('h2', 'sec-title', `<span class="sec-num">${sec.num}</span>${esc(sec.title)}`));
-    if (sec.note) panel.appendChild(el('div', 'note', rich(wrapRules(sec.note))));
+    if (sec.note) panel.appendChild(el('div', 'note', rich(wrapRules(bulletNotes(sec.note)))));
     if (sec.noteGraph) { const g = el('div', 'notegraph'); g.appendChild(plot(GRAPHS[sec.noteGraph], 'n' + sec.id)); panel.appendChild(g); }
     const exs = sec.examples || [];
     exs.filter(e => !e.at).forEach(e => panel.appendChild(buildExample(e)));

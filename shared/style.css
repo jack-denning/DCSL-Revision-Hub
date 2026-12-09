@@ -250,3 +250,10 @@ a.course:hover{text-decoration:underline}
 @media (max-width:600px){.note .dmrow{gap:8px}.note .rule{padding:5px 10px}.note .rule .katex{font-size:1.05em}}
 html.mono .note .rule{background:#f6f6f6;border-color:#dcdcdc}
 html.mono .note .rule .rl.cond{color:#555}
+
+/* ===== rules boxes: explanations as bullet points (9 Dec 2026) ===== */
+.note ul.kpl{margin:4px 0;padding-left:1.3em}
+.note ul.kpl li{margin:4px 0;padding-left:3px}
+.note ul.kpl li::marker{color:var(--accent);font-size:1.1em}
+.note .kpl-lead{font-weight:600;margin:2px 0}
+html.mono .note ul.kpl li::marker{color:#111}
