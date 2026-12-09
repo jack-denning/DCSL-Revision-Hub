@@ -374,6 +374,8 @@ const Engine = (() => {
     for (const w of part.wrong || []) { const wm = numMatch(r.v, readConst(w.v).v); if ((wm === 'exact' || (w.sf && wm === '3sf')) && m !== 'exact') return R('wrong', w.msg); }
     // optional form check (e.g. "7.00", "a single logarithm"), tested once the value is right
     const formOK = () => !part.form || (typeof part.form.re === 'string' ? new RegExp(part.form.re) : part.form.re).test(s.replace(/\s+/g, ''));
+    // within: an estimate read from a graph, accepted within this distance of the answer
+    if (part.within != null && Math.abs(r.v - c) <= part.within + 1e-9) return formOK() ? R('correct') : R('partial', part.form.msg);
     if (m === 'exact') return formOK() ? R('correct') : R('partial', part.form.msg);
     if (m === '3sf') return part.exact ? R('partial', 'Right value. Now give it exactly, without rounding.') : formOK() ? R('correct') : R('partial', part.form.msg);
     if (m === 'close') return R('partial', 'Very close. Check your rounding: give your answer to 3 significant figures.');
@@ -687,8 +689,10 @@ const Engine = (() => {
     try {
       if (slot.t === 'expr') return checkExpr(val, slot).status;
       const r = readConst(afterEquals(normalise(val)));
-      const m = numMatch(r.v, readConst(slot.a).v);
-      return m === 'exact' ? 'correct' : 'wrong';
+      const c = readConst(slot.a).v, m = numMatch(r.v, c);
+      // approx: 3 s.f. is enough (e.g. regression coefficients); within: an estimate from a graph
+      if (m === 'exact' || (slot.approx && m === '3sf') || (slot.within != null && Math.abs(r.v - c) <= slot.within + 1e-9)) return 'correct';
+      return 'wrong';
     } catch (e) { return 'invalid'; }
   }
   function checkFill(values, part) {

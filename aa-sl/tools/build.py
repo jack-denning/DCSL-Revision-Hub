@@ -23,14 +23,17 @@ sys.path.insert(0, str(HERE))
 from specs_topics import BOOKLETS as TOPICS_1_3  # noqa: E402
 from specs_topics_4_7 import BOOKLETS as TOPICS_4_7  # noqa: E402
 from specs_topics_8_11 import BOOKLETS as TOPICS_8_11  # noqa: E402
-TOPIC_BOOKLETS = TOPICS_1_3 + TOPICS_4_7 + TOPICS_8_11
+from specs_topics_12_16 import BOOKLETS as TOPICS_12_16  # noqa: E402
+from specs_topics_17_21 import BOOKLETS as TOPICS_17_21  # noqa: E402
+TOPIC_BOOKLETS = TOPICS_1_3 + TOPICS_4_7 + TOPICS_8_11 + TOPICS_12_16 + TOPICS_17_21
 from specs_bridging import BOOKLETS as BRIDGING_1_3  # noqa: E402
 from specs_bridging_4_6 import BOOKLETS as BRIDGING_4_6  # noqa: E402
 from specs_bridging_7_9 import BOOKLETS as BRIDGING_7_9  # noqa: E402
-BRIDGING_BOOKLETS = BRIDGING_1_3 + BRIDGING_4_6 + BRIDGING_7_9
+from specs_bridging_10 import BOOKLETS as BRIDGING_10  # noqa: E402
+BRIDGING_BOOKLETS = BRIDGING_1_3 + BRIDGING_4_6 + BRIDGING_7_9 + BRIDGING_10
 
 COURSE = 'Mathematics: analysis and approaches SL'
-ENGINE_KEYS = {'t', 'a', 'exact', 'vars', 'form', 'wrong', 'hints', 'reject', 'pieces', 'slots', 'opts', 'dom', 'plusC', 'noX', 'letter', 'wrongs', 'through', 'interval'}
+ENGINE_KEYS = {'t', 'a', 'exact', 'vars', 'form', 'wrong', 'hints', 'reject', 'pieces', 'slots', 'opts', 'dom', 'plusC', 'noX', 'letter', 'wrongs', 'through', 'interval', 'within'}
 KEYS = ['x2', 'pow', 'sqrt', 'frac', 'exp', 'ln', 'log', 'logb', 'br', 'ge', 'ne', 'pm']
 
 

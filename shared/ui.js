@@ -26,7 +26,7 @@
   const SUPL = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', 'ˣ': 'x', 'ʸ': 'y' };
   const labelTex = l => String(l).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣʸ]+/g, m => '^{' + [...m].map(c => SUPL[c]).join('') + '}')
     .replace(/−/g, '-').replace(/\b(ln|lg|sin|cos|tan)\b\s*/g, '\\$1 ');
-  const labelHTML = l => K(labelTex(l));
+  const labelHTML = l => String(l).startsWith('text:') ? esc(String(l).slice(5)) : K(labelTex(l));   // 'text:…' labels are plain words
   // Rules boxes: a line such as "$a^m\times a^n=a^{m+n}\qquad a^m\div a^n=a^{m-n}$" is split at its top-level
   // \qquad / \quad gaps into separate formulas that wrap onto the next line, so the rules never need a scroll bar.
   function splitFormula(tex) {

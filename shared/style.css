@@ -233,3 +233,7 @@ a.course:hover{text-decoration:underline}
 /* typing examples in instructions: what to type, in a keyboard chip, then how it looks */
 .typed kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#f1f4f8;border:1px solid #d5dde7;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink);white-space:pre}
 .typed-as{color:var(--muted);white-space:nowrap}
+/* data tables given in a question (AA SL statistics) */
+.dtab{border-collapse:collapse;margin:8px 0 4px;font-size:.92em;display:block;overflow-x:auto;max-width:100%}
+.dtab th,.dtab td{border:1px solid var(--line,#d0d7de);padding:4px 9px;text-align:center;white-space:nowrap}
+.dtab th{background:rgba(31,78,121,.07);font-weight:600;text-align:left}

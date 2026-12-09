@@ -9,7 +9,7 @@ IB Mathematics: Analysis and Approaches SL. Lives at `aa-sl/` and is not linked 
 
 ## Building booklets
 
-- Content lives in `tools/specs_topics.py` (Topics 1–3), `tools/specs_topics_4_7.py` (Topics 4, 4B, 5, 6, 7), `tools/specs_topics_8_11.py` (Topics 8–11), `tools/specs_bridging.py` (B1–B3), `tools/specs_bridging_4_6.py` (B4–B6) and `tools/specs_bridging_7_9.py` (B7–B9), in the same format as the 0606 Foundations specs. Later batches go in new `specs_*` files, imported at the top of `tools/build.py`. Each PDF section is a tab (rules box, worked example, the PDF's questions with the same numbers), and the PDF's Section A/B questions form the last tab.
+- Content lives in `tools/specs_topics.py` (Topics 1–3), `tools/specs_topics_4_7.py` (Topics 4, 4B, 5, 6, 7), `tools/specs_topics_8_11.py` (Topics 8–11), `tools/specs_topics_12_16.py` (Topics 12–16), `tools/specs_topics_17_21.py` (Topics 17–21), `tools/specs_bridging.py` (B1–B3), `tools/specs_bridging_4_6.py` (B4–B6), `tools/specs_bridging_7_9.py` (B7–B9) and `tools/specs_bridging_10.py` (B10), in the same format as the 0606 Foundations specs. Later batches go in new `specs_*` files, imported at the top of `tools/build.py`. Each PDF section is a tab (rules box, worked example, the PDF's questions with the same numbers), and the PDF's Section A/B questions form the last tab.
 - `python3 aa-sl/tools/build.py` writes `booklets/*.js` after checking every `chk` value against its answer. `node aa-sl/tools/test.js` checks that every part accepts its own answer and that typical typed answers are marked as expected.
 - The PDFs in `pdfs/` are the department's own booklets (the revision and bridging sets), unchanged.
 - **Calculator instructions are for the TI-Nspire CX** (non-CAS): Numerical Solve (menu → Algebra), Analyze Graph → Intersection, Finance Solver (menu → Finance), Combinations (menu → Probability). In calculator instructions write "enter", not "type": the page turns sentences with "type" into typing examples for the answer box.
@@ -20,9 +20,12 @@ IB Mathematics: Analysis and Approaches SL. Lives at `aa-sl/` and is not linked 
 - **Sets** can be typed with braces, {6, 12}, in list answers.
 - **Trig graphs**: a graph's `xticks` ([[x, 'π/3'], ...]) labels the x-axis in multiples of π, `snap` can be [π/6, 0.5] and `snapLabel` says "π/6" under the grid.
 - **Diagrams**: a question's `fig` is an SVG shown under its stem (e.g. the cuboid in Topic 8 Q5).
+- **Estimates from a graph** (medians, quartiles from a cumulative frequency curve) use `within`: a number part or a fill-in slot is right within that distance. Fill-in slots can also use `approx` (3 s.f. is enough, e.g. regression coefficients).
+- **Data tables** in a question go in its `web` text as `<table class="dtab">`. Box plots are SVGs from `boxplot()` in `specs_topics_12_16.py`. A graph label starting `text:` is shown as plain words.
+- Integrals use `plusC` (an answer without + C is marked partly right); `test.js` adds + C to the own answer.
 - Angles in degrees are typed as plain numbers (a ° sign is ignored). Engine trig functions work in radians, so a degree value in an answer string is written like sin(35pi/180).
 
-Built so far: Topics 1–11 (with 4B) and B1–B9. All 32 PDFs are in `pdfs/` (named `AA-SL-NN-….pdf` and `IB-Bridging-BN-….pdf`), so the remaining booklets can be built without re-uploading. Use the section ids in `diagnostic/sections.json`.
+All 22 topic booklets (1–21 with 4B) and all 10 bridging booklets (B1–B10) are built. All 32 PDFs are in `pdfs/` (named `AA-SL-NN-….pdf` and `IB-Bridging-BN-….pdf`), so the remaining booklets can be built without re-uploading. Use the section ids in `diagnostic/sections.json`.
 
 Past-paper tags, topic weightings, grade boundaries and common errors are in `diagnostic/` (see its README).
 
