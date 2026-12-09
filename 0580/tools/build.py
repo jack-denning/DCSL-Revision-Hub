@@ -170,6 +170,7 @@ def main():
     t = tp.read_text()
     for b, _ in books:
         t = re.sub(r"(\{ id: '" + re.escape(b['id']) + r"',[^\n]*?file: )'[^']*'", lambda m: m.group(1) + repr(b['file']), t)
+        t = re.sub(r"(\{ id: '" + re.escape(b['id']) + r"',[^\n]*?pdf: )''", lambda m: m.group(1) + repr(b['pdf']), t)
     tp.write_text(t)
 
 

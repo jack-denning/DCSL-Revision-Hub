@@ -56,11 +56,11 @@ const TOPICS = [
 const FOUNDATION_AREA = { name: 'Foundations', color: '#4b5563', tint: '#e5e7eb' };
 
 const FOUNDATIONS = [
-  { id: 'F1', num: 'F1', name: 'Number skills', file: '', pdf: '' },
-  { id: 'F2', num: 'F2', name: 'Fractions, decimals and percentages', file: '', pdf: '' },
-  { id: 'F3', num: 'F3', name: 'Algebra basics', file: '', pdf: '' },
-  { id: 'F4', num: 'F4', name: 'Solving simple equations', file: '', pdf: '' },
-  { id: 'F5', num: 'F5', name: 'Coordinates and straight-line graphs', file: '', pdf: '' },
-  { id: 'F6', num: 'F6', name: 'Angles, area and perimeter', file: '', pdf: '' },
-  { id: 'F7', num: 'F7', name: 'Data and probability basics', file: '', pdf: '' }
+  { id: 'F1', num: 'F1', name: 'Number skills', file: 'booklets/F1-number-skills.js', pdf: 'pdfs/0580-F1-number-skills.pdf' },
+  { id: 'F2', num: 'F2', name: 'Fractions, decimals and percentages', file: 'booklets/F2-fractions-decimals-and-percentages.js', pdf: 'pdfs/0580-F2-fractions-decimals-and-percentages.pdf' },
+  { id: 'F3', num: 'F3', name: 'Algebra basics', file: 'booklets/F3-algebra-basics.js', pdf: 'pdfs/0580-F3-algebra-basics.pdf' },
+  { id: 'F4', num: 'F4', name: 'Solving simple equations', file: 'booklets/F4-solving-simple-equations.js', pdf: 'pdfs/0580-F4-solving-simple-equations.pdf' },
+  { id: 'F5', num: 'F5', name: 'Coordinates and straight-line graphs', file: 'booklets/F5-coordinates-and-straight-line-graphs.js', pdf: 'pdfs/0580-F5-coordinates-and-straight-line-graphs.pdf' },
+  { id: 'F6', num: 'F6', name: 'Angles, area and perimeter', file: 'booklets/F6-angles-area-and-perimeter.js', pdf: 'pdfs/0580-F6-angles-area-and-perimeter.pdf' },
+  { id: 'F7', num: 'F7', name: 'Data and probability basics', file: 'booklets/F7-data-and-probability-basics.js', pdf: 'pdfs/0580-F7-data-and-probability-basics.pdf' }
 ];
