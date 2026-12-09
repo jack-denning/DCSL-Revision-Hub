@@ -29,7 +29,8 @@ const AnswerBox = (function () {
   const KEYSETS = {
     x2: ['x²', '²'], pow: ['xⁿ', '^'], sqrt: ['√', '√()', 1], exp: ['eˣ', 'e^('], ln: ['ln', 'ln('], lg: ['lg', 'lg('], log: ['log', 'log('], abs: ['|x|', '||', 1], logb: ['logₐ', 'log_'],
     br: ['( )', '()', 1], le: ['⩽', '⩽'], ge: ['⩾', '⩾'], ne: ['≠', '≠'], pm: ['±', '±'], pi: ['π', 'π'], sin: ['sin', 'sin('], cos: ['cos', 'cos('], tan: ['tan', 'tan('],
-    deg: ['°', '°'], i: ['i', 'i'], j: ['j', 'j'], c: ['+ c', ' + c'], fact: ['n!', '!'], frac: ['a/b', '/']
+    deg: ['°', '°'], i: ['i', 'i'], j: ['j', 'j'], c: ['+ c', ' + c'], fact: ['n!', '!'], frac: ['a/b', '/'],
+    k: ['k', 'k'], z: ['z', 'z'], lam: ['λ', 'λ'], cis: ['cis', 'cis('], arcsin: ['arcsin', 'arcsin('], arccos: ['arccos', 'arccos('], arctan: ['arctan', 'arctan('], C: ['+ C', ' + C']
   };
   const DEFAULT_KEYS = ['x2', 'pow', 'sqrt', 'exp', 'ln', 'lg', 'logb', 'br', 'le', 'ge', 'ne', 'pm'];
   const HELP = `<table>

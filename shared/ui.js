@@ -113,7 +113,8 @@
 
   const PLACEHOLDER = {
     num: 'Your answer', expr: 'Your answer', list: 'Your answer(s), separated by commas',
-    ineq: 'e.g. x > 1', ineqs: 'e.g. -2 < x < 5, or x < -2 or x > 3', point: '( , )', points: '(x, y), (x, y)', line: 'e.g. y = 3 or x = −2', eqn: 'e.g. y = 2x + 3', vec: 'e.g. 3i − 4j'
+    ineq: 'e.g. x > 1', ineqs: 'e.g. -2 < x < 5, or x < -2 or x > 3', point: '( , )', points: '(x, y), (x, y)', line: 'e.g. y = 3 or x = −2', eqn: 'e.g. y = 2x + 3', vec: 'e.g. 3i − 4j',
+    point3: '(x, y, z)', cplx: 'e.g. 3 − 2i', vline: 'e.g. r = (1, 2, 3) + λ(2, −1, 4)', plane: 'e.g. 2x − y + 4z = 12', ode: 'e.g. y = … + C'
   };
 
   const tabsEl = document.getElementById('tabs');
@@ -245,7 +246,7 @@
     const pv = el('div', 'pv'); const fb = el('div', 'fb');
     const reg = registry[id] = { part: p, q, row, secId, pv, fb };
 
-    if (['num', 'expr', 'list', 'ineq', 'ineqs', 'point', 'points', 'line', 'eqn', 'vec'].includes(p.t)) {
+    if (['num', 'expr', 'list', 'ineq', 'ineqs', 'point', 'points', 'line', 'eqn', 'vec', 'point3', 'cplx', 'vline', 'plane', 'ode'].includes(p.t)) {
       const wrap = el('div', 'inwrap');
       const inp = el('input', 'in');
       inp.placeholder = p.ph ? p.ph : (p.t === 'expr' && p.vars) ? `Your answer, in terms of ${p.vars.join(' and ')}` : PLACEHOLDER[p.t];
@@ -365,7 +366,7 @@
         const snapTo = (v, st, lo, hi) => Math.min(hi, Math.max(lo, +(Math.round(v / st) * st).toFixed(4)));
         const x = snapTo(gm.ix(X), sn.x, gm.x0, gm.x1), y = snapTo(gm.iy(Y), sn.y, gm.y0, gm.y1);
         const P = state.values[id], j = P.findIndex(q => q[0] === x && q[1] === y);
-        if (j >= 0) P.splice(j, 1); else { const k = P.findIndex(q => q[0] === x); if (k >= 0) P.splice(k, 1); P.push([x, y]); }
+        if (j >= 0) P.splice(j, 1); else { const k = G.free ? -1 : P.findIndex(q => q[0] === x); if (k >= 0) P.splice(k, 1); P.push([x, y]); }
         changed();
       });
       undo.addEventListener('click', () => { state.values[id].pop(); changed(); });
@@ -582,7 +583,10 @@
   const KEYSETS = {
     x2: ['x²', '²'], pow: ['xⁿ', '^'], sqrt: ['√', '√()', 1], exp: ['eˣ', 'e^('], ln: ['ln', 'ln('], lg: ['lg', 'lg('], log: ['log', 'log('], abs: ['|x|', '||', 1], logb: ['logₐ', 'log_'],
     br: ['( )', '()', 1], ge: ['⩾', '⩾'], ne: ['≠', '≠'], pm: ['±', '±'], pi: ['π', 'π'], sin: ['sin', 'sin('], cos: ['cos', 'cos('], tan: ['tan', 'tan('],
-    deg: ['°', '°'], i: ['i', 'i'], j: ['j', 'j'], a: ['a', 'a'], b: ['b', 'b'], c: ['+ c', ' + c'], fact: ['n!', '!'], frac: ['a/b', '/']
+    deg: ['°', '°'], i: ['i', 'i'], j: ['j', 'j'], a: ['a', 'a'], b: ['b', 'b'], c: ['+ c', ' + c'], fact: ['n!', '!'], frac: ['a/b', '/'],
+    // AA HL
+    k: ['k', 'k'], z: ['z', 'z'], lam: ['λ', 'λ'], cis: ['cis', 'cis('], arcsin: ['arcsin', 'arcsin('], arccos: ['arccos', 'arccos('], arctan: ['arctan', 'arctan('],
+    C: ['+ C', ' + C'], le: ['⩽', '⩽'], cbrt: ['∛', 'cbrt()', 1], vec3: ['( , , )', '(,,)', 3], ei: ['e^(iθ)', 'e^(i)', 1], abs2: ['|x|', '||', 1]
   };
   const KEYS = (W.keys || ['x2', 'pow', 'sqrt', 'exp', 'ln', 'lg', 'logb', 'br', 'ge', 'ne', 'pm']).map(k => KEYSETS[k]);
   const keysEl = document.getElementById('keys');
@@ -631,7 +635,8 @@
     s += `<line x1="${pl}" y1="${sy(ax)}" x2="${Wd - pr}" y2="${sy(ax)}" class="ax"/><line x1="${sx(ay)}" y1="${pt}" x2="${sx(ay)}" y2="${Ht - pbm}" class="ax"/>`;
     XT.forEach(([x, lab]) => { if (Math.abs(x) > 1e-9) s += `<text x="${sx(x)}" y="${Math.min(sy(ax) + 13, Ht - 6)}" class="tk" text-anchor="middle">${esc(lab)}</text>`; });
     for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys) if (Math.abs(y) > 1e-9) s += `<text x="${Math.max(sx(ay) - 5, pl - 4)}" y="${sy(y) + 4}" class="tk" text-anchor="end">${+y.toFixed(2)}</text>`;
-    s += `<text x="${Wd - pr - 2}" y="${sy(ax) - 5}" class="axl" text-anchor="end">x</text><text x="${sx(ay) + 6}" y="${pt + 10}" class="axl">y</text>`;
+    const [axX, axY] = g.axes || ['x', 'y'];
+    s += `<text x="${Wd - pr - 2}" y="${sy(ax) - 5}" class="axl" text-anchor="end">${esc(axX)}</text><text x="${sx(ay) + 6}" y="${pt + 10}" class="axl">${esc(axY)}</text>`;
     s += `<g clip-path="url(#c${uid})">`;
     if (showCurve) (g.lines || []).forEach(L => {
       if (L.x !== undefined) s += `<line x1="${sx(L.x)}" y1="${pt}" x2="${sx(L.x)}" y2="${Ht - pbm}" class="asy"/>`;

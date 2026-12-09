@@ -117,7 +117,7 @@ html.mono .sitenav .sn-mi svg{stroke:#111 !important}
     : href ? `<a class="sn-mi" role="menuitem" href="${href}">${label}</a>`
     : `<span class="sn-mi sn-off" role="menuitem" aria-disabled="true">${label}<span class="sn-later">Coming later</span></span>`;
   const IGCSE = '<div class="sn-mh">IGCSE</div>' + item('0606', 'Additional Mathematics 0606', base + 'index.html') + item('0580', 'Mathematics 0580', base + '0580/index.html');
-  const IB = '<div class="sn-mh">IB DIPLOMA</div>' + item('aasl', 'Analysis and Approaches SL', base + 'aa-sl/index.html') + item('aahl', 'Analysis and Approaches HL', '');
+  const IB = '<div class="sn-mh">IB DIPLOMA</div>' + item('aasl', 'Analysis and Approaches SL', base + 'aa-sl/index.html') + item('aahl', 'Analysis and Approaches HL', base + 'aa-hl/index.html');
   const COMP = '<div class="sn-div"></div>' + item('comp', `<span style="display:flex;align-items:center;gap:10px">${TROPHY}Competitions</span>`, base + 'competitions/index.html');
   const menu = (track === 'igcse' ? IGCSE : track === 'ib' ? IB : track === 'all' ? IGCSE + IB
     : `<a class="sn-mi" role="menuitem" href="${base}welcome.html">Choose your course</a>`) + COMP;

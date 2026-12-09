@@ -4,12 +4,14 @@ const Engine = (() => {
     sqrt: Math.sqrt, cbrt: Math.cbrt, ln: Math.log, log: Math.log10, lg: Math.log10,
     exp: Math.exp, abs: Math.abs,
     sin: Math.sin, cos: Math.cos, tan: Math.tan,
-    sec: v => 1 / Math.cos(v), cosec: v => 1 / Math.sin(v), csc: v => 1 / Math.sin(v), cot: v => 1 / Math.tan(v)
+    sec: v => 1 / Math.cos(v), cosec: v => 1 / Math.sin(v), csc: v => 1 / Math.sin(v), cot: v => 1 / Math.tan(v),
+    // AA HL: inverse trig functions, and cis θ = cos θ + i sin θ (only meaningful for complex answers)
+    arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan, cis: () => NaN
   };
   const TRIG = ['sin', 'cos', 'tan', 'sec', 'cosec', 'csc', 'cot'];
   const VARS = ['x', 'y', 'p', 'q', 't', 'i', 'j', 'a', 'b'];
   // longest first, so "tan" is not read as t·a·n and "cosec" not as cos·e·c
-  const WORDS = ['sqrt', 'cbrt', 'exp', 'abs', 'log', 'lg', 'ln', 'pi', 'e', ...TRIG, ...VARS].sort((a, b) => b.length - a.length);
+  const WORDS = ['sqrt', 'cbrt', 'exp', 'abs', 'log', 'lg', 'ln', 'pi', 'e', 'arcsin', 'arccos', 'arctan', 'cis', ...TRIG, ...VARS].sort((a, b) => b.length - a.length);
   const LONGWORDS = WORDS.filter(w => w.length > 1);
   // Other letters a part may use (its "vars", e.g. ['T', 'l', 'g'] or ['u_n', 'u_1']), set while that part is read.
   // A letter matches either case unless both cases are listed (or the other case is e); u_1 needs the underscore.
@@ -42,6 +44,7 @@ const Engine = (() => {
       .replace(/₀/g, '_0').replace(/₁/g, '_1').replace(/₂/g, '_2').replace(/₃/g, '_3').replace(/₄/g, '_4')
       .replace(/₅/g, '_5').replace(/₆/g, '_6').replace(/₇/g, '_7').replace(/₈/g, '_8').replace(/₉/g, '_9')
       .replace(/\*\*/g, '^')
+      .replace(/(^|[^a-z])(sin|cos|tan)\s*\^\s*(\(\s*-\s*1\s*\)|-\s*1(?![\d.]))/gi, '$1arc$2')
       .replace(/[⩽≤]/g, '<=').replace(/[⩾≥]/g, '>=').replace(/≠|=\/=|<>/g, '!=')
       .replace(/=</g, '<=').replace(/=>/g, '>=')
       .replace(/\+\/-|\+-/g, '±')
@@ -145,7 +148,7 @@ const Engine = (() => {
         let ex = unary();
         // e^2x is read as e^(2x)
         if (base.t === 'c' && base.v === 'e') {
-          while (peek() && !peek().sp && peek().k === 'var') ex = { t: '*', a: ex, b: primary(), imp: true };
+          while (peek() && !peek().sp && (peek().k === 'var' || (peek().k === 'const' && peek().v === 'pi'))) ex = { t: '*', a: ex, b: primary(), imp: true };
         }
         return { t: '^', a: base, b: ex };
       }
@@ -255,6 +258,7 @@ const Engine = (() => {
         if (n.f === 'abs') return `\\left|${tex(n.a)}\\right|`;
         if (n.f === 'exp') return `e^{${tex(n.a)}}`;
         if (n.f === 'cosec' || n.f === 'csc') return `\\operatorname{cosec}${P(tex(n.a))}`;
+        if (n.f === 'cis') return `\\operatorname{cis}${P(tex(n.a))}`;
         return `\\${n.f}${P(tex(n.a))}`;
       case 'lb': return `\\log_{${tex(n.b)}}${P(tex(n.a))}`;
       case 'fact': return `${n.a.t === 'n' ? tex(n.a) : P(tex(n.a))}!`;
@@ -299,6 +303,9 @@ const Engine = (() => {
   function readIneq(raw) {
     let s = normalise(raw).replace(/\s+/g, ' ').trim();
     const iv = readInterval(s); if (iv) return iv;
+    // |x| < k means −k < x < k (an interval of validity)
+    const ab = s.match(/^\|\s*([a-z])\s*\|\s*(<=|<)\s*(.+)$/i);
+    if (ab) s = `-(${ab[3]}) ${ab[2]} ${ab[1]} ${ab[2]} ${ab[3]}`;
     s = s.replace(/,?\s*\b[a-z]\s*(∈|\bin\b)\s*(r|ℝ)\b\s*,?/gi, ' ').trim();
     const parts = s.split(/(<=|>=|!=|<|>)/).map(x => x.trim());
     const isConst = str => { try { readConst(str); return true; } catch (e) { return false; } };
@@ -348,7 +355,10 @@ const Engine = (() => {
     if (hi) return `${L} ${r.hiInc ? '\\leqslant' : '<'} ${HI}`;
     return L;
   }
-  const same = (a, b) => (a === b) || (isFinite(a) && isFinite(b) && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)));
+  // APPROX: set while an inequality part with approx: true is checked, so GDC values match to 3 s.f. (e.g. 1.505 for 1.51)
+  let APPROX = false;
+  const same = (a, b) => (a === b) || (isFinite(a) && isFinite(b) && (Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)) || (APPROX && numMatch(a, b) === '3sf')));
+  const withApprox = (part, fn) => { const was = APPROX; APPROX = !!part.approx; try { return fn(); } finally { APPROX = was; } };
 
   /* ---- list reading (x = ±4, 1 ± √2, ...) ---- */
   function splitList(raw) {
@@ -664,27 +674,396 @@ const Engine = (() => {
     return R('wrong');
   }
 
-  /* ---- vectors: 3i − 4j or (3, −4) ---- */
-  function readVec(raw) {
-    const s = afterEquals(normalise(raw));
-    if (/[ij]/.test(s)) {
-      const t = parse(s);
-      const bad = [...varsIn(t)].filter(v => v !== 'i' && v !== 'j');
-      if (bad.length) throw err('Use only i and j, e.g. 3i − 4j.');
-      const at = (i, j) => ev(t, { i, j });
-      const c0 = at(0, 0), a = at(1, 0) - c0, b = at(0, 1) - c0;
-      if (Math.abs(c0) > 1e-9 || Math.abs(at(2, 3) - (2 * a + 3 * b)) > 1e-7) throw err('Write the vector like 3i − 4j.');
-      return [a, b];
+  /* ==================== AA HL answer types ==================== */
+
+  /* ---- complex numbers: i is the imaginary unit; a + bi, r cis θ, re^(iθ), r(cos θ + i sin θ) ---- */
+  const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+  const cdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+  const cexp = a => { const r = Math.exp(a[0]); return [r * Math.cos(a[1]), r * Math.sin(a[1])]; };
+  const clog = a => [Math.log(Math.hypot(a[0], a[1])), Math.atan2(a[1], a[0])];
+  const realC = a => Math.abs(a[1]) <= 1e-12 * Math.max(1, Math.abs(a[0]));
+  function cpow(a, b) {
+    if (realC(b) && Number.isInteger(b[0]) && Math.abs(b[0]) <= 200) {
+      let r = [1, 0]; const base = b[0] < 0 ? cdiv([1, 0], a) : a;
+      for (let k = 0; k < Math.abs(b[0]); k++) r = cmul(r, base);
+      return r;
     }
-    const g = groups(s); if (g.length === 1 && s.trim().startsWith('(')) return splitTop(g[0]).map(x => readConst(x).v);
-    throw err('Write the vector like 3i − 4j, or as (3, −4).');
+    if (realC(a) && realC(b) && a[0] >= 0) return [Math.pow(a[0], b[0]), 0];
+    if (a[0] === 0 && a[1] === 0) return [0, 0];
+    return cexp(cmul(b, clog(a)));
   }
+  const CFN = {
+    sqrt: a => realC(a) && a[0] >= 0 ? [Math.sqrt(a[0]), 0] : cpow(a, [0.5, 0]),
+    exp: cexp, ln: clog, abs: a => [Math.hypot(a[0], a[1]), 0],
+    cis: a => cexp(cmul([0, 1], a)),
+    sin: a => [Math.sin(a[0]) * Math.cosh(a[1]), Math.cos(a[0]) * Math.sinh(a[1])],
+    cos: a => [Math.cos(a[0]) * Math.cosh(a[1]), -Math.sin(a[0]) * Math.sinh(a[1])]
+  };
+  function evC(n, env) {
+    env = env || {};
+    switch (n.t) {
+      case 'n': return [n.v, 0];
+      case 'v': return n.v === 'i' ? [0, 1] : [env[n.v] !== undefined ? env[n.v] : NaN, 0];
+      case 'c': return [n.v === 'e' ? Math.E : Math.PI, 0];
+      case '+': { const a = evC(n.a, env), b = evC(n.b, env); return [a[0] + b[0], a[1] + b[1]]; }
+      case '-': { const a = evC(n.a, env), b = evC(n.b, env); return [a[0] - b[0], a[1] - b[1]]; }
+      case '*': return cmul(evC(n.a, env), evC(n.b, env));
+      case '/': return cdiv(evC(n.a, env), evC(n.b, env));
+      case '^': {
+        const a = evC(n.a, env), b = evC(n.b, env);
+        if (n.a.t === 'c' && n.a.v === 'e') return cexp(b);
+        return cpow(a, b);
+      }
+      case 'neg': { const a = evC(n.a, env); return [-a[0], -a[1]]; }
+      case 'f': {
+        const a = evC(n.a, env);
+        if (CFN[n.f]) return CFN[n.f](a);
+        return realC(a) ? [FN[n.f](a[0]), 0] : [NaN, NaN];
+      }
+      default: return [ev(n, env), 0];
+    }
+  }
+  const hasI = n => varsIn(n).has('i');
+  function sumTerms(n, out = []) {
+    if (n.t === '+') { sumTerms(n.a, out); sumTerms(n.b, out); }
+    else if (n.t === '-') { sumTerms(n.a, out); sumTerms(n.b, out); }
+    else if (n.t === 'neg') sumTerms(n.a, out);
+    else out.push(n);
+    return out;
+  }
+  // a + bi: each term is real, or (real) × i, or i/(real)
+  function cartTerm(n) {
+    if (!hasI(n)) return true;
+    if (n.t === 'v') return true;
+    if (n.t === 'neg') return cartTerm(n.a);
+    if (n.t === '*') return (!hasI(n.a) && cartTerm(n.b)) || (!hasI(n.b) && cartTerm(n.a));
+    if (n.t === '/') return !hasI(n.b) && cartTerm(n.a);
+    return false;
+  }
+  function isCart(t) {
+    if (t.t === '/' && !hasI(t.b)) return isCart(t.a);
+    if (t.t === 'neg') return isCart(t.a);
+    return sumTerms(t).every(cartTerm);
+  }
+  // r cis θ, re^(iθ) or r(cos θ + i sin θ): returns { r, th } or null
+  function readPolar(t) {
+    let r = 1, core = t;
+    if (t.t === 'neg') return null;
+    if (t.t === '*' && !hasI(t.a)) { r = ev(t.a, {}); core = t.b; }
+    if (core.t === 'f' && core.f === 'cis' && !hasI(core.a)) return { r, th: ev(core.a, {}) };
+    if (core.t === '^' && core.a.t === 'c' && core.a.v === 'e') {
+      const x = evC(core.b, {});
+      return Math.abs(x[0]) < 1e-12 ? { r, th: x[1] } : null;
+    }
+    if (core.t === '+') {
+      const A = core.a, B = core.b;
+      const sinPart = n => n.t === '*' ? ((n.a.t === 'v' && n.a.v === 'i' && n.b.t === 'f' && n.b.f === 'sin') ? n.b : (n.b.t === 'v' && n.b.v === 'i' && n.a.t === 'f' && n.a.f === 'sin') ? n.a : null) : null;
+      const sp = sinPart(B);
+      if (A.t === 'f' && A.f === 'cos' && sp && !hasI(A.a) && Math.abs(ev(A.a, {}) - ev(sp.a, {})) < 1e-12) return { r, th: ev(A.a, {}) };
+    }
+    return null;
+  }
+  // √3i means (√3)i and √2e^(iπ/4) means (√2)e^(iπ/4): a root of a number stops before a letter
+  const cplxRoots = s => s.replace(/(sqrt)\s*(\d+(?:\.\d+)?)(?=\s*[a-z(])/gi, '$1($2)');
+  function readCplx(raw) {
+    const s = cplxRoots(afterEquals(normalise(raw)));
+    const t = parse(s);
+    if ([...varsIn(t)].some(v => v !== 'i')) throw err('Use only numbers and i, e.g. 3 − 2i.');
+    const v = evC(t, {});
+    if (!isFinite(v[0]) || !isFinite(v[1])) throw err("That value isn't defined.");
+    return { v, t };
+  }
+  function cMatch(a, c) {
+    const r = numMatch(a[0], c[0]), m = numMatch(a[1], c[1]);
+    if (r === 'exact' && m === 'exact') return 'exact';
+    if (r !== 'no' && r !== 'close' && m !== 'no' && m !== 'close') return '3sf';
+    if (r !== 'no' && m !== 'no') return 'close';
+    return 'no';
+  }
+  const PI = Math.PI;
+  function cplxForm(item, part) {
+    if (part.form === 'cart' && !isCart(item.t)) return 'Right number. Now write it in the form a + bi.';
+    if (part.form === 'polar') {
+      const p = readPolar(item.t) || (!hasI(item.t) && ev(item.t, {}) > 0 ? { r: ev(item.t, {}), th: 0 } : null);
+      if (!p) return 'Right number. Now write it in the form r cis θ, e.g. 2cis(π/3).';
+      if (part.principal && !(p.th > -PI + 1e-9 && p.th <= PI + 1e-9)) return 'Right number. Now give the argument θ with −π < θ ⩽ π.';
+      if (!(p.r > 0)) return 'Right number, but the modulus r should be positive.';
+    }
+    if (part.form === 'euler') {
+      const p = readPolar(item.t);
+      if (!p || !/e\^/.test(normalise(item.raw || ''))) return 'Right number. Now write it in the form re^(iθ).';
+      if (part.principal && !(p.th > -PI + 1e-9 && p.th <= PI + 1e-9)) return 'Right number. Now give the argument θ with −π < θ ⩽ π.';
+    }
+    return null;
+  }
+  function checkCplx(input, part) {
+    if (!Array.isArray(part.a)) {
+      const it = readCplx(input); it.raw = input;
+      const c = readCplx(part.a).v, m = cMatch(it.v, c);
+      if (m === 'exact' || (m === '3sf' && !part.exact)) { const f = cplxForm(it, part); return f ? R('partial', f) : R('correct'); }
+      if (m === '3sf') return R('partial', 'Right value. Now give it exactly, without rounding.');
+      if (m === 'close') return R('partial', 'Very close. Check your rounding: give your answer to 3 significant figures.');
+      for (const w of part.wrong || []) if (cMatch(it.v, readCplx(w.v).v) === 'exact') return R('wrong', w.msg);
+      if (Math.abs(c[1]) > 1e-9 && cMatch(it.v, [c[0], -c[1]]) === 'exact') return R('wrong', 'That is the conjugate. Check the sign of the imaginary part.');
+      if (cMatch(it.v, [-c[0], -c[1]]) === 'exact') return R('wrong', 'Check the signs: your answer is the negative of the right one.');
+      return R('wrong');
+    }
+    const items = splitList(input).map(x => { const r = readCplx(x); r.raw = x; return r; });
+    if (!items.length) throw err('Nothing to read.');
+    const exp = part.a.map(a => readCplx(a).v);
+    const used = new Array(items.length).fill(false);
+    let matched = 0, approx = false, form = null;
+    for (const c of exp) {
+      const k = items.findIndex((it, i) => !used[i] && ['exact', '3sf'].includes(cMatch(it.v, c)));
+      if (k >= 0) {
+        used[k] = true; matched++;
+        if (cMatch(items[k].v, c) === '3sf' && part.exact) approx = true;
+        form = form || cplxForm(items[k], part);
+      }
+    }
+    const extra = used.filter(u => !u).length, n = exp.length;
+    if (matched === n && !extra) {
+      if (approx) return R('partial', 'Right values. Now give them exactly, without rounding.');
+      return form ? R('partial', form.replace('Right number', 'Right numbers').replace('write it', 'write each one')) : R('correct');
+    }
+    if (!matched) return R('wrong', n > 1 ? `There should be ${n} answers.` : '');
+    return R('partial', matched < n ? `${matched} of ${n} answers correct. Some are missing.` + (extra ? ' One or more are wrong.' : '') : `All ${n} answers are there, but ${extra === 1 ? 'one value is' : extra + ' values are'} wrong.`);
+  }
+
+  /* ---- vectors in 2 or 3 dimensions: (3, −4, 1), 3i − 4j + k, or a number times a bracket: (1/√21)(1, 4, −2) ---- */
+  function splitAll(g) {
+    const out = []; let depth = 0, last = 0;
+    for (let i = 0; i < g.length; i++) { const c = g[i]; if (c === '(') depth++; else if (c === ')') depth--; else if (c === ',' && depth === 0) { out.push(g.slice(last, i)); last = i + 1; } }
+    out.push(g.slice(last));
+    return out;
+  }
+  // the last top-level bracket, if it holds a comma and closes the string: [prefix, inside]
+  function lastTuple(s) {
+    s = s.trim();
+    if (!s.endsWith(')')) return null;
+    let depth = 0;
+    for (let i = s.length - 1; i >= 0; i--) {
+      if (s[i] === ')') depth++;
+      else if (s[i] === '(') { depth--; if (depth === 0) { const inside = s.slice(i + 1, -1); return splitAll(inside).length > 1 ? [s.slice(0, i), inside] : null; } }
+    }
+    return null;
+  }
+  // the first top-level bracket that holds a comma: [before, inside, after]
+  function firstTuple(s) {
+    let depth = 0, start = -1;
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === '(') { if (depth === 0) start = i; depth++; }
+      else if (s[i] === ')') { depth--; if (depth === 0 && splitAll(s.slice(start + 1, i)).length > 1) return [s.slice(0, start), s.slice(start + 1, i), s.slice(i + 1)]; }
+    }
+    return null;
+  }
+  function readVecS(s) {
+    s = s.trim();
+    const ft = firstTuple(s);
+    if (ft) {
+      const comps = splitAll(ft[1]).map(x => readConst(x).v);
+      if (comps.length < 2 || comps.length > 3) throw err('A vector has 2 or 3 components, e.g. (3, −4, 1).');
+      let k = 1;
+      const pre = ft[0].trim().replace(/\*$/, '').trim(), post = ft[2].trim();
+      if (pre === '-') k = -1;
+      else if (pre && pre !== '+') k = readConst(pre).v;
+      if (post) {
+        const m = post.match(/^([*/])(.+)$/);
+        if (!m) throw err('Write the vector like (3, −4, 1), or a number times a bracket, e.g. (1/3)(1, 2, 2).');
+        const q = readConst(m[2]).v; k = m[1] === '/' ? k / q : k * q;
+      }
+      return comps.map(c => k * c);
+    }
+    const t = withVars(['k'], () => parse(s));
+    const vs = [...varsIn(t)];
+    if (vs.some(v => !['i', 'j', 'k'].includes(v))) throw err('Use only i, j and k, e.g. 3i − 4j + k, or write (3, −4, 1).');
+    if (!vs.length) throw err('Write the vector like 3i − 4j + k, or as (3, −4, 1).');
+    const at = (i, j, k) => ev(t, { i, j, k });
+    const c0 = at(0, 0, 0), a = at(1, 0, 0) - c0, b = at(0, 1, 0) - c0, c = at(0, 0, 1) - c0;
+    if (Math.abs(c0) > 1e-9 || Math.abs(at(2, 3, 5) - (2 * a + 3 * b + 5 * c)) > 1e-7) throw err('Write the vector like 3i − 4j + k.');
+    return vs.includes('k') ? [a, b, c] : [a, b];
+  }
+  function readVec(raw) { return readVecS(afterEquals(normalise(raw))); }
   function checkVec(input, part) {
-    const [x, y] = readVec(input), [cx, cy] = readVec(part.a);
-    const good = (v, c) => { const m = numMatch(v, c); return m === 'exact' || (m === '3sf' && !part.exact); };
-    if (good(x, cx) && good(y, cy)) return R('correct');
-    if (good(x, -cx) && good(y, -cy) && (cx || cy)) return R('wrong', 'That is the vector the other way round. Check the direction: AB = b − a.');
-    if (good(x, cx) || good(y, cy)) return R('partial', good(x, cx) ? 'The i-component is right. Check the j-component.' : 'The j-component is right. Check the i-component.');
+    const v = readVec(input), cv = readVec(part.a);
+    const good = (x, c) => { const m = numMatch(x, c); return m === 'exact' || (m === '3sf' && !part.exact); };
+    const near = (x, c) => { const m = numMatch(x, c); return m === 'exact' || m === '3sf'; };
+    if (v.length !== cv.length) return R('wrong', `This vector has ${cv.length} components.`);
+    const all = (u, sgn) => u.every((x, i) => good(x, sgn * cv[i]));
+    if (all(v, 1) || (part.pm && all(v, -1))) return R('correct');
+    if (part.exact && (v.every((x, i) => near(x, cv[i])) || (part.pm && v.every((x, i) => near(x, -cv[i]))))) return R('partial', 'Right vector. Now give it exactly, without rounding.');
+    if (all(v, -1) && cv.some(c => c)) return R('wrong', 'That is the vector the other way round. Check the direction: AB = b − a.');
+    if (part.par) {   // right direction, wrong length
+      const k = cv.findIndex(c => Math.abs(c) > 1e-12), r = v[k] / cv[k];
+      if (isFinite(r) && r && v.every((x, i) => Math.abs(x - r * cv[i]) < 1e-7 * Math.max(1, Math.abs(x)))) return R('partial', part.par);
+    }
+    const names = cv.length === 2 ? ['i', 'j'] : ['first', 'second', 'third'];
+    const ok = v.map((x, i) => good(x, cv[i]));
+    if (ok.some(Boolean)) return R('partial', cv.length === 2 ? (ok[0] ? 'The i-component is right. Check the j-component.' : 'The j-component is right. Check the i-component.') : `${ok.filter(Boolean).length} of 3 components are right.`);
+    return R('wrong');
+  }
+
+  /* ---- points in 3D: (1, 2, −3) ---- */
+  function checkPoint3(input, part) {
+    const s = afterEquals(normalise(input)).trim();
+    const g = s.startsWith('(') && s.endsWith(')') && groups(s).length === 1 ? s.slice(1, -1) : s;
+    const P = splitAll(g).map(x => readConst(x).v), C = splitAll(normalise(part.a).replace(/^\(|\)$/g, '')).map(x => readConst(x).v);
+    if (P.length !== C.length) return R('wrong', `Give all ${C.length} coordinates, like (1, 2, −3).`);
+    const good = (x, c) => { const m = numMatch(x, c); return m === 'exact' || (m === '3sf' && !part.exact); };
+    const ok = P.map((x, i) => good(x, C[i]));
+    if (ok.every(Boolean)) return R('correct');
+    if (part.exact && P.every((x, i) => ['exact', '3sf'].includes(numMatch(x, C[i])))) return R('partial', 'Right point. Now give the coordinates exactly.');
+    if (ok.some(Boolean)) return R('partial', `${ok.filter(Boolean).length} of ${C.length} coordinates are right.`);
+    return R('wrong');
+  }
+
+  /* ---- lines in 3D: r = (1, 2, 3) + λ(2, −1, 4), parametric (1 + 2λ, 2 − λ, 3 + 4λ), or Cartesian (x − 1)/2 = (y − 2)/−1 = (z − 3)/4 ---- */
+  const cross = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const dot = (u, v) => u.reduce((s, x, i) => s + x * v[i], 0);
+  const norm = u => Math.sqrt(dot(u, u));
+  const pad3 = u => u.length === 2 ? [u[0], u[1], 0] : u;
+  const PARAM = /λ|μ|lambda|mu|(?<![a-z])[ts](?![a-z])/gi;
+  function readVLine(raw) {
+    let s = normalise(raw).replace(/^\s*r\s*=\s*/i, '').trim();
+    const eqs = s.split('=');
+    if (eqs.length === 3) {   // Cartesian form
+      const p = [0, 0, 0], d = [0, 0, 0], seen = new Set();
+      for (const piece of eqs) {
+        const t = withVars(['z'], () => parse(piece));
+        const vs = [...varsIn(t)];
+        if (vs.length !== 1 || !['x', 'y', 'z'].includes(vs[0]) || seen.has(vs[0])) throw err('Write the Cartesian form like (x − 1)/2 = (y + 2)/1 = (z − 3)/−1.');
+        const k = { x: 0, y: 1, z: 2 }[vs[0]]; seen.add(vs[0]);
+        const f = v => ev(t, { [vs[0]]: v }), v0 = f(0), m = f(1) - v0;
+        if (!(Math.abs(m) > 1e-12) || Math.abs(f(2.5) - (v0 + 2.5 * m)) > 1e-7) throw err('Each part should be linear, like (x − 1)/2.');
+        d[k] = 1 / m; p[k] = -v0 / m;
+      }
+      return { p, d };
+    }
+    // x = λ, y = 3 − 2λ, z = λ
+    const xyz = s.match(/^x\s*=([^,]+),\s*y\s*=([^,]+),\s*z\s*=([^,]+)$/i);
+    if (xyz) s = `(${xyz[1]}, ${xyz[2]}, ${xyz[3]})`;
+    else if (eqs.length !== 1) throw err('Write the line like r = (1, 2, 3) + λ(2, −1, 4).');
+    const marks = s.match(PARAM) || [];
+    if (!marks.length) throw err('Use a parameter, e.g. r = (1, 2, 3) + λ(2, −1, 4). Type λ as lambda, or use t.');
+    s = s.replace(PARAM, '§');
+    if (marks.length === 1) {
+      const i = s.indexOf('§');
+      let before = s.slice(0, i).trim(), after = s.slice(i + 1).trim().replace(/^\*/, '').trim();
+      let sign = 1;
+      if (/[+]$/.test(before)) before = before.slice(0, -1);
+      else if (/-$/.test(before)) { before = before.slice(0, -1); sign = -1; }
+      else throw err('Write the line like r = (1, 2, 3) + λ(2, −1, 4).');
+      if (!after) throw err('Put the direction vector after the parameter: + λ(2, −1, 4).');
+      return { p: pad3(readVecS(before)), d: pad3(readVecS(after)).map(x => sign * x) };
+    }
+    // parametric components: (1 + 2λ, 2 − λ, 3 + 4λ)
+    const lt = lastTuple(s);
+    if (lt && !lt[0].trim()) {
+      const comps = splitAll(lt[1]).map(c => parse(c.replace(/§/g, 'q')));
+      const p = comps.map(t => ev(t, { q: 0 })), d = comps.map((t, k) => ev(t, { q: 1 }) - p[k]);
+      if (comps.some((t, k) => Math.abs(ev(t, { q: 2.5 }) - (p[k] + 2.5 * d[k])) > 1e-7)) throw err('Each component should be linear in the parameter.');
+      return { p: pad3(p), d: pad3(d) };
+    }
+    throw err('Write the line like r = (1, 2, 3) + λ(2, −1, 4).');
+  }
+  function checkVLine(input, part) {
+    const L = readVLine(input), A = readVLine(part.a);
+    if (norm(L.d) < 1e-12) return R('wrong', 'The direction vector can\'t be zero.');
+    const tol = part.approx ? 2e-3 : 1e-7;
+    const par = norm(cross(L.d, A.d)) <= tol * norm(L.d) * norm(A.d);
+    const w = L.p.map((x, k) => x - A.p[k]);
+    const on = norm(cross(w, A.d)) <= tol * Math.max(1, norm(w)) * norm(A.d);
+    if (par && on) {
+      if (part.form && !(typeof part.form.re === 'string' ? new RegExp(part.form.re) : part.form.re).test(normalise(input).replace(/\s+/g, ''))) return R('partial', part.form.msg);
+      return R('correct');
+    }
+    if (par) return R('wrong', 'Right direction, but your line does not pass through the right point.');
+    if (on) return R('wrong', 'Your line passes through a right point, but its direction is wrong.');
+    return R('wrong');
+  }
+
+  /* ---- planes: 2x − y + 4z = 12, or r·(2, −1, 4) = 12 ---- */
+  function readPlane(raw) {
+    const s = normalise(raw).trim();
+    const m = s.match(/^r\s*[*.]\s*(\(.*\))\s*=\s*(.+)$/i);
+    if (m) {
+      const n = readVecS(m[1]);
+      let rhs = m[2].trim(), d;
+      const dm = rhs.match(/^(\(.*?\))\s*[*.]\s*(\(.*\))$/);
+      if (dm) d = dot(readVecS(dm[1]), readVecS(dm[2])); else d = readConst(rhs).v;
+      if (n.length !== 3) throw err('The normal vector needs 3 components.');
+      return { n, d };
+    }
+    const bits = s.split('=');
+    if (bits.length !== 2) throw err('Write the plane like 2x − y + 4z = 12.');
+    const t = withVars(['z'], () => ({ t: '-', a: parse(bits[0]), b: parse(bits[1]) }));
+    if ([...varsIn(t)].some(v => !['x', 'y', 'z'].includes(v))) throw err('Use only x, y and z, e.g. 2x − y + 4z = 12.');
+    const f = (x, y, z) => ev(t, { x, y, z });
+    const F0 = f(0, 0, 0), n = [f(1, 0, 0) - F0, f(0, 1, 0) - F0, f(0, 0, 1) - F0];
+    if (Math.abs(f(2, -3, 5) - (F0 + 2 * n[0] - 3 * n[1] + 5 * n[2])) > 1e-7 * Math.max(1, Math.abs(F0))) throw err('A plane has a linear equation, like 2x − y + 4z = 12.');
+    return { n, d: -F0 };
+  }
+  function checkPlane(input, part) {
+    const P = readPlane(input), A = readPlane(part.a);
+    if (norm(P.n) < 1e-12) return R('wrong');
+    const par = norm(cross(P.n, A.n)) <= 1e-7 * norm(P.n) * norm(A.n);
+    if (!par) return R('wrong');
+    const k = dot(P.n, A.n) / dot(A.n, A.n);
+    if (Math.abs(P.d - k * A.d) <= 1e-7 * Math.max(1, Math.abs(P.d))) {
+      if (part.form && !(typeof part.form.re === 'string' ? new RegExp(part.form.re) : part.form.re).test(normalise(input).replace(/\s+/g, ''))) return R('partial', part.form.msg);
+      return R('correct');
+    }
+    return R('wrong', 'Right normal vector, but your plane does not pass through the right point.');
+  }
+
+  /* ---- general solutions of dy/dx = f(x, y): any form, with one arbitrary constant (C, A, B or k) ----
+     The answer is G(x, y, C) = 0. At sample points (x0, y0), solve for C, then check that the curve through
+     (x0, y0) has gradient f(x0, y0): Gx + Gy·f = 0. So y = x ln|x| + Cx, y/x = ln|x| + C and Ax = y − x ln x all pass. */
+  const CONSTS = ['C', 'A', 'B', 'K'];
+  function readOde(raw, vars) {
+    let s = normalise(raw);
+    if (!s.includes('=')) s = 'y=' + s;
+    const bits = s.split('=');
+    if (bits.length !== 2 || !bits[0].trim() || !bits[1].trim()) throw err('Write your answer as an equation, e.g. y = x ln x + Cx.');
+    const all = ['x', 'y', ...CONSTS, ...(vars || [])];
+    const t = withVars(all, () => ({ t: '-', a: parse(bits[0]), b: parse(bits[1]) }));
+    const used = [...varsIn(t)];
+    const bad = used.filter(v => !all.includes(v));
+    if (bad.length) throw err(`Use only x, y and a constant such as C.`);
+    const cs = used.filter(v => CONSTS.includes(v));
+    if (cs.length > 1) throw err('Use just one arbitrary constant, e.g. C.');
+    return { t, c: cs[0] || null };
+  }
+  function checkOde(input, part) {
+    const G = readOde(input, part.vars), f = parse(normalise(part.f));
+    const xd = part.dom || [0.4, 2.6], yd = part.ydom || [0.6, 2.4];
+    const env = (x, y, C) => { const e = { x, y }; if (G.c) e[G.c] = C; return e; };
+    const g = (x, y, C) => ev(G.t, env(x, y, C));
+    let ok = 0, bad = 0;
+    for (let k = 0; k < 24; k++) {
+      const x0 = xd[0] + (xd[1] - xd[0]) * (((k * 0.618034) + 0.13) % 1), y0 = yd[0] + (yd[1] - yd[0]) * (((k * 0.381966) + 0.29) % 1);
+      let C = 0;
+      if (G.c) {   // solve G(x0, y0, C) = 0 for C (secant method)
+        let c0 = 0.3, c1 = 1.7, g0 = g(x0, y0, c0), g1 = g(x0, y0, c1);
+        for (let it = 0; it < 60 && isFinite(g1) && Math.abs(g1) > 1e-13; it++) {
+          if (g1 === g0) break;
+          const c2 = c1 - g1 * (c1 - c0) / (g1 - g0); c0 = c1; g0 = g1; c1 = c2; g1 = g(x0, y0, c1);
+        }
+        if (!isFinite(g1) || Math.abs(g1) > 1e-9) continue;
+        C = c1;
+      } else if (!(Math.abs(g(x0, y0, 0)) < 1e-9)) continue;
+      const h = 1e-5;
+      const Gx = (g(x0 + h, y0, C) - g(x0 - h, y0, C)) / (2 * h), Gy = (g(x0, y0 + h, C) - g(x0, y0 - h, C)) / (2 * h);
+      const fv = ev(f, { x: x0, y: y0 });
+      if (!isFinite(Gx) || !isFinite(Gy) || !isFinite(fv)) continue;
+      if (Math.abs(Gy) < 1e-8) { bad++; continue; }
+      if (Math.abs(Gx + Gy * fv) <= 1e-4 * (Math.abs(Gx) + Math.abs(Gy * fv) + 1e-9)) ok++; else bad++;
+    }
+    if (!G.c) {
+      return R('wrong', 'The general solution needs an arbitrary constant, such as C.');
+    }
+    if (ok >= 5 && !bad) return R('correct');
+    if (ok >= 5 && bad <= 2) return R('correct');
     return R('wrong');
   }
 
@@ -721,13 +1100,18 @@ const Engine = (() => {
         case 'num': return checkNum(input, part);
         case 'list': return checkList(input, part);
         case 'expr': return checkExpr(input, part);
-        case 'ineq': return checkIneq(input, part);
-        case 'ineqs': return checkIneqSet(input, part);
+        case 'ineq': return withApprox(part, () => checkIneq(input, part));
+        case 'ineqs': return withApprox(part, () => checkIneqSet(input, part));
         case 'points': return checkPoints(input, part);
         case 'point': return checkPoint(input, part);
         case 'line': return checkLine(input, part);
         case 'eqn': return checkEqn(input, part);
         case 'vec': return checkVec(input, part);
+        case 'point3': return checkPoint3(input, part);
+        case 'cplx': return checkCplx(input, part);
+        case 'vline': return checkVLine(input, part);
+        case 'plane': return checkPlane(input, part);
+        case 'ode': return checkOde(input, part);
         case 'choice': return R(+input === part.a ? 'correct' : 'wrong');
       }
     } catch (e) {
@@ -759,7 +1143,9 @@ const Engine = (() => {
         case 'point': { const [x, y] = readPoint(input); return { tex: `\\left(${tex(x.tree)},\\ ${tex(y.tree)}\\right)` }; }
         case 'line': { const r = readLine(input); return { tex: `${r.v} = ${Math.round(r.c * 1e6) / 1e6}` }; }
         case 'eqn': { const e = readEqn(input); return { tex: `${tex(e.a)} = ${tex(e.b)}` }; }
-        case 'vec': { const [a, b] = readVec(input); return { tex: `\\begin{pmatrix}${+a.toFixed(6)}\\\\${+b.toFixed(6)}\\end{pmatrix}` }; }
+        case 'vec': { const v = readVec(input); return { tex: `\\begin{pmatrix}${v.map(a => +a.toFixed(6)).join('\\\\')}\\end{pmatrix}` }; }
+        case 'cplx': return { tex: splitList(input).map(it => tex(parse(afterEquals(normalise(it))))).join(',\\ \\ ') };
+        case 'ode': { const s = normalise(input), b = s.includes('=') ? s.split('=') : ['y', s]; return { tex: withVars(['x', 'y', ...CONSTS], () => `${tex(parse(b[0]))} = ${tex(parse(b[1]))}`) }; }
       }
     } catch (e) {
       return { error: e instanceof ReadError ? e.message : "I can't read that yet." };

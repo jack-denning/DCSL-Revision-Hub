@@ -6,7 +6,7 @@
 <title>Maths revision · Choose your course</title>
 <link rel="icon" href="data:,">
 <script>
-/* Landing page: one card per course (0606, 0580, AA SL, and AA HL coming later), grouped as IGCSE and IB.
+/* Landing page: one card per course (0606, 0580, AA SL and AA HL), grouped as IGCSE and IB.
    With the lock on, choosing a course also saves the student's track on this device (key 'dcsl-track') after a
    check step, and every page in shared/nav.js checks it; teachers can clear the choice on teacher.html.
    With the lock off (now), a course card is just a link and nothing is saved. */
@@ -118,14 +118,14 @@ footer{text-align:center;font-size:13px;color:#6b7480;padding:0 24px 28px}
         <span class="desc">Topic booklets, bridging booklets from IGCSE, a diagnostic test and exam-style papers.</span>
         <span class="pick">Open revision</span>
       </a>
-      <div class="card soon" style="--c:#6b7480" aria-disabled="true">
+      <a class="card" href="aa-hl/index.html" data-track="ib" style="--c:#0b7568">
         <span class="ch">
-          <span class="ic" style="background:#eceef1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z"></path><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"></path><path d="M21 8v6"></path></svg></span>
+          <span class="ic" style="background:#d4efe9"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b7568" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z"></path><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"></path><path d="M21 8v6"></path></svg></span>
           <span><small>IB MATHEMATICS</small><b>Analysis and Approaches HL</b></span>
         </span>
-        <span class="desc">HL revision is being built.</span>
-        <span class="badge">Coming soon</span>
-      </div>
+        <span class="desc">HL topic booklets, plus the SL core and the bridging booklets from IGCSE.</span>
+        <span class="pick">Open revision</span>
+      </a>
       </div>
     </section>
   </div>
@@ -161,7 +161,7 @@ footer{text-align:center;font-size:13px;color:#6b7480;padding:0 24px 28px}
   // ?next= is the page the student first tried to open (set by shared/nav.js). Only plain paths inside this site are allowed.
   let next = new URLSearchParams(location.search).get('next') || '';
   if (!/^[A-Za-z0-9][A-Za-z0-9_\-./?=&%]*$/.test(next) || next.includes('..') || next.includes('//')) next = '';
-  const trackOf = p => p.startsWith('aa-sl/') ? 'ib' : p.startsWith('competitions/') ? null : 'igcse';
+  const trackOf = p => (p.startsWith('aa-sl/') || p.startsWith('aa-hl/')) ? 'ib' : p.startsWith('competitions/') ? null : 'igcse';
 
   const cards = document.getElementById('cards'), box = document.getElementById('confirm');
   if (teacher && COURSE_LOCK) document.getElementById('teach').hidden = false;

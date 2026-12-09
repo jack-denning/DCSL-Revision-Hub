@@ -41,11 +41,13 @@
 <main id="main"></main>
 <footer>Answers are checked by value, so any equivalent form is accepted unless the question asks for an exact answer or a particular form. Your answers and progress are saved in this browser.</footer>
 <script src="../shared/katex/katex.min.js"></script>
-<script src="../shared/engine.js?v=2026-12-09c"></script>
+<script src="../shared/engine.js?v=2026-12-10a"></script>
 <script src="topics.js"></script>
 <script>
 (function () {
   var id = new URLSearchParams(location.search).get('t');
+  // opened from the AA HL hub (the SL core and the foundations are shared): the back link returns there
+  if (new URLSearchParams(location.search).get('from') === 'hl') { var bk = document.querySelector('a.back'); if (bk) { bk.href = '../aa-hl/index.html'; bk.textContent = '← HL hub'; } }
   var t = TOPICS.concat(typeof FOUNDATIONS !== 'undefined' ? FOUNDATIONS : []).find(function (x) { return x.id === id && x.file; });
   if (!t) {
     document.getElementById('ttitle').textContent = 'Booklet not found';

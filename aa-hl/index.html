@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AA HL Revision hub</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#1d2733;--muted:#5d6874;--faint:#6b7580;--accent:#1f4e79;--bg:#f4f5f7;--card:#fff;--line:#e2e5e9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.course{font-size:13px;font-weight:600;color:var(--accent)}
+h1{margin:2px 0 0;font-size:26px;line-height:1.15}
+.saved{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+main{padding-top:28px;padding-bottom:40px;display:flex;flex-direction:column;gap:24px}
+.summary{display:flex;flex-wrap:wrap;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.overall{flex:999 1 520px;display:flex;flex-direction:column;gap:14px}
+.ov-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.ov-top b{font-weight:600}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big .pct{font-size:52px;font-weight:700;line-height:1}
+.big span{font-size:15px;color:var(--muted)}
+.bar{height:14px;border-radius:7px;background:#e9edf2;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cont{flex:1 1 300px;background:var(--accent);color:#fff;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.cont .k{font-size:13px;font-weight:600;color:#c9dcef}
+.cont .t{font-size:22px;font-weight:700;line-height:1.2}
+.cont .s{font-size:14px;color:#dbe7f3}
+.go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;background:#fff;color:var(--accent);font-weight:650;font-size:15px;text-decoration:none}
+.go:hover{background:#eef4fa}
+.diag{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 22px}
+.diag .ic{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:#eef4fa;display:grid;place-items:center}
+.diag .tx{flex:1 1 320px;display:flex;flex-direction:column;gap:2px}
+.diag .tx b{font-size:18px}
+.diag .tx span{font-size:14.5px;color:var(--muted)}
+.diag .btn2{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;background:var(--accent);color:#fff;font-weight:650;font-size:15px;text-decoration:none;white-space:nowrap}
+.diag .btn2:hover{background:#173d60}
+.top2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h2{margin:0;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:#fff;color:var(--ink);border:1.5px solid #cfd4da}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip .n{opacity:.7}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{position:relative;display:block;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+a.row:hover{border-color:#9fb3c8;box-shadow:0 2px 8px rgba(29,39,51,.08)}
+a.row:focus-visible{outline:3px solid #9fc0e3;outline-offset:2px}
+.fill{position:absolute;top:0;bottom:0;left:0}
+.in{position:relative;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;min-height:60px}
+.num{flex:0 0 auto;min-width:44px;height:36px;padding:0 8px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.nm{flex:1 1 auto;display:flex;flex-direction:column;gap:1px}
+.nm b{font-size:16px;font-weight:600;line-height:1.3}
+.nm small{font-size:12.5px;font-weight:600}
+.rt{flex:0 0 auto;display:flex;align-items:center;gap:14px}
+.st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.pc{width:48px;text-align:right;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.soon{color:#8a939d}
+.dtag{display:inline-block;vertical-align:2px;margin-left:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap;letter-spacing:.01em}
+.dtag.priority{background:#fdecea;color:#b42318;box-shadow:inset 0 0 0 1.5px #b42318}
+.dtag.recommended{background:#fff5e1;color:#8a5800;box-shadow:inset 0 0 0 1.5px #ecc56b}
+.dtag.secure{background:#e9f6ed;color:#1a7f37}
+.dtag.worked{background:#eef0f3;color:#5d6874}
+.diag .pri{color:var(--ink);font-weight:600}
+.sub{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.fgrid .in{min-height:56px;padding:10px 14px 10px 10px;gap:12px}
+.fgrid .nm b{font-size:15px}
+.fgrid .pc{width:40px;font-size:15px}
+.soon .num{opacity:.45}
+footer{padding-bottom:36px;font-size:13px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.reset{font:inherit;font-size:13px;color:var(--faint);background:none;border:1px solid transparent;border-radius:8px;padding:6px 10px;cursor:pointer}
+.reset:hover{color:#c0392b}
+.reset.confirm{border-color:#c0392b;color:#c0392b}
+@media (max-width:600px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .big .pct{font-size:42px}
+  .in{gap:10px;padding:10px 12px 10px 10px}
+  .rt{flex-direction:column;align-items:flex-end;gap:2px}
+  .st{padding:2px 8px;font-size:12px}
+  .nm small{display:none}
+}
+</style>
+</head>
+<body>
+<script src="../shared/nav.js" data-base="../" data-home="" data-active="practice" data-course="aahl" data-brand="Analysis and Approaches HL" data-short="AA HL" data-links="practice"></script>
+<header>
+  <div class="wrap hd">
+    <div><span class="course">Test version</span><h1>Revision hub</h1></div>
+    <div class="saved"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>Progress saved on this device</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="summary">
+    <div class="card overall">
+      <div class="ov-top"><b>HL topics progress</b><span id="done"></span></div>
+      <div class="big"><span class="pct" id="pct">0%</span><span>of questions in the HL booklets answered correctly</span></div>
+      <div class="bar" id="bar" role="img" aria-label="Progress by area"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="cont">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span class="k" id="contK">Start here</span>
+        <span class="t" id="contT"></span>
+        <span class="s" id="contS"></span>
+      </div>
+      <a class="go" id="contGo" href="#">Continue <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <div class="top2"><h2>HL topics</h2></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by area"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px" aria-labelledby="ch">
+    <div><h2 id="ch">SL core</h2><p class="sub">HL papers test all of the SL content too. These are the SL booklets: your progress on them is shared with the SL hub.</p></div>
+    <div class="rows" id="crows"></div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px" aria-labelledby="fh">
+    <div><h2 id="fh">Foundations</h2><p class="sub">The IGCSE skills that IB builds on, from the bridging booklets. Short booklets to use when a topic feels hard because of the basics.</p></div>
+    <div class="fgrid" id="frows"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Each booklet saves your answers in this browser, on this device only.</span>
+  <button class="reset" id="reset" type="button">Reset my HL progress</button>
+</footer>
+
+<script src="topics.js"></script>
+<script>
+{
+  const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ready = TOPICS.filter(t => t.file);
+  const pctFrom = (store, id) => { const p = read(store + 'progress-' + id); return p && p.t ? Math.round(100 * p.c / p.t) : 0; };
+  const startedFrom = (store, id) => { const r = read(store + 'progress-' + id); return !!(r && (r.tried || r.c)); };
+  const P = {}; TOPICS.forEach(t => { P[t.id] = t.file ? pctFrom(STORE, t.id) : 0; });
+  const PC = {}; CORE.concat(FOUNDATIONS).forEach(t => { PC[t.id] = pctFrom(CORE_STORE, t.id); });
+  const coreHref = t => `${CORE_BASE}booklet.html?t=${encodeURIComponent(t.id)}&from=hl`;
+
+  // overall summary (HL booklets)
+  const overall = ready.length ? Math.round(ready.reduce((s, t) => s + P[t.id], 0) / ready.length) : 0;
+  document.getElementById('pct').textContent = overall + '%';
+  const complete = ready.filter(t => P[t.id] === 100).length;
+  document.getElementById('done').textContent = `${complete} of ${ready.length} HL booklets complete`;
+  const keys = Object.keys(AREAS);
+  document.getElementById('bar').innerHTML = keys.map(k => {
+    const w = ready.filter(t => t.area === k).reduce((s, t) => s + P[t.id], 0) / Math.max(1, ready.length);
+    return `<i style="width:${w}%;background:${AREAS[k].color}"></i>`;
+  }).join('');
+  document.getElementById('legend').innerHTML = keys.map(k => {
+    const ts = ready.filter(t => t.area === k);
+    const v = ts.length ? Math.round(ts.reduce((s, t) => s + P[t.id], 0) / ts.length) + '%' : 'coming soon';
+    return `<span><i class="sw" style="background:${AREAS[k].color}"></i>${esc(AREAS[k].name)} ${v}</span>`;
+  }).join('');
+
+  // continue card
+  const last = read(STORE + 'last');
+  const lastT = last && ready.find(t => t.id === last.t);
+  const go = document.getElementById('contGo');
+  if (lastT) {
+    document.getElementById('contK').textContent = 'Pick up where you left off';
+    document.getElementById('contT').textContent = `${lastT.num} ${lastT.name}`;
+    document.getElementById('contS').textContent = last.title ? `Section ${last.title}` : '';
+    go.href = `booklet.html?t=${encodeURIComponent(lastT.id)}#${encodeURIComponent(last.sec || '')}`;
+  } else if (ready.length) {
+    const first = ready.find(t => P[t.id] < 100) || ready[0];
+    document.getElementById('contT').textContent = `${first.num} ${first.name}`;
+    document.getElementById('contS').textContent = 'Work through each HL booklet in order.';
+    go.href = `booklet.html?t=${encodeURIComponent(first.id)}`;
+    go.firstChild.textContent = 'Start ';
+  } else { document.getElementById('contT').textContent = 'First booklets coming soon'; go.style.display = 'none'; }
+
+  const status = (p, started, file) => {
+    if (!file) return ['Coming soon', '#eef0f3', '#6b7580'];
+    if (p === 100) return ['Complete', '#e9f6ed', '#1a7f37'];
+    if (p === 0 && !started) return ['Not started', '#eef0f3', '#5d6874'];
+    return ['In progress', '#fff5e1', '#8a5800'];
+  };
+  const rowHTML = (t, p, st, href, refs) => {
+    const a = AREAS[t.area];
+    const edge = p > 0 && p < 100 ? `border-right:2px solid ${a.color}` : '';
+    const inner = `<div class="fill" aria-hidden="true" style="width:${p}%;background:${a.tint};${edge}"></div>
+      <div class="in"><span class="num" style="background:${a.color}">${esc(t.num)}</span>
+      <span class="nm"><b>${esc(t.name)}</b><small style="color:${a.color}">${esc(a.name)}${refs ? ' · ' + esc(refs) : ''}</small></span>
+      <span class="rt"><span class="st" style="background:${st[1]};color:${st[2]}">${st[0]}</span>${href ? `<span class="pc">${p}%</span>` : ''}</span></div>`;
+    return href ? `<a class="row" href="${href}">${inner}</a>` : `<div class="row soon">${inner}</div>`;
+  };
+
+  // HL topic rows
+  let filter = 'all';
+  function drawRows() {
+    const shown = TOPICS.filter(t => filter === 'all' || t.area === filter);
+    document.getElementById('rows').innerHTML = shown.map(t => rowHTML(t, P[t.id], status(P[t.id], startedFrom(STORE, t.id), t.file), t.file ? `booklet.html?t=${encodeURIComponent(t.id)}` : '', t.refs)).join('');
+    const coreShown = CORE.filter(t => filter === 'all' || t.area === filter);
+    document.getElementById('crows').innerHTML = coreShown.map(t => rowHTML(t, PC[t.id], status(PC[t.id], startedFrom(CORE_STORE, t.id), true), coreHref(t), 'SL')).join('');
+  }
+  function drawChips() {
+    const list = [{ k: 'all', name: 'All topics', color: '#9aa3ad', n: TOPICS.length }]
+      .concat(keys.map(k => ({ k, name: AREAS[k].name, color: AREAS[k].color, n: TOPICS.filter(t => t.area === k).length })));
+    document.getElementById('chips').innerHTML = list.map(c => `<button type="button" class="chip${filter === c.k ? ' on' : ''}" data-k="${c.k}" aria-pressed="${filter === c.k}"><i class="sw" style="background:${c.color}"></i>${esc(c.name)} <span class="n">${c.n}</span></button>`).join('');
+  }
+  document.getElementById('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    filter = b.dataset.k; drawChips(); drawRows();
+  });
+  drawChips(); drawRows();
+
+  // foundations (the bridging booklets, on the SL pages)
+  document.getElementById('frows').innerHTML = FOUNDATIONS.map(t => {
+    const a = FOUNDATION_AREA, p = PC[t.id];
+    const st = p === 100 ? ['Complete', '#1a7f37'] : (p === 0 && !startedFrom(CORE_STORE, t.id)) ? ['', ''] : ['In progress', '#8a5800'];
+    const edge = p > 0 && p < 100 ? `border-right:2px solid ${a.color}` : '';
+    return `<a class="row" href="${coreHref(t)}"><div class="fill" aria-hidden="true" style="width:${p}%;background:${a.tint};${edge}"></div>
+      <div class="in"><span class="num" style="background:${a.color}">${esc(t.num)}</span>
+      <span class="nm"><b>${esc(t.name)}</b>${st[0] ? `<small style="color:${st[1]}">${st[0]}</small>` : ''}</span>
+      <span class="rt"><span class="pc">${p}%</span></span></div></a>`;
+  }).join('');
+
+  // reset (two clicks): clears the HL booklets only; SL core progress is reset from the SL hub
+  const reset = document.getElementById('reset');
+  reset.addEventListener('click', () => {
+    if (!reset.classList.contains('confirm')) {
+      reset.classList.add('confirm'); reset.textContent = 'Click again to delete your saved HL answers';
+      setTimeout(() => { reset.classList.remove('confirm'); reset.textContent = 'Reset my HL progress'; }, 4000);
+      return;
+    }
+    try { Object.keys(localStorage).filter(k => k.startsWith(STORE)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    location.reload();
+  });
+}
+</script>
+</body>
+</html>
