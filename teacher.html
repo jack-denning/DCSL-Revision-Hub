@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teacher: course choice</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f4f5f7;color:#1d2733;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.top{background:#1f4e79;color:#c9dcef;font-size:13px;font-weight:600}
+.top div{max-width:640px;margin:0 auto;padding:14px 24px}
+main{max-width:640px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:28px}
+p{margin:0;color:#5d6874}
+.card{background:#fff;border:1px solid #e2e5e9;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+label{font-weight:600}
+input{font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid #cfd4da;border-radius:9px;width:100%;max-width:280px}
+input:focus{outline:3px solid #9fc0e3;border-color:#1f4e79}
+button{font:inherit;font-weight:650;font-size:15px;min-height:44px;padding:0 18px;border-radius:9px;cursor:pointer;border:0;background:#1f4e79;color:#fff;align-self:flex-start}
+button.alt{background:#fff;color:#1d2733;border:1px solid #cfd4da}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-weight:600}
+.bad{color:#b42318}
+.ok{color:#1a7f37}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="top"><div>Dulwich College Seoul · Mathematics · Teachers</div></div>
+<main>
+  <h1>Course choice on this device</h1>
+  <p>Students choose IGCSE or IB once, and their device then stays on that course. Use this page on the student's device to undo a wrong choice. Their progress is not touched.</p>
+  <div class="card">
+    <div>Current setting: <b id="now"></b></div>
+    <form id="f" class="card" style="padding:0;border:0" autocomplete="off">
+      <label for="code">Teacher code</label>
+      <div class="row"><input id="code" type="password"><button type="submit">Unlock</button></div>
+      <div class="msg bad" id="err" role="alert"></div>
+    </form>
+    <div id="acts" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div class="row">
+        <button type="button" id="clear">Clear the choice</button>
+        <span>The student chooses again next time.</span>
+      </div>
+      <div class="row">
+        <button type="button" class="alt" id="all">Teacher access</button>
+        <span>This device can see IGCSE and IB.</span>
+      </div>
+      <div class="msg ok" id="done" role="status"></div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  const KEY = 'dcsl-track';
+  // SHA-256 of the teacher code. To change the code, run:  node -e "console.log(require('crypto').createHash('sha256').update('NEW CODE').digest('hex'))"
+  const CODE_HASH = '342dfeee34f8b24898908b880f1a1af4793b6200e63901b845213f91289b7d2e';
+  const LABEL = { igcse: 'IGCSE', ib: 'IB Diploma', all: 'Teacher access (both courses)' };
+  const show = () => { let t = null; try { t = localStorage.getItem(KEY); } catch (e) {} document.getElementById('now').textContent = LABEL[t] || 'Not chosen yet'; };
+  show();
+  const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  document.getElementById('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = document.getElementById('err');
+    if (await hex(document.getElementById('code').value.trim()) !== CODE_HASH) { err.textContent = 'That code isn’t right.'; return; }
+    err.textContent = '';
+    document.getElementById('f').hidden = true;
+    document.getElementById('acts').hidden = false;
+  });
+  const done = t => { document.getElementById('done').innerHTML = t + ' <a href="welcome.html">Go to the start page</a>'; show(); };
+  document.getElementById('clear').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (e) {} done('Cleared.'); });
+  document.getElementById('all').addEventListener('click', () => { try { localStorage.setItem(KEY, 'all'); } catch (e) {} done('Teacher access is on.'); });
+})();
+</script>
+</body>
+</html>

@@ -17,7 +17,11 @@ Open `index.html` (the hub) to see every topic and your progress. Each booklet o
 | `tools/foundations/` | Builds the seven Foundations booklets (F1–F7), web and PDF, from `specs.py` |
 | `diagnostic/` | Past-paper analysis, the skill map and the diagnostic test |
 | `exam/` | Exam-style papers with marking and a breakdown (see `exam/README.md`) |
-| `shared/nav.js` | The Practice · Diagnostic · Exam style bar at the top of every page, with the Black & white switch |
+| `shared/nav.js` | The top bar on every page: course name and course menu, Practice · Diagnostic · Exam style, the Black & white switch. It also enforces the IGCSE / IB choice |
+| `welcome.html` | Landing page: students choose IGCSE or IB once |
+| `teacher.html` | Teacher page to clear a student's choice, or give a device access to both courses |
+| `competitions/` | Competitions page (UKMT, WMC), open to every student |
+| `aa-sl/` | IB Mathematics: Analysis and Approaches SL (see `aa-sl/README.md`) |
 | `shared/theme-mono.css` | The Black & white colour scheme (black, white and greys with pale orange highlights). Every rule is scoped to `html.mono`, so it does nothing when the switch is off |
 | `shared/answerbox.js` | Typing tidy-up, symbol keys and help for the diagnostic and exam pages |
 
@@ -34,6 +38,16 @@ Don't reorder or remove questions in a booklet students are already using: saved
 ## Progress
 
 Answers and progress are saved in each student's browser (`localStorage` keys starting `0606-`). Nothing is sent anywhere.
+
+## Choosing IGCSE or IB (9 Dec 2026)
+
+The first time a student opens any IGCSE or IB page, they are sent to `welcome.html` to choose **IGCSE** or **IB**. After a "check your choice" step, the choice is saved on that device (`localStorage` key `dcsl-track`: `igcse`, `ib` or `all`) and they go to the page they first tried to open, or their course's topic page.
+
+- From then on, `shared/nav.js` sends IGCSE students away from IB pages and the other way round. Opening `welcome.html` again goes straight to their own topic page.
+- **Course menu:** the course name in the top left goes back to that course's topic page. The small arrow next to it opens a menu with the courses in the student's own track only: IGCSE has 0606 and 0580 (coming later), IB has AA SL and AA HL (coming later). Both menus also have **Competitions**.
+- Each page says which course it belongs to with `data-course` on the `nav.js` script: `0606` (the default), `aasl` or `comp`. When 0580 or AA HL is built, give its pages `data-course="0580"` or `"aahl"` and add its link in the menu section of `nav.js`.
+- **Teachers:** `teacher.html` (not linked anywhere) asks for the teacher code. On a student's device, **Clear the choice** lets them choose again. **Teacher access** lets that device open both courses. To change the code, see the comment in `teacher.html`.
+- It is a soft lock: it lives in one browser, so clearing the browser's data or using another device gets round it. Resetting progress doesn't clear it.
 
 ## Black & white colour scheme
 

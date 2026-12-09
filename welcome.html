@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths revision · Choose your course</title>
+<link rel="icon" href="data:,">
+<script>
+/* Landing page. A student chooses IGCSE or IB once; the choice is saved on this device (key 'dcsl-track')
+   and every page in shared/nav.js checks it. Students who have already chosen go straight to their revision.
+   Teachers can clear the choice, or see both courses, on teacher.html. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('dcsl-track'); } catch (e) {}
+  if (t === 'igcse' || t === 'ib') {
+    document.documentElement.style.visibility = 'hidden';
+    location.replace(t === 'ib' ? 'aa-sl/index.html' : 'index.html');
+  }
+})();
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f4f5f7;color:#1d2733;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a{color:#1f4e79}
+.top{background:#1f4e79;color:#c9dcef;font-size:13px;font-weight:600;letter-spacing:.02em}
+.top div{max-width:1120px;margin:0 auto;padding:14px 24px}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:56px 24px 40px;display:flex;flex-direction:column;gap:36px}
+.intro{display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
+.kick{color:#1f4e79;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:0;font-size:44px;line-height:1.15;font-weight:750}
+.intro p{margin:0;max-width:620px;font-size:18px;color:#5d6874}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{text-align:left;font:inherit;color:inherit;cursor:pointer;background:#fff;border:2px solid #e2e5e9;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:18px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--c);box-shadow:0 6px 22px rgba(31,78,121,.12)}
+.card:focus-visible{outline:3px solid #9fc0e3;outline-offset:2px}
+.ch{display:flex;align-items:center;gap:14px}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto}
+.ch small{display:block;font-size:13px;font-weight:700;color:var(--c);letter-spacing:.04em}
+.ch b{display:block;font-size:26px;font-weight:750;line-height:1.2}
+.desc{font-size:16px;color:#5d6874}
+.list{display:flex;flex-direction:column;gap:8px;border-top:1px solid #e2e5e9;padding-top:16px;font-size:15px}
+.list span{display:flex;align-items:center;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.list .later{color:#6b7480}
+.list .later .dot{background:none;border:1.5px solid #8a939d}
+.pick{margin-top:4px;align-self:flex-start;background:var(--c);color:#fff;font-weight:650;padding:12px 22px;border-radius:10px;font-size:16px;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+.confirm{max-width:560px;width:100%;margin:0 auto;background:#fff;border:2px solid var(--c);border-radius:18px;padding:36px;display:flex;flex-direction:column;gap:18px;text-align:center;align-items:center}
+.confirm .k{font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--c)}
+.confirm h2{margin:0;font-size:28px;font-weight:750;line-height:1.25}
+.confirm p{margin:0;color:#5d6874}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.ghost{font:inherit;font-size:16px;font-weight:600;color:#1d2733;background:#fff;border:1px solid #d0d6dd;padding:12px 22px;border-radius:10px;cursor:pointer}
+.ghost:hover{background:#eef2f6}
+.comp{width:100%;max-width:1040px;margin:0 auto;padding:0 24px 24px}
+.comp a{text-decoration:none;color:inherit;background:#fff;border:1px solid #e2e5e9;border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.comp a:hover{border-color:#ad520a}
+.comp .tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:220px}
+.comp .tx b{font-size:17px}
+.comp .tx span{font-size:14px;color:#5d6874}
+.comp .go{font-weight:650;color:#ad520a;font-size:15px}
+.teach{background:#fff5e1;border:1px solid #ecc56b;border-radius:12px;padding:12px 16px;font-size:14px;color:#6b4a00;text-align:center}
+footer{text-align:center;font-size:13px;color:#6b7480;padding:0 24px 28px}
+[hidden]{display:none !important}
+@media (max-width:600px){main{padding-top:36px}h1{font-size:32px}.intro p{font-size:16px}.card,.confirm{padding:24px}}
+</style>
+</head>
+<body>
+<div class="top"><div>Dulwich College Seoul · Mathematics</div></div>
+<main>
+  <div class="intro">
+    <div class="kick">Maths revision</div>
+    <h1>Which course are you studying?</h1>
+    <p>Choose carefully: once you choose, this device always opens your revision, and you can't switch between IGCSE and IB.</p>
+  </div>
+  <div class="teach" id="teach" hidden>Teacher access is on for this device, so both courses are open. <a href="teacher.html">Change this</a></div>
+
+  <div class="cards" id="cards">
+    <button type="button" class="card" data-pick="igcse" style="--c:#1f4e79">
+      <span class="ch">
+        <span class="ic" style="background:#e8eff6"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f4e79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"></path><path d="M8 7h6M8 11h6"></path></svg></span>
+        <span><small>YEARS 10–11</small><b>IGCSE</b></span>
+      </span>
+      <span class="desc">Cambridge IGCSE revision: topic booklets, a diagnostic test and exam-style papers. Switch between your courses at any time.</span>
+      <span class="list">
+        <span><i class="dot"></i>Additional Mathematics (0606)</span>
+        <span class="later"><i class="dot"></i>Mathematics (0580) (coming later)</span>
+      </span>
+      <span class="pick">I study IGCSE</span>
+    </button>
+    <button type="button" class="card" data-pick="ib" style="--c:#0b7568">
+      <span class="ch">
+        <span class="ic" style="background:#d4efe9"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b7568" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z"></path><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"></path><path d="M21 8v6"></path></svg></span>
+        <span><small>YEARS 12–13</small><b>IB Diploma</b></span>
+      </span>
+      <span class="desc">IB Mathematics revision: topic booklets and bridging booklets from IGCSE to IB. Switch between SL and HL at any time.</span>
+      <span class="list">
+        <span><i class="dot"></i>Analysis and Approaches SL</span>
+        <span class="later"><i class="dot"></i>Analysis and Approaches HL (coming later)</span>
+      </span>
+      <span class="pick">I study IB</span>
+    </button>
+  </div>
+
+  <div class="confirm" id="confirm" role="dialog" aria-labelledby="cName" hidden>
+    <div class="k">CHECK YOUR CHOICE</div>
+    <h2 id="cName">You chose IGCSE</h2>
+    <p id="cText"></p>
+    <div class="btns">
+      <button type="button" class="pick" id="yes">Yes, go to my revision</button>
+      <button type="button" class="ghost" id="back">Back</button>
+    </div>
+  </div>
+</main>
+
+<div class="comp">
+  <a href="competitions/index.html">
+    <span class="ic" style="width:44px;height:44px;border-radius:12px;background:#fbe5d1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ad520a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"></path></svg></span>
+    <span class="tx"><b>Maths competitions</b><span>UKMT and WMC practice, open to every student. Doesn't change your course.</span></span>
+    <span class="go">Have a look →</span>
+  </a>
+</div>
+<footer>Your choice and your progress are saved in this browser only.</footer>
+
+<script>
+(function () {
+  const KEY = 'dcsl-track';
+  const NAME = { igcse: 'IGCSE', ib: 'IB Diploma' };
+  const HOME = { igcse: 'index.html', ib: 'aa-sl/index.html' };
+  const COL = { igcse: '#1f4e79', ib: '#0b7568' };
+  let teacher = false;
+  try { teacher = localStorage.getItem(KEY) === 'all'; } catch (e) {}
+  // ?next= is the page the student first tried to open (set by shared/nav.js). Only plain paths inside this site are allowed.
+  let next = new URLSearchParams(location.search).get('next') || '';
+  if (!/^[A-Za-z0-9][A-Za-z0-9_\-./?=&%]*$/.test(next) || next.includes('..') || next.includes('//')) next = '';
+  const trackOf = p => p.startsWith('aa-sl/') ? 'ib' : p.startsWith('competitions/') ? null : 'igcse';
+  const dest = t => next && trackOf(next) === t ? next : HOME[t];
+
+  const cards = document.getElementById('cards'), box = document.getElementById('confirm');
+  if (teacher) document.getElementById('teach').hidden = false;
+  let picked = null;
+  cards.addEventListener('click', e => {
+    const b = e.target.closest('[data-pick]');
+    if (!b) return;
+    picked = b.dataset.pick;
+    if (teacher) { location.href = dest(picked); return; }
+    const other = picked === 'ib' ? 'igcse' : 'ib';
+    box.style.setProperty('--c', COL[picked]);
+    document.getElementById('yes').style.setProperty('--c', COL[picked]);
+    document.getElementById('cName').textContent = 'You chose ' + NAME[picked];
+    document.getElementById('cText').textContent = 'This device will open ' + NAME[picked] + ' revision every time, and you won’t be able to switch to ' + NAME[other] + '. If you choose wrongly, ask your maths teacher to reset it.';
+    cards.hidden = true; box.hidden = false;
+    document.getElementById('yes').focus();
+  });
+  document.getElementById('back').addEventListener('click', () => {
+    box.hidden = true; cards.hidden = false;
+    cards.querySelector('[data-pick="' + picked + '"]').focus();
+  });
+  document.getElementById('yes').addEventListener('click', () => {
+    try { localStorage.setItem(KEY, picked); } catch (e) {}
+    location.href = dest(picked);
+  });
+})();
+</script>
+</body>
+</html>

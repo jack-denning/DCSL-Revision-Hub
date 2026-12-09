@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths competitions</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#1d2733;--muted:#5d6874;--faint:#6b7580;--accent:#1f4e79;--bg:#f4f5f7;--card:#fff;--line:#e2e5e9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.hd{padding-top:18px;padding-bottom:18px}
+.course{font-size:13px;font-weight:700;color:#ad520a;letter-spacing:.04em}
+h1{margin:2px 0 0;font-size:26px;line-height:1.15}
+.hd p{margin:6px 0 0;color:var(--muted);font-size:15px}
+main{padding-top:28px;padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card .t{display:flex;align-items:center;gap:12px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:#fbe5d1;display:grid;place-items:center;flex:0 0 auto}
+.card h2{margin:0;font-size:20px;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.later{align-self:flex-start;font-size:13px;font-weight:600;background:#f4f5f7;color:#5d6874;padding:4px 10px;border-radius:20px}
+footer{padding-bottom:36px;font-size:13px;color:var(--faint)}
+html.mono .course{color:#111}
+html.mono .card .ic{background:var(--hl-soft)}
+html.mono .card .ic svg{stroke:#111}
+</style>
+</head>
+<body>
+<script src="../shared/nav.js" data-base="../" data-home="" data-course="comp" data-brand="Competitions" data-short="Competitions" data-links=""></script>
+<header>
+  <div class="wrap hd">
+    <div class="course">OPEN TO EVERY STUDENT</div>
+    <h1>Maths competitions</h1>
+    <p>Practice for maths competitions. This doesn't change your course.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <div class="t"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ad520a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"></path></svg></span><h2>UKMT challenges</h2></div>
+    <p>Practice for the UK Mathematics Trust Junior, Intermediate and Senior Maths Challenges.</p>
+    <span class="later">Coming later</span>
+  </section>
+  <section class="card">
+    <div class="t"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ad520a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><h2>World Mathematics Championships</h2></div>
+    <p>Practice for the WMC rounds.</p>
+    <span class="later">Coming later</span>
+  </section>
+</main>
+<footer class="wrap">Nothing here changes your IGCSE or IB choice.</footer>
+</body>
+</html>
