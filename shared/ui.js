@@ -27,8 +27,11 @@
   const labelTex = l => String(l).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣʸ]+/g, m => '^{' + [...m].map(c => SUPL[c]).join('') + '}')
     .replace(/−/g, '-').replace(/\b(ln|lg|sin|cos|tan)\b\s*/g, '\\$1 ');
   const labelHTML = l => String(l).startsWith('text:') ? esc(String(l).slice(5)) : K(labelTex(l));   // 'text:…' labels are plain words
-  // Rules boxes: a line such as "$a^m\times a^n=a^{m+n}\qquad a^m\div a^n=a^{m-n}$" is split at its top-level
-  // \qquad / \quad gaps into separate formulas that wrap onto the next line, so the rules never need a scroll bar.
+  // Rules boxes: each rule is shown as its own card, so it's clear where one formula ends and the next begins.
+  // A line such as "$a^m\times a^n=a^{m+n}\qquad a^m\div a^n=a^{m-n}$" is split at its top-level \qquad / \quad gaps
+  // into separate rules, and the cards wrap onto the next line, so the rules never need a scroll bar.
+  // A piece that carries on the one before (it starts with +, −, =, \cdots, or is a \text{…} condition such as
+  // "only when −1 < r < 1") stays in the same card. Commas left over between rules are dropped.
   function splitFormula(tex) {
     const disp = /^\s*\\displaystyle\s*/.test(tex), body = tex.replace(/^\s*\\displaystyle\s*/, '');
     const out = []; let depth = 0, cur = '';
@@ -40,10 +43,28 @@
       cur += ch;
     }
     out.push(cur);
-    return out.map(x => x.trim()).filter(Boolean).map(x => (disp ? '\\displaystyle ' : '') + x);
+    return out.map(x => x.trim().replace(/(?:\\[,;: ]|~|\s)*,(?:\\[,;: ]|~|\s)*$/, '').trim()).filter(Boolean).map(x => (disp ? '\\displaystyle ' : '') + x);
   }
-  const wrapRules = html => String(html || '').replace(/(<div class="dm[^"]*">)([\s\S]*?)(<\/div>)/g, (all, open, inner, close) =>
-    open + inner.replace(/\$([^$]+)\$/g, (m, tex) => `<span class="dmrow">${splitFormula(tex).map(f => `<span>$${f}$</span>`).join('')}</span>`) + close);
+  const CONT = /^(?:\\displaystyle\s*)?(?:[+\-=<>]|\\cdots|\\dots|\\ldots|\\le|\\ge|\\neq|\\approx)/;
+  const COND = /^(?:\\displaystyle\s*)?(?:\\text|\\mathrm\{(?:for|when|where|if)|\(\\text)/;
+  function ruleCards(formulas) {
+    const cards = [];
+    for (const f of formulas) {
+      if (cards.length && CONT.test(f)) cards[cards.length - 1].push({ f, k: 'cont' });
+      else if (cards.length && COND.test(f)) cards[cards.length - 1].push({ f, k: 'cond' });
+      else cards.push([{ f, k: '' }]);
+    }
+    return cards.map(c => c.length === 1 ? `<span class="rule" data-tex="${encodeURIComponent(c[0].f)}">$${c[0].f}$</span>`
+      : `<span class="rule multi">${c.map(x => `<span class="rl${x.k ? ' ' + x.k : ''}">$${x.f}$</span>`).join('')}</span>`).join('');
+  }
+  const wrapRules = html => String(html || '').replace(/(<div class="dm[^"]*">)([\s\S]*?)(<\/div>)/g, (all, open, inner, close) => {
+    // a box holding only formulas becomes one set of cards; anything else keeps its words, with each formula carded
+    if (/^\s*(?:\$[^$]+\$\s*)+$/.test(inner)) {
+      const fs = [...inner.matchAll(/\$([^$]+)\$/g)].flatMap(m => splitFormula(m[1]));
+      return open + `<span class="dmrow">${ruleCards(fs)}</span>` + close;
+    }
+    return open + inner.replace(/\$([^$]+)\$/g, (m, tex) => `<span class="dmrow">${ruleCards(splitFormula(tex))}</span>`) + close;
+  });
 
   const CALC = '<svg viewBox="0 0 24 24" fill="none" stroke="#3d4650" stroke-width="1.6"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="7.5" y="5" width="9" height="4" rx=".6"/><g fill="#3d4650" stroke="none"><circle cx="9" cy="12.5" r="1"/><circle cx="12" cy="12.5" r="1"/><circle cx="15" cy="12.5" r="1"/><circle cx="9" cy="15.7" r="1"/><circle cx="12" cy="15.7" r="1"/><circle cx="15" cy="15.7" r="1"/><circle cx="9" cy="18.9" r="1"/><circle cx="12" cy="18.9" r="1"/><circle cx="15" cy="18.9" r="1"/></g></svg>';
   const NOCALC = CALC.replace('</svg>', '<line x1="3" y1="22" x2="21" y2="2" stroke="#c0392b" stroke-width="2"/></svg>').replace(/#3d4650/g, '#8a939d');
@@ -425,7 +446,56 @@
     Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== id; tabBtns[k].classList.toggle('on', k === id); tabBtns[k].setAttribute('aria-selected', k === id); });
     window.scrollTo(0, 0);
     try { tabBtns[id].scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    fitRules(panels[id]);
   }
+  // A rule card too wide for the screen (a long formula on a phone): first break the formula onto more lines at a
+  // top-level = or + / −, then, if it still doesn't fit, make its maths a little smaller.
+  function breakTex(tex, parts) {
+    const disp = /^\s*\\displaystyle\s*/.test(tex);
+    // \left| … \right| can't be split across lines, so use plain large bars instead
+    const body = tex.replace(/^\s*\\displaystyle\s*/, '').replace(/\\left\|/g, '\\Big|').replace(/\\right\|/g, '\\Big|');
+    const cuts = []; let d = 0;
+    for (let i = 0; i < body.length; i++) {
+      const ch = body[i];
+      if (ch === '{' || ch === '(' || ch === '[') d++; else if (ch === '}' || ch === ')' || ch === ']') d--;
+      else if (i > 0 && d === 0 && (ch === '=' || ch === '+' || ch === '-') && !/[\\^_{(=]/.test(body[i - 1])) cuts.push(i);
+    }
+    if (!cuts.length) return null;
+    const out = []; let start = 0;
+    for (let k = 1; k < parts; k++) {
+      const target = start + (body.length - start) / (parts - k + 1);
+      const c = cuts.filter(x => x > start + 2).reduce((b, x) => Math.abs(x - target) < Math.abs(b - target) ? x : b, Infinity);
+      if (!isFinite(c)) break;
+      out.push(body.slice(start, c)); start = c;
+    }
+    out.push(body.slice(start));
+    return out.map(x => (disp ? '\\displaystyle ' : '') + x.trim());
+  }
+  function fitRules(panel) {
+    if (!panel) return;
+    panel.querySelectorAll('.note .rule').forEach(r => {
+      const box = r.closest('.note'); if (!box) return;
+      const cs = getComputedStyle(box), room = () => box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const tex = r.dataset.tex ? decodeURIComponent(r.dataset.tex) : null;
+      if (tex) { r.className = 'rule'; r.innerHTML = K(tex); }   // start again from one line (the screen may have grown)
+      r.style.fontSize = '';
+      if (tex && r.scrollWidth > room() * 1.05 + 1) {
+        for (let n = 2; n <= 4; n++) {
+          const bits = breakTex(tex, n); if (!bits) break;
+          r.className = 'rule multi';
+          r.innerHTML = bits.map((b, i) => `<span class="rl${i ? ' cont' : ''}">${K(b)}</span>`).join('');
+          if (r.scrollWidth <= room() + 1) break;
+        }
+      }
+      const over = () => r.scrollWidth > Math.min(room(), r.clientWidth) + 1;
+      for (let f = 0.95; f >= 0.6 && over(); f -= 0.05) r.style.fontSize = f.toFixed(2) + 'em';
+    });
+  }
+  let fitT = null;
+  const refit = () => Object.values(panels).forEach(p => { if (!p.hidden) fitRules(p); });
+  window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(refit, 150); });
+  try { document.fonts.ready.then(refit); } catch (e) {}   // the maths fonts change the widths once they have loaded
+  window.addEventListener('load', refit);
   window.addEventListener('hashchange', () => show(location.hash.slice(1)));
   show(location.hash.slice(1));
 

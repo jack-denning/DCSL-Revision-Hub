@@ -237,3 +237,16 @@ a.course:hover{text-decoration:underline}
 .dtab{border-collapse:collapse;margin:8px 0 4px;font-size:.92em;display:block;overflow-x:auto;max-width:100%}
 .dtab th,.dtab td{border:1px solid var(--line,#d0d7de);padding:4px 9px;text-align:center;white-space:nowrap}
 .dtab th{background:rgba(31,78,121,.07);font-weight:600;text-align:left}
+
+/* ===== rules boxes: one card per rule (9 Dec 2026) ===== */
+.note .dm,.note .dm.laws{display:block;margin:10px 0;text-align:center}
+.note .dmrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px 12px;margin:.3em 0}
+.note .rule{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;max-width:100%;box-sizing:border-box;background:#f5f8fb;border:1px solid #d8e1eb;border-radius:10px;padding:6px 16px;line-height:1.3}
+.note .rule.multi{align-items:flex-start}
+.note .rule .rl.cont{padding-left:1.6em}
+.note .rule .rl.cond{align-self:center;font-size:.9em;color:#5d6874}
+.note .rule .katex-display{margin:.2em 0}
+.note .rule .katex{font-size:1.12em}
+@media (max-width:600px){.note .dmrow{gap:8px}.note .rule{padding:5px 10px}.note .rule .katex{font-size:1.05em}}
+html.mono .note .rule{background:#f6f6f6;border-color:#dcdcdc}
+html.mono .note .rule .rl.cond{color:#555}

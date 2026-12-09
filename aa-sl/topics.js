@@ -5,7 +5,7 @@
    Aimed at students at the end of the course; a version that follows the teaching order may come later.
    To add a booklet: write its spec in aa-sl/tools/specs_*.py, run python3 aa-sl/tools/build.py and node aa-sl/tools/test.js,
    copy its PDF into aa-sl/pdfs/, then fill in "file" and "pdf" below. */
-const SITE_VERSION = '2026-12-09c';
+const SITE_VERSION = '2026-12-09e';
 const STORE = 'aasl-';
 const COURSE_SHORT = 'AA SL';
 
