@@ -63,9 +63,10 @@ main{max-width:960px;margin:0 auto;padding:22px 20px 0}
 /* multiple-choice answers: short ones sit beside the question; long ones (e.g. circle-theorem reasons) move
    under it and wrap instead of running off the page */
 .t-choice .pctrl{flex:1 1 auto;max-width:100%}
-/* answer tables (fill parts with a grid): the full width under the question, scrolling sideways if they are wide */
-.has-grid .pctrl{flex:1 1 100%;justify-content:flex-start}
-.has-grid .fill{justify-content:flex-start;flex-wrap:nowrap;align-items:center}
+/* answer tables (fill parts with a grid): on their own line under the question, using the full width, so they fit
+   without scrolling on a laptop; only on a narrow phone screen does a wide table scroll sideways */
+.part.has-grid .pctrl{flex:1 1 100%;justify-content:flex-start}
+.part.has-grid .fill{justify-content:flex-start;flex-wrap:nowrap;align-items:center}
 .fgrid{overflow-x:auto;max-width:calc(100% - 36px)}
 .ftab{border-collapse:collapse;font-size:.92em}
 .ftab th,.ftab td{border:1px solid var(--line,#d0d7de);padding:4px 6px;text-align:center;white-space:nowrap}
