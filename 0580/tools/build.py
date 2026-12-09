@@ -103,6 +103,8 @@ def web_booklet(b, foundation):
             parts = []
             for p in q['parts']:
                 text = p['q'] + (eqs_html(p['eqs']) if p.get('eqs') else '')
+                if p.get('t') == 'graph':
+                    text = text.rstrip('.')   # the page adds " by tapping the grid to place its key points.
                 if p.get('web'):
                     text += ' ' + p['web']
                 part = {'l': p['l'], 'q': text}
