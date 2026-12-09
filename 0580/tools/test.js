@@ -137,6 +137,16 @@ const typed = [
   // 19 Bearings
   ['19.2a', ['2', '2'], 'correct'], ['19.2e', ['0', '2'], 'correct'], ['19.42', '58', 'correct'], ['19.42', '57', 'correct'], ['19.7a', '245', 'correct'], ['19.7a', '245°', 'correct'],
   ['19.8', ['135', '7.07'], 'correct'], ['19.8', ['135', '5√2'], 'correct'], ['19.9c', '106.9', 'correct'], ['19.10b', '0.75', 'correct'],
+  // 20 Similarity, 21 Angles
+  ['20.1', ['12', '13.5'], 'correct'], ['20.2a', '12.5', 'correct'], ['20.4a', ['4', '9'], 'correct'], ['20.4b', '270', 'correct'], ['20.7c', '0.48', 'correct'], ['20.9c', '0.781', 'correct'], ['20.9c', '0.78125', 'correct'],
+  ['21.2a', '70, 70', 'correct'], ['21.2a', '70', 'partial'], ['21.3', '65', 'correct'], ['21.33', '115', 'correct'], ['21.9', '68, 68, 44', 'correct'], ['21.9', '44, 68, 68', 'correct'],
+  // 22 Circle theorems, 23 Area, 24 Volume
+  ['22.1', '90', 'correct'], ['22.13', '55', 'correct'], ['22.2', '28', 'correct'], ['22.5', ['105', '70'], 'correct'], ['22.7', ['65', '130'], 'correct'], ['22.9c', '36', 'correct'], ['22.11b', '45.2', 'correct'],
+  ['23.1c', '24000', 'correct'], ['23.3a', '44', 'correct'], ['23.3a', '43.98', 'correct'], ['23.3c', '36pi', 'correct'], ['23.3c', '36π', 'correct'], ['23.3c', '113', 'partial'],
+  ['23.4a', ['2pi', '9pi'], 'correct'], ['23.4a', ['2π', '9π'], 'correct'], ['23.4b', '55.4', 'correct'], ['23.4c', '53.7', 'correct'],
+  ['23.5a', '60+4.5pi', 'correct'], ['23.5a', '60+9π/2', 'correct'], ['23.5a', '74.1', 'partial'], ['23.5b', '26+3π', 'correct'], ['23.9a', '64-16π', 'correct'], ['23.9b', '16+4π', 'correct'],
+  ['24.3a', ['160pi', '503'], 'correct'], ['24.4b', '96π', 'correct'], ['24.4b', '302', 'correct'], ['24.5a', ['36π', '113'], 'correct'], ['24.7', ['90pi', '75pi'], 'correct'], ['24.7', ['283', '236'], 'correct'],
+  ['24.8', '396', 'correct'], ['24.8', '126π', 'correct'], ['24.9a', '603', 'correct'], ['24.12', '9.95', 'correct'],
 ];
 for (const [key, input, want] of typed) {
   const p = parts[key];
