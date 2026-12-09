@@ -71,10 +71,10 @@
   // A lead-in ending with a colon ("From the formula booklet:") stays as a line above the list.
   const ABBR = /(?:\b(?:e\.g|i\.e|etc|s\.f|d\.p|cf|approx|vs|no|fig|eq|max|min)|\b[A-Za-z])\.$/i;
   function sentences(html) {
-    // calculator instructions always start a new point, even after maths with no full stop
-    const chunks = String(html).split(/\s+(?=On the TI-Nspire)/);
-    if (chunks.length > 1) return chunks.flatMap(c => sentences1(c));
-    return sentences1(html);
+    // a line break, or a calculator instruction, always starts a new point (even after maths with no full stop)
+    const chunks = String(html).split(/\s*<br\s*\/?>\s*|\s+(?=On the TI-Nspire)/i).filter(c => c.trim());
+    // numbered steps ("<b>1</b> Rearrange …") become plain bullets: the number is dropped
+    return chunks.flatMap(c => sentences1(c)).map(x => x.replace(/^(?:<b>\s*\d+\s*<\/b>|\d+[.)]|Step\s+\d+:?)\s*/i, ''));
   }
   function sentences1(html) {
     const keep = [];
@@ -90,12 +90,21 @@
     if (cur) out.push(cur);
     return out.map(x => x.replace(/\u0001(\d+)\u0002/g, (m, k) => keep[k]).trim()).filter(Boolean);
   }
-  const bulletNotes = html => String(html || '').replace(/<div class="kp">([\s\S]*?)<\/div>/g, (all, inner) => {
+  // Notes written by hand (booklet 06) have loose text and formula rows: put them in the same shape as the others first.
+  function tidyNote(html) {
+    html = String(html || '').replace(/(?:\s*<span class="lawrow">(\$[^$]+\$)<\/span>)+/g, m =>
+      '<div class="dm laws">' + [...m.matchAll(/<span class="lawrow">(\$[^$]+\$)<\/span>/g)].map(x => x[1]).join(' ') + '</div>');
+    return html.split(/(<div class="(?:dm|kp)[^"]*">[\s\S]*?<\/div>)/).map(seg =>
+      /^<div class="(?:dm|kp)/.test(seg) || !seg.trim() ? seg : `<div class="kp">${seg.trim()}</div>`).join('');
+  }
+  const bulletNotes = html => tidyNote(html).replace(/<div class="kp">([\s\S]*?)<\/div>/g, (all, inner) => {
     const ss = sentences(inner);
+    // every sentence is a bullet, except a short line ending in a colon that introduces formulas
     let lead = '', tail = '';
     if (ss.length > 1 && /:\s*$/.test(ss[0]) && ss[0].length < 60) lead = ss.shift();
-    if (ss.length > 1 && /:\s*$/.test(ss[ss.length - 1]) && ss[ss.length - 1].length < 60) tail = ss.pop();   // introduces the formulas below
-    if (ss.length < 2) return all;
+    if (ss.length > 1 && /:\s*$/.test(ss[ss.length - 1]) && ss[ss.length - 1].length < 60) tail = ss.pop();
+    // a lone line ending in a colon, or carrying on from the formulas above ("where l is the last term"), stays plain
+    if (!ss.length || (ss.length === 1 && !lead && !tail && (/:\s*$/.test(ss[0]) || /^(?:where|so|and|or|for)\b/.test(ss[0])))) return all;
     return `<div class="kp">${lead ? `<div class="kpl-lead">${lead}</div>` : ''}<ul class="kpl">${ss.map(x => `<li>${x}</li>`).join('')}</ul>${tail ? `<div class="kpl-lead">${tail}</div>` : ''}</div>`;
   });
 
