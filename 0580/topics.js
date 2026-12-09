@@ -46,8 +46,8 @@ const TOPICS = [
   { id: '26', num: '26', name: 'Trigonometric graphs, sine and cosine rules', area: 'trig', refs: 'E6.4, E6.5', file: 'booklets/26-trigonometric-graphs-sine-and-cosine-rules.js', pdf: 'pdfs/0580-26-trigonometric-graphs-sine-and-cosine-rules.pdf', js: 'booklets/26-trigonometric-graphs-sine-and-cosine-rules.js' },
   { id: '27', num: '27', name: 'Pythagoras and trigonometry in 3D', area: 'trig', refs: 'E6.6', file: 'booklets/27-pythagoras-and-trigonometry-in-3d.js', pdf: 'pdfs/0580-27-pythagoras-and-trigonometry-in-3d.pdf', js: 'booklets/27-pythagoras-and-trigonometry-in-3d.js' },
   { id: '28', num: '28', name: 'Transformations', area: 'trig', refs: 'E7.1', file: 'booklets/28-transformations.js', pdf: 'pdfs/0580-28-transformations.pdf', js: 'booklets/28-transformations.js' },
-  { id: '29', num: '29', name: 'Vectors', area: 'trig', refs: 'E7.2, E7.3, E7.4', file: '', pdf: 'pdfs/0580-29-vectors.pdf', js: 'booklets/29-vectors.js' },
-  { id: '30', num: '30', name: 'Probability', area: 'stat', refs: 'E8.1–E8.4', file: '', pdf: 'pdfs/0580-30-probability.pdf', js: 'booklets/30-probability.js' },
+  { id: '29', num: '29', name: 'Vectors', area: 'trig', refs: 'E7.2, E7.3, E7.4', file: 'booklets/29-vectors.js', pdf: 'pdfs/0580-29-vectors.pdf', js: 'booklets/29-vectors.js' },
+  { id: '30', num: '30', name: 'Probability', area: 'stat', refs: 'E8.1–E8.4', file: 'booklets/30-probability.js', pdf: 'pdfs/0580-30-probability.pdf', js: 'booklets/30-probability.js' },
   { id: '31', num: '31', name: 'Averages, charts and scatter diagrams', area: 'stat', refs: 'E9.1–E9.5', file: '', pdf: 'pdfs/0580-31-averages-charts-and-scatter-diagrams.pdf', js: 'booklets/31-averages-charts-and-scatter-diagrams.js' },
   { id: '32', num: '32', name: 'Cumulative frequency and histograms', area: 'stat', refs: 'E9.6, E9.7', file: '', pdf: 'pdfs/0580-32-cumulative-frequency-and-histograms.pdf', js: 'booklets/32-cumulative-frequency-and-histograms.js' }
 ];

@@ -159,6 +159,14 @@ const typed = [
   ['28.1a2', ['-5', '2'], 'correct'], ['28.1b2', 'y=0', 'correct'], ['28.1c3', '(0, 0)', 'correct'], ['28.1d2', ['2', '0', '0'], 'correct'],
   ['28.2c', '(-1, 4)', 'correct'], ['28.3b', '(0, -1), (-2, -1), (-2, -2)', 'correct'], ['28.5a2', ['-1/2', '0', '0'], 'correct'], ['28.5a2', ['-0.5', '0', '0'], 'correct'], ['28.5a2', ['0.5', '0', '0'], 'partial'],
   ['28.5b3', '(1, 0)', 'correct'], ['28.6b', '(2, -5)', 'correct'],
+  // 29 Vectors, 30 Probability
+  ['29.1a', '(1, 3)', 'correct'], ['29.1a', 'i+3j', 'correct'], ['29.1b', '(8, -6)', 'correct'], ['29.1c', '√10', 'correct'], ['29.2', '(-3, 2)', 'correct'], ['29.2', '(3, -2)', 'wrong'],
+  ['29.3b', '±3', 'correct'], ['29.4a', '(6, -8)', 'correct'], ['29.4c', '(5, -1)', 'correct'],
+  ['29.5a', 'a+c', 'correct'], ['29.5b', 'c-a', 'correct'], ['29.5b', 'a-c', 'wrong'], ['29.5c', 'a+1/2c', 'correct'], ['29.5c', 'a+c/2', 'correct'], ['29.5d', '1/2c-a', 'correct'],
+  ['29.7b', '3/4a+1/4b', 'correct'], ['29.7b', '(3a+b)/4', 'correct'], ['29.7c', '1/4b-3/4a', 'correct'], ['29.8b', ['1', '-2'], 'correct'],
+  ['30.1a', '1/2', 'correct'], ['30.1a', '0.5', 'correct'], ['30.1a', '5/10', 'correct'], ['30.2b', '0.2', 'correct'], ['30.3b', '115', 'correct'], ['30.4c', '1/4', 'correct'], ['30.4c', '9/36', 'correct'],
+  ['30.5a', ['11', '7', '8', '4'], 'correct'], ['30.5c', '26/30', 'correct'], ['30.6b', ['2/15', '13/15', '7/15'], 'correct'], ['30.7b', '6/13', 'correct'],
+  ['30.9c', '12/19', 'correct'], ['30.10b', '15/28', 'correct'], ['30.10c', '1/56', 'correct'], ['30.11b', '0.5', 'correct'], ['30.12c', '0.375', 'correct'], ['30.12c', '3/8', 'correct'],
 ];
 for (const [key, input, want] of typed) {
   const p = parts[key];
