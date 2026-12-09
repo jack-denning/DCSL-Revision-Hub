@@ -59,3 +59,10 @@ The hub follows the department's existing AA SL revision booklets, so the number
 | 21 Kinematics | SL 5.9 |
 
 Foundations are the department's IGCSE→IB bridging booklets: B1 Number, B2 Indices and surds, B3 Algebraic manipulation, B4 Rearranging and substitution, B5 Linear equations, inequalities and sets, B6 Quadratics, B7 Straight lines and coordinates, B8 Functions and graphs, B9 Trigonometry and mensuration, B10 Data, probability and rates. Some bridging sections are marked HL only (e.g. HCF/LCM, algebraic fractions, quadratic inequalities).
+
+## Diagnostic and exam-style papers (9 Dec 2026)
+
+- `diagnostic/`: the adaptive diagnostic test, the skill map and its weights (see `diagnostic/README.md`).
+- `exam/`: Paper 1 and Paper 2, version A, with an approximate IB grade (see `exam/README.md`).
+- Both are built by `python3 aa-sl/tools/build_assess.py` from `tools/specs_diagnostic.py` and `tools/specs_exam.py`. Then run `node aa-sl/diagnostic/test.js` and `node aa-sl/exam/test.js`.
+- The AA pages' top bar now shows Practice · Diagnostic · Exam style, and the hub has a diagnostic card.

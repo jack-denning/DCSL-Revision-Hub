@@ -91,7 +91,7 @@ footer{padding-bottom:36px;font-size:13px;color:var(--faint);display:flex;flex-w
 </style>
 </head>
 <body>
-<script src="../shared/nav.js" data-base="../" data-home="" data-active="practice" data-course="aasl" data-brand="Analysis and Approaches SL" data-short="AA SL" data-links="practice"></script>
+<script src="../shared/nav.js" data-base="../" data-home="" data-active="practice" data-course="aasl" data-brand="Analysis and Approaches SL" data-short="AA SL"></script>
 <header>
   <div class="wrap hd">
     <div><span class="course">Test version</span><h1>Revision hub</h1></div>
@@ -119,7 +119,8 @@ footer{padding-bottom:36px;font-size:13px;color:var(--faint);display:flex;flex-w
 
   <section class="card diag" aria-labelledby="dh">
     <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
-    <div class="tx"><b id="dh">Diagnostic test and exam-style papers</b><span>Coming later. Booklets appear below as they are added.</span></div>
+    <div class="tx"><b id="dh">Diagnostic test</b><span id="diagS">Find out which topics to work on first. About 35 short questions in five sections, which you can do in one go or separately. Have your GDC ready.</span></div>
+    <a class="btn2" id="diagGo" href="diagnostic/index.html">Take the diagnostic</a>
   </section>
 
   <section style="display:flex;flex-direction:column;gap:12px">
@@ -166,6 +167,23 @@ footer{padding-bottom:36px;font-size:13px;color:var(--faint);display:flex;flex-w
     const v = ts.length ? Math.round(ts.reduce((s, t) => s + P[t.id], 0) / ts.length) + '%' : 'coming soon';
     return `<span><i class="sw" style="background:${AREAS[k].color}"></i>${esc(AREAS[k].name)} ${v}</span>`;
   }).join('');
+
+  // diagnostic card: show where the student is up to
+  (function () {
+    const d = read(STORE + 'diagnostic');
+    const secs = d && d.attempt && d.attempt.sections ? Object.values(d.attempt.sections) : [];
+    const done = secs.filter(x => x.done).length, started = secs.some(x => x.responses && x.responses.length);
+    const go = document.getElementById('diagGo'), sub = document.getElementById('diagS');
+    const sum = d && d.summary;
+    const topLine = () => {
+      if (!sum || !sum.top || !sum.top.length) return '';
+      const allWorked = sum.top.every(s => P[s.topic] === 100);
+      if (allWorked) return ' You\'ve completed the booklets for all your top priorities: take the diagnostic again to check your progress.';
+      return ` Your top priorities: <span class="pri">${sum.top.map(s => esc(s.name)).join(', ')}</span>.`;
+    };
+    if (done >= 5) { go.textContent = 'See my results'; go.href = 'diagnostic/index.html#results'; sub.innerHTML = 'You\'ve finished the diagnostic.' + (topLine() || ' Your results show which topics to work on first.'); }
+    else if (done || started) { go.textContent = 'Continue the diagnostic'; sub.innerHTML = `You've finished ${done} of 5 sections.` + (topLine() || ' Your answers so far are saved.'); }
+  })();
 
   // continue card
   const last = read(STORE + 'last');
