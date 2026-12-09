@@ -1150,9 +1150,1213 @@ const EXAM_PAPERS = [
     ]
    }
   ]
+ },
+ {
+  "id": "M1A",
+  "set": "mock",
+  "paper": 1,
+  "version": "A",
+  "calc": false,
+  "title": "Paper 1",
+  "time": "90 minutes",
+  "minutes": 90,
+  "total": 80,
+  "questions": [
+   {
+    "n": 1,
+    "section": "A",
+    "stem": "An arithmetic sequence has $u_3=10$ and $u_7=26$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the common difference.",
+      "marks": 2,
+      "skill": "2.arithmetic",
+      "part": {
+       "t": "num",
+       "a": "4"
+      },
+      "show": "d=4"
+     },
+     {
+      "l": "b",
+      "q": "Find $u_1$.",
+      "marks": 1,
+      "skill": "2.arithmetic",
+      "part": {
+       "t": "num",
+       "a": "2"
+      },
+      "show": "u_1=2"
+     },
+     {
+      "l": "c",
+      "q": "Find $S_{20}$, the sum of the first 20 terms.",
+      "marks": 2,
+      "skill": "2.arithmetic",
+      "part": {
+       "t": "num",
+       "a": "800"
+      },
+      "show": "S_{20}=800"
+     },
+     {
+      "l": "d",
+      "q": "A different sequence is geometric, with first term 27 and common ratio $\\tfrac13$. Find the sum to infinity of this sequence.",
+      "marks": 2,
+      "skill": "2.infinity",
+      "part": {
+       "t": "num",
+       "a": "81/2"
+      },
+      "show": "S_\\infty=\\dfrac{81}{2}"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "section": "A",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the value of $8^{\\frac23}$.",
+      "marks": 1,
+      "skill": "1.exponents",
+      "part": {
+       "t": "num",
+       "a": "4"
+      },
+      "show": "4"
+     },
+     {
+      "l": "b",
+      "q": "Solve $2^{x+1}=32$.",
+      "marks": 2,
+      "skill": "1.equations",
+      "part": {
+       "t": "num",
+       "a": "4"
+      },
+      "show": "x=4"
+     },
+     {
+      "l": "c",
+      "q": "Given that $\\log_a 2=p$ and $\\log_a 3=q$, write $\\log_a 12$ in terms of $p$ and $q$.",
+      "marks": 2,
+      "skill": "1.logs",
+      "part": {
+       "t": "expr",
+       "a": "2p+q",
+       "vars": [
+        "p",
+        "q"
+       ],
+       "noX": true
+      },
+      "show": "2p+q",
+      "type": "pq"
+     },
+     {
+      "l": "d",
+      "q": "Find the coefficient of $x^2$ in the expansion of $(1+2x)^5$.",
+      "marks": 2,
+      "skill": "3.terms",
+      "part": {
+       "t": "num",
+       "a": "40",
+       "wrong": [
+        {
+         "v": "10",
+         "msg": "left out the 2² from (2x)²"
+        }
+       ]
+      },
+      "show": "40"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "section": "A",
+    "stem": "Let $f(x)=3x+1$ and $g(x)=\\dfrac{x}{x-2}$, for $x\\neq2$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $f^{-1}(x)$.",
+      "marks": 2,
+      "skill": "4.inverse",
+      "part": {
+       "t": "expr",
+       "a": "(x-1)/3"
+      },
+      "show": "f^{-1}(x)=\\dfrac{x-1}{3}",
+      "type": "x"
+     },
+     {
+      "l": "b",
+      "q": "Find $(f\\circ g)(3)$.",
+      "marks": 2,
+      "skill": "4.composite",
+      "part": {
+       "t": "num",
+       "a": "10"
+      },
+      "show": "10"
+     },
+     {
+      "l": "c",
+      "q": "Solve $(g\\circ f)(x)=2$.",
+      "marks": 2,
+      "skill": "4.composite",
+      "part": {
+       "t": "list",
+       "a": [
+        "1"
+       ]
+      },
+      "show": "x=1",
+      "type": "list"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "section": "A",
+    "stem": "Let $f(x)=2x^2-8x+3$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Write $f(x)$ in the form $a(x-h)^2+k$.",
+      "marks": 3,
+      "skill": "6.forms",
+      "part": {
+       "t": "expr",
+       "a": "2(x-2)^2-5",
+       "form": {
+        "re": "^2\\(x-2\\)\\^\\(?2\\)?-5$",
+        "msg": "not in the form a(x − h)² + k"
+       }
+      },
+      "show": "2(x-2)^2-5"
+     },
+     {
+      "l": "b",
+      "q": "Write down the range of $f$.",
+      "marks": 1,
+      "skill": "6.forms",
+      "part": {
+       "t": "ineq",
+       "a": "f(x)>=-5"
+      },
+      "show": "f(x)\\geqslant-5",
+      "type": "ineq"
+     },
+     {
+      "l": "c",
+      "q": "Find the value of $k$ for which the equation $2x^2-8x+k=0$ has two equal roots.",
+      "marks": 2,
+      "skill": "6.discriminant",
+      "part": {
+       "t": "num",
+       "a": "8"
+      },
+      "show": "k=8"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "section": "A",
+    "stem": "In a class of 30 students, 18 play football, 12 play tennis and 5 play neither. A student is chosen at random.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the probability that the student plays both football and tennis.",
+      "marks": 2,
+      "skill": "14.samplespace",
+      "part": {
+       "t": "num",
+       "a": "1/6"
+      },
+      "show": "\\dfrac{5}{30}=\\dfrac16"
+     },
+     {
+      "l": "b",
+      "q": "Given that the student plays football, find the probability that they also play tennis.",
+      "marks": 2,
+      "skill": "14.conditional",
+      "part": {
+       "t": "num",
+       "a": "5/18",
+       "wrong": [
+        {
+         "v": "5/12",
+         "msg": "divided by the number who play tennis, not football"
+        }
+       ]
+      },
+      "show": "\\dfrac{5}{18}"
+     },
+     {
+      "l": "c",
+      "q": "Are the events \"plays football\" and \"plays tennis\" independent?",
+      "marks": 2,
+      "skill": "14.combined",
+      "part": {
+       "t": "choice",
+       "a": 1,
+       "opts": [
+        "Yes, because some students play both",
+        "No, because $P(F)\\times P(T)=0.24$, which is not $P(F\\cap T)=\\tfrac16$",
+        "No, because $P(F)+P(T)\\neq1$"
+       ]
+      },
+      "show": "\\text{No: } \\tfrac{18}{30}\\times\\tfrac{12}{30}=0.24\\neq\\tfrac16"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "section": "A",
+    "stem": "Let $\\cos x=\\dfrac35$, where $\\dfrac{3\\pi}{2}<x<2\\pi$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the value of $\\sin x$.",
+      "marks": 2,
+      "skill": "10.unitcircle",
+      "part": {
+       "t": "num",
+       "a": "-4/5",
+       "wrong": [
+        {
+         "v": "4/5",
+         "msg": "sine is negative in the fourth quadrant"
+        }
+       ]
+      },
+      "show": "-\\dfrac45"
+     },
+     {
+      "l": "b",
+      "q": "Find the value of $\\cos2x$.",
+      "marks": 2,
+      "skill": "10.identities",
+      "part": {
+       "t": "num",
+       "a": "-7/25"
+      },
+      "show": "-\\dfrac{7}{25}"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "section": "A",
+    "parts": [
+     {
+      "l": "",
+      "q": "Solve $\\sin2x=\\dfrac{\\sqrt3}{2}$ for $0\\leqslant x\\leqslant\\pi$.",
+      "marks": 4,
+      "skill": "11.analytic",
+      "part": {
+       "t": "list",
+       "a": [
+        "pi/6",
+        "pi/3"
+       ],
+       "exact": true,
+       "wrong": [
+        {
+         "v": "pi/6",
+         "msg": "there is a second solution: 2x can also be 2π/3"
+        }
+       ]
+      },
+      "show": "x=\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{3}",
+      "type": "pilist"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "section": "A",
+    "stem": "In triangle $ABC$, $AB=6$ cm, $AC=10$ cm and angle $BAC=60^\\circ$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the exact area of the triangle.",
+      "marks": 2,
+      "skill": "9.cosine",
+      "part": {
+       "t": "num",
+       "a": "15sqrt(3)",
+       "exact": true
+      },
+      "show": "15\\sqrt3\\text{ cm}^2",
+      "type": "exact"
+     },
+     {
+      "l": "b",
+      "q": "Find the exact length of $BC$.",
+      "marks": 3,
+      "skill": "9.cosine",
+      "part": {
+       "t": "num",
+       "a": "2sqrt(19)",
+       "exact": true
+      },
+      "show": "\\sqrt{76}=2\\sqrt{19}\\text{ cm}",
+      "type": "exact"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "section": "B",
+    "stem": "Let $f(x)=x^3-3x^2-9x+5$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $f'(x)$.",
+      "marks": 2,
+      "skill": "17.differentiating",
+      "part": {
+       "t": "expr",
+       "a": "3x^2-6x-9"
+      },
+      "show": "f'(x)=3x^2-6x-9",
+      "type": "x"
+     },
+     {
+      "l": "b",
+      "q": "Find the $x$-coordinates of the stationary points of the graph of $f$.",
+      "marks": 3,
+      "skill": "19.maxmin",
+      "part": {
+       "t": "list",
+       "a": [
+        "-1",
+        "3"
+       ]
+      },
+      "show": "x=-1,\\ x=3",
+      "type": "list"
+     },
+     {
+      "l": "c",
+      "q": "Find the coordinates of the local maximum point.",
+      "marks": 2,
+      "skill": "19.maxmin",
+      "part": {
+       "t": "point",
+       "a": "(-1,10)",
+       "wrong": [
+        {
+         "v": "(3,-22)",
+         "msg": "that is the local minimum"
+        }
+       ]
+      },
+      "show": "(-1,\\,10)",
+      "type": "point"
+     },
+     {
+      "l": "d",
+      "q": "Find the coordinates of the point of inflexion.",
+      "marks": 2,
+      "skill": "19.inflexion",
+      "part": {
+       "t": "point",
+       "a": "(1,-6)"
+      },
+      "show": "(1,\\,-6)",
+      "type": "point"
+     },
+     {
+      "l": "e",
+      "q": "Find the set of values of $x$ for which $f'(x)<0$.",
+      "marks": 3,
+      "skill": "17.increasing",
+      "part": {
+       "t": "ineq",
+       "a": "-1<x<3"
+      },
+      "show": "-1<x<3",
+      "type": "ineq"
+     },
+     {
+      "l": "f",
+      "q": "Find the equation of the tangent to the graph of $f$ at the point where $x=0$.",
+      "marks": 2,
+      "skill": "17.tangents",
+      "part": {
+       "t": "eqn",
+       "a": "y=-9x+5",
+       "through": [
+        0,
+        5
+       ]
+      },
+      "show": "y=-9x+5",
+      "type": "line"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "section": "B",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ for $y=(2x^2+1)^3$.",
+      "marks": 2,
+      "skill": "18.chain",
+      "part": {
+       "t": "expr",
+       "a": "12x(2x^2+1)^2",
+       "hints": [
+        {
+         "e": "3(2x^2+1)^2",
+         "msg": "multiply by the derivative of the inside, 4x"
+        }
+       ]
+      },
+      "show": "12x(2x^2+1)^2",
+      "type": "x"
+     },
+     {
+      "l": "b",
+      "q": "Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ for $y=\\dfrac{x}{x+1}$.",
+      "marks": 2,
+      "skill": "18.productquotient",
+      "part": {
+       "t": "expr",
+       "a": "1/(x+1)^2",
+       "dom": [
+        0.2,
+        3
+       ]
+      },
+      "show": "\\dfrac{1}{(x+1)^2}",
+      "type": "x"
+     },
+     {
+      "l": "c",
+      "q": "An open box has a square base of side $x$ cm and a volume of 500 cm³. Its surface area is $S=x^2+\\dfrac{2000}{x}$. Find the value of $x$ for which $S$ is a minimum.",
+      "marks": 3,
+      "skill": "19.optimisation",
+      "part": {
+       "t": "num",
+       "a": "10"
+      },
+      "show": "x=10"
+     },
+     {
+      "l": "d",
+      "q": "Find the minimum surface area.",
+      "marks": 2,
+      "skill": "19.optimisation",
+      "part": {
+       "t": "num",
+       "a": "300"
+      },
+      "show": "300\\text{ cm}^2"
+     },
+     {
+      "l": "e",
+      "q": "Find the value of $\\dfrac{\\mathrm{d}^2S}{\\mathrm{d}x^2}$ when $x=10$.",
+      "marks": 2,
+      "skill": "18.second",
+      "part": {
+       "t": "num",
+       "a": "6"
+      },
+      "show": "6"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "section": "B",
+    "stem": "Let $f(x)=\\dfrac{2x+1}{x-3}$, for $x\\neq3$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Write down the equation of the vertical asymptote of the graph of $f$.",
+      "marks": 1,
+      "skill": "7.rational",
+      "part": {
+       "t": "line",
+       "a": "x=3"
+      },
+      "show": "x=3"
+     },
+     {
+      "l": "b",
+      "q": "Write down the equation of the horizontal asymptote of the graph of $f$.",
+      "marks": 1,
+      "skill": "7.rational",
+      "part": {
+       "t": "line",
+       "a": "y=2"
+      },
+      "show": "y=2"
+     },
+     {
+      "l": "c",
+      "q": "Find the $x$-intercept of the graph of $f$.",
+      "marks": 1,
+      "skill": "7.rational",
+      "part": {
+       "t": "num",
+       "a": "-1/2"
+      },
+      "show": "x=-\\tfrac12"
+     },
+     {
+      "l": "d",
+      "q": "Find $f^{-1}(x)$.",
+      "marks": 3,
+      "skill": "4.inverse",
+      "part": {
+       "t": "expr",
+       "a": "(3x+1)/(x-2)",
+       "dom": [
+        2.5,
+        5
+       ]
+      },
+      "show": "f^{-1}(x)=\\dfrac{3x+1}{x-2}",
+      "type": "x"
+     },
+     {
+      "l": "e",
+      "q": "The graph of $f$ is translated 2 units to the left. Write down the equation of the vertical asymptote of the new graph.",
+      "marks": 2,
+      "skill": "5.transformations",
+      "part": {
+       "t": "line",
+       "a": "x=1"
+      },
+      "show": "x=1"
+     },
+     {
+      "l": "f",
+      "q": "A second function is $h(x)=\\ln(x-1)+2$, for $x>1$. Find $h^{-1}(x)$.",
+      "marks": 2,
+      "skill": "7.explog",
+      "part": {
+       "t": "expr",
+       "a": "1+e^(x-2)"
+      },
+      "show": "h^{-1}(x)=e^{x-2}+1",
+      "type": "x"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M2A",
+  "set": "mock",
+  "paper": 2,
+  "version": "A",
+  "calc": true,
+  "title": "Paper 2",
+  "time": "90 minutes",
+  "minutes": 90,
+  "total": 80,
+  "questions": [
+   {
+    "n": 1,
+    "section": "A",
+    "stem": "In triangle $PQR$, $PQ=9$ cm, $QR=12$ cm and angle $PQR=105^\\circ$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $PR$.",
+      "marks": 3,
+      "skill": "9.cosine",
+      "part": {
+       "t": "num",
+       "a": "16.760218189"
+      },
+      "show": "PR=16.8\\text{ cm}",
+      "type": "sf"
+     },
+     {
+      "l": "b",
+      "q": "Find angle $QPR$.",
+      "marks": 2,
+      "skill": "9.sine",
+      "part": {
+       "t": "num",
+       "a": "43.7556802621"
+      },
+      "show": "43.8^\\circ",
+      "type": "deg"
+     },
+     {
+      "l": "c",
+      "q": "Find the area of the triangle.",
+      "marks": 2,
+      "skill": "9.cosine",
+      "part": {
+       "t": "num",
+       "a": "52.1599946196"
+      },
+      "show": "52.2\\text{ cm}^2",
+      "type": "sf"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "section": "A",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Zara invests $\\$8000$ at an interest rate of 5% per year, compounded monthly. Find the value of her investment after 10 years, to the nearest cent.",
+      "marks": 3,
+      "skill": "2.finance",
+      "part": {
+       "t": "num",
+       "a": "13176.0759815",
+       "within": 0.006
+      },
+      "show": "\\$13\\,176.08",
+      "type": "money"
+     },
+     {
+      "l": "b",
+      "q": "A car worth $\\$30\\,000$ loses 12% of its value each year. Find the least number of whole years after which the car is worth less than $\\$10\\,000$.",
+      "marks": 3,
+      "skill": "2.finance",
+      "part": {
+       "t": "num",
+       "a": "9"
+      },
+      "show": "9\\text{ years}"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "section": "A",
+    "stem": "A shop records the midday temperature $x$ (°C) and the number of ice creams sold $y$ on six days: $(12,\\,40)$, $(15,\\,48)$, $(18,\\,60)$, $(21,\\,65)$, $(24,\\,78)$ and $(27,\\,85)$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find Pearson's product-moment correlation coefficient, $r$.",
+      "marks": 2,
+      "skill": "13.regression",
+      "part": {
+       "t": "num",
+       "a": "0.995762761333"
+      },
+      "show": "r=0.996",
+      "type": "sf"
+     },
+     {
+      "l": "b",
+      "q": "The regression line of $y$ on $x$ is $y=ax+b$. Find the value of $a$.",
+      "marks": 1,
+      "skill": "13.regression",
+      "part": {
+       "t": "num",
+       "a": "3.04761904762"
+      },
+      "show": "a=3.05",
+      "type": "sf"
+     },
+     {
+      "l": "c",
+      "q": "Find the value of $b$.",
+      "marks": 1,
+      "skill": "13.regression",
+      "part": {
+       "t": "num",
+       "a": "3.2380952381"
+      },
+      "show": "b=3.24",
+      "type": "sf"
+     },
+     {
+      "l": "d",
+      "q": "Use the regression line to estimate the number of ice creams sold on a day when the temperature is 20 °C.",
+      "marks": 2,
+      "skill": "13.regression",
+      "part": {
+       "t": "num",
+       "a": "64.1904761905"
+      },
+      "show": "64.2",
+      "type": "sf"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "section": "A",
+    "stem": "Points $A$ and $B$ lie on a circle with centre $O$ and radius 8 cm. Angle $AOB=2.1$ radians.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the length of the minor arc $AB$.",
+      "marks": 2,
+      "skill": "9.radians",
+      "part": {
+       "t": "num",
+       "a": "16.8"
+      },
+      "show": "16.8\\text{ cm}"
+     },
+     {
+      "l": "b",
+      "q": "Find the length of the chord $AB$.",
+      "marks": 2,
+      "skill": "9.cosine",
+      "part": {
+       "t": "num",
+       "a": "13.8787716095"
+      },
+      "show": "13.9\\text{ cm}",
+      "type": "sf"
+     },
+     {
+      "l": "c",
+      "q": "Find the area of the minor segment cut off by the chord $AB$.",
+      "marks": 2,
+      "skill": "9.radians",
+      "part": {
+       "t": "num",
+       "a": "39.5773002672"
+      },
+      "show": "39.6\\text{ cm}^2",
+      "type": "sf"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "section": "A",
+    "stem": "A solid right cone has base radius 5 cm and slant height 13 cm.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the height of the cone.",
+      "marks": 1,
+      "skill": "8.rightangled",
+      "part": {
+       "t": "num",
+       "a": "12"
+      },
+      "show": "12\\text{ cm}"
+     },
+     {
+      "l": "b",
+      "q": "Find the volume of the cone.",
+      "marks": 2,
+      "skill": "8.volume",
+      "part": {
+       "t": "num",
+       "a": "100pi"
+      },
+      "show": "100\\pi\\approx314\\text{ cm}^3",
+      "type": "sf"
+     },
+     {
+      "l": "c",
+      "q": "Find the total surface area of the cone.",
+      "marks": 2,
+      "skill": "8.volume",
+      "part": {
+       "t": "num",
+       "a": "90pi",
+       "wrong": [
+        {
+         "v": "65pi",
+         "sf": true,
+         "msg": "left out the base"
+        }
+       ]
+      },
+      "show": "90\\pi\\approx283\\text{ cm}^2",
+      "type": "sf"
+     },
+     {
+      "l": "d",
+      "q": "Find the angle between the slant edge of the cone and its base.",
+      "marks": 2,
+      "skill": "8.rightangled",
+      "part": {
+       "t": "num",
+       "a": "67.380135052"
+      },
+      "show": "67.4^\\circ",
+      "type": "deg"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "section": "A",
+    "stem": "Events $A$ and $B$ are independent, with $P(A)=0.35$ and $P(B)=0.4$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $P(A\\cap B)$.",
+      "marks": 1,
+      "skill": "14.combined",
+      "part": {
+       "t": "num",
+       "a": "0.14"
+      },
+      "show": "0.14"
+     },
+     {
+      "l": "b",
+      "q": "Find $P(A\\cup B)$.",
+      "marks": 2,
+      "skill": "14.combined",
+      "part": {
+       "t": "num",
+       "a": "0.61",
+       "wrong": [
+        {
+         "v": "0.75",
+         "msg": "A and B are not mutually exclusive: subtract P(A ∩ B)"
+        }
+       ]
+      },
+      "show": "0.61"
+     },
+     {
+      "l": "c",
+      "q": "Find $P(A\\mid B')$.",
+      "marks": 2,
+      "skill": "14.conditional",
+      "part": {
+       "t": "num",
+       "a": "0.35"
+      },
+      "show": "0.35"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "section": "A",
+    "stem": "The first three terms of a geometric sequence are 4, 6 and 9.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the common ratio.",
+      "marks": 1,
+      "skill": "2.geometric",
+      "part": {
+       "t": "num",
+       "a": "1.5"
+      },
+      "show": "r=1.5"
+     },
+     {
+      "l": "b",
+      "q": "Find the 10th term.",
+      "marks": 2,
+      "skill": "2.geometric",
+      "part": {
+       "t": "num",
+       "a": "153.7734375"
+      },
+      "show": "u_{10}=153.8",
+      "type": "sf"
+     },
+     {
+      "l": "c",
+      "q": "Find the least value of $n$ for which the sum of the first $n$ terms is greater than 1000.",
+      "marks": 2,
+      "skill": "2.geometric",
+      "part": {
+       "t": "num",
+       "a": "12"
+      },
+      "show": "n=12"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "section": "A",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the coefficient of $x^3$ in the expansion of $(2x-3)^7$.",
+      "marks": 3,
+      "skill": "3.terms",
+      "part": {
+       "t": "num",
+       "a": "22680",
+       "wrong": [
+        {
+         "v": "-22680",
+         "msg": "check the sign: (−3)⁴ is positive"
+        }
+       ]
+      },
+      "show": "22\\,680"
+     },
+     {
+      "l": "b",
+      "q": "Solve $5^x=40$.",
+      "marks": 2,
+      "skill": "1.equations",
+      "part": {
+       "t": "num",
+       "a": "2.29202967422"
+      },
+      "show": "x=2.29",
+      "type": "sf"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "section": "B",
+    "stem": "The depth of water in a harbour is modelled by $h(t)=1.8\\cos\\left(\\dfrac{\\pi t}{6}\\right)+4.5$ metres, where $t$ is the time in hours after midnight, for $0\\leqslant t\\leqslant12$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Write down the maximum depth of the water.",
+      "marks": 1,
+      "skill": "11.graphs",
+      "part": {
+       "t": "num",
+       "a": "6.3"
+      },
+      "show": "6.3\\text{ m}"
+     },
+     {
+      "l": "b",
+      "q": "Write down the period of the model.",
+      "marks": 1,
+      "skill": "11.graphs",
+      "part": {
+       "t": "num",
+       "a": "12"
+      },
+      "show": "12\\text{ hours}"
+     },
+     {
+      "l": "c",
+      "q": "Find the first time after midnight when the depth is 3.5 m. Give your answer in hours.",
+      "marks": 2,
+      "skill": "11.modelling",
+      "part": {
+       "t": "num",
+       "a": "4.12496628653"
+      },
+      "show": "t=4.12",
+      "type": "sf"
+     },
+     {
+      "l": "d",
+      "q": "Boats can only use the harbour when the depth is at least 3.5 m. Find the length of time between midnight and noon when boats cannot use the harbour. Give your answer in hours.",
+      "marks": 3,
+      "skill": "11.modelling",
+      "part": {
+       "t": "num",
+       "a": "3.75006742694"
+      },
+      "show": "3.75\\text{ hours}",
+      "type": "sf"
+     },
+     {
+      "l": "e",
+      "q": "Find the times between midnight and noon when the depth is exactly 5 m.",
+      "marks": 3,
+      "skill": "11.modelling",
+      "part": {
+       "t": "list",
+       "a": [
+        "2.46241265956",
+        "9.53758734044"
+       ]
+      },
+      "show": "t=2.46,\\ t=9.54",
+      "type": "list"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "section": "B",
+    "stem": "A particle moves in a straight line. Its displacement from a fixed point $O$ after $t$ seconds is $s=t^3-9t^2+15t+4$ metres, for $0\\leqslant t\\leqslant6$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find an expression for the velocity $v$ in terms of $t$.",
+      "marks": 1,
+      "skill": "21.differentiating",
+      "part": {
+       "t": "expr",
+       "a": "3t^2-18t+15",
+       "vars": [
+        "t"
+       ],
+       "noX": true
+      },
+      "show": "v=3t^2-18t+15",
+      "type": "t"
+     },
+     {
+      "l": "b",
+      "q": "Find the times when the particle is at rest.",
+      "marks": 3,
+      "skill": "21.differentiating",
+      "part": {
+       "t": "list",
+       "a": [
+        "1",
+        "5"
+       ]
+      },
+      "show": "t=1,\\ t=5",
+      "type": "list"
+     },
+     {
+      "l": "c",
+      "q": "Find the acceleration of the particle when $t=4$.",
+      "marks": 2,
+      "skill": "21.differentiating",
+      "part": {
+       "t": "num",
+       "a": "6"
+      },
+      "show": "6\\text{ m s}^{-2}"
+     },
+     {
+      "l": "d",
+      "q": "Find the total distance travelled by the particle in the 6 seconds.",
+      "marks": 3,
+      "skill": "21.differentiating",
+      "part": {
+       "t": "num",
+       "a": "46",
+       "wrong": [
+        {
+         "v": "18",
+         "msg": "that is the change in displacement: the particle changes direction at t = 1 and t = 5"
+        }
+       ]
+      },
+      "show": "46\\text{ m}"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "section": "B",
+    "stem": "Let $f(x)=\\dfrac{10x}{x^2+4}$, for $x\\in\\mathbb{R}$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the coordinates of the local maximum point of the graph of $f$.",
+      "marks": 2,
+      "skill": "19.maxmin",
+      "part": {
+       "t": "point",
+       "a": "(2,2.5)"
+      },
+      "show": "(2,\\,2.5)",
+      "type": "point"
+     },
+     {
+      "l": "b",
+      "q": "Find $f'(x)$.",
+      "marks": 3,
+      "skill": "18.productquotient",
+      "part": {
+       "t": "expr",
+       "a": "(40-10x^2)/(x^2+4)^2"
+      },
+      "show": "f'(x)=\\dfrac{40-10x^2}{(x^2+4)^2}",
+      "type": "x"
+     },
+     {
+      "l": "c",
+      "q": "Write down the range of $f$.",
+      "marks": 2,
+      "skill": "4.functions",
+      "part": {
+       "t": "ineq",
+       "a": "-2.5<=f(x)<=2.5"
+      },
+      "show": "-2.5\\leqslant f(x)\\leqslant2.5",
+      "type": "ineq"
+     },
+     {
+      "l": "d",
+      "q": "Solve $f(x)=0.5x$.",
+      "marks": 2,
+      "skill": "7.solving",
+      "part": {
+       "t": "list",
+       "a": [
+        "-4",
+        "0",
+        "4"
+       ]
+      },
+      "show": "x=-4,\\ 0,\\ 4",
+      "type": "list"
+     },
+     {
+      "l": "e",
+      "q": "Write down the equation of the horizontal asymptote of the graph of $f$.",
+      "marks": 1,
+      "skill": "7.rational",
+      "part": {
+       "t": "line",
+       "a": "y=0"
+      },
+      "show": "y=0"
+     },
+     {
+      "l": "f",
+      "q": "The graph of $f$ is stretched vertically by scale factor 2, then translated 3 units to the right. Find the coordinates of the image of the local maximum point.",
+      "marks": 2,
+      "skill": "5.transformations",
+      "part": {
+       "t": "point",
+       "a": "(5,5)"
+      },
+      "show": "(5,\\,5)",
+      "type": "point"
+     },
+     {
+      "l": "g",
+      "q": "Find the $x$-coordinates of the points of inflexion of the graph of $f$.",
+      "marks": 2,
+      "skill": "19.inflexion",
+      "part": {
+       "t": "list",
+       "a": [
+        "-2sqrt(3)",
+        "0",
+        "2sqrt(3)"
+       ]
+      },
+      "show": "x=0,\\ \\pm2\\sqrt3\\ (\\pm3.46)",
+      "type": "list"
+     }
+    ]
+   }
+  ]
  }
 ];
 
-const EXAM_TYPING = {"list": "Type all the answers, separated by commas.", "ineq": "Type < or >, and <= or >= for ⩽ and ⩾.", "point": "Type a point as (x, y).", "line": "Type an equation, e.g. y = 2x − 5.", "sf": "Give your answer correct to 3 significant figures.", "deg": "Give your answer in degrees, correct to 3 significant figures (type the number only).", "money": "Give your answer to the nearest cent (type the number only).", "plusc": "Remember + C.", "x": "Type your answer in terms of x.", "r": "Type your answer in terms of r.", "exact": "Give an exact answer, e.g. 2sqrt3 or 3ln2 + 1.", "pi": "Give an exact answer. Type π as pi.", "pilist": "Type all the answers, separated by commas. Give exact answers: type π as pi, e.g. 3pi/4.", "log": "Type log for log base 10, e.g. log(5)."};
+const EXAM_TYPING = {"list": "Type all the answers, separated by commas.", "ineq": "Type < or >, and <= or >= for ⩽ and ⩾.", "point": "Type a point as (x, y).", "line": "Type an equation, e.g. y = 2x − 5.", "sf": "Give your answer correct to 3 significant figures.", "deg": "Give your answer in degrees, correct to 3 significant figures (type the number only).", "money": "Give your answer to the nearest cent (type the number only).", "plusc": "Remember + C.", "x": "Type your answer in terms of x.", "r": "Type your answer in terms of r.", "exact": "Give an exact answer, e.g. 2sqrt3 or 3ln2 + 1.", "pi": "Give an exact answer. Type π as pi.", "pq": "Type your answer in terms of p and q.", "t": "Type your answer in terms of t.", "pilist": "Type all the answers, separated by commas. Give exact answers: type π as pi, e.g. 3pi/4.", "log": "Type log for log base 10, e.g. log(5)."};
 
 if (typeof module !== 'undefined') module.exports = { EXAM_SCHEMA, EXAM_PAPERS, EXAM_TYPING };

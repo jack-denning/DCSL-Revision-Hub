@@ -299,7 +299,8 @@ h2.sechead{margin:8px 0 -4px;font-size:20px}
       { paper: 2, name: 'Paper 2', sub: 'Technology (GDC) · 90 minutes · 80 marks', calc: true }
     ];
     const SETS = [
-      { id: 'exam', name: 'Full exam papers', blurb: 'The whole SL syllabus, with the same length, marks and mix of topics as the real exam: Section A short questions, then Section B longer questions.' }
+      { id: 'exam', name: 'Full exam papers', blurb: 'The whole SL syllabus, with the same length, marks and mix of topics as the real exam: Section A short questions, then Section B longer questions.' },
+      { id: 'mock', name: 'Mock Exam Practice', blurb: 'Only the topics taught up to the mock: Units 1 to 10, up to and including Trigonometry. There is no integration, no derivatives of eˣ, ln x, sin x or cos x, and no discrete random variables, binomial or normal distributions. The other topics take up their marks, in the same proportions as the real papers.' }
     ];
     const setHTML = set => `<section class="set" id="set-${set.id}">
       <div class="sethead"><h2>${set.name}</h2><p class="small muted">${set.blurb}</p></div>
@@ -348,6 +349,7 @@ h2.sechead{margin:8px 0 -4px;font-size:20px}
         <div class="info"><span><b>${paper.time}</b> suggested</span><span><b>${paper.total}</b> marks</span><span><b>${paper.questions.length}</b> questions</span></div></div></div>
         <ul class="rules">
           <li>Answer all the questions. Do your working on paper and type your final answers in the boxes.</li>
+          ${paper.set === 'mock' ? '<li>This mock paper covers Units 1 to 10 only (up to and including Trigonometry): no integration, no derivatives of eˣ, ln x, sin x or cos x, and no discrete random variables, binomial or normal distributions.</li>' : ''}
                     ${paper.calc ? '<li>You need your GDC. Give non-exact answers correct to 3 significant figures unless the question says otherwise. Angles in degrees are typed as numbers only.</li>' : '<li>Calculators must not be used. Give exact answers, simplified fully, unless the question says otherwise.</li>'}
           <li>The number of marks is shown in brackets [ ] after each part. Online, marks are for the final answer only.</li>
           <li>Your answers are saved on this device as you type. When you're done, press <b>Finish paper</b> in the bar at the bottom of the screen. After that your answers are locked.</li>
@@ -363,7 +365,8 @@ h2.sechead{margin:8px 0 -4px;font-size:20px}
             <div class="ans">${answerHTML(pt, key, r.answers[key])}</div></div>`; }).join('')}
         </div></section>`).join('')}
       <div class="barpad"></div>`;
-    const keys = paper.calc ? ['x2', 'pow', 'sqrt', 'frac', 'exp', 'ln', 'sin', 'cos', 'tan', 'pi', 'br', 'le', 'ge', 'c'] : ['x2', 'pow', 'sqrt', 'frac', 'exp', 'ln', 'log', 'logb', 'pi', 'sin', 'cos', 'br', 'le', 'ge', 'pm', 'c'];
+    const keys = (paper.calc ? ['x2', 'pow', 'sqrt', 'frac', 'exp', 'ln', 'sin', 'cos', 'tan', 'pi', 'br', 'le', 'ge', 'c'] : ['x2', 'pow', 'sqrt', 'frac', 'exp', 'ln', 'log', 'logb', 'pi', 'sin', 'cos', 'br', 'le', 'ge', 'pm', 'c'])
+      .filter(k => !(paper.set === 'mock' && k === 'c'));   // no + C key without integration
     $bar.innerHTML = `<div class="bar" role="region" aria-label="Answer tools">
         <div class="help" id="help" hidden>${AnswerBox.HELP}</div>
         <div class="in">
