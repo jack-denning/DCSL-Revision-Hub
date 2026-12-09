@@ -1,0 +1,1259 @@
+{
+  "papers": 20,
+  "skills": {
+    "F1": {
+      "level": 0,
+      "direct": 0.0,
+      "supports": 24.0,
+      "unlocks": [
+        "1.sets",
+        "1.types",
+        "2.rules",
+        "4.calculator"
+      ],
+      "later": 21,
+      "examples": []
+    },
+    "F2": {
+      "level": 0,
+      "direct": 0.0,
+      "supports": 23.35,
+      "unlocks": [
+        "23.units",
+        "3.fractions",
+        "3.recurring",
+        "5.rates",
+        "5.ratio",
+        "6.change"
+      ],
+      "later": 18,
+      "examples": []
+    },
+    "F3": {
+      "level": 0,
+      "direct": 0.0,
+      "supports": 34.1,
+      "unlocks": [
+        "17.notation",
+        "2.rules",
+        "8.expanding",
+        "8.substitution"
+      ],
+      "later": 28,
+      "examples": []
+    },
+    "F4": {
+      "level": 0,
+      "direct": 0.0,
+      "supports": 17.7,
+      "unlocks": [
+        "10.factorising",
+        "11.numberline",
+        "12.linear",
+        "13.direct",
+        "3.recurring",
+        "9.linear"
+      ],
+      "later": 18,
+      "examples": []
+    },
+    "F5": {
+      "level": 0,
+      "direct": 0.0,
+      "supports": 14.85,
+      "unlocks": [
+        "15.tables",
+        "18.gradient",
+        "28.images",
+        "29.column"
+      ],
+      "later": 11,
+      "examples": []
+    },
+    "F6": {
+      "level": 0,
+      "direct": 0.0,
+      "supports": 35.0,
+      "unlocks": [
+        "14.speed",
+        "19.bearings",
+        "19.symmetry",
+        "21.facts",
+        "23.area",
+        "23.circles",
+        "25.pythagoras"
+      ],
+      "later": 28,
+      "examples": []
+    },
+    "F7": {
+      "level": 0,
+      "direct": 0.0,
+      "supports": 11.95,
+      "unlocks": [
+        "1.sets",
+        "30.single",
+        "31.averages",
+        "31.scatter"
+      ],
+      "later": 8,
+      "examples": []
+    },
+    "1.types": {
+      "level": 1,
+      "direct": 1.85,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "HCF of two numbers",
+        "Product of prime factors",
+        "LCM of algebraic terms",
+        "Factors of a number"
+      ]
+    },
+    "1.sets": {
+      "level": 1,
+      "direct": 1.0,
+      "supports": 0.35,
+      "unlocks": [
+        "30.conditional"
+      ],
+      "later": 1,
+      "examples": [
+        "Number of elements",
+        "Intersection of sets",
+        "Element of a complement of a union",
+        "Shade a set region in a Venn diagram"
+      ]
+    },
+    "2.rules": {
+      "level": 1,
+      "direct": 1.1,
+      "supports": 17.7,
+      "unlocks": [
+        "12.nonlinear",
+        "13.direct",
+        "2.algebra",
+        "2.standard",
+        "20.areavolume",
+        "6.interest",
+        "7.simplify"
+      ],
+      "later": 15,
+      "examples": [
+        "Fractional or negative index",
+        "Value with a fractional index",
+        "Value with a negative fractional index",
+        "Index from a root"
+      ]
+    },
+    "2.algebra": {
+      "level": 2,
+      "direct": 2.05,
+      "supports": 2.35,
+      "unlocks": [
+        "16.differentiating"
+      ],
+      "later": 3,
+      "examples": [
+        "Indices relationship between two letters",
+        "Multiply terms with indices",
+        "Root of an algebraic term",
+        "Unknown index"
+      ]
+    },
+    "2.standard": {
+      "level": 2,
+      "direct": 1.0,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Write in standard form",
+        "Add numbers in standard form",
+        "Standard form division",
+        "Add in standard form"
+      ]
+    },
+    "3.fractions": {
+      "level": 1,
+      "direct": 1.35,
+      "supports": 8.4,
+      "unlocks": [
+        "23.circles",
+        "30.combined",
+        "8.fractions",
+        "9.fractional"
+      ],
+      "later": 5,
+      "examples": [
+        "Calculation with fractions",
+        "Fraction calculation",
+        "Mixed number calculation",
+        "Difference of temperatures with negatives"
+      ]
+    },
+    "3.recurring": {
+      "level": 1,
+      "direct": 1.0,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Recurring decimal to a fraction",
+        "Add a recurring decimal",
+        "Subtract a recurring decimal"
+      ]
+    },
+    "4.calculator": {
+      "level": 1,
+      "direct": 0.6,
+      "supports": 1.4,
+      "unlocks": [
+        "4.bounds"
+      ],
+      "later": 1,
+      "examples": [
+        "Calculation to 2 significant figures",
+        "Calculator evaluation",
+        "Estimate by rounding to 1 significant figure",
+        "Short number question (uncertain)"
+      ]
+    },
+    "4.bounds": {
+      "level": 2,
+      "direct": 1.4,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Upper bound of a quotient",
+        "Lower bound of a perimeter",
+        "Lower bound",
+        "Upper bound of a density"
+      ]
+    },
+    "5.ratio": {
+      "level": 1,
+      "direct": 0.75,
+      "supports": 4.5,
+      "unlocks": [
+        "20.similar",
+        "29.geometry"
+      ],
+      "later": 3,
+      "examples": [
+        "Ratio with a known difference",
+        "Divide in a ratio",
+        "Ratio in the form 1 : n with units",
+        "Simplify a three-part ratio"
+      ]
+    },
+    "5.rates": {
+      "level": 1,
+      "direct": 1.4,
+      "supports": 0.95,
+      "unlocks": [
+        "14.speed"
+      ],
+      "later": 1,
+      "examples": [
+        "Compare fuel prices with currency and unit conversion",
+        "Currency conversion",
+        "Time a journey finishes",
+        "Convert m/s to km/h"
+      ]
+    },
+    "6.change": {
+      "level": 1,
+      "direct": 1.4,
+      "supports": 3.45,
+      "unlocks": [
+        "6.interest",
+        "6.reverse"
+      ],
+      "later": 3,
+      "examples": [
+        "Total cost of a payment plan",
+        "Percentage increase",
+        "Repeated percentage increase backwards",
+        "Decrease by a percentage"
+      ]
+    },
+    "6.reverse": {
+      "level": 2,
+      "direct": 0.55,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Original price from a reduction",
+        "Original price from a sale price",
+        "Profit from a reverse percentage",
+        "Original value from a percentage increase"
+      ]
+    },
+    "6.interest": {
+      "level": 2,
+      "direct": 1.75,
+      "supports": 1.15,
+      "unlocks": [
+        "6.growth"
+      ],
+      "later": 1,
+      "examples": [
+        "Simple interest total",
+        "Interest rate from a compound interest total",
+        "Compound interest rate then a later value",
+        "Rate from a compound interest total"
+      ]
+    },
+    "6.growth": {
+      "level": 3,
+      "direct": 1.15,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Days until decay drops below a value",
+        "Formula for exponential decay",
+        "Exponential decrease",
+        "Years until below a value"
+      ]
+    },
+    "7.simplify": {
+      "level": 2,
+      "direct": 1.1,
+      "supports": 4.55,
+      "unlocks": [
+        "10.formula",
+        "25.exact",
+        "7.rationalise"
+      ],
+      "later": 4,
+      "examples": [
+        "Expand brackets with surds",
+        "Simplify surds",
+        "Surd equals an integer",
+        "Area of a rectangle with surd sides"
+      ]
+    },
+    "7.rationalise": {
+      "level": 3,
+      "direct": 1.15,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Rationalise the denominator",
+        "Surd equation with a rationalised fraction"
+      ]
+    },
+    "8.substitution": {
+      "level": 1,
+      "direct": 0.9,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Collect like terms in two letters",
+        "Substitute into a formula",
+        "Expression for change in cents",
+        "Substitute into an expression"
+      ]
+    },
+    "8.expanding": {
+      "level": 1,
+      "direct": 1.3,
+      "supports": 12.25,
+      "unlocks": [
+        "10.square",
+        "17.composite",
+        "8.factorising"
+      ],
+      "later": 10,
+      "examples": [
+        "Expand three brackets",
+        "Expand a single bracket",
+        "Expand and simplify",
+        "Expand two brackets"
+      ]
+    },
+    "8.factorising": {
+      "level": 2,
+      "direct": 2.15,
+      "supports": 8.65,
+      "unlocks": [
+        "10.factorising",
+        "8.fractions"
+      ],
+      "later": 7,
+      "examples": [
+        "Factorise by grouping",
+        "Integer solutions using factors",
+        "Complete the square with a coefficient",
+        "Factorise a common factor"
+      ]
+    },
+    "8.fractions": {
+      "level": 3,
+      "direct": 2.65,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Algebraic fraction from two functions",
+        "Simplify an algebraic fraction by factorising",
+        "Add simple algebraic fractions",
+        "Algebraic fractions"
+      ]
+    },
+    "9.linear": {
+      "level": 1,
+      "direct": 0.9,
+      "supports": 7.5,
+      "unlocks": [
+        "11.solving",
+        "9.fractional",
+        "9.simultaneous",
+        "9.subject"
+      ],
+      "later": 7,
+      "examples": [
+        "Time as an algebraic fraction",
+        "Two-step linear equation",
+        "Linear equation with a bracket",
+        "Solve a linear equation"
+      ]
+    },
+    "9.fractional": {
+      "level": 2,
+      "direct": 0.6,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Equation with algebraic fractions to a quadratic",
+        "Time as an algebraic fraction",
+        "Linear equation with fractions"
+      ]
+    },
+    "9.simultaneous": {
+      "level": 2,
+      "direct": 1.55,
+      "supports": 1.3,
+      "unlocks": [
+        "10.nonlinear"
+      ],
+      "later": 1,
+      "examples": [
+        "Solve simultaneous equations from a graph",
+        "Simultaneous linear equations",
+        "Form and solve simultaneous equations from costs",
+        "Unknowns from equal expressions"
+      ]
+    },
+    "9.subject": {
+      "level": 2,
+      "direct": 1.45,
+      "supports": 1.45,
+      "unlocks": [
+        "17.inverse"
+      ],
+      "later": 1,
+      "examples": [
+        "Subject appearing twice",
+        "Subject with a square root",
+        "Rearrange a linear formula",
+        "Rearrange a formula with a square"
+      ]
+    },
+    "10.factorising": {
+      "level": 3,
+      "direct": 0.9,
+      "supports": 5.1,
+      "unlocks": [
+        "10.forming",
+        "10.formula",
+        "10.nonlinear",
+        "15.sketching",
+        "16.turning"
+      ],
+      "later": 5,
+      "examples": [
+        "Solve a quadratic by factorising",
+        "Exact roots of a cubic",
+        "Solve a quadratic",
+        "Other root by symmetry"
+      ]
+    },
+    "10.square": {
+      "level": 2,
+      "direct": 0.2,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Solve a quadratic in surd form"
+      ]
+    },
+    "10.formula": {
+      "level": 4,
+      "direct": 0.3,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Quadratic formula to 2 decimal places"
+      ]
+    },
+    "10.forming": {
+      "level": 4,
+      "direct": 1.15,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Form an equation with fractions and simplify to a quadratic",
+        "Interpret the valid root",
+        "Form an equation from times and simplify to a quadratic",
+        "Form an equation and simplify to a quadratic"
+      ]
+    },
+    "10.nonlinear": {
+      "level": 4,
+      "direct": 1.3,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Intersections of a line and a quadratic",
+        "Line and quadratic, answers to 2 decimal places",
+        "Intersections of a line and a curve"
+      ]
+    },
+    "11.numberline": {
+      "level": 1,
+      "direct": 0.5,
+      "supports": 1.15,
+      "unlocks": [
+        "11.solving"
+      ],
+      "later": 2,
+      "examples": [
+        "Inequality from a number line",
+        "Show an inequality on a number line"
+      ]
+    },
+    "11.solving": {
+      "level": 2,
+      "direct": 0.35,
+      "supports": 0.8,
+      "unlocks": [
+        "11.regions"
+      ],
+      "later": 1,
+      "examples": [
+        "Integers satisfying a double inequality",
+        "Solve a linear inequality with fractions",
+        "Integers in an inequality"
+      ]
+    },
+    "11.regions": {
+      "level": 4,
+      "direct": 0.8,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Shade a region from three inequalities",
+        "Inequalities that define a region",
+        "Shade a region from inequalities"
+      ]
+    },
+    "12.linear": {
+      "level": 1,
+      "direct": 0.65,
+      "supports": 1.5,
+      "unlocks": [
+        "12.nonlinear"
+      ],
+      "later": 1,
+      "examples": [
+        "Next term of a sequence",
+        "nth term of a linear sequence",
+        "Term of a sequence",
+        "Next term"
+      ]
+    },
+    "12.nonlinear": {
+      "level": 2,
+      "direct": 1.5,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "nth term of a non-linear sequence",
+        "Sum from a formula",
+        "Term from a sum formula",
+        "Next terms and nth terms of three sequences"
+      ]
+    },
+    "13.direct": {
+      "level": 2,
+      "direct": 0.95,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Proportion to a root",
+        "Effect of a scale factor in proportion",
+        "Inverse proportion to a root",
+        "Formula for inverse proportion"
+      ]
+    },
+    "14.speed": {
+      "level": 2,
+      "direct": 0.95,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Draw a tangent to a curve",
+        "Distance from a speed–time graph",
+        "Total time of a race",
+        "Distance from a speed–time graph with units"
+      ]
+    },
+    "15.tables": {
+      "level": 1,
+      "direct": 2.0,
+      "supports": 0.9,
+      "unlocks": [
+        "15.sketching"
+      ],
+      "later": 1,
+      "examples": [
+        "Solve an equation by drawing a straight line",
+        "Complete a table for a cubic",
+        "Draw a cubic graph",
+        "Complete a table for an exponential"
+      ]
+    },
+    "15.sketching": {
+      "level": 4,
+      "direct": 0.9,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Where a reciprocal graph crosses the x-axis",
+        "Asymptotes of a reciprocal graph",
+        "Line of symmetry from the turning point",
+        "Exponential curve through a point"
+      ]
+    },
+    "16.differentiating": {
+      "level": 3,
+      "direct": 0.5,
+      "supports": 1.85,
+      "unlocks": [
+        "16.tangents",
+        "16.turning"
+      ],
+      "later": 2,
+      "examples": [
+        "Unknown power and coefficient from a derivative",
+        "Differentiate a cubic",
+        "Unknowns from a derivative"
+      ]
+    },
+    "16.tangents": {
+      "level": 4,
+      "direct": 0.4,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Gradient at a point",
+        "Gradient of a tangent",
+        "Gradient of a curve at a point"
+      ]
+    },
+    "16.turning": {
+      "level": 4,
+      "direct": 1.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Turning points of a cubic",
+        "Nature of turning points from a sketch",
+        "Nature of turning points"
+      ]
+    },
+    "17.notation": {
+      "level": 1,
+      "direct": 1.15,
+      "supports": 2.7,
+      "unlocks": [
+        "17.composite",
+        "17.inverse"
+      ],
+      "later": 2,
+      "examples": [
+        "Evaluate a function",
+        "Range from a domain",
+        "Solve an exponential function equation",
+        "Solve f(x) = g(x) as a quadratic"
+      ]
+    },
+    "17.inverse": {
+      "level": 3,
+      "direct": 1.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Inverse of a linear function",
+        "Inverse of an exponential function",
+        "Inverse of a rational function",
+        "Value from an inverse function"
+      ]
+    },
+    "17.composite": {
+      "level": 2,
+      "direct": 1.25,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Composite of linear functions",
+        "Solve a composite function equation",
+        "Composite and product of functions as a quadratic",
+        "Composite function value"
+      ]
+    },
+    "18.gradient": {
+      "level": 2,
+      "direct": 1.35,
+      "supports": 3.65,
+      "unlocks": [
+        "18.equations"
+      ],
+      "later": 4,
+      "examples": [
+        "Midpoint coordinate",
+        "Gradient gives a relationship",
+        "Point from a ratio on a line",
+        "Length of a diagonal as a surd using a ratio"
+      ]
+    },
+    "18.equations": {
+      "level": 3,
+      "direct": 1.05,
+      "supports": 2.6,
+      "unlocks": [
+        "11.regions",
+        "16.tangents",
+        "18.perpendicular"
+      ],
+      "later": 3,
+      "examples": [
+        "Draw a straight line",
+        "Equation of the tangent line",
+        "y-intercept of a line",
+        "Intersection with a horizontal line"
+      ]
+    },
+    "18.perpendicular": {
+      "level": 4,
+      "direct": 1.4,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Perpendicular bisector",
+        "Perpendicular line through a point",
+        "Perpendicular line through the midpoint",
+        "Normal line to a curve"
+      ]
+    },
+    "19.symmetry": {
+      "level": 1,
+      "direct": 0.55,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Complete a diagram for one line of symmetry",
+        "Complete a diagram for rotational symmetry order 2",
+        "Planes of symmetry of a pyramid",
+        "Axis of rotational symmetry"
+      ]
+    },
+    "19.bearings": {
+      "level": 1,
+      "direct": 1.35,
+      "supports": 0.55,
+      "unlocks": [
+        "25.problems"
+      ],
+      "later": 1,
+      "examples": [
+        "Actual distance from a scale drawing",
+        "Measure a bearing",
+        "Construct a triangle to scale",
+        "Complete a net of a dice"
+      ]
+    },
+    "20.similar": {
+      "level": 2,
+      "direct": 0.85,
+      "supports": 1.3,
+      "unlocks": [
+        "20.areavolume"
+      ],
+      "later": 1,
+      "examples": [
+        "Length in similar triangles",
+        "Explain why triangles are similar",
+        "Ratio of lengths from angle facts (uncertain)"
+      ]
+    },
+    "20.areavolume": {
+      "level": 3,
+      "direct": 1.3,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Height from areas of similar solids",
+        "Area on a plan from a scale",
+        "Volume of a similar prism",
+        "Ratio of areas of similar triangles"
+      ]
+    },
+    "21.facts": {
+      "level": 1,
+      "direct": 1.5,
+      "supports": 3.7,
+      "unlocks": [
+        "21.polygons",
+        "22.angles"
+      ],
+      "later": 3,
+      "examples": [
+        "Angles with parallel lines and a triangle",
+        "Angles with parallel lines",
+        "Angles in a quadrilateral and an isosceles triangle",
+        "Base angle of an isosceles triangle"
+      ]
+    },
+    "21.polygons": {
+      "level": 2,
+      "direct": 1.25,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Number of sides from an interior angle",
+        "Interior angle of a regular polygon",
+        "Number of sides from angles of two polygons",
+        "Angle in a regular decagon"
+      ]
+    },
+    "22.angles": {
+      "level": 2,
+      "direct": 2.35,
+      "supports": 0.1,
+      "unlocks": [
+        "22.chords"
+      ],
+      "later": 1,
+      "examples": [
+        "Angle at the centre",
+        "Angle at the circumference",
+        "Alternate segment theorem",
+        "Isosceles triangle in a circle"
+      ]
+    },
+    "22.chords": {
+      "level": 3,
+      "direct": 0.1,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Radius from a chord and its perpendicular bisector"
+      ]
+    },
+    "23.units": {
+      "level": 1,
+      "direct": 0.15,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Convert area units",
+        "Convert volume units",
+        "Convert cm³ to litres"
+      ]
+    },
+    "23.area": {
+      "level": 1,
+      "direct": 0.9,
+      "supports": 4.35,
+      "unlocks": [
+        "24.prisms"
+      ],
+      "later": 3,
+      "examples": [
+        "Area of a trapezium",
+        "Side from the area of trapeziums",
+        "Height of a triangle from its area",
+        "Perimeter of a compound shape"
+      ]
+    },
+    "23.circles": {
+      "level": 2,
+      "direct": 2.1,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Arc length in terms of pi",
+        "Major arc length in terms of pi",
+        "Perimeter of a major sector",
+        "Shaded area of a triangle minus a sector"
+      ]
+    },
+    "24.prisms": {
+      "level": 2,
+      "direct": 1.25,
+      "supports": 3.1,
+      "unlocks": [
+        "24.cones"
+      ],
+      "later": 2,
+      "examples": [
+        "Volume of a cuboid",
+        "Surface area of a cuboid",
+        "Percentage of a cube not filled",
+        "Surface area of a cylinder of equal volume"
+      ]
+    },
+    "24.cones": {
+      "level": 3,
+      "direct": 2.15,
+      "supports": 0.95,
+      "unlocks": [
+        "24.compound"
+      ],
+      "later": 1,
+      "examples": [
+        "Equal surface areas of compound solids",
+        "Height of a cone from its slant height",
+        "Surface area of a hemisphere and cylinder in terms of pi",
+        "Mass of a cone from its density"
+      ]
+    },
+    "24.compound": {
+      "level": 4,
+      "direct": 0.95,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Volume of a frustum of a pyramid",
+        "Volume of a frustum of a cone",
+        "Volume of a frustum",
+        "Volume of a compound solid (uncertain)"
+      ]
+    },
+    "25.pythagoras": {
+      "level": 1,
+      "direct": 0.45,
+      "supports": 19.15,
+      "unlocks": [
+        "18.gradient",
+        "25.sohcahtoa",
+        "27.lengths",
+        "29.column"
+      ],
+      "later": 15,
+      "examples": [
+        "Exact side by Pythagoras",
+        "Height by Pythagoras",
+        "Perimeter of a trapezium using Pythagoras"
+      ]
+    },
+    "25.sohcahtoa": {
+      "level": 2,
+      "direct": 0.5,
+      "supports": 9.05,
+      "unlocks": [
+        "25.exact",
+        "25.problems",
+        "26.cosine",
+        "26.sine",
+        "27.angles"
+      ],
+      "later": 6,
+      "examples": [
+        "Shortest distance using trigonometry",
+        "Side in a right-angled triangle",
+        "Cosine as a fraction",
+        "Angle in a right-angled triangle"
+      ]
+    },
+    "25.exact": {
+      "level": 3,
+      "direct": 1.3,
+      "supports": 1.8,
+      "unlocks": [
+        "26.graphs"
+      ],
+      "later": 1,
+      "examples": [
+        "Exact length using exact trig values",
+        "Exact value of tan 60",
+        "Exact value of cos 90",
+        "Side in terms of n from two right-angled triangles"
+      ]
+    },
+    "25.problems": {
+      "level": 3,
+      "direct": 0.55,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Shortest distance to a line",
+        "Angle of elevation between poles",
+        "Angle of depression",
+        "Shortest distance in a triangle"
+      ]
+    },
+    "26.graphs": {
+      "level": 4,
+      "direct": 1.8,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Solve a sine equation in a range",
+        "Sketch the sine graph",
+        "Solve a tan equation with an exact value",
+        "Sketch the cosine graph"
+      ]
+    },
+    "26.sine": {
+      "level": 3,
+      "direct": 1.5,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Obtuse angle by the sine rule",
+        "Angle in a triangle",
+        "Angle by the sine rule",
+        "Sine rule"
+      ]
+    },
+    "26.cosine": {
+      "level": 3,
+      "direct": 2.75,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Side by the cosine rule",
+        "Area of a quadrilateral with 1/2ab sin C",
+        "Area of a quadrilateral",
+        "Perimeter using the cosine rule"
+      ]
+    },
+    "27.lengths": {
+      "level": 2,
+      "direct": 0.8,
+      "supports": 1.15,
+      "unlocks": [
+        "27.angles"
+      ],
+      "later": 1,
+      "examples": [
+        "Longest rod in a cuboid",
+        "Edge from the diagonal of a cuboid",
+        "Diagonal of a cuboid",
+        "Slant edge of a pyramid"
+      ]
+    },
+    "27.angles": {
+      "level": 3,
+      "direct": 1.15,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Angle between an edge and the base of a pyramid",
+        "Angle between a diagonal and the base of a cube",
+        "Angle between a diagonal and the base",
+        "Angle between a diagonal and the base of a prism"
+      ]
+    },
+    "28.images": {
+      "level": 1,
+      "direct": 1.35,
+      "supports": 1.8,
+      "unlocks": [
+        "28.describing"
+      ],
+      "later": 1,
+      "examples": [
+        "Translate by a vector",
+        "Reflect in a vertical line",
+        "Rotate about a point",
+        "Enlarge from a centre"
+      ]
+    },
+    "28.describing": {
+      "level": 2,
+      "direct": 1.8,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Describe a transformation fully",
+        "Describe a translation",
+        "Describe a transformation",
+        "Describe a rotation fully"
+      ]
+    },
+    "29.column": {
+      "level": 2,
+      "direct": 1.45,
+      "supports": 2.35,
+      "unlocks": [
+        "29.geometry"
+      ],
+      "later": 1,
+      "examples": [
+        "Combine column vectors",
+        "Unknown component from a magnitude",
+        "Point from a multiple of a vector",
+        "Magnitude as a surd"
+      ]
+    },
+    "29.geometry": {
+      "level": 3,
+      "direct": 2.35,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Vector in a rhombus",
+        "Show a quadrilateral is a trapezium with vectors",
+        "Position vector of a midpoint in a trapezium",
+        "Vector between two points"
+      ]
+    },
+    "30.single": {
+      "level": 1,
+      "direct": 0.8,
+      "supports": 3.05,
+      "unlocks": [
+        "30.combined"
+      ],
+      "later": 2,
+      "examples": [
+        "Probability of an odd number",
+        "Expected frequency",
+        "Probability of not",
+        "Probability from a Venn diagram"
+      ]
+    },
+    "30.combined": {
+      "level": 2,
+      "direct": 2.7,
+      "supports": 0.35,
+      "unlocks": [
+        "30.conditional"
+      ],
+      "later": 1,
+      "examples": [
+        "Two picks with replacement",
+        "Complete a tree diagram without replacement",
+        "Probability of exactly one, without replacement",
+        "Complete a sample space table"
+      ]
+    },
+    "30.conditional": {
+      "level": 3,
+      "direct": 0.35,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Conditional probability from a sample space",
+        "Two picks from a subset without replacement"
+      ]
+    },
+    "31.averages": {
+      "level": 1,
+      "direct": 3.4,
+      "supports": 2.15,
+      "unlocks": [
+        "32.cumulative",
+        "32.histograms"
+      ],
+      "later": 2,
+      "examples": [
+        "Unknown frequency from the mean",
+        "Estimate of the mean from grouped data",
+        "Median",
+        "Unknowns from the mean, then the IQR"
+      ]
+    },
+    "31.scatter": {
+      "level": 1,
+      "direct": 1.55,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Type of correlation",
+        "Complete a stem-and-leaf diagram from clues",
+        "Frequency from a pie chart",
+        "Complete a pie chart"
+      ]
+    },
+    "32.cumulative": {
+      "level": 2,
+      "direct": 0.9,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "IQR from a cumulative frequency curve",
+        "Percentile from a cumulative frequency curve",
+        "Draw a cumulative frequency diagram",
+        "Median from a cumulative frequency curve"
+      ]
+    },
+    "32.histograms": {
+      "level": 2,
+      "direct": 1.25,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Complete a histogram",
+        "Frequencies from a histogram",
+        "Estimate from part of a bar",
+        "Frequency from a histogram"
+      ]
+    }
+  }
+}

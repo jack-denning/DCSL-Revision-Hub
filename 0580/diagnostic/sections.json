@@ -1,0 +1,322 @@
+{
+ "about": "Section codes for every 0580 booklet (booklet.section, e.g. '18.equations'), in PDF order. Past-paper tags use these codes.",
+ "topics": {
+  "1": {
+   "name": "Types of number and sets",
+   "sections": {
+    "types": "Types of number",
+    "sets": "Sets and Venn diagrams"
+   }
+  },
+  "2": {
+   "name": "Powers, indices and standard form",
+   "sections": {
+    "powers": "Powers and roots",
+    "rules": "Rules of indices",
+    "algebra": "Indices in algebra",
+    "standard": "Standard form"
+   }
+  },
+  "3": {
+   "name": "Fractions, decimals and ordering",
+   "sections": {
+    "fractions": "Calculating with fractions",
+    "recurring": "Recurring decimals",
+    "ordering": "Ordering and the four operations"
+   }
+  },
+  "4": {
+   "name": "Estimation and limits of accuracy",
+   "sections": {
+    "rounding": "Rounding and estimating",
+    "bounds": "Upper and lower bounds",
+    "calculator": "Using a calculator"
+   }
+  },
+  "5": {
+   "name": "Ratio, rates, time and money",
+   "sections": {
+    "ratio": "Ratio",
+    "rates": "Rates",
+    "time": "Time"
+   }
+  },
+  "6": {
+   "name": "Percentages and exponential growth",
+   "sections": {
+    "change": "Percentages and percentage change",
+    "reverse": "Reverse percentages",
+    "interest": "Interest",
+    "growth": "Exponential growth and decay"
+   }
+  },
+  "7": {
+   "name": "Surds",
+   "sections": {
+    "simplify": "Simplifying surds",
+    "expand": "Expanding brackets",
+    "rationalise": "Rationalising the denominator"
+   }
+  },
+  "8": {
+   "name": "Algebraic manipulation",
+   "sections": {
+    "substitution": "Substitution and simplifying",
+    "expanding": "Expanding brackets",
+    "factorising": "Factorising",
+    "fractions": "Algebraic fractions"
+   }
+  },
+  "9": {
+   "name": "Linear equations and formulas",
+   "sections": {
+    "linear": "Linear equations",
+    "fractional": "Fractional equations",
+    "simultaneous": "Simultaneous equations",
+    "subject": "Changing the subject"
+   }
+  },
+  "10": {
+   "name": "Quadratic equations",
+   "sections": {
+    "factorising": "Solving by factorising",
+    "square": "Completing the square",
+    "formula": "The quadratic formula",
+    "forming": "Forming quadratic equations",
+    "nonlinear": "Linear and non-linear simultaneous equations"
+   }
+  },
+  "11": {
+   "name": "Inequalities",
+   "sections": {
+    "numberline": "Number lines and integer values",
+    "solving": "Solving inequalities",
+    "regions": "Regions"
+   }
+  },
+  "12": {
+   "name": "Sequences",
+   "sections": {
+    "continuing": "Continuing sequences",
+    "linear": "Linear sequences",
+    "nonlinear": "Quadratic, cubic and exponential sequences"
+   }
+  },
+  "13": {
+   "name": "Proportion",
+   "sections": {
+    "direct": "Direct proportion",
+    "inverse": "Inverse proportion"
+   }
+  },
+  "14": {
+   "name": "Graphs in practical situations",
+   "sections": {
+    "distance": "Distance–time graphs",
+    "speed": "Speed–time graphs",
+    "gradient": "Gradient of a curve"
+   }
+  },
+  "15": {
+   "name": "Graphs of functions",
+   "sections": {
+    "tables": "Tables of values and graphical solutions",
+    "sketching": "Sketching curves",
+    "exponential": "Exponential graphs"
+   }
+  },
+  "16": {
+   "name": "Differentiation",
+   "sections": {
+    "differentiating": "Differentiating",
+    "tangents": "Gradients and tangents",
+    "turning": "Turning points"
+   }
+  },
+  "17": {
+   "name": "Functions",
+   "sections": {
+    "notation": "Function notation",
+    "inverse": "Inverse functions",
+    "composite": "Composite functions"
+   }
+  },
+  "18": {
+   "name": "Coordinate geometry",
+   "sections": {
+    "gradient": "Gradient, length and midpoint",
+    "equations": "Equations of lines",
+    "perpendicular": "Parallel and perpendicular lines"
+   }
+  },
+  "19": {
+   "name": "Geometrical terms, constructions and bearings",
+   "sections": {
+    "vocabulary": "Vocabulary",
+    "symmetry": "Symmetry",
+    "constructions": "Constructions and nets",
+    "bearings": "Scale drawings and bearings"
+   }
+  },
+  "20": {
+   "name": "Similarity",
+   "sections": {
+    "similar": "Similar shapes",
+    "areavolume": "Area and volume"
+   }
+  },
+  "21": {
+   "name": "Angles and polygons",
+   "sections": {
+    "facts": "Angle facts",
+    "parallel": "Parallel lines",
+    "polygons": "Polygons"
+   }
+  },
+  "22": {
+   "name": "Circle theorems",
+   "sections": {
+    "angles": "Angles in circles",
+    "chords": "Chords and tangents"
+   }
+  },
+  "23": {
+   "name": "Area, perimeter and circles",
+   "sections": {
+    "units": "Units",
+    "area": "Area and perimeter",
+    "circles": "Circles, arcs and sectors",
+    "compound": "Compound shapes"
+   }
+  },
+  "24": {
+   "name": "Surface area and volume",
+   "sections": {
+    "prisms": "Prisms and cylinders",
+    "cones": "Pyramids, cones and spheres",
+    "compound": "Compound solids and frustums"
+   }
+  },
+  "25": {
+   "name": "Pythagoras and right-angled trigonometry",
+   "sections": {
+    "pythagoras": "Pythagoras’ theorem",
+    "sohcahtoa": "Sine, cosine and tangent",
+    "exact": "Exact values",
+    "problems": "Problems"
+   }
+  },
+  "26": {
+   "name": "Trigonometric graphs, sine and cosine rules",
+   "sections": {
+    "graphs": "Graphs and equations",
+    "sine": "The sine rule",
+    "cosine": "The cosine rule and area"
+   }
+  },
+  "27": {
+   "name": "Pythagoras and trigonometry in 3D",
+   "sections": {
+    "lengths": "Lengths in 3D",
+    "angles": "Angles between lines and planes"
+   }
+  },
+  "28": {
+   "name": "Transformations",
+   "sections": {
+    "describing": "Describing transformations",
+    "images": "Images of points and shapes"
+   }
+  },
+  "29": {
+   "name": "Vectors",
+   "sections": {
+    "column": "Column vectors and magnitude",
+    "position": "Position vectors",
+    "geometry": "Vector geometry"
+   }
+  },
+  "30": {
+   "name": "Probability",
+   "sections": {
+    "single": "Single events",
+    "frequency": "Relative and expected frequency",
+    "combined": "Combined events",
+    "conditional": "Conditional probability"
+   }
+  },
+  "31": {
+   "name": "Averages, charts and scatter diagrams",
+   "sections": {
+    "averages": "Averages and spread",
+    "charts": "Charts and diagrams",
+    "scatter": "Scatter diagrams"
+   }
+  },
+  "32": {
+   "name": "Cumulative frequency and histograms",
+   "sections": {
+    "cumulative": "Cumulative frequency",
+    "histograms": "Histograms"
+   }
+  }
+ },
+ "foundations": {
+  "F1": {
+   "name": "Number skills",
+   "sections": {
+    "negatives": "Negative numbers and the order of operations",
+    "rounding": "Rounding and estimating",
+    "factors": "Factors, multiples and primes"
+   }
+  },
+  "F2": {
+   "name": "Fractions, decimals and percentages",
+   "sections": {
+    "fractions": "Working with fractions",
+    "convert": "Fractions, decimals and percentages",
+    "percentages": "Percentages of amounts"
+   }
+  },
+  "F3": {
+   "name": "Algebra basics",
+   "sections": {
+    "simplify": "Simplifying and substituting",
+    "brackets": "Expanding and factorising",
+    "indices": "Simple index laws"
+   }
+  },
+  "F4": {
+   "name": "Solving simple equations",
+   "sections": {
+    "steps": "One- and two-step equations",
+    "both": "Unknowns on both sides and brackets",
+    "forming": "Forming equations"
+   }
+  },
+  "F5": {
+   "name": "Coordinates and straight-line graphs",
+   "sections": {
+    "coordinates": "Coordinates and midpoints",
+    "tables": "Plotting straight lines",
+    "gradient": "Gradient and y = mx + c"
+   }
+  },
+  "F6": {
+   "name": "Angles, area and perimeter",
+   "sections": {
+    "angles": "Angle facts",
+    "area": "Area and perimeter",
+    "circles": "Circles"
+   }
+  },
+  "F7": {
+   "name": "Data and probability basics",
+   "sections": {
+    "averages": "Mean, median, mode and range",
+    "tables": "Frequency tables",
+    "probability": "Probability"
+   }
+  }
+ }
+}

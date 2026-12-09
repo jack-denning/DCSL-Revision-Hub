@@ -1,0 +1,7245 @@
+{
+ "about": "Every question part of the uploaded 0580 Extended past papers (Paper 2 non-calculator, Paper 4 calculator), tagged to the 0580 hub's booklet sections (codes in sections.json). Each part is [question, part, marks, main section, other sections it also uses, what it tests (own words)]. No question text is stored: the papers are not in this repository. Generated from tags.txt by make_tags.py.",
+ "papers": {
+  "June 2025 21": {
+   "session": "June 2025",
+   "variant": "21",
+   "paper": "P2",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "",
+     2,
+     "8.substitution",
+     [],
+     "Collect like terms in two letters"
+    ],
+    [
+     2,
+     "",
+     4,
+     "21.parallel",
+     [],
+     "Angles with parallel lines and a triangle"
+    ],
+    [
+     3,
+     "",
+     3,
+     "6.interest",
+     [],
+     "Simple interest total"
+    ],
+    [
+     4,
+     "",
+     3,
+     "3.fractions",
+     [],
+     "Calculation with fractions"
+    ],
+    [
+     5,
+     "",
+     2,
+     "21.polygons",
+     [],
+     "Number of sides from an interior angle"
+    ],
+    [
+     6,
+     "a",
+     2,
+     "18.equations",
+     [],
+     "Draw a straight line"
+    ],
+    [
+     6,
+     "b",
+     1,
+     "9.simultaneous",
+     [
+      "18.equations"
+     ],
+     "Solve simultaneous equations from a graph"
+    ],
+    [
+     7,
+     "",
+     3,
+     "3.recurring",
+     [],
+     "Recurring decimal to a fraction"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "29.column",
+     [],
+     "Combine column vectors"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "29.column",
+     [
+      "25.pythagoras"
+     ],
+     "Unknown component from a magnitude"
+    ],
+    [
+     9,
+     "",
+     3,
+     "31.averages",
+     [
+      "9.linear"
+     ],
+     "Unknown frequency from the mean"
+    ],
+    [
+     10,
+     "a",
+     1,
+     "22.angles",
+     [],
+     "Angle at the centre"
+    ],
+    [
+     10,
+     "b",
+     1,
+     "22.angles",
+     [],
+     "Angle at the circumference"
+    ],
+    [
+     10,
+     "c",
+     1,
+     "22.angles",
+     [],
+     "Alternate segment theorem"
+    ],
+    [
+     10,
+     "d",
+     1,
+     "22.angles",
+     [],
+     "Isosceles triangle in a circle"
+    ],
+    [
+     11,
+     "a",
+     2,
+     "14.gradient",
+     [],
+     "Draw a tangent to a curve"
+    ],
+    [
+     11,
+     "b",
+     3,
+     "18.equations",
+     [],
+     "Equation of the tangent line"
+    ],
+    [
+     12,
+     "a",
+     2,
+     "32.cumulative",
+     [],
+     "IQR from a cumulative frequency curve"
+    ],
+    [
+     12,
+     "b",
+     2,
+     "32.cumulative",
+     [],
+     "Percentile from a cumulative frequency curve"
+    ],
+    [
+     13,
+     "a",
+     5,
+     "24.cones",
+     [
+      "9.linear"
+     ],
+     "Equal surface areas of compound solids"
+    ],
+    [
+     13,
+     "b",
+     3,
+     "24.cones",
+     [
+      "25.pythagoras"
+     ],
+     "Height of a cone from its slant height"
+    ],
+    [
+     14,
+     "a",
+     1,
+     "17.notation",
+     [],
+     "Evaluate a function"
+    ],
+    [
+     14,
+     "b",
+     2,
+     "17.inverse",
+     [],
+     "Inverse of a linear function"
+    ],
+    [
+     14,
+     "c",
+     2,
+     "17.composite",
+     [],
+     "Composite of linear functions"
+    ],
+    [
+     14,
+     "d",
+     3,
+     "8.fractions",
+     [
+      "17.notation"
+     ],
+     "Algebraic fraction from two functions"
+    ],
+    [
+     15,
+     "a",
+     2,
+     "7.expand",
+     [],
+     "Expand brackets with surds"
+    ],
+    [
+     15,
+     "b",
+     2,
+     "7.rationalise",
+     [],
+     "Rationalise the denominator"
+    ],
+    [
+     16,
+     "",
+     3,
+     "8.expanding",
+     [],
+     "Expand three brackets"
+    ],
+    [
+     17,
+     "a",
+     2,
+     "30.combined",
+     [],
+     "Two picks with replacement"
+    ],
+    [
+     17,
+     "b",
+     2,
+     "30.combined",
+     [],
+     "Complete a tree diagram without replacement"
+    ],
+    [
+     17,
+     "c",
+     3,
+     "30.combined",
+     [],
+     "Probability of exactly one, without replacement"
+    ],
+    [
+     18,
+     "a",
+     1,
+     "9.linear",
+     [
+      "5.rates"
+     ],
+     "Time as an algebraic fraction"
+    ],
+    [
+     18,
+     "b",
+     1,
+     "9.linear",
+     [
+      "5.rates"
+     ],
+     "Time as an algebraic fraction"
+    ],
+    [
+     18,
+     "c",
+     4,
+     "10.forming",
+     [
+      "9.fractional"
+     ],
+     "Form an equation with fractions and simplify to a quadratic"
+    ],
+    [
+     18,
+     "d",
+     3,
+     "10.factorising",
+     [],
+     "Solve a quadratic by factorising"
+    ],
+    [
+     18,
+     "e",
+     1,
+     "10.forming",
+     [],
+     "Interpret the valid root"
+    ],
+    [
+     19,
+     "",
+     2,
+     "2.rules",
+     [],
+     "Fractional or negative index"
+    ],
+    [
+     20,
+     "",
+     4,
+     "25.exact",
+     [
+      "7.simplify"
+     ],
+     "Exact length using exact trig values"
+    ],
+    [
+     21,
+     "a",
+     1,
+     "29.geometry",
+     [],
+     "Vector in a rhombus"
+    ],
+    [
+     21,
+     "b",
+     1,
+     "29.geometry",
+     [],
+     "Vector in a rhombus"
+    ],
+    [
+     21,
+     "c",
+     3,
+     "29.geometry",
+     [],
+     "Show a quadrilateral is a trapezium with vectors"
+    ],
+    [
+     22,
+     "a",
+     2,
+     "16.differentiating",
+     [],
+     "Unknown power and coefficient from a derivative"
+    ],
+    [
+     22,
+     "b",
+     4,
+     "16.turning",
+     [
+      "10.factorising"
+     ],
+     "Turning points of a cubic"
+    ],
+    [
+     23,
+     "",
+     3,
+     "8.fractions",
+     [
+      "8.factorising"
+     ],
+     "Simplify an algebraic fraction by factorising"
+    ]
+   ]
+  },
+  "June 2025 22": {
+   "session": "June 2025",
+   "variant": "22",
+   "paper": "P2",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     1,
+     "19.symmetry",
+     [],
+     "Complete a diagram for one line of symmetry"
+    ],
+    [
+     1,
+     "b",
+     1,
+     "19.symmetry",
+     [],
+     "Complete a diagram for rotational symmetry order 2"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "19.bearings",
+     [
+      "5.ratio"
+     ],
+     "Actual distance from a scale drawing"
+    ],
+    [
+     2,
+     "b",
+     1,
+     "19.bearings",
+     [],
+     "Measure a bearing"
+    ],
+    [
+     3,
+     "",
+     3,
+     "21.parallel",
+     [],
+     "Angles with parallel lines"
+    ],
+    [
+     4,
+     "a",
+     1,
+     "30.single",
+     [],
+     "Probability of an odd number"
+    ],
+    [
+     4,
+     "b",
+     1,
+     "30.frequency",
+     [],
+     "Expected frequency"
+    ],
+    [
+     5,
+     "a",
+     1,
+     "28.images",
+     [],
+     "Translate by a vector"
+    ],
+    [
+     5,
+     "b",
+     3,
+     "28.describing",
+     [],
+     "Describe a transformation fully"
+    ],
+    [
+     6,
+     "a",
+     2,
+     "9.linear",
+     [],
+     "Two-step linear equation"
+    ],
+    [
+     6,
+     "b",
+     3,
+     "9.linear",
+     [],
+     "Linear equation with a bracket"
+    ],
+    [
+     7,
+     "a",
+     1,
+     "12.continuing",
+     [],
+     "Next term of a sequence"
+    ],
+    [
+     7,
+     "b",
+     2,
+     "12.linear",
+     [],
+     "nth term of a linear sequence"
+    ],
+    [
+     8,
+     "",
+     2,
+     "1.types",
+     [],
+     "HCF of two numbers"
+    ],
+    [
+     9,
+     "a",
+     2,
+     "29.position",
+     [],
+     "Point from a multiple of a vector"
+    ],
+    [
+     9,
+     "b",
+     2,
+     "29.column",
+     [
+      "7.simplify"
+     ],
+     "Magnitude as a surd"
+    ],
+    [
+     9,
+     "c",
+     2,
+     "29.position",
+     [],
+     "Position vector dividing a line in a ratio"
+    ],
+    [
+     10,
+     "",
+     2,
+     "23.circles",
+     [],
+     "Arc length in terms of pi"
+    ],
+    [
+     11,
+     "a",
+     1,
+     "2.standard",
+     [],
+     "Write in standard form"
+    ],
+    [
+     11,
+     "b",
+     2,
+     "2.standard",
+     [],
+     "Add numbers in standard form"
+    ],
+    [
+     12,
+     "",
+     2,
+     "22.angles",
+     [
+      "21.facts"
+     ],
+     "Angle in a semicircle with reasons"
+    ],
+    [
+     13,
+     "a",
+     4,
+     "31.averages",
+     [],
+     "Estimate of the mean from grouped data"
+    ],
+    [
+     13,
+     "b",
+     2,
+     "32.histograms",
+     [],
+     "Complete a histogram"
+    ],
+    [
+     13,
+     "c",
+     3,
+     "32.cumulative",
+     [],
+     "Draw a cumulative frequency diagram"
+    ],
+    [
+     13,
+     "d",
+     1,
+     "32.cumulative",
+     [],
+     "Median from a cumulative frequency curve"
+    ],
+    [
+     13,
+     "e",
+     1,
+     "32.cumulative",
+     [],
+     "Lower quartile from a cumulative frequency curve"
+    ],
+    [
+     14,
+     "",
+     2,
+     "3.recurring",
+     [],
+     "Recurring decimal to a fraction"
+    ],
+    [
+     15,
+     "a",
+     1,
+     "15.sketching",
+     [],
+     "Where a reciprocal graph crosses the x-axis"
+    ],
+    [
+     15,
+     "b",
+     2,
+     "15.sketching",
+     [],
+     "Asymptotes of a reciprocal graph"
+    ],
+    [
+     15,
+     "c",
+     3,
+     "15.tables",
+     [],
+     "Solve an equation by drawing a straight line"
+    ],
+    [
+     16,
+     "",
+     4,
+     "24.cones",
+     [
+      "23.circles"
+     ],
+     "Surface area of a hemisphere and cylinder in terms of pi"
+    ],
+    [
+     17,
+     "a",
+     2,
+     "2.rules",
+     [],
+     "Value with a fractional index"
+    ],
+    [
+     17,
+     "b",
+     2,
+     "2.rules",
+     [],
+     "Value with a negative fractional index"
+    ],
+    [
+     18,
+     "a",
+     2,
+     "7.rationalise",
+     [],
+     "Rationalise the denominator"
+    ],
+    [
+     18,
+     "b",
+     2,
+     "7.expand",
+     [],
+     "Expand brackets with surds"
+    ],
+    [
+     19,
+     "a",
+     2,
+     "8.fractions",
+     [],
+     "Add simple algebraic fractions"
+    ],
+    [
+     19,
+     "b",
+     2,
+     "8.fractions",
+     [],
+     "Algebraic fractions"
+    ],
+    [
+     19,
+     "c",
+     3,
+     "8.fractions",
+     [],
+     "Subtract algebraic fractions with linear denominators"
+    ],
+    [
+     20,
+     "a",
+     3,
+     "13.direct",
+     [],
+     "Proportion to a root"
+    ],
+    [
+     20,
+     "b",
+     1,
+     "13.direct",
+     [],
+     "Effect of a scale factor in proportion"
+    ],
+    [
+     21,
+     "a",
+     3,
+     "10.factorising",
+     [
+      "7.simplify"
+     ],
+     "Exact roots of a cubic"
+    ],
+    [
+     21,
+     "b",
+     2,
+     "16.differentiating",
+     [],
+     "Differentiate a cubic"
+    ],
+    [
+     21,
+     "c",
+     4,
+     "16.turning",
+     [],
+     "Turning points of a cubic"
+    ],
+    [
+     22,
+     "a",
+     1,
+     "25.exact",
+     [],
+     "Exact value of tan 60"
+    ],
+    [
+     22,
+     "b",
+     3,
+     "26.graphs",
+     [
+      "25.exact"
+     ],
+     "Solve a sine equation in a range"
+    ],
+    [
+     23,
+     "",
+     3,
+     "29.geometry",
+     [],
+     "Position vector of a midpoint in a trapezium"
+    ],
+    [
+     24,
+     "",
+     5,
+     "10.nonlinear",
+     [
+      "10.factorising"
+     ],
+     "Intersections of a line and a quadratic"
+    ]
+   ]
+  },
+  "June 2025 23": {
+   "session": "June 2025",
+   "variant": "23",
+   "paper": "P2",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "",
+     1,
+     "30.single",
+     [],
+     "Probability of not"
+    ],
+    [
+     2,
+     "",
+     4,
+     "21.facts",
+     [
+      "21.polygons"
+     ],
+     "Angles in a quadrilateral and an isosceles triangle"
+    ],
+    [
+     3,
+     "a",
+     1,
+     "19.symmetry",
+     [],
+     "Planes of symmetry of a pyramid"
+    ],
+    [
+     3,
+     "b",
+     1,
+     "19.symmetry",
+     [],
+     "Axis of rotational symmetry"
+    ],
+    [
+     4,
+     "",
+     1,
+     "31.scatter",
+     [],
+     "Type of correlation"
+    ],
+    [
+     5,
+     "a",
+     3,
+     "28.describing",
+     [],
+     "Describe a transformation fully"
+    ],
+    [
+     5,
+     "b",
+     2,
+     "28.images",
+     [],
+     "Reflect in a vertical line"
+    ],
+    [
+     5,
+     "c",
+     2,
+     "28.images",
+     [],
+     "Rotate about a point"
+    ],
+    [
+     6,
+     "",
+     3,
+     "31.charts",
+     [
+      "31.averages"
+     ],
+     "Complete a stem-and-leaf diagram from clues"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "3.fractions",
+     [],
+     "Fraction calculation"
+    ],
+    [
+     7,
+     "b",
+     3,
+     "3.fractions",
+     [],
+     "Mixed number calculation"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "1.types",
+     [],
+     "Product of prime factors"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "1.types",
+     [],
+     "HCF of two numbers"
+    ],
+    [
+     9,
+     "a",
+     4,
+     "10.factorising",
+     [],
+     "Solve a quadratic"
+    ],
+    [
+     9,
+     "b",
+     1,
+     "10.factorising",
+     [],
+     "Other root by symmetry"
+    ],
+    [
+     10,
+     "",
+     4,
+     "9.simultaneous",
+     [],
+     "Simultaneous linear equations"
+    ],
+    [
+     11,
+     "a",
+     2,
+     "30.combined",
+     [],
+     "Complete a sample space table"
+    ],
+    [
+     11,
+     "b",
+     2,
+     "30.conditional",
+     [],
+     "Conditional probability from a sample space"
+    ],
+    [
+     12,
+     "a",
+     1,
+     "29.column",
+     [],
+     "Multiply a vector by a scalar"
+    ],
+    [
+     12,
+     "b",
+     4,
+     "29.position",
+     [],
+     "Vector between points from a route"
+    ],
+    [
+     13,
+     "a",
+     2,
+     "22.angles",
+     [
+      "21.parallel"
+     ],
+     "Cyclic quadrilateral angle with reason"
+    ],
+    [
+     13,
+     "b",
+     2,
+     "22.angles",
+     [],
+     "Alternate segment theorem"
+    ],
+    [
+     14,
+     "",
+     2,
+     "1.types",
+     [
+      "2.algebra"
+     ],
+     "LCM of algebraic terms"
+    ],
+    [
+     15,
+     "a",
+     2,
+     "7.simplify",
+     [],
+     "Simplify surds"
+    ],
+    [
+     15,
+     "b",
+     2,
+     "7.simplify",
+     [],
+     "Surd equals an integer"
+    ],
+    [
+     15,
+     "c",
+     2,
+     "7.rationalise",
+     [],
+     "Rationalise the denominator"
+    ],
+    [
+     16,
+     "",
+     3,
+     "3.recurring",
+     [],
+     "Recurring decimal to a fraction"
+    ],
+    [
+     17,
+     "",
+     3,
+     "20.areavolume",
+     [],
+     "Height from areas of similar solids"
+    ],
+    [
+     18,
+     "",
+     4,
+     "9.subject",
+     [],
+     "Subject appearing twice"
+    ],
+    [
+     19,
+     "",
+     3,
+     "8.fractions",
+     [
+      "8.factorising"
+     ],
+     "Simplify an algebraic fraction"
+    ],
+    [
+     20,
+     "",
+     3,
+     "23.circles",
+     [],
+     "Major arc length in terms of pi"
+    ],
+    [
+     21,
+     "a",
+     2,
+     "16.differentiating",
+     [],
+     "Differentiate a cubic"
+    ],
+    [
+     21,
+     "b",
+     4,
+     "16.turning",
+     [],
+     "Turning points of a cubic"
+    ],
+    [
+     22,
+     "a",
+     1,
+     "17.notation",
+     [],
+     "Evaluate a function"
+    ],
+    [
+     22,
+     "b",
+     2,
+     "17.inverse",
+     [],
+     "Inverse of a linear function"
+    ],
+    [
+     22,
+     "c",
+     3,
+     "17.composite",
+     [
+      "9.linear"
+     ],
+     "Solve a composite function equation"
+    ],
+    [
+     22,
+     "d",
+     2,
+     "17.inverse",
+     [
+      "2.algebra"
+     ],
+     "Inverse of an exponential function"
+    ],
+    [
+     23,
+     "a",
+     1,
+     "25.exact",
+     [],
+     "Exact value of cos 90"
+    ],
+    [
+     23,
+     "b",
+     5,
+     "25.exact",
+     [
+      "25.pythagoras"
+     ],
+     "Side in terms of n from two right-angled triangles"
+    ],
+    [
+     24,
+     "a",
+     1,
+     "18.gradient",
+     [],
+     "Midpoint coordinate"
+    ],
+    [
+     24,
+     "b",
+     3,
+     "18.gradient",
+     [
+      "9.subject"
+     ],
+     "Gradient gives a relationship"
+    ],
+    [
+     24,
+     "c",
+     3,
+     "18.gradient",
+     [
+      "5.ratio"
+     ],
+     "Point from a ratio on a line"
+    ]
+   ]
+  },
+  "June 2025 41": {
+   "session": "June 2025",
+   "variant": "41",
+   "paper": "P4",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "",
+     2,
+     "9.linear",
+     [],
+     "Solve a linear equation"
+    ],
+    [
+     2,
+     "",
+     2,
+     "4.calculator",
+     [
+      "4.rounding"
+     ],
+     "Calculation to 2 significant figures"
+    ],
+    [
+     3,
+     "",
+     3,
+     "5.rates",
+     [],
+     "Compare fuel prices with currency and unit conversion"
+    ],
+    [
+     4,
+     "a",
+     2,
+     "28.describing",
+     [],
+     "Describe a translation"
+    ],
+    [
+     4,
+     "b",
+     3,
+     "28.describing",
+     [],
+     "Describe a transformation fully"
+    ],
+    [
+     4,
+     "c",
+     2,
+     "28.images",
+     [],
+     "Reflect in a vertical line"
+    ],
+    [
+     5,
+     "a",
+     1,
+     "12.continuing",
+     [],
+     "Term of a sequence"
+    ],
+    [
+     5,
+     "b",
+     2,
+     "12.nonlinear",
+     [],
+     "nth term of a non-linear sequence"
+    ],
+    [
+     5,
+     "c",
+     1,
+     "12.nonlinear",
+     [
+      "17.notation"
+     ],
+     "Sum from a formula"
+    ],
+    [
+     5,
+     "d",
+     2,
+     "12.nonlinear",
+     [],
+     "Term from a sum formula"
+    ],
+    [
+     6,
+     "",
+     2,
+     "8.expanding",
+     [],
+     "Expand a single bracket"
+    ],
+    [
+     7,
+     "",
+     2,
+     "11.numberline",
+     [],
+     "Inequality from a number line"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "6.change",
+     [],
+     "Total cost of a payment plan"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "6.change",
+     [],
+     "Percentage increase"
+    ],
+    [
+     9,
+     "",
+     2,
+     "6.reverse",
+     [],
+     "Original price from a reduction"
+    ],
+    [
+     10,
+     "a",
+     2,
+     "1.types",
+     [],
+     "Factors of a number"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "8.factorising",
+     [],
+     "Factorise by grouping"
+    ],
+    [
+     10,
+     "c",
+     2,
+     "8.factorising",
+     [
+      "1.types"
+     ],
+     "Integer solutions using factors"
+    ],
+    [
+     11,
+     "",
+     3,
+     "20.areavolume",
+     [
+      "23.units"
+     ],
+     "Area on a plan from a scale"
+    ],
+    [
+     12,
+     "",
+     3,
+     "25.sohcahtoa",
+     [],
+     "Shortest distance using trigonometry"
+    ],
+    [
+     13,
+     "",
+     3,
+     "9.subject",
+     [],
+     "Subject with a square root"
+    ],
+    [
+     14,
+     "a",
+     3,
+     "15.tables",
+     [],
+     "Complete a table for a cubic"
+    ],
+    [
+     14,
+     "b",
+     4,
+     "15.tables",
+     [],
+     "Draw a cubic graph"
+    ],
+    [
+     14,
+     "c",
+     4,
+     "15.tables",
+     [],
+     "Solve an equation by drawing a straight line"
+    ],
+    [
+     15,
+     "a",
+     4,
+     "31.averages",
+     [],
+     "Estimate of the mean from grouped data"
+    ],
+    [
+     15,
+     "b",
+     2,
+     "30.combined",
+     [],
+     "Two picks without replacement"
+    ],
+    [
+     15,
+     "c",
+     3,
+     "32.histograms",
+     [],
+     "Complete a histogram"
+    ],
+    [
+     16,
+     "",
+     3,
+     "6.interest",
+     [],
+     "Interest rate from a compound interest total"
+    ],
+    [
+     17,
+     "a",
+     3,
+     "26.cosine",
+     [],
+     "Side by the cosine rule"
+    ],
+    [
+     17,
+     "b",
+     4,
+     "26.sine",
+     [],
+     "Obtuse angle by the sine rule"
+    ],
+    [
+     17,
+     "c",
+     3,
+     "26.cosine",
+     [],
+     "Area of a quadrilateral with 1/2ab sin C"
+    ],
+    [
+     18,
+     "",
+     3,
+     "8.factorising",
+     [],
+     "Complete the square with a coefficient"
+    ],
+    [
+     19,
+     "",
+     4,
+     "23.circles",
+     [],
+     "Perimeter of a major sector"
+    ],
+    [
+     20,
+     "a",
+     4,
+     "27.angles",
+     [],
+     "Angle between an edge and the base of a pyramid"
+    ],
+    [
+     20,
+     "b",
+     5,
+     "24.compound",
+     [
+      "20.areavolume"
+     ],
+     "Volume of a frustum of a pyramid"
+    ],
+    [
+     21,
+     "",
+     3,
+     "2.algebra",
+     [],
+     "Indices relationship between two letters"
+    ],
+    [
+     22,
+     "",
+     3,
+     "4.bounds",
+     [],
+     "Upper bound of a quotient"
+    ]
+   ]
+  },
+  "June 2025 42": {
+   "session": "June 2025",
+   "variant": "42",
+   "paper": "P4",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "",
+     1,
+     "19.vocabulary",
+     [
+      "19.symmetry"
+     ],
+     "Name a quadrilateral from its symmetry"
+    ],
+    [
+     2,
+     "",
+     1,
+     "19.vocabulary",
+     [],
+     "Name a solid from its net"
+    ],
+    [
+     3,
+     "",
+     3,
+     "5.ratio",
+     [],
+     "Ratio with a known difference"
+    ],
+    [
+     4,
+     "",
+     2,
+     "23.area",
+     [],
+     "Area of a trapezium"
+    ],
+    [
+     5,
+     "",
+     1,
+     "5.rates",
+     [],
+     "Currency conversion"
+    ],
+    [
+     6,
+     "",
+     3,
+     "24.cones",
+     [
+      "5.rates"
+     ],
+     "Mass of a cone from its density"
+    ],
+    [
+     7,
+     "",
+     2,
+     "9.subject",
+     [],
+     "Rearrange a linear formula"
+    ],
+    [
+     8,
+     "",
+     1,
+     "4.calculator",
+     [],
+     "Calculator evaluation"
+    ],
+    [
+     9,
+     "",
+     3,
+     "9.simultaneous",
+     [],
+     "Simultaneous linear equations"
+    ],
+    [
+     10,
+     "",
+     3,
+     "9.linear",
+     [],
+     "Form and solve a linear equation from costs"
+    ],
+    [
+     11,
+     "",
+     2,
+     "6.reverse",
+     [],
+     "Original price from a sale price"
+    ],
+    [
+     12,
+     "",
+     2,
+     "4.bounds",
+     [],
+     "Lower bound of a perimeter"
+    ],
+    [
+     13,
+     "a",
+     2,
+     "20.similar",
+     [],
+     "Length in similar triangles"
+    ],
+    [
+     13,
+     "b",
+     2,
+     "20.areavolume",
+     [],
+     "Volume of a similar prism"
+    ],
+    [
+     14,
+     "",
+     2,
+     "8.factorising",
+     [],
+     "Factorise by grouping"
+    ],
+    [
+     15,
+     "",
+     2,
+     "21.polygons",
+     [],
+     "Number of sides from an interior angle"
+    ],
+    [
+     16,
+     "a",
+     1,
+     "30.single",
+     [],
+     "Probability of not"
+    ],
+    [
+     16,
+     "b",
+     3,
+     "30.combined",
+     [],
+     "Tree diagram probability"
+    ],
+    [
+     17,
+     "a",
+     3,
+     "6.interest",
+     [],
+     "Simple interest total"
+    ],
+    [
+     17,
+     "b",
+     3,
+     "6.change",
+     [
+      "9.linear"
+     ],
+     "Repeated percentage increase backwards"
+    ],
+    [
+     17,
+     "c",
+     4,
+     "6.interest",
+     [
+      "6.growth"
+     ],
+     "Compound interest rate then a later value"
+    ],
+    [
+     18,
+     "",
+     4,
+     "22.angles",
+     [],
+     "Several circle theorem angles"
+    ],
+    [
+     19,
+     "a",
+     1,
+     "17.notation",
+     [],
+     "Evaluate a function"
+    ],
+    [
+     19,
+     "b",
+     2,
+     "17.notation",
+     [],
+     "Range from a domain"
+    ],
+    [
+     19,
+     "c",
+     1,
+     "17.notation",
+     [
+      "2.rules"
+     ],
+     "Solve an exponential function equation"
+    ],
+    [
+     19,
+     "d",
+     2,
+     "17.inverse",
+     [
+      "2.rules"
+     ],
+     "Inverse of an exponential function"
+    ],
+    [
+     20,
+     "a",
+     2,
+     "25.sohcahtoa",
+     [],
+     "Side in a right-angled triangle"
+    ],
+    [
+     20,
+     "b",
+     3,
+     "26.cosine",
+     [
+      "25.sohcahtoa"
+     ],
+     "Area of a quadrilateral"
+    ],
+    [
+     20,
+     "c",
+     5,
+     "26.cosine",
+     [
+      "25.pythagoras"
+     ],
+     "Perimeter using the cosine rule"
+    ],
+    [
+     20,
+     "d",
+     3,
+     "25.problems",
+     [],
+     "Shortest distance to a line"
+    ],
+    [
+     21,
+     "a",
+     2,
+     "2.algebra",
+     [],
+     "Multiply terms with indices"
+    ],
+    [
+     21,
+     "b",
+     2,
+     "2.algebra",
+     [],
+     "Root of an algebraic term"
+    ],
+    [
+     22,
+     "a",
+     1,
+     "30.combined",
+     [
+      "1.sets"
+     ],
+     "Probability from a Venn diagram"
+    ],
+    [
+     22,
+     "b",
+     1,
+     "30.combined",
+     [
+      "1.sets"
+     ],
+     "Probability from a Venn diagram"
+    ],
+    [
+     22,
+     "c",
+     3,
+     "30.conditional",
+     [
+      "30.combined"
+     ],
+     "Two picks from a subset without replacement"
+    ],
+    [
+     23,
+     "",
+     3,
+     "8.fractions",
+     [
+      "8.factorising"
+     ],
+     "Simplify an algebraic fraction"
+    ],
+    [
+     24,
+     "a",
+     5,
+     "10.forming",
+     [
+      "9.fractional"
+     ],
+     "Form an equation from times and simplify to a quadratic"
+    ],
+    [
+     24,
+     "b",
+     3,
+     "10.formula",
+     [],
+     "Quadratic formula to 2 decimal places"
+    ],
+    [
+     25,
+     "",
+     5,
+     "18.perpendicular",
+     [],
+     "Perpendicular bisector"
+    ],
+    [
+     26,
+     "",
+     2,
+     "16.differentiating",
+     [],
+     "Unknowns from a derivative"
+    ],
+    [
+     27,
+     "",
+     4,
+     "27.angles",
+     [],
+     "Angle between a diagonal and the base of a cube"
+    ]
+   ]
+  },
+  "June 2025 43": {
+   "session": "June 2025",
+   "variant": "43",
+   "paper": "P4",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "",
+     1,
+     "31.averages",
+     [],
+     "Median"
+    ],
+    [
+     2,
+     "",
+     3,
+     "19.constructions",
+     [],
+     "Construct a triangle to scale"
+    ],
+    [
+     3,
+     "a",
+     1,
+     "1.types",
+     [],
+     "Natural number from a list"
+    ],
+    [
+     3,
+     "b",
+     1,
+     "1.types",
+     [],
+     "Irrational number from a list"
+    ],
+    [
+     4,
+     "",
+     3,
+     "23.area",
+     [],
+     "Side from the area of trapeziums"
+    ],
+    [
+     5,
+     "a",
+     1,
+     "23.units",
+     [],
+     "Convert area units"
+    ],
+    [
+     5,
+     "b",
+     1,
+     "23.units",
+     [],
+     "Convert volume units"
+    ],
+    [
+     6,
+     "",
+     2,
+     "2.standard",
+     [
+      "23.units"
+     ],
+     "Standard form division"
+    ],
+    [
+     7,
+     "a",
+     1,
+     "1.sets",
+     [],
+     "Number of elements"
+    ],
+    [
+     7,
+     "b",
+     1,
+     "1.sets",
+     [],
+     "Intersection of sets"
+    ],
+    [
+     7,
+     "c",
+     1,
+     "1.sets",
+     [],
+     "Element of a complement of a union"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "8.factorising",
+     [],
+     "Factorise a common factor"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "8.factorising",
+     [],
+     "Factorise by grouping"
+    ],
+    [
+     9,
+     "a",
+     2,
+     "2.algebra",
+     [],
+     "Multiply terms with indices"
+    ],
+    [
+     9,
+     "b",
+     1,
+     "2.rules",
+     [],
+     "Index from a root"
+    ],
+    [
+     10,
+     "a",
+     2,
+     "8.expanding",
+     [],
+     "Expand and simplify"
+    ],
+    [
+     10,
+     "b",
+     3,
+     "8.expanding",
+     [],
+     "Expand three brackets"
+    ],
+    [
+     11,
+     "",
+     8,
+     "12.nonlinear",
+     [
+      "12.linear"
+     ],
+     "Next terms and nth terms of three sequences"
+    ],
+    [
+     12,
+     "",
+     3,
+     "2.algebra",
+     [],
+     "Unknown index"
+    ],
+    [
+     13,
+     "a",
+     1,
+     "18.equations",
+     [],
+     "y-intercept of a line"
+    ],
+    [
+     13,
+     "b",
+     2,
+     "18.equations",
+     [
+      "9.linear"
+     ],
+     "Intersection with a horizontal line"
+    ],
+    [
+     13,
+     "c",
+     3,
+     "18.perpendicular",
+     [],
+     "Perpendicular line through a point"
+    ],
+    [
+     14,
+     "",
+     3,
+     "6.interest",
+     [],
+     "Rate from a compound interest total"
+    ],
+    [
+     15,
+     "",
+     3,
+     "13.inverse",
+     [],
+     "Inverse proportion to a root"
+    ],
+    [
+     16,
+     "",
+     5,
+     "11.regions",
+     [],
+     "Shade a region from three inequalities"
+    ],
+    [
+     17,
+     "",
+     1,
+     "1.sets",
+     [],
+     "Shade a set region in a Venn diagram"
+    ],
+    [
+     18,
+     "a",
+     1,
+     "24.prisms",
+     [],
+     "Volume of a cuboid"
+    ],
+    [
+     18,
+     "b",
+     3,
+     "24.prisms",
+     [],
+     "Surface area of a cuboid"
+    ],
+    [
+     18,
+     "c",
+     4,
+     "27.angles",
+     [],
+     "Angle between a diagonal and the base"
+    ],
+    [
+     19,
+     "a",
+     3,
+     "32.cumulative",
+     [],
+     "Draw a cumulative frequency diagram"
+    ],
+    [
+     19,
+     "b",
+     1,
+     "32.cumulative",
+     [],
+     "Percentile from a cumulative frequency curve"
+    ],
+    [
+     20,
+     "a",
+     2,
+     "30.combined",
+     [],
+     "Probability from a combined event"
+    ],
+    [
+     20,
+     "b",
+     3,
+     "30.combined",
+     [],
+     "Both events not happening"
+    ],
+    [
+     21,
+     "",
+     4,
+     "23.circles",
+     [
+      "26.cosine"
+     ],
+     "Shaded area of a triangle minus a sector"
+    ],
+    [
+     22,
+     "a",
+     1,
+     "4.bounds",
+     [],
+     "Lower bound"
+    ],
+    [
+     22,
+     "b",
+     3,
+     "4.bounds",
+     [
+      "5.rates"
+     ],
+     "Upper bound of a density"
+    ],
+    [
+     23,
+     "",
+     4,
+     "24.compound",
+     [
+      "20.areavolume"
+     ],
+     "Volume of a frustum of a cone"
+    ],
+    [
+     24,
+     "a",
+     3,
+     "32.histograms",
+     [],
+     "Frequencies from a histogram"
+    ],
+    [
+     24,
+     "b",
+     1,
+     "32.histograms",
+     [],
+     "Estimate from part of a bar"
+    ],
+    [
+     25,
+     "a",
+     2,
+     "26.graphs",
+     [],
+     "Sketch the sine graph"
+    ],
+    [
+     25,
+     "b",
+     3,
+     "26.graphs",
+     [],
+     "Solve a sine equation in a range"
+    ],
+    [
+     26,
+     "a",
+     1,
+     "29.geometry",
+     [],
+     "Vector between two points"
+    ],
+    [
+     26,
+     "b",
+     4,
+     "29.geometry",
+     [
+      "5.ratio"
+     ],
+     "Ratio of lengths using vectors"
+    ]
+   ]
+  },
+  "November 2025 21": {
+   "session": "November 2025",
+   "variant": "21",
+   "paper": "P2",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "",
+     2,
+     "5.ratio",
+     [],
+     "Divide in a ratio"
+    ],
+    [
+     2,
+     "",
+     3,
+     "21.facts",
+     [],
+     "Base angle of an isosceles triangle"
+    ],
+    [
+     3,
+     "",
+     2,
+     "21.polygons",
+     [],
+     "Interior angle of a regular polygon"
+    ],
+    [
+     4,
+     "",
+     2,
+     "23.area",
+     [
+      "9.linear"
+     ],
+     "Height of a triangle from its area"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "28.describing",
+     [],
+     "Describe a transformation"
+    ],
+    [
+     5,
+     "b",
+     2,
+     "28.images",
+     [],
+     "Enlarge from a centre"
+    ],
+    [
+     6,
+     "a",
+     1,
+     "2.rules",
+     [],
+     "Zero or simple index"
+    ],
+    [
+     6,
+     "b",
+     2,
+     "2.rules",
+     [],
+     "Fractional or negative index"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "8.fractions",
+     [],
+     "Add algebraic fractions"
+    ],
+    [
+     7,
+     "b",
+     2,
+     "8.fractions",
+     [],
+     "Subtract algebraic fractions"
+    ],
+    [
+     8,
+     "",
+     5,
+     "9.simultaneous",
+     [],
+     "Form and solve simultaneous equations from costs"
+    ],
+    [
+     9,
+     "",
+     2,
+     "4.bounds",
+     [
+      "5.rates"
+     ],
+     "Lower bound of a distance"
+    ],
+    [
+     10,
+     "a",
+     1,
+     "1.sets",
+     [],
+     "Intersection of sets"
+    ],
+    [
+     10,
+     "b",
+     1,
+     "1.sets",
+     [],
+     "Number of elements in a combined set"
+    ],
+    [
+     11,
+     "",
+     2,
+     "3.recurring",
+     [],
+     "Recurring decimal to a fraction"
+    ],
+    [
+     12,
+     "",
+     4,
+     "23.circles",
+     [],
+     "Sector angle from the perimeter, then area in terms of pi"
+    ],
+    [
+     13,
+     "",
+     4,
+     "31.averages",
+     [
+      "9.linear"
+     ],
+     "Unknowns from the mean, then the IQR"
+    ],
+    [
+     14,
+     "a",
+     6,
+     "22.angles",
+     [],
+     "Circle theorem angles with reasons"
+    ],
+    [
+     14,
+     "b",
+     2,
+     "20.similar",
+     [],
+     "Length in similar triangles"
+    ],
+    [
+     14,
+     "c",
+     1,
+     "20.areavolume",
+     [],
+     "Ratio of areas of similar triangles"
+    ],
+    [
+     15,
+     "a",
+     1,
+     "2.standard",
+     [],
+     "Write in standard form"
+    ],
+    [
+     15,
+     "b",
+     2,
+     "2.standard",
+     [],
+     "Add in standard form"
+    ],
+    [
+     16,
+     "",
+     4,
+     "11.regions",
+     [],
+     "Inequalities that define a region"
+    ],
+    [
+     17,
+     "a",
+     2,
+     "8.substitution",
+     [],
+     "Substitute into a formula"
+    ],
+    [
+     17,
+     "b",
+     3,
+     "9.subject",
+     [],
+     "Rearrange a formula with a square"
+    ],
+    [
+     18,
+     "",
+     4,
+     "17.composite",
+     [
+      "8.expanding"
+     ],
+     "Composite and product of functions as a quadratic"
+    ],
+    [
+     19,
+     "",
+     3,
+     "2.algebra",
+     [],
+     "Solve an exponential equation with a common base"
+    ],
+    [
+     20,
+     "a",
+     1,
+     "30.combined",
+     [],
+     "Two picks without replacement"
+    ],
+    [
+     20,
+     "b",
+     2,
+     "30.combined",
+     [],
+     "Complete a tree diagram"
+    ],
+    [
+     20,
+     "c",
+     3,
+     "30.combined",
+     [],
+     "Same colour from a tree diagram"
+    ],
+    [
+     20,
+     "d",
+     3,
+     "30.combined",
+     [],
+     "Move a ball then pick"
+    ],
+    [
+     21,
+     "a",
+     2,
+     "7.expand",
+     [],
+     "Expand brackets with surds"
+    ],
+    [
+     21,
+     "b",
+     2,
+     "7.rationalise",
+     [],
+     "Rationalise the denominator"
+    ],
+    [
+     22,
+     "",
+     5,
+     "9.fractional",
+     [
+      "10.factorising"
+     ],
+     "Equation with algebraic fractions to a quadratic"
+    ],
+    [
+     23,
+     "",
+     4,
+     "8.factorising",
+     [
+      "16.turning"
+     ],
+     "Turning point of a quadratic"
+    ],
+    [
+     24,
+     "",
+     4,
+     "29.geometry",
+     [],
+     "Position vector of a midpoint"
+    ],
+    [
+     25,
+     "",
+     4,
+     "8.factorising",
+     [
+      "8.fractions"
+     ],
+     "Factorise by grouping and simplify"
+    ],
+    [
+     26,
+     "",
+     3,
+     "26.graphs",
+     [
+      "25.exact"
+     ],
+     "Solve a tan equation with an exact value"
+    ]
+   ]
+  },
+  "November 2025 22": {
+   "session": "November 2025",
+   "variant": "22",
+   "paper": "P2",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "",
+     1,
+     "3.ordering",
+     [],
+     "Difference of temperatures with negatives"
+    ],
+    [
+     2,
+     "",
+     1,
+     "1.types",
+     [],
+     "Common factors"
+    ],
+    [
+     3,
+     "",
+     2,
+     "24.prisms",
+     [],
+     "Volume of a cuboid"
+    ],
+    [
+     4,
+     "",
+     2,
+     "6.change",
+     [],
+     "Decrease by a percentage"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "31.charts",
+     [],
+     "Frequency from a pie chart"
+    ],
+    [
+     5,
+     "b",
+     3,
+     "31.charts",
+     [],
+     "Complete a pie chart"
+    ],
+    [
+     6,
+     "a",
+     1,
+     "21.parallel",
+     [],
+     "Angle with parallel lines"
+    ],
+    [
+     6,
+     "b",
+     1,
+     "21.facts",
+     [],
+     "Isosceles triangle angle"
+    ],
+    [
+     6,
+     "c",
+     2,
+     "21.facts",
+     [],
+     "Angle in a quadrilateral"
+    ],
+    [
+     7,
+     "",
+     2,
+     "11.numberline",
+     [],
+     "Show an inequality on a number line"
+    ],
+    [
+     8,
+     "",
+     2,
+     "8.substitution",
+     [
+      "5.rates"
+     ],
+     "Expression for change in cents"
+    ],
+    [
+     9,
+     "",
+     3,
+     "3.fractions",
+     [],
+     "Fraction remaining"
+    ],
+    [
+     10,
+     "a",
+     3,
+     "4.rounding",
+     [],
+     "Estimate by rounding to 1 significant figure"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "9.subject",
+     [],
+     "Subject that appears twice"
+    ],
+    [
+     11,
+     "a",
+     3,
+     "20.similar",
+     [
+      "21.parallel"
+     ],
+     "Explain why triangles are similar"
+    ],
+    [
+     11,
+     "b",
+     2,
+     "20.similar",
+     [],
+     "Length in similar triangles"
+    ],
+    [
+     11,
+     "c",
+     2,
+     "20.areavolume",
+     [],
+     "Area of a trapezium part from a similar triangle"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "1.sets",
+     [],
+     "Complete a Venn diagram from totals"
+    ],
+    [
+     12,
+     "b",
+     1,
+     "30.single",
+     [
+      "1.sets"
+     ],
+     "Probability from a Venn diagram"
+    ],
+    [
+     12,
+     "c",
+     1,
+     "30.single",
+     [
+      "1.sets"
+     ],
+     "Probability from a Venn diagram"
+    ],
+    [
+     12,
+     "d",
+     1,
+     "30.single",
+     [
+      "1.sets"
+     ],
+     "Probability from a Venn diagram"
+    ],
+    [
+     13,
+     "a",
+     2,
+     "1.types",
+     [],
+     "Product of prime factors in index form"
+    ],
+    [
+     13,
+     "b",
+     2,
+     "1.types",
+     [],
+     "Make a cube number"
+    ],
+    [
+     14,
+     "a",
+     2,
+     "2.rules",
+     [],
+     "Value with a fractional index"
+    ],
+    [
+     14,
+     "b",
+     2,
+     "2.rules",
+     [],
+     "Value with a negative fractional index"
+    ],
+    [
+     15,
+     "a",
+     1,
+     "8.factorising",
+     [],
+     "Difference of two squares"
+    ],
+    [
+     15,
+     "b",
+     2,
+     "8.factorising",
+     [],
+     "Common bracket factor"
+    ],
+    [
+     16,
+     "",
+     4,
+     "21.polygons",
+     [],
+     "Number of sides from angles of two polygons"
+    ],
+    [
+     17,
+     "a",
+     5,
+     "18.gradient",
+     [
+      "7.simplify"
+     ],
+     "Length of a diagonal as a surd using a ratio"
+    ],
+    [
+     17,
+     "b",
+     2,
+     "18.gradient",
+     [],
+     "Midpoint"
+    ],
+    [
+     17,
+     "c",
+     4,
+     "18.perpendicular",
+     [],
+     "Perpendicular line through the midpoint"
+    ],
+    [
+     18,
+     "",
+     3,
+     "7.rationalise",
+     [],
+     "Rationalise the denominator"
+    ],
+    [
+     19,
+     "",
+     3,
+     "27.lengths",
+     [],
+     "Longest rod in a cuboid"
+    ],
+    [
+     20,
+     "a",
+     1,
+     "17.notation",
+     [],
+     "Evaluate a function"
+    ],
+    [
+     20,
+     "b",
+     2,
+     "17.composite",
+     [],
+     "Composite function value"
+    ],
+    [
+     20,
+     "c",
+     3,
+     "17.inverse",
+     [],
+     "Inverse of a rational function"
+    ],
+    [
+     20,
+     "d",
+     5,
+     "17.notation",
+     [
+      "10.factorising"
+     ],
+     "Solve f(x) = g(x) as a quadratic"
+    ],
+    [
+     21,
+     "a",
+     2,
+     "26.graphs",
+     [],
+     "Sketch the cosine graph"
+    ],
+    [
+     21,
+     "b",
+     3,
+     "26.graphs",
+     [
+      "25.exact"
+     ],
+     "Solve a cosine equation"
+    ],
+    [
+     22,
+     "",
+     3,
+     "8.factorising",
+     [
+      "15.sketching"
+     ],
+     "Quadratic from its turning point"
+    ],
+    [
+     23,
+     "a",
+     1,
+     "23.circles",
+     [],
+     "Show an arc length"
+    ],
+    [
+     23,
+     "b",
+     6,
+     "24.cones",
+     [
+      "23.circles",
+      "7.simplify"
+     ],
+     "Volume of a cone made from a sector, in surd form"
+    ],
+    [
+     24,
+     "",
+     2,
+     "2.algebra",
+     [],
+     "Unknown from powers with a common base"
+    ]
+   ]
+  },
+  "November 2025 23": {
+   "session": "November 2025",
+   "variant": "23",
+   "paper": "P2",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "",
+     2,
+     "21.facts",
+     [],
+     "Angle in an isosceles triangle"
+    ],
+    [
+     2,
+     "",
+     1,
+     "1.types",
+     [],
+     "Common factor"
+    ],
+    [
+     3,
+     "",
+     1,
+     "19.constructions",
+     [],
+     "Complete a net of a dice"
+    ],
+    [
+     4,
+     "",
+     2,
+     "23.area",
+     [],
+     "Perimeter of a compound shape"
+    ],
+    [
+     5,
+     "",
+     2,
+     "21.facts",
+     [
+      "21.parallel"
+     ],
+     "Angles with an equilateral triangle in a rectangle"
+    ],
+    [
+     6,
+     "a",
+     1,
+     "31.scatter",
+     [],
+     "Outlier on a scatter diagram"
+    ],
+    [
+     6,
+     "b",
+     1,
+     "31.scatter",
+     [],
+     "Plot a point"
+    ],
+    [
+     6,
+     "c",
+     1,
+     "31.scatter",
+     [],
+     "Read from a scatter diagram"
+    ],
+    [
+     6,
+     "d",
+     1,
+     "31.scatter",
+     [],
+     "Type of correlation"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "1.types",
+     [],
+     "Sum of primes"
+    ],
+    [
+     7,
+     "b",
+     1,
+     "1.types",
+     [],
+     "Primes in a range"
+    ],
+    [
+     8,
+     "a",
+     1,
+     "29.column",
+     [],
+     "Multiply a vector by a scalar"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "29.column",
+     [
+      "7.simplify"
+     ],
+     "Magnitude of a vector"
+    ],
+    [
+     8,
+     "c",
+     2,
+     "29.position",
+     [],
+     "Point from a vector"
+    ],
+    [
+     9,
+     "",
+     1,
+     "2.algebra",
+     [],
+     "Division of powers"
+    ],
+    [
+     10,
+     "a",
+     3,
+     "25.pythagoras",
+     [
+      "7.simplify"
+     ],
+     "Exact side by Pythagoras"
+    ],
+    [
+     10,
+     "b",
+     1,
+     "25.sohcahtoa",
+     [],
+     "Cosine as a fraction"
+    ],
+    [
+     11,
+     "",
+     2,
+     "30.combined",
+     [],
+     "Two independent dice events"
+    ],
+    [
+     12,
+     "a",
+     1,
+     "2.rules",
+     [],
+     "Zero index"
+    ],
+    [
+     12,
+     "b",
+     2,
+     "2.rules",
+     [],
+     "Fractional or negative index"
+    ],
+    [
+     12,
+     "c",
+     2,
+     "2.algebra",
+     [],
+     "Write as a power of 3"
+    ],
+    [
+     13,
+     "",
+     4,
+     "22.angles",
+     [
+      "22.chords"
+     ],
+     "Circle theorems with tangents and parallel lines"
+    ],
+    [
+     14,
+     "a",
+     1,
+     "15.sketching",
+     [],
+     "Line of symmetry from the turning point"
+    ],
+    [
+     14,
+     "b",
+     1,
+     "8.factorising",
+     [],
+     "Completed square form from the turning point"
+    ],
+    [
+     15,
+     "a",
+     2,
+     "8.factorising",
+     [],
+     "Factorise a quadratic"
+    ],
+    [
+     15,
+     "b",
+     2,
+     "8.factorising",
+     [],
+     "Factorise by grouping"
+    ],
+    [
+     16,
+     "",
+     5,
+     "12.nonlinear",
+     [
+      "12.linear"
+     ],
+     "nth terms of three sequences"
+    ],
+    [
+     17,
+     "a",
+     2,
+     "26.graphs",
+     [],
+     "Sketch the cosine graph"
+    ],
+    [
+     17,
+     "b",
+     2,
+     "26.graphs",
+     [
+      "25.exact"
+     ],
+     "Reflex angle from an exact cosine"
+    ],
+    [
+     18,
+     "a",
+     1,
+     "1.sets",
+     [],
+     "Shade a set region"
+    ],
+    [
+     18,
+     "b",
+     1,
+     "1.sets",
+     [],
+     "Shade a set region"
+    ],
+    [
+     19,
+     "a",
+     2,
+     "23.circles",
+     [],
+     "Sector area in terms of pi"
+    ],
+    [
+     19,
+     "b",
+     3,
+     "23.circles",
+     [],
+     "Major arc length in terms of pi"
+    ],
+    [
+     20,
+     "",
+     3,
+     "3.recurring",
+     [],
+     "Add a recurring decimal"
+    ],
+    [
+     21,
+     "",
+     4,
+     "22.angles",
+     [
+      "5.ratio"
+     ],
+     "Cyclic quadrilateral angles with a ratio"
+    ],
+    [
+     22,
+     "",
+     3,
+     "18.perpendicular",
+     [],
+     "Perpendicular line through a point"
+    ],
+    [
+     23,
+     "",
+     3,
+     "26.cosine",
+     [
+      "25.exact"
+     ],
+     "Area of a triangle with 1/2ab sin C using an exact value"
+    ],
+    [
+     24,
+     "a",
+     2,
+     "7.simplify",
+     [],
+     "Simplify surds"
+    ],
+    [
+     24,
+     "b",
+     2,
+     "7.expand",
+     [],
+     "Area of a rectangle with surd sides"
+    ],
+    [
+     24,
+     "c",
+     2,
+     "7.rationalise",
+     [],
+     "Rationalise the denominator"
+    ],
+    [
+     25,
+     "a",
+     1,
+     "30.combined",
+     [],
+     "Complete a sample space diagram"
+    ],
+    [
+     25,
+     "b",
+     2,
+     "30.conditional",
+     [],
+     "Conditional probability from a sample space"
+    ],
+    [
+     26,
+     "a",
+     2,
+     "8.fractions",
+     [],
+     "Multiply algebraic fractions"
+    ],
+    [
+     26,
+     "b",
+     3,
+     "8.fractions",
+     [],
+     "Subtract algebraic fractions"
+    ],
+    [
+     27,
+     "",
+     6,
+     "10.nonlinear",
+     [
+      "10.factorising"
+     ],
+     "Intersections of a line and a quadratic"
+    ],
+    [
+     28,
+     "",
+     4,
+     "8.fractions",
+     [
+      "8.factorising"
+     ],
+     "Simplify an algebraic fraction"
+    ],
+    [
+     29,
+     "",
+     5,
+     "24.cones",
+     [
+      "9.subject"
+     ],
+     "Equal surface areas give a formula"
+    ]
+   ]
+  },
+  "November 2025 41": {
+   "session": "November 2025",
+   "variant": "41",
+   "paper": "P4",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "",
+     1,
+     "19.vocabulary",
+     [
+      "19.symmetry"
+     ],
+     "Name a quadrilateral from its symmetry"
+    ],
+    [
+     2,
+     "",
+     2,
+     "9.linear",
+     [],
+     "Solve a linear equation"
+    ],
+    [
+     3,
+     "",
+     2,
+     "21.parallel",
+     [],
+     "Angle with parallel lines"
+    ],
+    [
+     4,
+     "",
+     1,
+     "5.time",
+     [],
+     "Time a journey finishes"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "19.constructions",
+     [],
+     "Construct a triangle"
+    ],
+    [
+     5,
+     "b",
+     1,
+     "19.constructions",
+     [],
+     "Measure an angle"
+    ],
+    [
+     5,
+     "c",
+     1,
+     "19.bearings",
+     [
+      "5.ratio"
+     ],
+     "Actual distance from a map scale"
+    ],
+    [
+     5,
+     "d",
+     1,
+     "19.bearings",
+     [],
+     "Back bearing"
+    ],
+    [
+     6,
+     "",
+     1,
+     "8.expanding",
+     [],
+     "Expand a single bracket"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "11.numberline",
+     [],
+     "Inequality from a number line"
+    ],
+    [
+     7,
+     "b",
+     2,
+     "11.solving",
+     [],
+     "Integers satisfying a double inequality"
+    ],
+    [
+     8,
+     "",
+     1,
+     "4.calculator",
+     [],
+     "Calculator evaluation"
+    ],
+    [
+     9,
+     "",
+     2,
+     "5.rates",
+     [],
+     "Convert m/s to km/h"
+    ],
+    [
+     10,
+     "",
+     2,
+     "29.position",
+     [],
+     "Point from a vector"
+    ],
+    [
+     11,
+     "a",
+     2,
+     "6.change",
+     [],
+     "Decrease by a percentage"
+    ],
+    [
+     11,
+     "b",
+     2,
+     "6.reverse",
+     [],
+     "Original price from a sale price"
+    ],
+    [
+     12,
+     "a",
+     1,
+     "1.sets",
+     [],
+     "Number from a Venn diagram"
+    ],
+    [
+     12,
+     "b",
+     1,
+     "1.sets",
+     [],
+     "Set notation for a region"
+    ],
+    [
+     13,
+     "",
+     3,
+     "25.problems",
+     [],
+     "Angle of elevation between poles"
+    ],
+    [
+     14,
+     "a",
+     1,
+     "24.cones",
+     [],
+     "Volume of a sphere"
+    ],
+    [
+     14,
+     "b",
+     3,
+     "24.prisms",
+     [
+      "6.change"
+     ],
+     "Percentage of a cube not filled"
+    ],
+    [
+     14,
+     "c",
+     2,
+     "24.cones",
+     [
+      "5.rates"
+     ],
+     "Mass from density"
+    ],
+    [
+     14,
+     "d",
+     4,
+     "24.prisms",
+     [
+      "9.linear"
+     ],
+     "Surface area of a cylinder of equal volume"
+    ],
+    [
+     15,
+     "",
+     3,
+     "22.angles",
+     [
+      "22.chords"
+     ],
+     "Angle between tangents"
+    ],
+    [
+     16,
+     "",
+     4,
+     "31.averages",
+     [],
+     "Estimate of the mean from grouped data"
+    ],
+    [
+     17,
+     "",
+     3,
+     "18.equations",
+     [],
+     "Equation of a line through two points"
+    ],
+    [
+     18,
+     "a",
+     2,
+     "14.speed",
+     [],
+     "Distance from a speed–time graph"
+    ],
+    [
+     18,
+     "b",
+     2,
+     "14.speed",
+     [],
+     "Total time of a race"
+    ],
+    [
+     19,
+     "",
+     3,
+     "6.growth",
+     [],
+     "Days until decay drops below a value"
+    ],
+    [
+     20,
+     "a",
+     1,
+     "12.continuing",
+     [],
+     "Next term"
+    ],
+    [
+     20,
+     "b",
+     2,
+     "12.nonlinear",
+     [],
+     "nth term"
+    ],
+    [
+     21,
+     "",
+     2,
+     "26.cosine",
+     [],
+     "Area of a triangle with 1/2ab sin C"
+    ],
+    [
+     22,
+     "",
+     3,
+     "6.interest",
+     [],
+     "Rate from a compound interest total"
+    ],
+    [
+     23,
+     "",
+     2,
+     "13.inverse",
+     [],
+     "Formula for inverse proportion"
+    ],
+    [
+     24,
+     "a",
+     1,
+     "9.fractional",
+     [
+      "5.rates"
+     ],
+     "Time as an algebraic fraction"
+    ],
+    [
+     24,
+     "b",
+     4,
+     "10.forming",
+     [
+      "9.fractional"
+     ],
+     "Form an equation and simplify to a quadratic"
+    ],
+    [
+     24,
+     "c",
+     3,
+     "10.formula",
+     [],
+     "Quadratic formula to 2 decimal places"
+    ],
+    [
+     24,
+     "d",
+     3,
+     "10.forming",
+     [
+      "4.calculator"
+     ],
+     "Time difference in hours and minutes"
+    ],
+    [
+     25,
+     "a",
+     1,
+     "32.histograms",
+     [],
+     "Frequency from a histogram"
+    ],
+    [
+     25,
+     "b",
+     2,
+     "32.histograms",
+     [],
+     "Complete a histogram"
+    ],
+    [
+     26,
+     "",
+     4,
+     "10.nonlinear",
+     [],
+     "Intersections of a line and a quadratic"
+    ],
+    [
+     27,
+     "",
+     4,
+     "27.angles",
+     [],
+     "Angle between a diagonal and the base of a prism"
+    ],
+    [
+     28,
+     "a",
+     1,
+     "17.notation",
+     [
+      "2.algebra"
+     ],
+     "Solve f(x) = 1 for an exponential function"
+    ],
+    [
+     28,
+     "b",
+     2,
+     "17.inverse",
+     [],
+     "Value from an inverse function"
+    ],
+    [
+     29,
+     "a",
+     3,
+     "26.sine",
+     [
+      "25.sohcahtoa"
+     ],
+     "Angle in a triangle"
+    ],
+    [
+     29,
+     "b",
+     5,
+     "26.cosine",
+     [],
+     "Length by the cosine rule"
+    ]
+   ]
+  },
+  "November 2025 42": {
+   "session": "November 2025",
+   "variant": "42",
+   "paper": "P4",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "",
+     2,
+     "5.ratio",
+     [
+      "23.units"
+     ],
+     "Ratio in the form 1 : n with units"
+    ],
+    [
+     2,
+     "",
+     2,
+     "9.linear",
+     [],
+     "Solve a linear equation"
+    ],
+    [
+     3,
+     "",
+     1,
+     "19.symmetry",
+     [],
+     "Order of rotational symmetry"
+    ],
+    [
+     4,
+     "a",
+     2,
+     "5.rates",
+     [],
+     "Rate problem"
+    ],
+    [
+     4,
+     "b",
+     2,
+     "6.change",
+     [],
+     "Percentage profit"
+    ],
+    [
+     5,
+     "",
+     2,
+     "5.rates",
+     [],
+     "Currency comparison"
+    ],
+    [
+     6,
+     "",
+     4,
+     "31.averages",
+     [
+      "31.charts"
+     ],
+     "Missing values from the mean and the range"
+    ],
+    [
+     7,
+     "a",
+     4,
+     "23.circles",
+     [
+      "23.area"
+     ],
+     "Show a side from equal perimeters"
+    ],
+    [
+     7,
+     "b",
+     4,
+     "23.area",
+     [
+      "25.sohcahtoa"
+     ],
+     "Cost of tiling a parallelogram"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "28.images",
+     [],
+     "Translate by a vector"
+    ],
+    [
+     8,
+     "b",
+     3,
+     "28.images",
+     [],
+     "Reflect in a sloping line"
+    ],
+    [
+     8,
+     "c",
+     3,
+     "28.describing",
+     [],
+     "Describe a transformation fully"
+    ],
+    [
+     9,
+     "",
+     3,
+     "14.speed",
+     [],
+     "Distance from a speed–time graph with units"
+    ],
+    [
+     10,
+     "a",
+     2,
+     "12.linear",
+     [],
+     "nth term of a decreasing linear sequence"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "12.nonlinear",
+     [],
+     "nth term of a quadratic sequence"
+    ],
+    [
+     11,
+     "a",
+     2,
+     "15.tables",
+     [],
+     "Complete a table for a cubic"
+    ],
+    [
+     11,
+     "b",
+     4,
+     "15.tables",
+     [],
+     "Draw a cubic graph"
+    ],
+    [
+     11,
+     "c",
+     4,
+     "15.tables",
+     [],
+     "Solve an equation by drawing a straight line"
+    ],
+    [
+     12,
+     "a",
+     2,
+     "22.angles",
+     [],
+     "Alternate segment theorem with a reason"
+    ],
+    [
+     12,
+     "b",
+     2,
+     "22.angles",
+     [],
+     "Circle theorem angle"
+    ],
+    [
+     13,
+     "",
+     2,
+     "8.fractions",
+     [],
+     "Simplify algebraic fractions"
+    ],
+    [
+     14,
+     "a",
+     2,
+     "6.interest",
+     [],
+     "Compound interest total"
+    ],
+    [
+     14,
+     "b",
+     3,
+     "6.reverse",
+     [],
+     "Profit from a reverse percentage"
+    ],
+    [
+     14,
+     "c",
+     3,
+     "6.growth",
+     [],
+     "Formula for exponential decay"
+    ],
+    [
+     15,
+     "a",
+     3,
+     "26.cosine",
+     [],
+     "Length by the cosine rule"
+    ],
+    [
+     15,
+     "b",
+     3,
+     "26.sine",
+     [],
+     "Angle by the sine rule"
+    ],
+    [
+     15,
+     "c",
+     4,
+     "26.cosine",
+     [
+      "25.problems"
+     ],
+     "Shortest distance from an area"
+    ],
+    [
+     16,
+     "a",
+     1,
+     "32.histograms",
+     [],
+     "Frequency from a histogram"
+    ],
+    [
+     16,
+     "b",
+     3,
+     "30.combined",
+     [
+      "32.histograms"
+     ],
+     "Two picks without replacement"
+    ],
+    [
+     16,
+     "c",
+     4,
+     "31.averages",
+     [
+      "32.histograms"
+     ],
+     "Estimate of the mean from a histogram"
+    ],
+    [
+     17,
+     "",
+     3,
+     "8.expanding",
+     [],
+     "Expand three brackets"
+    ],
+    [
+     18,
+     "a",
+     1,
+     "29.geometry",
+     [],
+     "Vector between points"
+    ],
+    [
+     18,
+     "b",
+     3,
+     "29.geometry",
+     [],
+     "Vector to a midpoint"
+    ],
+    [
+     19,
+     "",
+     6,
+     "10.nonlinear",
+     [
+      "10.formula"
+     ],
+     "Line and quadratic, answers to 2 decimal places"
+    ],
+    [
+     20,
+     "",
+     3,
+     "4.bounds",
+     [
+      "5.rates"
+     ],
+     "Lower bound of a volume from density"
+    ],
+    [
+     21,
+     "",
+     4,
+     "13.inverse",
+     [
+      "13.direct"
+     ],
+     "Combine two proportions"
+    ]
+   ]
+  },
+  "November 2025 43": {
+   "session": "November 2025",
+   "variant": "43",
+   "paper": "P4",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     1,
+     "12.linear",
+     [],
+     "Term from the nth term"
+    ],
+    [
+     1,
+     "b",
+     1,
+     "12.linear",
+     [],
+     "Greatest term of a decreasing sequence"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "31.averages",
+     [],
+     "Mode from a stem-and-leaf diagram"
+    ],
+    [
+     2,
+     "b",
+     1,
+     "31.averages",
+     [],
+     "Median from a stem-and-leaf diagram"
+    ],
+    [
+     2,
+     "c",
+     2,
+     "31.charts",
+     [
+      "6.change"
+     ],
+     "Percentage from a stem-and-leaf diagram"
+    ],
+    [
+     3,
+     "",
+     1,
+     "8.substitution",
+     [],
+     "Substitute into a formula"
+    ],
+    [
+     4,
+     "a",
+     2,
+     "19.bearings",
+     [],
+     "Scale drawing with a bearing"
+    ],
+    [
+     4,
+     "b",
+     2,
+     "19.bearings",
+     [],
+     "Back bearing"
+    ],
+    [
+     5,
+     "a",
+     3,
+     "21.polygons",
+     [
+      "19.symmetry"
+     ],
+     "Angle in a regular decagon"
+    ],
+    [
+     5,
+     "b",
+     1,
+     "21.polygons",
+     [],
+     "Number of sides from an exterior angle"
+    ],
+    [
+     6,
+     "a",
+     1,
+     "2.algebra",
+     [],
+     "Simplify an index expression"
+    ],
+    [
+     6,
+     "b",
+     2,
+     "2.algebra",
+     [],
+     "Multiply terms with indices"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "28.describing",
+     [],
+     "Describe a transformation"
+    ],
+    [
+     7,
+     "b",
+     3,
+     "28.describing",
+     [],
+     "Describe a transformation fully"
+    ],
+    [
+     8,
+     "",
+     2,
+     "3.ordering",
+     [
+      "6.change"
+     ],
+     "Order percentages and fractions"
+    ],
+    [
+     9,
+     "",
+     1,
+     "3.fractions",
+     [],
+     "Equivalent calculation for division by a fraction"
+    ],
+    [
+     10,
+     "",
+     2,
+     "9.simultaneous",
+     [],
+     "Simultaneous linear equations"
+    ],
+    [
+     11,
+     "",
+     2,
+     "2.standard",
+     [],
+     "Standard form recognition and comparison"
+    ],
+    [
+     12,
+     "",
+     2,
+     "30.single",
+     [],
+     "Probabilities summing to 1"
+    ],
+    [
+     13,
+     "",
+     3,
+     "15.exponential",
+     [
+      "2.algebra"
+     ],
+     "Exponential curve through a point"
+    ],
+    [
+     14,
+     "",
+     5,
+     "9.simultaneous",
+     [
+      "9.linear"
+     ],
+     "Unknowns from equal expressions"
+    ],
+    [
+     15,
+     "a",
+     3,
+     "6.growth",
+     [],
+     "Exponential decrease"
+    ],
+    [
+     15,
+     "b",
+     2,
+     "6.growth",
+     [],
+     "Years until below a value"
+    ],
+    [
+     16,
+     "a",
+     2,
+     "8.expanding",
+     [],
+     "Expand and simplify"
+    ],
+    [
+     16,
+     "b",
+     2,
+     "8.expanding",
+     [],
+     "Expand two brackets"
+    ],
+    [
+     17,
+     "",
+     3,
+     "9.subject",
+     [],
+     "Rearrange a formula"
+    ],
+    [
+     18,
+     "a",
+     3,
+     "26.cosine",
+     [],
+     "Angle or side by the cosine rule"
+    ],
+    [
+     18,
+     "b",
+     3,
+     "26.sine",
+     [],
+     "Sine rule"
+    ],
+    [
+     19,
+     "a",
+     1,
+     "17.notation",
+     [],
+     "Evaluate a function"
+    ],
+    [
+     19,
+     "b",
+     1,
+     "17.notation",
+     [],
+     "Function of an expression"
+    ],
+    [
+     19,
+     "c",
+     2,
+     "17.inverse",
+     [],
+     "Inverse of a linear function"
+    ],
+    [
+     19,
+     "d",
+     3,
+     "17.composite",
+     [
+      "10.factorising"
+     ],
+     "Solve a composite function equation"
+    ],
+    [
+     19,
+     "e",
+     1,
+     "17.inverse",
+     [],
+     "Function of its inverse"
+    ],
+    [
+     20,
+     "a",
+     2,
+     "16.differentiating",
+     [],
+     "Differentiate a cubic"
+    ],
+    [
+     20,
+     "b",
+     2,
+     "16.tangents",
+     [],
+     "Gradient at a point"
+    ],
+    [
+     21,
+     "",
+     4,
+     "5.rates",
+     [
+      "6.change"
+     ],
+     "Percentage change of a rate"
+    ],
+    [
+     22,
+     "a",
+     2,
+     "20.similar",
+     [],
+     "Length in similar triangles"
+    ],
+    [
+     22,
+     "b",
+     3,
+     "20.areavolume",
+     [],
+     "Capacity from areas of similar containers"
+    ],
+    [
+     23,
+     "a",
+     4,
+     "31.averages",
+     [],
+     "Estimate of the mean from grouped data"
+    ],
+    [
+     23,
+     "b",
+     3,
+     "32.histograms",
+     [],
+     "Bar heights for a histogram"
+    ],
+    [
+     24,
+     "a",
+     3,
+     "27.lengths",
+     [],
+     "Edge from the diagonal of a cuboid"
+    ],
+    [
+     24,
+     "b",
+     3,
+     "27.angles",
+     [],
+     "Angle between a diagonal and the base"
+    ],
+    [
+     25,
+     "",
+     3,
+     "4.bounds",
+     [],
+     "Bounds of a difference"
+    ],
+    [
+     26,
+     "a",
+     3,
+     "29.geometry",
+     [],
+     "Vector in a parallelogram with ratios"
+    ],
+    [
+     26,
+     "b",
+     2,
+     "29.geometry",
+     [],
+     "Vector to an intersection"
+    ]
+   ]
+  },
+  "June 2026 21": {
+   "session": "June 2026",
+   "variant": "21",
+   "paper": "P2",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "",
+     1,
+     "2.rules",
+     [],
+     "Zero index"
+    ],
+    [
+     2,
+     "",
+     2,
+     "9.linear",
+     [],
+     "Two-step linear equation"
+    ],
+    [
+     3,
+     "",
+     2,
+     "8.substitution",
+     [],
+     "Substitute into an expression"
+    ],
+    [
+     4,
+     "",
+     2,
+     "3.fractions",
+     [
+      "23.area"
+     ],
+     "Length from a fraction of a perimeter"
+    ],
+    [
+     5,
+     "a",
+     1,
+     "31.charts",
+     [],
+     "Read a composite bar chart"
+    ],
+    [
+     5,
+     "b",
+     2,
+     "31.charts",
+     [],
+     "Use a composite bar chart"
+    ],
+    [
+     6,
+     "",
+     2,
+     "9.simultaneous",
+     [],
+     "Simultaneous linear equations"
+    ],
+    [
+     7,
+     "",
+     2,
+     "19.bearings",
+     [
+      "21.facts"
+     ],
+     "Bearing from a right-angled isosceles triangle"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "18.gradient",
+     [],
+     "Midpoint"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "29.column",
+     [],
+     "Vector between points"
+    ],
+    [
+     8,
+     "c",
+     4,
+     "9.simultaneous",
+     [
+      "8.substitution"
+     ],
+     "Coefficients of a quadratic through points"
+    ],
+    [
+     9,
+     "",
+     1,
+     "1.sets",
+     [],
+     "Shade a set region"
+    ],
+    [
+     10,
+     "a",
+     1,
+     "1.types",
+     [],
+     "HCF from prime factors"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "1.types",
+     [
+      "2.algebra"
+     ],
+     "Product of primes for a multiple of a square"
+    ],
+    [
+     11,
+     "a",
+     3,
+     "12.linear",
+     [],
+     "nth term from the sum of two sequences"
+    ],
+    [
+     11,
+     "b",
+     1,
+     "12.continuing",
+     [],
+     "Next term"
+    ],
+    [
+     11,
+     "c",
+     2,
+     "12.nonlinear",
+     [],
+     "nth term of a non-linear sequence"
+    ],
+    [
+     12,
+     "",
+     2,
+     "18.gradient",
+     [],
+     "Gradient from two points"
+    ],
+    [
+     13,
+     "a",
+     2,
+     "3.recurring",
+     [
+      "3.ordering"
+     ],
+     "Subtract a recurring decimal"
+    ],
+    [
+     13,
+     "b",
+     2,
+     "3.recurring",
+     [],
+     "Recurring decimal to a fraction"
+    ],
+    [
+     14,
+     "a",
+     1,
+     "32.cumulative",
+     [],
+     "Median from a cumulative frequency curve"
+    ],
+    [
+     14,
+     "b",
+     2,
+     "32.cumulative",
+     [],
+     "IQR from a cumulative frequency curve"
+    ],
+    [
+     14,
+     "c",
+     2,
+     "32.cumulative",
+     [],
+     "Frequencies from a cumulative frequency curve"
+    ],
+    [
+     15,
+     "",
+     4,
+     "23.circles",
+     [],
+     "Ratio of sector areas"
+    ],
+    [
+     16,
+     "",
+     2,
+     "8.expanding",
+     [],
+     "Expand two brackets with two letters"
+    ],
+    [
+     17,
+     "a",
+     2,
+     "28.images",
+     [],
+     "Reflect in a vertical line"
+    ],
+    [
+     17,
+     "b",
+     3,
+     "28.describing",
+     [],
+     "Describe a transformation fully"
+    ],
+    [
+     18,
+     "",
+     2,
+     "25.exact",
+     [],
+     "Product of exact trig values"
+    ],
+    [
+     19,
+     "",
+     2,
+     "2.standard",
+     [],
+     "Write a number as a sum in standard form"
+    ],
+    [
+     20,
+     "",
+     4,
+     "2.rules",
+     [],
+     "Evaluate indices including fractional and negative powers"
+    ],
+    [
+     21,
+     "a",
+     1,
+     "24.prisms",
+     [],
+     "Volume of a cuboid"
+    ],
+    [
+     21,
+     "b",
+     3,
+     "24.prisms",
+     [],
+     "Surface area of a cuboid"
+    ],
+    [
+     21,
+     "c",
+     3,
+     "27.lengths",
+     [],
+     "Diagonal of a cuboid"
+    ],
+    [
+     21,
+     "d",
+     2,
+     "27.angles",
+     [],
+     "Sine of the angle between a diagonal and the base"
+    ],
+    [
+     22,
+     "",
+     3,
+     "32.histograms",
+     [],
+     "Bar heights for a histogram"
+    ],
+    [
+     23,
+     "",
+     3,
+     "20.areavolume",
+     [],
+     "Height from volumes of similar solids"
+    ],
+    [
+     24,
+     "a",
+     6,
+     "16.turning",
+     [],
+     "Turning points of a cubic"
+    ],
+    [
+     24,
+     "b",
+     3,
+     "16.turning",
+     [
+      "15.sketching"
+     ],
+     "Nature of turning points from a sketch"
+    ],
+    [
+     25,
+     "a",
+     1,
+     "29.geometry",
+     [],
+     "Vector in a triangle"
+    ],
+    [
+     25,
+     "b",
+     3,
+     "29.geometry",
+     [],
+     "Vector with ratios"
+    ],
+    [
+     25,
+     "c",
+     3,
+     "29.geometry",
+     [],
+     "Show three points are collinear"
+    ],
+    [
+     26,
+     "a",
+     3,
+     "7.expand",
+     [],
+     "Expand brackets with surds"
+    ],
+    [
+     26,
+     "b",
+     4,
+     "7.rationalise",
+     [],
+     "Surd equation with a rationalised fraction"
+    ]
+   ]
+  },
+  "June 2026 22": {
+   "session": "June 2026",
+   "variant": "22",
+   "paper": "P2",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     1,
+     "31.scatter",
+     [],
+     "Plot a point"
+    ],
+    [
+     1,
+     "b",
+     1,
+     "31.scatter",
+     [],
+     "Type of correlation"
+    ],
+    [
+     1,
+     "c",
+     1,
+     "31.scatter",
+     [],
+     "Line of best fit"
+    ],
+    [
+     1,
+     "d",
+     1,
+     "31.scatter",
+     [],
+     "Estimate from a line of best fit"
+    ],
+    [
+     2,
+     "a",
+     3,
+     "24.prisms",
+     [
+      "19.constructions"
+     ],
+     "Area of the net of an open box"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "24.prisms",
+     [],
+     "Volume of a cuboid"
+    ],
+    [
+     3,
+     "",
+     2,
+     "3.fractions",
+     [
+      "1.types"
+     ],
+     "Reciprocal of a mixed number"
+    ],
+    [
+     4,
+     "",
+     2,
+     "3.fractions",
+     [],
+     "Divide fractions"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "28.images",
+     [],
+     "Translate by a vector"
+    ],
+    [
+     5,
+     "b",
+     2,
+     "28.images",
+     [],
+     "Reflect in y = x"
+    ],
+    [
+     5,
+     "c",
+     3,
+     "28.describing",
+     [],
+     "Describe a transformation fully"
+    ],
+    [
+     6,
+     "a",
+     2,
+     "8.substitution",
+     [],
+     "Substitute into a formula"
+    ],
+    [
+     6,
+     "b",
+     3,
+     "9.subject",
+     [],
+     "Rearrange a formula with squares"
+    ],
+    [
+     7,
+     "",
+     2,
+     "8.factorising",
+     [],
+     "Factorise with two letters"
+    ],
+    [
+     8,
+     "",
+     2,
+     "25.exact",
+     [],
+     "Exact trig values"
+    ],
+    [
+     9,
+     "a",
+     2,
+     "1.types",
+     [],
+     "Product of prime factors"
+    ],
+    [
+     9,
+     "b",
+     2,
+     "1.types",
+     [],
+     "LCM"
+    ],
+    [
+     9,
+     "c",
+     2,
+     "1.types",
+     [
+      "2.algebra"
+     ],
+     "HCF of algebraic terms"
+    ],
+    [
+     10,
+     "",
+     3,
+     "3.recurring",
+     [],
+     "Recurring decimal to a fraction"
+    ],
+    [
+     11,
+     "",
+     2,
+     "21.polygons",
+     [],
+     "Number of sides from an interior angle"
+    ],
+    [
+     12,
+     "a",
+     5,
+     "18.equations",
+     [],
+     "Draw straight lines"
+    ],
+    [
+     12,
+     "b",
+     2,
+     "11.regions",
+     [],
+     "Shade a region from inequalities"
+    ],
+    [
+     13,
+     "",
+     2,
+     "23.circles",
+     [],
+     "Arc length in terms of pi"
+    ],
+    [
+     14,
+     "a",
+     2,
+     "12.nonlinear",
+     [],
+     "Terms from an nth term"
+    ],
+    [
+     14,
+     "b",
+     2,
+     "12.nonlinear",
+     [],
+     "nth term of a sequence"
+    ],
+    [
+     15,
+     "",
+     5,
+     "22.angles",
+     [],
+     "Circle theorems with reasons"
+    ],
+    [
+     16,
+     "",
+     2,
+     "24.cones",
+     [
+      "4.rounding"
+     ],
+     "Estimate a radius from a sphere's volume"
+    ],
+    [
+     17,
+     "a",
+     2,
+     "7.expand",
+     [],
+     "Expand brackets with surds"
+    ],
+    [
+     17,
+     "b",
+     3,
+     "7.rationalise",
+     [],
+     "Rationalise the denominator"
+    ],
+    [
+     18,
+     "a",
+     3,
+     "30.combined",
+     [],
+     "Two picks with replacement"
+    ],
+    [
+     18,
+     "b",
+     3,
+     "30.combined",
+     [],
+     "Three picks without replacement"
+    ],
+    [
+     19,
+     "",
+     3,
+     "8.expanding",
+     [],
+     "Expand three brackets"
+    ],
+    [
+     20,
+     "",
+     3,
+     "20.areavolume",
+     [],
+     "Height from volumes of similar bottles"
+    ],
+    [
+     21,
+     "a",
+     2,
+     "8.factorising",
+     [],
+     "Complete the square"
+    ],
+    [
+     21,
+     "b",
+     1,
+     "15.sketching",
+     [
+      "8.factorising"
+     ],
+     "Turning point from completed square form"
+    ],
+    [
+     22,
+     "a",
+     2,
+     "29.geometry",
+     [],
+     "Vector with a ratio"
+    ],
+    [
+     22,
+     "b",
+     1,
+     "29.geometry",
+     [],
+     "Position vector"
+    ],
+    [
+     22,
+     "c",
+     2,
+     "29.geometry",
+     [],
+     "Show three points are collinear"
+    ],
+    [
+     23,
+     "a",
+     3,
+     "16.tangents",
+     [],
+     "Gradient of a tangent"
+    ],
+    [
+     23,
+     "b",
+     4,
+     "18.perpendicular",
+     [
+      "16.tangents"
+     ],
+     "Normal line to a curve"
+    ],
+    [
+     24,
+     "",
+     3,
+     "2.algebra",
+     [],
+     "Exponential equation with a common base"
+    ],
+    [
+     25,
+     "",
+     5,
+     "10.nonlinear",
+     [
+      "10.factorising"
+     ],
+     "Intersections of a line and a curve"
+    ]
+   ]
+  },
+  "June 2026 23": {
+   "session": "June 2026",
+   "variant": "23",
+   "paper": "P2",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "",
+     2,
+     "6.change",
+     [],
+     "One quantity as a percentage of another"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "31.charts",
+     [],
+     "Pie chart angles"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "31.charts",
+     [],
+     "Draw a pie chart"
+    ],
+    [
+     3,
+     "",
+     2,
+     "11.numberline",
+     [],
+     "Inequality from a number line"
+    ],
+    [
+     4,
+     "a",
+     2,
+     "31.averages",
+     [],
+     "Median"
+    ],
+    [
+     4,
+     "b",
+     1,
+     "31.averages",
+     [],
+     "Why the mean is unsuitable"
+    ],
+    [
+     5,
+     "a",
+     1,
+     "30.frequency",
+     [],
+     "Relative frequency"
+    ],
+    [
+     5,
+     "b",
+     1,
+     "30.frequency",
+     [],
+     "Expected frequency"
+    ],
+    [
+     6,
+     "",
+     3,
+     "1.types",
+     [
+      "5.time"
+     ],
+     "LCM in a timing problem"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "19.bearings",
+     [
+      "5.ratio"
+     ],
+     "Actual distance from a scale drawing"
+    ],
+    [
+     7,
+     "b",
+     1,
+     "19.bearings",
+     [],
+     "Measure a bearing"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "18.gradient",
+     [],
+     "Gradient from a graph"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "18.equations",
+     [],
+     "Draw a straight line"
+    ],
+    [
+     9,
+     "a",
+     1,
+     "2.standard",
+     [],
+     "Standard form to an ordinary number"
+    ],
+    [
+     9,
+     "b",
+     2,
+     "2.standard",
+     [],
+     "Calculate in standard form"
+    ],
+    [
+     10,
+     "",
+     1,
+     "29.position",
+     [],
+     "Position vector from a vector"
+    ],
+    [
+     11,
+     "",
+     2,
+     "21.polygons",
+     [],
+     "Number of sides from an interior angle"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "28.describing",
+     [],
+     "Describe a transformation fully"
+    ],
+    [
+     12,
+     "b",
+     3,
+     "28.describing",
+     [],
+     "Describe a transformation fully"
+    ],
+    [
+     12,
+     "c",
+     1,
+     "28.images",
+     [],
+     "Reflect in the y-axis"
+    ],
+    [
+     12,
+     "d",
+     2,
+     "28.images",
+     [],
+     "Translate by a vector"
+    ],
+    [
+     13,
+     "a",
+     2,
+     "22.chords",
+     [
+      "25.pythagoras"
+     ],
+     "Radius from a chord and its perpendicular bisector"
+    ],
+    [
+     13,
+     "b",
+     1,
+     "22.angles",
+     [],
+     "Angle in a semicircle"
+    ],
+    [
+     14,
+     "",
+     2,
+     "24.cones",
+     [],
+     "Radius from a sphere's volume"
+    ],
+    [
+     15,
+     "a",
+     1,
+     "22.angles",
+     [],
+     "Cyclic quadrilateral angle"
+    ],
+    [
+     15,
+     "b",
+     2,
+     "22.angles",
+     [],
+     "Angles in the same segment"
+    ],
+    [
+     16,
+     "",
+     3,
+     "13.inverse",
+     [],
+     "Inverse proportion"
+    ],
+    [
+     17,
+     "a",
+     2,
+     "8.substitution",
+     [],
+     "Substitute with negatives"
+    ],
+    [
+     17,
+     "b",
+     4,
+     "9.subject",
+     [],
+     "Rearrange a formula"
+    ],
+    [
+     18,
+     "a",
+     3,
+     "10.forming",
+     [],
+     "Form a quadratic from an area"
+    ],
+    [
+     18,
+     "b",
+     3,
+     "10.factorising",
+     [],
+     "Solve by factorising"
+    ],
+    [
+     19,
+     "",
+     4,
+     "25.exact",
+     [
+      "7.simplify"
+     ],
+     "Exact length in surd form"
+    ],
+    [
+     20,
+     "",
+     3,
+     "20.areavolume",
+     [],
+     "Height from areas of similar cylinders"
+    ],
+    [
+     21,
+     "a",
+     1,
+     "7.simplify",
+     [],
+     "Simplify a surd"
+    ],
+    [
+     21,
+     "b",
+     3,
+     "7.rationalise",
+     [],
+     "Rationalise the denominator"
+    ],
+    [
+     22,
+     "a",
+     2,
+     "2.algebra",
+     [],
+     "Negative power of a term"
+    ],
+    [
+     22,
+     "b",
+     2,
+     "2.algebra",
+     [],
+     "Fractional power of a term"
+    ],
+    [
+     22,
+     "c",
+     2,
+     "2.algebra",
+     [],
+     "Exponential equation with a common base"
+    ],
+    [
+     23,
+     "",
+     3,
+     "23.circles",
+     [],
+     "Major sector area in terms of pi"
+    ],
+    [
+     24,
+     "",
+     4,
+     "8.fractions",
+     [],
+     "Subtract algebraic fractions"
+    ],
+    [
+     25,
+     "a",
+     3,
+     "1.sets",
+     [],
+     "Complete a three-set Venn diagram"
+    ],
+    [
+     25,
+     "b",
+     1,
+     "1.sets",
+     [],
+     "Number of elements in a set expression"
+    ],
+    [
+     26,
+     "a",
+     3,
+     "8.factorising",
+     [],
+     "Complete the square with a coefficient"
+    ],
+    [
+     26,
+     "b",
+     1,
+     "15.sketching",
+     [],
+     "Turning point from completed square form"
+    ],
+    [
+     27,
+     "",
+     4,
+     "30.combined",
+     [],
+     "Different colours without replacement"
+    ],
+    [
+     28,
+     "",
+     3,
+     "29.geometry",
+     [],
+     "Position vector dividing a line in a ratio"
+    ]
+   ]
+  },
+  "June 2026 42": {
+   "session": "June 2026",
+   "variant": "42",
+   "paper": "P4",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "",
+     2,
+     "21.facts",
+     [],
+     "Angle in an isosceles triangle"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "31.averages",
+     [],
+     "Mode from a frequency table"
+    ],
+    [
+     2,
+     "b",
+     1,
+     "31.averages",
+     [],
+     "Median from a frequency table"
+    ],
+    [
+     2,
+     "c",
+     3,
+     "31.averages",
+     [],
+     "Mean from a frequency table"
+    ],
+    [
+     3,
+     "",
+     2,
+     "19.constructions",
+     [],
+     "Construct a triangle"
+    ],
+    [
+     4,
+     "",
+     3,
+     "6.change",
+     [],
+     "Deposit and monthly payments"
+    ],
+    [
+     5,
+     "",
+     2,
+     "29.position",
+     [],
+     "Point from a vector"
+    ],
+    [
+     6,
+     "",
+     3,
+     "23.circles",
+     [],
+     "Perimeter of a semicircle"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "6.interest",
+     [],
+     "Compound interest total"
+    ],
+    [
+     7,
+     "b",
+     3,
+     "6.interest",
+     [],
+     "Rate from a compound interest total"
+    ],
+    [
+     8,
+     "a",
+     3,
+     "15.tables",
+     [],
+     "Complete a table for a cubic"
+    ],
+    [
+     8,
+     "b",
+     4,
+     "15.tables",
+     [],
+     "Draw a cubic graph"
+    ],
+    [
+     8,
+     "c",
+     4,
+     "15.tables",
+     [],
+     "Solve an equation by drawing a straight line"
+    ],
+    [
+     9,
+     "",
+     3,
+     "9.fractional",
+     [],
+     "Linear equation with fractions"
+    ],
+    [
+     10,
+     "a",
+     2,
+     "6.change",
+     [],
+     "Percentages of a remainder"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "6.change",
+     [
+      "9.linear"
+     ],
+     "Total from a remaining part"
+    ],
+    [
+     11,
+     "",
+     2,
+     "25.sohcahtoa",
+     [],
+     "Side in a right-angled triangle"
+    ],
+    [
+     12,
+     "",
+     3,
+     "6.growth",
+     [
+      "5.time"
+     ],
+     "Date when decay first drops below a value"
+    ],
+    [
+     13,
+     "",
+     3,
+     "13.inverse",
+     [],
+     "Inverse proportion"
+    ],
+    [
+     14,
+     "",
+     2,
+     "26.graphs",
+     [],
+     "Reflex angle from a cosine value"
+    ],
+    [
+     15,
+     "",
+     3,
+     "8.fractions",
+     [],
+     "Add algebraic fractions"
+    ],
+    [
+     16,
+     "a",
+     1,
+     "19.symmetry",
+     [],
+     "Planes of symmetry of a pyramid"
+    ],
+    [
+     16,
+     "b",
+     2,
+     "24.cones",
+     [],
+     "Volume of a pyramid"
+    ],
+    [
+     16,
+     "c",
+     4,
+     "27.lengths",
+     [],
+     "Slant edge of a pyramid"
+    ],
+    [
+     16,
+     "d",
+     2,
+     "27.angles",
+     [],
+     "Angle between an edge and the base"
+    ],
+    [
+     17,
+     "a",
+     1,
+     "17.notation",
+     [],
+     "Evaluate a function"
+    ],
+    [
+     17,
+     "b",
+     2,
+     "17.inverse",
+     [],
+     "Inverse of a linear function"
+    ],
+    [
+     17,
+     "c",
+     2,
+     "17.composite",
+     [],
+     "Composite function value"
+    ],
+    [
+     17,
+     "d",
+     2,
+     "17.inverse",
+     [],
+     "Solve with an inverse function"
+    ],
+    [
+     18,
+     "a",
+     1,
+     "23.area",
+     [
+      "8.expanding"
+     ],
+     "Show an area expression"
+    ],
+    [
+     18,
+     "b",
+     3,
+     "10.forming",
+     [],
+     "Form a quadratic from equal areas"
+    ],
+    [
+     18,
+     "c",
+     4,
+     "10.factorising",
+     [
+      "10.forming"
+     ],
+     "Solve by factorising and find an area"
+    ],
+    [
+     19,
+     "a",
+     4,
+     "31.averages",
+     [],
+     "Estimate of the mean from grouped data"
+    ],
+    [
+     19,
+     "b",
+     3,
+     "32.histograms",
+     [],
+     "Complete a histogram"
+    ],
+    [
+     20,
+     "a",
+     1,
+     "19.bearings",
+     [],
+     "Bearing from a diagram"
+    ],
+    [
+     20,
+     "b",
+     3,
+     "26.cosine",
+     [
+      "26.sine"
+     ],
+     "Length in a field"
+    ],
+    [
+     20,
+     "c",
+     6,
+     "26.sine",
+     [
+      "25.problems"
+     ],
+     "Shortest distance using trigonometry"
+    ],
+    [
+     21,
+     "",
+     3,
+     "4.bounds",
+     [
+      "5.rates"
+     ],
+     "Lower bound of a density"
+    ],
+    [
+     22,
+     "",
+     3,
+     "8.fractions",
+     [
+      "8.factorising"
+     ],
+     "Simplify an algebraic fraction"
+    ]
+   ]
+  },
+  "June 2026 43": {
+   "session": "June 2026",
+   "variant": "43",
+   "paper": "P4",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "",
+     1,
+     "3.ordering",
+     [],
+     "Complete a statement with inequality symbols"
+    ],
+    [
+     2,
+     "",
+     1,
+     "6.change",
+     [],
+     "Percentage of an amount"
+    ],
+    [
+     3,
+     "",
+     2,
+     "4.calculator",
+     [
+      "4.rounding"
+     ],
+     "Calculation to 2 significant figures"
+    ],
+    [
+     4,
+     "a",
+     1,
+     "5.rates",
+     [],
+     "Currency conversion"
+    ],
+    [
+     4,
+     "b",
+     1,
+     "5.rates",
+     [],
+     "Currency conversion back"
+    ],
+    [
+     5,
+     "",
+     3,
+     "5.ratio",
+     [],
+     "Ratio with a known difference"
+    ],
+    [
+     6,
+     "a",
+     2,
+     "31.scatter",
+     [],
+     "Complete a scatter diagram"
+    ],
+    [
+     6,
+     "b",
+     1,
+     "31.scatter",
+     [],
+     "Type of correlation"
+    ],
+    [
+     6,
+     "c",
+     1,
+     "31.scatter",
+     [],
+     "Line of best fit"
+    ],
+    [
+     6,
+     "d",
+     1,
+     "31.scatter",
+     [],
+     "Estimate from a line of best fit"
+    ],
+    [
+     7,
+     "a",
+     3,
+     "25.pythagoras",
+     [],
+     "Height by Pythagoras"
+    ],
+    [
+     7,
+     "b",
+     2,
+     "25.problems",
+     [],
+     "Angle of depression"
+    ],
+    [
+     8,
+     "a",
+     1,
+     "21.parallel",
+     [],
+     "Alternate angles reason"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "20.similar",
+     [],
+     "Length in similar triangles"
+    ],
+    [
+     8,
+     "c",
+     2,
+     "26.cosine",
+     [],
+     "Area with 1/2ab sin C"
+    ],
+    [
+     9,
+     "a",
+     1,
+     "31.averages",
+     [],
+     "Modal class"
+    ],
+    [
+     9,
+     "b",
+     4,
+     "31.averages",
+     [],
+     "Estimate of the mean from grouped data"
+    ],
+    [
+     10,
+     "a",
+     2,
+     "14.gradient",
+     [],
+     "Acceleration from a tangent"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "5.rates",
+     [],
+     "Convert km/h to m/s"
+    ],
+    [
+     11,
+     "a",
+     3,
+     "15.tables",
+     [],
+     "Complete a table for an exponential"
+    ],
+    [
+     11,
+     "b",
+     4,
+     "15.exponential",
+     [],
+     "Draw an exponential graph"
+    ],
+    [
+     11,
+     "c",
+     2,
+     "15.tables",
+     [],
+     "Solve by drawing a line"
+    ],
+    [
+     11,
+     "d",
+     1,
+     "15.exponential",
+     [],
+     "Asymptote of an exponential graph"
+    ],
+    [
+     12,
+     "a",
+     2,
+     "26.graphs",
+     [],
+     "Sketch the cosine graph"
+    ],
+    [
+     12,
+     "b",
+     3,
+     "26.graphs",
+     [],
+     "Solve a cosine equation"
+    ],
+    [
+     13,
+     "a",
+     4,
+     "26.sine",
+     [
+      "26.cosine"
+     ],
+     "Show a triangle is isosceles"
+    ],
+    [
+     13,
+     "b",
+     3,
+     "25.problems",
+     [],
+     "Shortest distance in a triangle"
+    ],
+    [
+     14,
+     "a",
+     3,
+     "18.gradient",
+     [],
+     "Length between two points"
+    ],
+    [
+     14,
+     "b",
+     4,
+     "18.perpendicular",
+     [],
+     "Perpendicular line through a point"
+    ],
+    [
+     15,
+     "",
+     3,
+     "26.cosine",
+     [],
+     "Largest angle by the cosine rule"
+    ],
+    [
+     16,
+     "",
+     2,
+     "4.bounds",
+     [],
+     "Lower bound of an area"
+    ],
+    [
+     17,
+     "",
+     3,
+     "27.lengths",
+     [],
+     "Diagonal of a cuboid"
+    ],
+    [
+     18,
+     "a",
+     2,
+     "17.notation",
+     [
+      "9.linear"
+     ],
+     "Solve f(x) = g(x)"
+    ],
+    [
+     18,
+     "b",
+     2,
+     "17.inverse",
+     [],
+     "Inverse of a linear function"
+    ],
+    [
+     18,
+     "c",
+     2,
+     "17.composite",
+     [],
+     "Composite of a function with itself"
+    ],
+    [
+     18,
+     "d",
+     2,
+     "17.inverse",
+     [
+      "2.algebra"
+     ],
+     "Inverse of an exponential function"
+    ],
+    [
+     19,
+     "a",
+     3,
+     "6.interest",
+     [],
+     "Simple interest total"
+    ],
+    [
+     19,
+     "b",
+     3,
+     "6.growth",
+     [],
+     "Years until compound growth passes a value"
+    ],
+    [
+     19,
+     "c",
+     3,
+     "6.growth",
+     [],
+     "Rate from a percentage increase"
+    ],
+    [
+     20,
+     "a",
+     5,
+     "16.turning",
+     [],
+     "Turning points of a cubic"
+    ],
+    [
+     20,
+     "b",
+     3,
+     "16.turning",
+     [],
+     "Nature of turning points"
+    ],
+    [
+     21,
+     "",
+     5,
+     "24.compound",
+     [
+      "20.areavolume"
+     ],
+     "Volume of a frustum"
+    ]
+   ]
+  },
+  "June 2026 41": {
+   "session": "June 2026",
+   "variant": "41",
+   "paper": "P4",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "",
+     2,
+     "8.substitution",
+     [],
+     "Collect like terms in two letters"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "4.rounding",
+     [],
+     "Short number question (uncertain)"
+    ],
+    [
+     2,
+     "b",
+     1,
+     "3.fractions",
+     [],
+     "Short number question (uncertain)"
+    ],
+    [
+     3,
+     "",
+     1,
+     "1.types",
+     [],
+     "Short number question (uncertain)"
+    ],
+    [
+     4,
+     "",
+     1,
+     "3.ordering",
+     [],
+     "Short number question (uncertain)"
+    ],
+    [
+     5,
+     "",
+     3,
+     "31.averages",
+     [],
+     "Three missing values (uncertain)"
+    ],
+    [
+     6,
+     "",
+     2,
+     "11.numberline",
+     [],
+     "Show an inequality on a number line"
+    ],
+    [
+     7,
+     "",
+     2,
+     "6.change",
+     [],
+     "Decrease by a percentage"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "24.cones",
+     [],
+     "Volume of a solid in terms of pi"
+    ],
+    [
+     8,
+     "b",
+     1,
+     "23.units",
+     [],
+     "Convert cm³ to litres"
+    ],
+    [
+     9,
+     "",
+     2,
+     "8.factorising",
+     [],
+     "Factorise a common factor"
+    ],
+    [
+     10,
+     "",
+     3,
+     "21.polygons",
+     [],
+     "Angle from polygon facts (uncertain)"
+    ],
+    [
+     11,
+     "",
+     4,
+     "23.area",
+     [],
+     "Area of a compound shape with a trapezium"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "31.averages",
+     [
+      "9.linear"
+     ],
+     "Unknown from a mean"
+    ],
+    [
+     12,
+     "b",
+     4,
+     "31.averages",
+     [],
+     "Estimate of the mean from grouped data"
+    ],
+    [
+     13,
+     "",
+     2,
+     "8.factorising",
+     [],
+     "Factorise by grouping"
+    ],
+    [
+     14,
+     "",
+     3,
+     "14.speed",
+     [],
+     "Speed from the area under a speed–time graph"
+    ],
+    [
+     15,
+     "",
+     3,
+     "11.solving",
+     [],
+     "Solve a linear inequality with fractions"
+    ],
+    [
+     16,
+     "",
+     2,
+     "25.sohcahtoa",
+     [],
+     "Angle in a right-angled triangle"
+    ],
+    [
+     17,
+     "a",
+     3,
+     "6.interest",
+     [],
+     "Simple interest total"
+    ],
+    [
+     17,
+     "b",
+     2,
+     "6.reverse",
+     [],
+     "Original value from a percentage increase"
+    ],
+    [
+     17,
+     "c",
+     3,
+     "6.interest",
+     [],
+     "Compound interest rate"
+    ],
+    [
+     18,
+     "",
+     4,
+     "20.similar",
+     [
+      "22.angles"
+     ],
+     "Ratio of lengths from angle facts (uncertain)"
+    ],
+    [
+     19,
+     "a",
+     1,
+     "30.single",
+     [],
+     "Probability of not"
+    ],
+    [
+     19,
+     "b",
+     2,
+     "30.combined",
+     [],
+     "Probability of combined events"
+    ],
+    [
+     19,
+     "c",
+     3,
+     "30.combined",
+     [
+      "9.linear"
+     ],
+     "Unknown number of items from a probability"
+    ],
+    [
+     20,
+     "a",
+     1,
+     "17.notation",
+     [],
+     "Evaluate a function"
+    ],
+    [
+     20,
+     "b",
+     4,
+     "17.composite",
+     [
+      "9.linear"
+     ],
+     "Solve a function equation"
+    ],
+    [
+     20,
+     "c",
+     2,
+     "17.notation",
+     [],
+     "Range from a domain"
+    ],
+    [
+     20,
+     "d",
+     2,
+     "17.inverse",
+     [
+      "2.algebra"
+     ],
+     "Inverse of an exponential function"
+    ],
+    [
+     21,
+     "",
+     3,
+     "26.sine",
+     [],
+     "Angle by the sine rule"
+    ],
+    [
+     22,
+     "",
+     3,
+     "9.subject",
+     [],
+     "Subject appearing twice"
+    ],
+    [
+     23,
+     "a",
+     2,
+     "26.cosine",
+     [],
+     "Area with 1/2ab sin C"
+    ],
+    [
+     23,
+     "b",
+     3,
+     "26.cosine",
+     [],
+     "Angle or side by the cosine rule"
+    ],
+    [
+     24,
+     "a",
+     2,
+     "26.graphs",
+     [],
+     "Sketch a trig graph"
+    ],
+    [
+     24,
+     "b",
+     3,
+     "26.graphs",
+     [],
+     "Solve a trig equation in a range"
+    ],
+    [
+     25,
+     "",
+     3,
+     "2.algebra",
+     [],
+     "Solve an equation with a fractional index"
+    ],
+    [
+     26,
+     "",
+     4,
+     "8.fractions",
+     [
+      "8.factorising"
+     ],
+     "Simplify an algebraic fraction"
+    ],
+    [
+     27,
+     "",
+     3,
+     "4.bounds",
+     [],
+     "Bounds decide an integer answer"
+    ],
+    [
+     28,
+     "",
+     5,
+     "24.compound",
+     [],
+     "Volume of a compound solid (uncertain)"
+    ]
+   ],
+   "note": "Tagged from the mark scheme only; some short items are best guesses."
+  },
+  "March 2026 22": {
+   "session": "March 2026",
+   "variant": "22",
+   "paper": "P2",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     1,
+     "3.ordering",
+     [],
+     "Square a decimal"
+    ],
+    [
+     1,
+     "b",
+     1,
+     "3.ordering",
+     [],
+     "Divide by a decimal"
+    ],
+    [
+     2,
+     "",
+     1,
+     "19.symmetry",
+     [],
+     "Symmetry of a parallelogram"
+    ],
+    [
+     3,
+     "a",
+     1,
+     "1.types",
+     [],
+     "Prime from a list"
+    ],
+    [
+     3,
+     "b",
+     1,
+     "1.types",
+     [],
+     "Cube number from a list"
+    ],
+    [
+     3,
+     "c",
+     1,
+     "1.types",
+     [],
+     "Two numbers with a given product"
+    ],
+    [
+     3,
+     "d",
+     1,
+     "30.single",
+     [
+      "1.types"
+     ],
+     "Probability of a natural number"
+    ],
+    [
+     3,
+     "e",
+     1,
+     "30.frequency",
+     [],
+     "Expected frequency"
+    ],
+    [
+     4,
+     "",
+     1,
+     "8.substitution",
+     [
+      "2.algebra"
+     ],
+     "Simplify with indices"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "5.ratio",
+     [],
+     "Simplify a three-part ratio"
+    ],
+    [
+     5,
+     "b",
+     3,
+     "6.change",
+     [],
+     "Total cost with a percentage fee"
+    ],
+    [
+     5,
+     "c",
+     3,
+     "5.ratio",
+     [
+      "3.fractions"
+     ],
+     "Fraction then ratio"
+    ],
+    [
+     6,
+     "",
+     3,
+     "31.averages",
+     [],
+     "Four values from mean, median and range"
+    ],
+    [
+     7,
+     "a",
+     1,
+     "18.equations",
+     [],
+     "Line perpendicular to a horizontal line"
+    ],
+    [
+     7,
+     "b",
+     2,
+     "18.equations",
+     [
+      "9.linear"
+     ],
+     "Intersection of two lines"
+    ],
+    [
+     8,
+     "",
+     2,
+     "11.solving",
+     [],
+     "Integers in an inequality"
+    ],
+    [
+     9,
+     "",
+     3,
+     "25.pythagoras",
+     [
+      "23.area"
+     ],
+     "Perimeter of a trapezium using Pythagoras"
+    ],
+    [
+     10,
+     "",
+     3,
+     "19.bearings",
+     [],
+     "Back bearing with algebra"
+    ],
+    [
+     11,
+     "a",
+     2,
+     "28.images",
+     [],
+     "Translate by a vector"
+    ],
+    [
+     11,
+     "b",
+     2,
+     "28.images",
+     [],
+     "Reflect in y = x"
+    ],
+    [
+     11,
+     "c",
+     3,
+     "28.describing",
+     [],
+     "Describe a rotation fully"
+    ],
+    [
+     12,
+     "a",
+     1,
+     "2.standard",
+     [],
+     "Write in standard form"
+    ],
+    [
+     12,
+     "b",
+     2,
+     "2.standard",
+     [],
+     "Subtract in standard form"
+    ],
+    [
+     12,
+     "c",
+     2,
+     "2.standard",
+     [
+      "2.rules"
+     ],
+     "Cube root in standard form"
+    ],
+    [
+     13,
+     "a",
+     1,
+     "1.sets",
+     [],
+     "Empty set"
+    ],
+    [
+     13,
+     "b",
+     1,
+     "1.sets",
+     [],
+     "Number of elements in a set expression"
+    ],
+    [
+     14,
+     "",
+     4,
+     "21.polygons",
+     [],
+     "Number of sides from angles in a polygon"
+    ],
+    [
+     15,
+     "",
+     2,
+     "7.simplify",
+     [],
+     "Add surds"
+    ],
+    [
+     16,
+     "a",
+     2,
+     "22.angles",
+     [],
+     "Circle theorem angles"
+    ],
+    [
+     16,
+     "b",
+     1,
+     "22.angles",
+     [],
+     "Reason: angle at the centre"
+    ],
+    [
+     16,
+     "c",
+     3,
+     "23.circles",
+     [],
+     "Major sector area in terms of pi"
+    ],
+    [
+     17,
+     "a",
+     4,
+     "25.exact",
+     [
+      "7.rationalise"
+     ],
+     "Exact length in surd form"
+    ],
+    [
+     17,
+     "b",
+     3,
+     "25.exact",
+     [
+      "25.problems"
+     ],
+     "Shortest distance to a line"
+    ],
+    [
+     18,
+     "a",
+     3,
+     "24.cones",
+     [
+      "10.forming"
+     ],
+     "Equal surface areas give a quadratic"
+    ],
+    [
+     18,
+     "b",
+     4,
+     "10.square",
+     [
+      "7.simplify"
+     ],
+     "Solve a quadratic in surd form"
+    ],
+    [
+     19,
+     "a",
+     2,
+     "29.column",
+     [],
+     "Vector between points"
+    ],
+    [
+     19,
+     "b",
+     4,
+     "18.gradient",
+     [
+      "10.factorising"
+     ],
+     "Unknown coordinate from a length"
+    ],
+    [
+     19,
+     "c",
+     5,
+     "18.perpendicular",
+     [
+      "5.ratio"
+     ],
+     "Perpendicular line through a point dividing a line"
+    ],
+    [
+     20,
+     "a",
+     3,
+     "2.algebra",
+     [],
+     "Negative fractional power of a term"
+    ],
+    [
+     20,
+     "b",
+     3,
+     "2.algebra",
+     [],
+     "Exponential equation with a common base"
+    ],
+    [
+     21,
+     "",
+     5,
+     "8.fractions",
+     [
+      "8.factorising"
+     ],
+     "Simplify an algebraic fraction by factorising"
+    ],
+    [
+     22,
+     "a",
+     3,
+     "8.expanding",
+     [],
+     "Expand three brackets"
+    ],
+    [
+     22,
+     "b",
+     4,
+     "15.sketching",
+     [],
+     "Sketch a cubic with a repeated root"
+    ]
+   ]
+  },
+  "March 2026 42": {
+   "session": "March 2026",
+   "variant": "42",
+   "paper": "P4",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "",
+     1,
+     "3.ordering",
+     [],
+     "Write a number in figures"
+    ],
+    [
+     2,
+     "",
+     3,
+     "21.facts",
+     [],
+     "Angles in triangles and on a line"
+    ],
+    [
+     3,
+     "",
+     2,
+     "4.calculator",
+     [
+      "4.rounding"
+     ],
+     "Calculation to 1 decimal place"
+    ],
+    [
+     4,
+     "",
+     2,
+     "5.rates",
+     [],
+     "Currency conversion through a third currency"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "5.time",
+     [],
+     "Arrival time across time zones"
+    ],
+    [
+     5,
+     "b",
+     2,
+     "5.rates",
+     [],
+     "Average speed"
+    ],
+    [
+     6,
+     "",
+     2,
+     "30.single",
+     [
+      "3.fractions"
+     ],
+     "Probabilities summing to 1"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "8.substitution",
+     [],
+     "Substitute with a negative"
+    ],
+    [
+     7,
+     "b",
+     2,
+     "9.subject",
+     [],
+     "Rearrange a formula"
+    ],
+    [
+     8,
+     "",
+     1,
+     "19.symmetry",
+     [],
+     "Prism from its planes of symmetry"
+    ],
+    [
+     9,
+     "a",
+     3,
+     "24.cones",
+     [
+      "23.units"
+     ],
+     "Show the capacity of a sphere"
+    ],
+    [
+     9,
+     "b",
+     3,
+     "5.rates",
+     [
+      "5.time"
+     ],
+     "Time to empty at a rate"
+    ],
+    [
+     9,
+     "c",
+     3,
+     "24.prisms",
+     [
+      "6.change"
+     ],
+     "Percentage of a cylinder filled"
+    ],
+    [
+     10,
+     "",
+     5,
+     "9.simultaneous",
+     [
+      "21.polygons"
+     ],
+     "Simultaneous equations from angles in a rhombus"
+    ],
+    [
+     11,
+     "a",
+     2,
+     "14.speed",
+     [],
+     "Show a speed from an acceleration"
+    ],
+    [
+     11,
+     "b",
+     3,
+     "14.speed",
+     [
+      "23.units"
+     ],
+     "Distance from a speed–time graph in km"
+    ],
+    [
+     12,
+     "",
+     3,
+     "9.fractional",
+     [],
+     "Linear equation with fractions"
+    ],
+    [
+     13,
+     "",
+     5,
+     "11.regions",
+     [],
+     "Inequalities that define a region"
+    ],
+    [
+     14,
+     "",
+     3,
+     "20.areavolume",
+     [],
+     "Height from capacities of similar bottles"
+    ],
+    [
+     15,
+     "a",
+     2,
+     "17.notation",
+     [],
+     "Range from a domain"
+    ],
+    [
+     15,
+     "b",
+     2,
+     "17.inverse",
+     [],
+     "Inverse of a linear function"
+    ],
+    [
+     15,
+     "c",
+     3,
+     "17.composite",
+     [
+      "8.expanding"
+     ],
+     "Composite function as a quadratic"
+    ],
+    [
+     15,
+     "d",
+     1,
+     "17.inverse",
+     [
+      "2.algebra"
+     ],
+     "Inverse of an exponential function"
+    ],
+    [
+     16,
+     "",
+     3,
+     "6.growth",
+     [
+      "15.exponential"
+     ],
+     "Constants of an exponential model"
+    ],
+    [
+     17,
+     "",
+     3,
+     "16.tangents",
+     [],
+     "Gradient of a curve at a point"
+    ],
+    [
+     18,
+     "a",
+     4,
+     "31.averages",
+     [],
+     "Estimate of the mean from grouped data"
+    ],
+    [
+     18,
+     "b",
+     3,
+     "32.histograms",
+     [],
+     "Bar heights for a histogram"
+    ],
+    [
+     18,
+     "c",
+     3,
+     "30.combined",
+     [],
+     "Exactly one, without replacement"
+    ],
+    [
+     19,
+     "a",
+     1,
+     "29.geometry",
+     [],
+     "Vector in a hexagon"
+    ],
+    [
+     19,
+     "b",
+     1,
+     "29.geometry",
+     [],
+     "Vector in a hexagon"
+    ],
+    [
+     19,
+     "c",
+     2,
+     "29.geometry",
+     [],
+     "Vector in a hexagon"
+    ],
+    [
+     19,
+     "d",
+     2,
+     "29.geometry",
+     [],
+     "Position vector of an intersection"
+    ],
+    [
+     20,
+     "a",
+     2,
+     "26.cosine",
+     [],
+     "Area with 1/2ab sin C"
+    ],
+    [
+     20,
+     "b",
+     4,
+     "26.sine",
+     [],
+     "Show an angle by the sine rule"
+    ],
+    [
+     20,
+     "c",
+     6,
+     "26.cosine",
+     [
+      "25.problems"
+     ],
+     "Angle of depression in 3D using the cosine rule"
+    ],
+    [
+     21,
+     "",
+     3,
+     "4.bounds",
+     [],
+     "Lower bound of a height"
+    ],
+    [
+     22,
+     "",
+     2,
+     "12.nonlinear",
+     [],
+     "nth term of a geometric sequence"
+    ],
+    [
+     23,
+     "",
+     4,
+     "26.graphs",
+     [],
+     "Solve a tan equation and use angles at a point"
+    ]
+   ]
+  }
+ }
+}

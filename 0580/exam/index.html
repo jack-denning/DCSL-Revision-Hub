@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0580 Exam-style papers</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<style>
+:root{--ink:#1d2733;--muted:#5d6874;--faint:#6b7580;--accent:#1f4e79;--bg:#f4f5f7;--card:#fff;--line:#e2e5e9;--ok:#1a7f37;--warn:#8a5800;--bad:#b42318}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.course{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+h1{margin:2px 0 0;font-size:26px;line-height:1.15}
+main{padding-top:26px;padding-bottom:40px;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+h2{margin:0 0 6px;font-size:21px}
+h3{margin:0;font-size:17px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:650;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#173d60}
+.btn.ghost{background:#fff;color:var(--accent);border-color:#cfd4da}
+.btn.ghost:hover{border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* home */
+.set{margin-top:26px}
+.sethead{margin:0 4px 12px}
+.sethead h2{margin:0 0 2px}
+.sethead p{margin:0}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;gap:12px}
+.pcard .top{display:flex;align-items:center;gap:12px}
+.pcard .ic{flex:0 0 auto;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:#eef4fa}
+.pcard .sub{font-size:14px;color:var(--muted)}
+.ver{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fbfbfc}
+.ver .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ver .vh b{font-size:16px}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap;background:#eef0f3;color:var(--muted)}
+.tag.done{background:#e9f6ed;color:var(--ok)}
+.tag.prog{background:#fff5e1;color:var(--warn)}
+.score{font-size:30px;font-weight:700;line-height:1}
+.score span{font-size:15px;font-weight:600;color:var(--muted)}
+.recs{display:flex;flex-wrap:wrap;gap:6px}
+.rec{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:5px 10px 5px 6px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.rec:hover{border-color:var(--accent)}
+.rec i{font-style:normal;color:#fff;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 7px}
+/* paper */
+.info{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14.5px;color:var(--muted);margin-top:4px}
+.info b{color:var(--ink)}
+.rules{margin:12px 0 0;padding-left:20px;font-size:14.5px}
+.rules li{margin:3px 0}
+.q{display:grid;grid-template-columns:34px 1fr;gap:4px 12px}
+.q .qn{font-weight:700;font-size:18px}
+.q .stem{margin:0 0 8px;font-size:17px}
+.pt{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:10px 0;border-top:1px dashed #e3e6ea}
+.pt:first-of-type{border-top:0}
+.pt .pl{font-weight:600}
+.pt .pq{font-size:17px}
+.pt .pm{font-size:14px;color:var(--muted);white-space:nowrap}
+.pt .ans{grid-column:2 / 4;margin-top:8px}
+.eqs{display:inline-flex;flex-direction:column;gap:4px;margin:6px 0 0 24px;vertical-align:top}
+input.text{font:inherit;font-size:16.5px;padding:9px 12px;border:1.5px solid #cfd4da;border-radius:9px;width:100%;max-width:460px;background:#fff;color:var(--ink)}
+input.text:focus,input.slot:focus{outline:3px solid #9fc0e3;outline-offset:1px;border-color:var(--accent)}
+input.slot{font:inherit;font-size:16px;width:80px;padding:6px 8px;border:1.5px solid #cfd4da;border-radius:8px;margin:0 4px;text-align:center}
+.fill{display:flex;align-items:center;flex-wrap:wrap;gap:2px;font-size:17px}
+.typing{font-size:13px;color:var(--muted);margin-top:4px}
+.pv{margin-top:6px}
+.pv:empty{display:none}
+.pv .katex{display:inline-block;font-size:1.12em;background:#f3f6fa;border:1px solid #e3e8ef;border-radius:6px;padding:4px 10px;line-height:1.2}
+.choice{display:flex;flex-direction:column;gap:6px}
+.choice label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1.5px solid #cfd4da;border-radius:9px;cursor:pointer;background:#fff;max-width:460px}
+.choice input{width:18px;height:18px}
+.choice label:has(input:checked){border-color:var(--accent);background:#eef4fa}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:25;width:min(1320px,calc(100% - 24px));background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(16,24,40,.16)}
+.bar .in{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px}
+.keys{display:flex;gap:4px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+.key{flex:0 0 auto;min-width:34px;height:32px;padding:0 7px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
+.key:hover{border-color:var(--accent);color:var(--accent)}
+.helpbtn{flex:0 0 auto;border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;padding:4px 6px;white-space:nowrap}
+.bar .sep{flex:0 0 1px;align-self:stretch;background:var(--line);margin:2px 2px}
+.bar .btn{flex:0 0 auto;padding:8px 14px;font-size:14.5px;white-space:nowrap}
+.bar .sh{display:none}
+.bar .help{margin:10px 12px 0;max-height:min(50vh,340px);overflow:auto}
+.barpad{height:96px}
+@media (max-width:1180px){.bar .count{display:none}}
+@media (max-width:900px){.bar .lg{display:none}.bar .sh{display:inline}}
+@media (max-width:1100px){.helpbtn{font-size:0;padding:4px}.helpbtn::before{content:'?';font-size:16px;display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%}}
+@media (max-width:700px){.bar .save{display:none}}
+@media (max-width:560px){.bar .btn{padding:8px 11px}.bar .in{gap:6px;padding:7px 8px}}
+.count{flex:0 0 auto;font-size:14px;color:var(--muted);white-space:nowrap}
+.help{font-size:13.5px;color:var(--muted);background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.help table{border-collapse:collapse}
+.help td{padding:2px 14px 2px 0;vertical-align:top}
+.help td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.help code{background:#eef0f3;padding:1px 6px;border-radius:4px;color:var(--ink)}
+/* results */
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big .score{font-size:54px}
+.topics{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.trow{display:grid;grid-template-columns:46px minmax(140px,260px) 1fr 70px;gap:12px;align-items:center;font-size:15px}
+.trow .id{height:28px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.trow .tb{height:12px;border-radius:6px;background:#eceff3;overflow:hidden}
+.trow .tb i{display:block;height:100%}
+.trow .tm{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.recbox{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.recrow{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:var(--ink)}
+.recrow:hover{border-color:#9fb3c8}
+.recrow .id{min-width:40px;height:28px;padding:0 6px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.recrow .nm{flex:1 1 auto}
+.recrow .nm small{display:block;color:var(--muted);font-size:13px}
+.review .rq{border-top:1px solid var(--line);padding:12px 0}
+.review .rq:first-child{border-top:0}
+.rp{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:6px 0;font-size:15px}
+.rp .mk{font-weight:700;white-space:nowrap}
+.rp .mk.full{color:var(--ok)} .rp .mk.part{color:var(--warn)} .rp .mk.none{color:var(--bad)}
+.rp .yours{grid-column:2 / 4;font-size:14px;color:var(--muted)}
+.rp .yours b{color:var(--ink);font-weight:600}
+.rstem{margin:6px 0 2px;font-size:15px}
+.rp .rqq{font-size:15px}
+details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6px 0}
+@media (max-width:640px){.wrap{padding-left:14px;padding-right:14px}.card{padding:18px}.q{grid-template-columns:26px 1fr}.trow{grid-template-columns:40px 1fr 56px}.trow .tb{grid-column:1 / 4}.big .score{font-size:44px}}
+
+/* floating timer (optional; students start, pause and reset it) */
+.tmr{position:fixed;right:16px;top:64px;z-index:30;font-family:inherit}
+.tmr-pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:600 14px/1 inherit;color:var(--accent);cursor:pointer;box-shadow:0 4px 14px rgba(16,24,40,.12)}
+.tmr-pill .t{font-variant-numeric:tabular-nums;color:var(--ink)}
+.tmr-pill.run .dot{width:8px;height:8px;border-radius:50%;background:#1a7f37}
+.tmr-box{width:228px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px 14px;box-shadow:0 8px 28px rgba(16,24,40,.16)}
+.tmr-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650;color:var(--muted)}
+.tmr-min{border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:0 2px}
+.tmr-time{font-size:34px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.5px;margin:6px 0 2px;color:var(--ink)}
+.tmr-note{font-size:12.5px;color:var(--muted);min-height:16px}
+.tmr.over .tmr-time,.tmr.over .tmr-pill .t{color:#b42318}
+.tmr-btns{display:flex;gap:8px;margin-top:10px}
+.tmr-btns .btn{padding:8px 12px;font-size:14px;flex:1 1 auto}
+@media (max-width:640px){.tmr{top:auto;bottom:76px;right:10px}.tmr-box{width:210px}}
+@media print{.tmr{display:none}}
+/* typing examples in instructions: what to type, in a keyboard chip, then how it looks */
+.typed kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#f1f4f8;border:1px solid #d5dde7;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink);white-space:pre}
+.typed-as{color:var(--muted);white-space:nowrap}
+h2.sechead{margin:8px 0 -4px;font-size:20px}
+</style>
+</head>
+<body>
+<script src="../../shared/nav.js" data-base="../../" data-home="../" data-active="exam" data-course="0580" data-brand="Mathematics 0580" data-short="0580"></script>
+<header>
+  <div class="wrap hd">
+    <div><h1 id="h1">Exam-style papers</h1></div>
+  </div>
+</header>
+<main class="wrap" id="main"><div class="card"><p class="muted">Loading…</p></div></main>
+<div id="barslot"></div>
+<div id="timerslot"></div>
+
+<script src="../topics.js"></script>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/engine.js?v=2026-12-09c"></script>
+<script src="../../shared/answerbox.js?v=2026-12-09d"></script>
+<script src="../diagnostic/items.js?v=2026-12-09d"></script>
+<script src="papers.js?v=2026-12-09d"></script>
+<script>
+(async function () {
+  const KEY = STORE + 'exams';
+  const $main = document.getElementById('main'), $bar = document.getElementById('barslot');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const today = () => new Date().toISOString().slice(0, 10);
+  const [smap, GB] = await Promise.all([fetch('../diagnostic/skill-map.json?v=' + SITE_VERSION).then(r => r.json()),
+    fetch('../diagnostic/grade-boundaries.json?v=' + SITE_VERSION).then(r => r.json())]);
+  // approximate grade for one paper, from the median component grade thresholds of recent sessions (A to E; below E is U)
+  const gradeOf = (paper, score) => { const b = GB.median['P' + paper.paper]; return ['A', 'B', 'C', 'D', 'E'].find(g => score >= b[g]) || 'U'; };
+  const SK = Object.fromEntries(smap.skills.map(s => [s.id, s]));
+  const topicById = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+  const topicOf = skill => SK[skill].topic === 'F' ? skill : SK[skill].topic;
+  const colourOf = t => /^F\d/.test(t) ? FOUNDATION_AREA.color : AREAS[topicById[t].area].color;
+  const topicName = t => /^F\d/.test(t) ? SK[t].name : topicById[t].name;
+  const topicNum = t => /^F\d/.test(t) ? t : topicById[t].num;
+  const linkFor = skill => { const l = DIAG_LINKS[skill]; return l ? `../booklet.html?t=${l.split('#')[0]}${l.includes('#') ? '#' + l.split('#')[1] : ''}` : null; };
+  const md = s => Engine.typingHTML(s, t => katex.renderToString(t, { throwOnError: false }), esc);
+  const tex = s => katex.renderToString(s, { throwOnError: false });
+  const partKey = (q, pt) => q.n + pt.l;
+  const allParts = paper => paper.questions.flatMap(q => q.parts.map(pt => ({ q, pt, key: partKey(q, pt) })));
+
+  // ---------- storage: the latest attempt at each paper (answers, and the result once finished)
+  function load() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!d || d.schema !== EXAM_SCHEMA) d = { schema: EXAM_SCHEMA, papers: {} };
+    return d;
+  }
+  let D = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+  const rec = id => (D.papers[id] = D.papers[id] || { answers: {}, finished: false, result: null });
+  const answered = (paper, r) => allParts(paper).filter(({ pt, key }) => {
+    const v = r.answers[key];
+    return pt.part.t === 'fill' ? Array.isArray(v) && v.some(x => String(x || '').trim()) : v != null && String(v).trim() !== '';
+  }).length;
+
+  const calcIcon = calc => calc
+    ? '<svg width="22" height="24" viewBox="0 0 20 22" role="img" aria-label="Calculator"><rect x="2" y="1" width="16" height="20" rx="2" fill="none" stroke="#1f4e79" stroke-width="1.6"/><rect x="5" y="4" width="10" height="4" fill="#1f4e79"/><g fill="#1f4e79"><rect x="5" y="11" width="2.4" height="2.4"/><rect x="8.8" y="11" width="2.4" height="2.4"/><rect x="12.6" y="11" width="2.4" height="2.4"/><rect x="5" y="15" width="2.4" height="2.4"/><rect x="8.8" y="15" width="2.4" height="2.4"/><rect x="12.6" y="15" width="2.4" height="2.4"/></g></svg>'
+    : '<svg width="24" height="24" viewBox="0 0 22 22" role="img" aria-label="No calculator"><rect x="3" y="1" width="16" height="20" rx="2" fill="none" stroke="#1f4e79" stroke-width="1.6"/><rect x="6" y="4" width="10" height="4" fill="#1f4e79"/><g fill="#1f4e79"><rect x="6" y="11" width="2.4" height="2.4"/><rect x="9.8" y="11" width="2.4" height="2.4"/><rect x="13.6" y="11" width="2.4" height="2.4"/><rect x="6" y="15" width="2.4" height="2.4"/><rect x="9.8" y="15" width="2.4" height="2.4"/><rect x="13.6" y="15" width="2.4" height="2.4"/></g><line x1="1" y1="21" x2="21" y2="1" stroke="#b42318" stroke-width="1.8"/></svg>';
+
+  // ---------- marking: final answers only. Right = full marks; partly right = half (rounded down).
+  function mark(paper) {
+    const r = rec(paper.id);
+    const parts = {};
+    let score = 0;
+    const byTopic = {};
+    for (const { pt, key } of allParts(paper)) {
+      const v = r.answers[key];
+      let st = 'empty';
+      try { st = Engine.check(pt.part.t === 'fill' ? (v || []) : (v ?? ''), pt.part).status; } catch (e) { st = 'invalid'; }
+      const got = st === 'correct' ? pt.marks : st === 'partial' ? Math.floor(pt.marks / 2) : 0;
+      parts[key] = { got, marks: pt.marks, status: st };
+      score += got;
+      const t = topicOf(pt.skill);
+      const b = (byTopic[t] = byTopic[t] || { got: 0, marks: 0, lost: {} });
+      b.got += got; b.marks += pt.marks;
+      if (got < pt.marks) b.lost[pt.skill] = (b.lost[pt.skill] || 0) + pt.marks - got;
+    }
+    // recommended follow-up: the topics where most marks were lost (at least 2), then the lowest percentage
+    const recommend = Object.entries(byTopic)
+      .map(([t, b]) => ({ t, lost: b.marks - b.got, pct: b.got / b.marks, skill: Object.entries(b.lost).sort((x, y) => y[1] - x[1])[0]?.[0] }))
+      .filter(x => x.lost >= 2 || (x.lost >= 1 && x.pct < 0.5))
+      .sort((a, b) => b.lost - a.lost || a.pct - b.pct)
+      .slice(0, 3)
+      .map(x => ({ topic: x.t, skill: x.skill, lost: x.lost }));
+    r.finished = true; r.date = today();
+    r.result = { score, total: paper.total, parts, byTopic: Object.fromEntries(Object.entries(byTopic).map(([t, b]) => [t, { got: b.got, marks: b.marks }])), recommend };
+    save();
+  }
+
+
+  // ---------- optional floating timer: counts down from the paper's time; students start, pause and reset it.
+  // State is kept with the attempt (r.timer = {ms: time used before the current run, at: start of the current run or null}),
+  // so it survives a refresh or coming back later. It never finishes the paper by itself.
+  let tick = null;
+  function stopTimer() { clearInterval(tick); tick = null; document.getElementById('timerslot').innerHTML = ''; }
+  const fmt = ms => { const t = Math.floor(Math.abs(ms) / 1000), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(sec).padStart(2, '0'); };
+  function mountTimer(paper, r) {
+    const slot = document.getElementById('timerslot');
+    const LIMIT = (paper.minutes || 120) * 60000;
+    const T = (r.timer = r.timer || { ms: 0, at: null, open: false });
+    const used = () => T.ms + (T.at ? Date.now() - T.at : 0);
+    const draw = () => {
+      const left = LIMIT - used(), over = left < 0, running = !!T.at, started = used() > 0;
+      const shown = (over ? '+' : '') + fmt(left);
+      slot.innerHTML = `<div class="tmr${over ? ' over' : ''}" role="timer" aria-live="off">${T.open
+        ? `<div class="tmr-box"><div class="tmr-top"><span>Time left</span><button type="button" class="tmr-min" data-a="min" aria-label="Minimise the timer" title="Minimise">−</button></div>
+            <div class="tmr-time">${shown}</div>
+            <div class="tmr-note">${over ? "Time's up. You can keep going." : running ? 'Running' : started ? 'Paused' : `${paper.time} for this paper`}</div>
+            <div class="tmr-btns"><button type="button" class="btn" data-a="go">${running ? 'Pause' : started ? 'Resume' : 'Start'}</button>
+              <button type="button" class="btn ghost" data-a="reset"${started ? '' : ' disabled'}>${T.sure ? 'Sure?' : 'Reset'}</button></div></div>`
+        : `<button type="button" class="tmr-pill${running ? ' run' : ''}" data-a="open" aria-label="Show the timer">${running ? '<span class="dot"></span>' : '<span aria-hidden="true">⏱</span>'}${started ? `<span class="t">${shown}</span>` : 'Timer'}</button>`}</div>`;
+    };
+    const persist = () => { save(); draw(); };
+    slot.onclick = e => {
+      const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+      if (a === 'open') T.open = true;
+      if (a === 'min') T.open = false;
+      if (a === 'go') { if (T.at) { T.ms = used(); T.at = null; } else T.at = Date.now(); }
+      if (a !== 'reset') T.sure = false;
+      if (a === 'reset') { if (!T.sure) { T.sure = true; draw(); return; } T.ms = 0; T.at = null; T.sure = false; }
+      persist();
+    };
+    draw();
+    tick = setInterval(() => { if (T.at) draw(); }, 1000);
+  }
+
+  // ---------- views (hash routing: #P1A = sit the paper, #P1A/results = breakdown)
+  function route() {
+    const [id, sub] = location.hash.slice(1).split('/');
+    const paper = EXAM_PAPERS.find(p => p.id === id);
+    $bar.innerHTML = ''; stopTimer();
+    if (!paper) return viewHome();
+    if (sub === 'results' && rec(paper.id).finished) return viewResults(paper);
+    if (rec(paper.id).finished) return viewResults(paper);
+    return viewPaper(paper);
+  }
+  window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+
+  function recChips(result) {
+    return result.recommend.length ? `<div class="recs">${result.recommend.map(r => {
+      const href = linkFor(r.skill);
+      return `<a class="rec" href="${href || '#'}"><i style="background:${colourOf(r.topic)}">${esc(topicNum(r.topic))}</i>${esc(topicName(r.topic))}</a>`;
+    }).join('')}</div>` : '<p class="small muted" style="margin:0">No topics to follow up: well done.</p>';
+  }
+
+  function viewHome() {
+    document.getElementById('h1').textContent = 'Exam-style papers';
+    const groups = [
+      { paper: 2, name: 'Paper 2', sub: 'No calculator · 2 hours · 100 marks', calc: false },
+      { paper: 4, name: 'Paper 4', sub: 'Calculator · 2 hours · 100 marks', calc: true }
+    ];
+    const SETS = [
+      { id: 'exam', name: 'Full exam papers', blurb: 'The whole Extended syllabus, with the same length, marks and mix of topics as the real Paper 2 and Paper 4.' },
+      { id: 'mock', name: 'Mock Exam Practice', blurb: 'Every topic except Topic 16 (Differentiation), which is not taught before the mock. The other topics take up its marks.' }
+    ];
+    const setHTML = set => `<section class="set" id="set-${set.id}">
+      <div class="sethead"><h2>${set.name}</h2><p class="small muted">${set.blurb}</p></div>
+      <div class="papers">${groups.map(g => `<section class="card pcard">
+        <div class="top"><span class="ic">${calcIcon(g.calc)}</span><div><h2 style="margin:0">${g.name}</h2><div class="sub">${g.sub}</div></div></div>
+        ${EXAM_PAPERS.filter(p => (p.set || 'exam') === set.id && p.paper === g.paper).map(p => {
+          const r = D.papers[p.id];
+          const n = r ? answered(p, r) : 0, total = allParts(p).length;
+          if (r && r.finished) {
+            const res = r.result;
+            return `<div class="ver"><div class="vh"><b>Version ${esc(p.version)}</b><span class="tag done">Finished ${esc(r.date || '')}</span></div>
+              <div class="score">${res.score}<span> / ${res.total} · ${Math.round(100 * res.score / res.total)}% · about grade ${gradeOf(p, res.score)}</span></div>
+              <div><div class="small" style="font-weight:650;margin-bottom:6px">Topics to follow up</div>${recChips(res)}</div>
+              <div class="row"><a class="btn" href="#${p.id}/results">See the breakdown</a><button class="btn ghost" data-again="${p.id}">Try again</button></div></div>`;
+          }
+          return `<div class="ver"><div class="vh"><b>Version ${esc(p.version)}</b>${n ? `<span class="tag prog">${n} of ${total} parts answered</span>` : '<span class="tag">Not started</span>'}</div>
+            <div class="row"><a class="btn${n ? '' : ' ghost'}" href="#${p.id}">${n ? 'Continue' : 'Start'} paper</a></div></div>`;
+        }).join('')}
+      </section>`).join('')}</div></section>`;
+    $main.innerHTML = `<div class="card">
+        <h2>Practise under exam conditions</h2>
+        <p>Each paper matches the format of the real 0580 Extended papers: 2 hours and 100 marks. Work through it like the real thing, with your working on paper, and type your final answers here. Your answers are saved as you go, so you can stop and come back.</p>
+        <p class="small muted">When you finish, you'll get your score, an approximate grade, a breakdown by topic and the topics to follow up on. Online, marks are given for the final answer only; in the real exam you also earn marks for your working.</p>
+      </div>
+      ${SETS.filter(set => EXAM_PAPERS.some(p => (p.set || 'exam') === set.id)).map(setHTML).join('')}`;
+    $main.querySelectorAll('[data-again]').forEach(b => b.onclick = () => {
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Click again to clear your answers'; return; }
+      D.papers[b.dataset.again] = { answers: {}, finished: false, result: null }; save(); location.hash = b.dataset.again;
+    });
+  }
+
+  function answerHTML(pt, key, val) {
+    const p = pt.part;
+    if (p.t === 'choice') return `<div class="choice" role="radiogroup">${p.opts.map((o, i) => `<label><input type="radio" name="${esc(key)}" value="${i}" data-key="${esc(key)}"${String(val) === String(i) ? ' checked' : ''}>${md(o)}</label>`).join('')}</div>`;
+    if (p.t === 'fill') return `<div class="fill">${p.pieces.map(pc => pc.tex != null ? tex(pc.tex) : `<input class="slot" data-key="${esc(key)}" data-slot="${pc.s}" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Answer box ${pc.s + 1}" value="${esc((val || [])[pc.s] || '')}">`).join('')}</div><div class="pv"></div>`;
+    return `<input class="text" data-key="${esc(key)}" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Answer to part ${esc(key)}" value="${esc(val || '')}">
+      <div class="pv"></div>${pt.type && EXAM_TYPING[pt.type] ? `<div class="typing">${md(EXAM_TYPING[pt.type])}</div>` : ''}`;
+  }
+
+  function viewPaper(paper) {
+    const r = rec(paper.id);
+    document.getElementById('h1').textContent = `${paper.title}, version ${paper.version}`;
+    const total = allParts(paper).length;
+    $main.innerHTML = `<div class="card">
+        <div class="row" style="gap:14px"><span>${calcIcon(paper.calc)}</span><div><h2 style="margin:0">${paper.title} · ${paper.calc ? 'Calculator allowed' : 'No calculator'}</h2>
+        <div class="info"><span><b>${paper.time}</b> suggested</span><span><b>${paper.total}</b> marks</span><span><b>${paper.questions.length}</b> questions</span></div></div></div>
+        <ul class="rules">
+          <li>Answer all the questions. Do your working on paper and type your final answers in the boxes.</li>
+          ${paper.set === 'mock' ? '<li>This mock paper covers every topic except Topic 16 (Differentiation).</li>' : ''}
+                    ${paper.calc ? '<li>You need a calculator. Give non-exact answers correct to 3 significant figures, and angles correct to 1 decimal place, unless the question says otherwise. Angles are typed as numbers only. Use π = 3.142 or your calculator value of π.</li>' : '<li>Calculators must not be used. Give exact answers, simplified fully, unless the question says otherwise.</li>'}
+          <li>The number of marks is shown in brackets [ ] after each part. Online, marks are for the final answer only.</li>
+          <li>Your answers are saved on this device as you type. When you're done, press <b>Finish paper</b> in the bar at the bottom of the screen. After that your answers are locked.</li>
+          <li>If you want to time yourself, open the <b>Timer</b> in the corner. You can start, pause and reset it, and it won't end the paper when time runs out.</li>
+        </ul>
+        <p class="small" style="margin-top:10px"><a href="#">← Back to the exam papers</a></p>
+      </div>
+      ${paper.questions.map(q => `${q.section && (q.n === 1 || paper.questions.find(x => x.section === q.section) === q) ? `<h2 class="sechead">Section ${q.section}</h2>` : ''}<section class="card q" aria-label="Question ${q.n}">
+        <div class="qn">${q.n}</div>
+        <div>${q.stem ? `<p class="stem">${md(q.stem)}</p>` : ''}
+          ${q.parts.map(pt => { const key = partKey(q, pt); return `<div class="pt">
+            <span class="pl">${pt.l ? '(' + esc(pt.l) + ')' : ''}</span><span class="pq">${md(pt.q)}</span><span class="pm">[${pt.marks}]</span>
+            <div class="ans">${answerHTML(pt, key, r.answers[key])}</div></div>`; }).join('')}
+        </div></section>`).join('')}
+      <div class="barpad"></div>`;
+    const keys = paper.calc ? ['x2', 'pow', 'sqrt', 'frac', 'pi', 'br', 'le', 'ge', 'pm'] : ['x2', 'pow', 'sqrt', 'frac', 'pi', 'br', 'le', 'ge', 'pm'];
+    $bar.innerHTML = `<div class="bar" role="region" aria-label="Answer tools">
+        <div class="help" id="help" hidden>${AnswerBox.HELP}</div>
+        <div class="in">
+          <div class="keys" id="keys">${keys.map(k => `<button type="button" class="key" tabindex="-1" data-k="${k}">${esc(AnswerBox.KEYSETS[k][0])}</button>`).join('')}</div>
+          <button type="button" class="helpbtn" id="helpbtn" aria-expanded="false" aria-label="How to type answers" title="How to type answers">How to type answers</button>
+          <span class="sep"></span>
+          <span class="count" id="count"></span>
+          <a class="btn ghost save" href="#" title="Your answers are saved as you type">Save for later</a>
+          <button class="btn" id="finish"><span class="lg">Finish paper</span><span class="sh">Finish</span></button>
+        </div></div>`;
+    const count = () => { const c = document.getElementById('count'); if (c) c.textContent = `${answered(paper, r)}/${total} answered`; };
+    count();
+    let last = null, timer = null;
+    const persist = () => { clearTimeout(timer); timer = setTimeout(() => { save(); count(); }, 250); };
+    const partByKey = Object.fromEntries(allParts(paper).map(x => [x.key, x.pt]));
+    $main.querySelectorAll('input.text').forEach(inp => {
+      const pv = inp.parentElement.querySelector('.pv'), pt = partByKey[inp.dataset.key];
+      const refresh = () => {
+        const v = inp.value;
+        if (v && AnswerBox.NEEDS_MATHS.test(v)) { let res = null; try { res = Engine.preview(v, pt.part); } catch (e) {} pv.innerHTML = res && !res.error ? tex(res.tex) : ''; }
+        else pv.innerHTML = '';
+      };
+      refresh();
+      inp.addEventListener('focus', () => { last = inp; });
+      inp.addEventListener('input', e => { AnswerBox.tidy(inp, e); refresh(); r.answers[inp.dataset.key] = inp.value; persist(); });
+      inp._refresh = refresh;
+    });
+    $main.querySelectorAll('input.slot').forEach(inp => {
+      const pv = inp.closest('.fill').nextElementSibling, slot = partByKey[inp.dataset.key].part.slots[+inp.dataset.slot];
+      const refresh = () => {
+        const v = inp.value;
+        if (v && AnswerBox.NEEDS_MATHS.test(v)) { let res = null; try { res = Engine.previewSlot(v, slot); } catch (e) {} pv.innerHTML = res && !res.error ? tex(res.tex) : ''; }
+        else pv.innerHTML = '';
+      };
+      inp.addEventListener('focus', () => { last = inp; refresh(); });
+      inp.addEventListener('input', e => {
+        AnswerBox.tidy(inp, e); refresh();
+        const k = inp.dataset.key, a = (r.answers[k] = Array.isArray(r.answers[k]) ? r.answers[k] : []);
+        a[+inp.dataset.slot] = inp.value; persist();
+      });
+      inp._refresh = refresh;
+    });
+    $main.querySelectorAll('input[type=radio]').forEach(inp => inp.addEventListener('change', () => { r.answers[inp.dataset.key] = inp.value; persist(); }));
+    document.querySelectorAll('#keys .key').forEach(b => {
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.addEventListener('click', () => {
+        if (!last) return;
+        AnswerBox.insert(last, b.dataset.k);
+        last.dispatchEvent(new Event('input'));
+        if (last._refresh) last._refresh();
+      });
+    });
+    const hb = document.getElementById('helpbtn'), hp = document.getElementById('help');
+    hb.onclick = () => { hp.hidden = !hp.hidden; hb.setAttribute('aria-expanded', !hp.hidden); };
+    const fb = document.getElementById('finish');
+    let undo = null;
+    fb.onclick = () => {
+      save();
+      if (!fb.dataset.sure) {
+        const left = total - answered(paper, r);
+        fb.dataset.sure = 1;
+        const label = fb.innerHTML;
+        fb.innerHTML = left ? `<span class="lg">${left} part${left > 1 ? 's' : ''} not answered: finish anyway?</span><span class="sh">${left} blank: finish?</span>`
+          : '<span class="lg">Sure? Your answers will lock</span><span class="sh">Sure?</span>';
+        clearTimeout(undo); undo = setTimeout(() => { delete fb.dataset.sure; fb.innerHTML = label; }, 6000);
+        return;
+      }
+      clearTimeout(undo);
+      if (r.timer && r.timer.at) { r.timer.ms += Date.now() - r.timer.at; r.timer.at = null; }
+      mark(paper); location.hash = paper.id + '/results';
+    };
+    mountTimer(paper, r);
+  }
+
+  function viewResults(paper) {
+    const r = rec(paper.id), res = r.result;
+    document.getElementById('h1').textContent = `${paper.title}, version ${paper.version}: results`;
+    const pct = Math.round(100 * res.score / res.total);
+    const order = t => /^F\d/.test(t) ? 999 : TOPICS.findIndex(x => x.id === t);
+    const col = p => p >= 0.75 ? '#1a7f37' : p >= 0.4 ? '#d99a00' : '#b42318';
+    const topics = Object.entries(res.byTopic).sort((a, b) => order(a[0]) - order(b[0]));
+    const status = s => s.got === s.marks ? 'full' : s.got > 0 ? 'part' : 'none';
+    const yours = (pt, key) => {
+      const v = r.answers[key];
+      if (pt.part.t === 'choice') return v != null ? md(pt.part.opts[+v]) : '<i>no answer</i>';
+      if (pt.part.t === 'fill') return Array.isArray(v) && v.some(x => x) ? esc(v.map(x => x || '?').join(', ')) : '<i>no answer</i>';
+      return v && String(v).trim() ? esc(v) : '<i>no answer</i>';
+    };
+    $main.innerHTML = `<div class="card">
+        <p class="small" style="margin:0 0 6px"><a href="#">← Back to the exam papers</a></p>
+        <h2>${paper.title} · ${paper.calc ? 'Calculator' : 'No calculator'} · Version ${esc(paper.version)}</h2>
+        <div class="big"><span class="score">${res.score}<span> / ${res.total}</span></span><span class="score" style="font-size:28px;color:var(--muted)">${pct}%</span><span class="score" style="font-size:28px;color:var(--muted)">about grade ${gradeOf(paper, res.score)}</span></div>
+        <p class="small muted">The grade is a rough guide for this paper alone, from the median ${paper.title} grade thresholds of recent Cambridge sessions (June 2025 to June 2026). Thresholds change every session and between variants, and A* is only given for the whole qualification.</p>
+        <p class="small muted">Marks are for final answers only. In the real exam you can also earn method marks for correct working, so your real score could be higher. A partly right answer, such as one of two solutions, earns half the marks.</p>
+      </div>
+      <div class="card"><h3>Topics to follow up</h3>
+        ${res.recommend.length ? `<p class="small muted" style="margin:4px 0 0">The topics where you lost the most marks. Click one to go to the right part of its booklet.</p>
+        <div class="recbox">${res.recommend.map(x => { const href = linkFor(x.skill); return `<a class="recrow" href="${href || '#'}"><span class="id" style="background:${colourOf(x.topic)}">${esc(topicNum(x.topic))}</span>
+          <span class="nm"><b>${esc(topicName(x.topic))}</b><small>Start with: ${esc(SK[x.skill].name)} · ${x.lost} mark${x.lost > 1 ? 's' : ''} lost</small></span></a>`; }).join('')}</div>` : '<p class="muted">Nothing to follow up: you lost very few marks.</p>'}
+      </div>
+      <div class="card"><h3>Marks by topic</h3>
+        <div class="topics">${topics.map(([t, s]) => `<div class="trow"><span class="id" style="background:${colourOf(t)}">${esc(topicNum(t))}</span><span>${esc(topicName(t))}</span>
+          <span class="tb"><i style="width:${Math.round(100 * s.got / s.marks)}%;background:${col(s.got / s.marks)}"></i></span><span class="tm">${s.got} / ${s.marks}</span></div>`).join('')}</div>
+      </div>
+      <div class="card review"><h3>Question by question</h3>
+        <details class="rv"><summary>Show every question, your answers and the correct answers</summary>
+        ${paper.questions.map(q => `<div class="rq"><b>Question ${q.n}</b>${q.stem ? `<p class="rstem">${md(q.stem)}</p>` : ''}
+          ${q.parts.map(pt => { const key = partKey(q, pt), s = res.parts[key]; return `<div class="rp"><span>${pt.l ? '(' + esc(pt.l) + ')' : ''}</span>
+            <span class="rqq">${md(pt.q)}</span><span class="mk ${status(s)}">${s.got} / ${s.marks}</span>
+            <span class="yours">You wrote: <b>${yours(pt, key)}</b></span>
+            <span class="yours">Correct answer: <b>${tex(pt.show)}</b></span></div>`; }).join('')}</div>`).join('')}
+        </details>
+      </div>
+      <div class="row"><a class="btn" href="#">Back to the exam papers</a><button class="btn ghost" id="again">Try this paper again</button></div>`;
+    const again = document.getElementById('again');
+    again.onclick = () => {
+      if (!again.dataset.sure) { again.dataset.sure = 1; again.textContent = 'Click again to clear your answers'; return; }
+      D.papers[paper.id] = { answers: {}, finished: false, result: null }; save(); location.hash = paper.id;
+    };
+  }
+
+  route();
+})();
+</script>
+</body>
+</html>

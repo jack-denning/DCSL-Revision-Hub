@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0580 Diagnostic test</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<style>
+:root{--ink:#1d2733;--muted:#5d6874;--faint:#6b7580;--accent:#1f4e79;--bg:#f4f5f7;--card:#fff;--line:#e2e5e9;--ok:#1a7f37;--warn:#8a5800;--bad:#b42318}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.course{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.course:hover{text-decoration:underline}
+h1{margin:2px 0 0;font-size:26px;line-height:1.15}
+.who{font-size:14px;color:var(--muted)}
+.layout{display:flex;gap:20px;align-items:flex-start;padding-top:28px;padding-bottom:40px}
+main{flex:1 1 auto;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+h2{margin:0 0 6px;font-size:21px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:650;font-size:15px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#173d60}
+.btn.ghost{background:#fff;color:var(--accent);border-color:#cfd4da}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input.text{font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid #cfd4da;border-radius:9px;width:100%;max-width:420px;background:#fff;color:var(--ink)}
+input.text:focus{outline:3px solid #9fc0e3;outline-offset:1px;border-color:var(--accent)}
+.secs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.sec{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sec .sw{width:12px;height:36px;border-radius:4px;flex:0 0 auto}
+.sec .nm{flex:1 1 auto;font-weight:600}
+.sec .nm small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap;background:#eef0f3;color:var(--muted)}
+.tag.done{background:#e9f6ed;color:var(--ok)}
+.tag.prog{background:#fff5e1;color:var(--warn)}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:5px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#dfe3e8}
+.dots i.on{background:var(--accent)}
+.q{display:flex;gap:12px;align-items:flex-start;font-size:18px;margin:14px 0 16px}
+.q .ic{flex:0 0 auto;margin-top:3px}
+.eqs{display:inline-flex;flex-direction:column;gap:4px;margin:6px 0 0 24px;vertical-align:top}
+.typing{font-size:13.5px;color:var(--muted);margin-top:6px}
+.note{font-size:14px;color:var(--muted);border-left:3px solid #cfd4da;padding-left:10px;margin-top:16px}
+.group{margin-top:18px}
+.group h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+.items{display:flex;flex-direction:column;gap:6px}
+.skill{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:var(--ink)}
+a.skill:hover{border-color:#9fb3c8}
+.skill .id{flex:0 0 auto;min-width:46px;height:28px;padding:0 6px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.skill .nm{flex:1 1 auto}
+.skill .nm small{display:block;font-size:12.5px;color:var(--muted)}
+.chain{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.col{border:1px solid var(--line);border-radius:12px;background:#fbfbfc;overflow:hidden}
+.col h3{margin:0;padding:12px 14px;font-size:16px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);background:#fff}
+.col h3 .light{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+.col h3 .count{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.col .lead{margin:0;padding:8px 14px 0;font-size:13px;color:var(--muted)}
+.col .items{padding:10px;gap:6px}
+.col .skill{padding:7px 10px;gap:9px;border-radius:9px}
+.col .skill .id{min-width:38px;height:24px;font-size:12px;border-radius:6px}
+.col .skill .nm{font-size:14.5px;line-height:1.3}
+.col .skill .nm small{font-size:12px}
+.col.strong .skill{padding:5px 10px;border-color:#e6e9ed}
+.col.strong .skill .nm{font-size:14px}
+.col .empty{padding:4px 4px 6px}
+.col details{border:1px solid #e6e9ed;border-radius:9px;background:#fff}
+.col summary{display:flex;align-items:center;gap:9px;padding:7px 10px;cursor:pointer;list-style:none;font-size:14px}
+.col summary::-webkit-details-marker{display:none}
+.col summary::after{content:"";margin-left:4px;width:7px;height:7px;border-right:2px solid #8a939d;border-bottom:2px solid #8a939d;transform:rotate(45deg);transition:transform .15s;flex:0 0 auto}
+.col details[open] summary::after{transform:rotate(-135deg)}
+.col summary .id{flex:0 0 auto;min-width:30px;height:24px;padding:0 6px;border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+.col summary .t{flex:1 1 auto}
+.col summary .n{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.col details .items{padding:0 8px 8px}
+.col details .skill{border:0;padding:3px 4px;background:none}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.col.strong{order:3}}
+.mapsec{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.mapsec h3{margin:0;font-size:19px}
+.mapkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:13px;color:var(--muted)}
+.mapkey span{display:inline-flex;align-items:center;gap:6px}
+.mapkey i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1.5px solid transparent}
+.smapbox{margin-top:12px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fbfbfc}
+.smap{position:relative}
+.smap .colh{position:absolute;top:10px;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);text-align:center}
+.smap svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.smap path{fill:none;stroke:#c3cad2;stroke-width:1.2;opacity:.55}
+.smap path.up{stroke:#1d2733;stroke-width:2;opacity:.85}
+.smap path.down{stroke:#1f4e79;stroke-width:2;opacity:.85}
+.smap path.dim{opacity:.07}
+.sn{position:absolute;display:flex;flex-direction:column;justify-content:center;padding:4px 8px 4px 10px;border-radius:9px;border:1.5px solid transparent;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:opacity .15s,box-shadow .15s}
+.sn .t{font-size:12px;font-weight:600;line-height:1.2}
+.sn .s{font-size:11px;font-weight:600;margin-top:1px}
+.sn.secure{background:#e9f6ed;border-color:#b9e0c4}.sn.secure .s{color:#1a7f37}
+.sn.top{background:#fdecea;border-color:#b42318;box-shadow:0 0 0 3px rgba(180,35,24,.18)}.sn.top .s{color:#b42318}
+.sn.next{background:#fff5e1;border-color:#ecc56b}.sn.next .s{color:#8a5800}
+.sn.untested{background:#f1f2f4;border-color:#e0e3e7;color:#6b7580}.sn.untested .s{color:#8a939d}
+.sn:hover{box-shadow:0 2px 8px rgba(29,39,51,.15)}
+.sn:focus-visible{outline:3px solid #9fc0e3;outline-offset:2px}
+.sn.sel{outline:2.5px solid var(--ink);outline-offset:2px}
+.sn.dim{opacity:.25}
+.mapinfo{margin-top:12px;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.mapinfo b{font-size:15.5px}
+.mapinfo .ln{margin-top:4px;color:var(--muted)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.key{min-width:40px;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
+.key:hover{border-color:var(--accent);color:var(--accent)}
+.helpbtn{border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;padding:4px 2px;margin-left:auto}
+.help{font-size:13.5px;color:var(--muted);margin-top:8px;background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.help table{border-collapse:collapse}
+.help td{padding:2px 14px 2px 0;vertical-align:top}
+.help td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.help code{background:#eef0f3;padding:1px 6px;border-radius:4px;color:var(--ink)}
+.pv{margin-top:8px;min-height:0}
+.pv:empty{display:none}
+.pv .katex{display:inline-block;font-size:1.18em;background:#f3f6fa;border:1px solid #e3e8ef;border-radius:6px;padding:5px 10px;line-height:1.2}
+.preview{flex:0 0 340px;position:sticky;top:16px;background:#fffdf5;border:1.5px dashed #d9c27a;border-radius:14px;padding:16px 18px;font-size:13.5px;max-height:calc(100vh - 32px);overflow:auto}
+.preview h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:#7a6420}
+.preview .ans{background:#fff;border:1px solid #eadfb8;border-radius:8px;padding:6px 10px;margin:6px 0 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-word}
+.preview table{width:100%;border-collapse:collapse;margin-top:6px}
+.preview td{padding:2px 4px;vertical-align:middle;white-space:nowrap}
+.preview td.n{white-space:normal}
+.pbar{width:70px;height:8px;border-radius:4px;background:#eee;overflow:hidden;display:inline-block;vertical-align:middle}
+.pbar i{display:block;height:100%}
+.pv-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pv-btns button{font:inherit;font-size:12.5px;padding:5px 9px;border-radius:7px;border:1px solid #d9c27a;background:#fff;cursor:pointer}
+.pv-btns button:hover{background:#fff6d6}
+@media (max-width:900px){.layout{flex-direction:column}.preview{position:static;flex:none;width:100%;max-height:none}}
+@media (max-width:600px){.wrap{padding-left:14px;padding-right:14px}.card{padding:18px}.q{font-size:17px}}
+/* typing examples in instructions: what to type, in a keyboard chip, then how it looks */
+.typed kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#f1f4f8;border:1px solid #d5dde7;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink);white-space:pre}
+.typed-as{color:var(--muted);white-space:nowrap}
+</style>
+</head>
+<body>
+<script src="../../shared/nav.js" data-base="../../" data-home="../" data-active="diagnostic" data-course="0580" data-brand="Mathematics 0580" data-short="0580"></script>
+<header>
+  <div class="wrap hd">
+    <div><h1>Diagnostic test</h1></div>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+<div class="wrap layout">
+  <main id="main"><div class="card"><p class="muted">Loading…</p></div></main>
+  <aside class="preview" id="preview" hidden></aside>
+</div>
+
+<script src="../topics.js"></script>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/engine.js?v=2026-12-09c"></script>
+<script src="../../shared/answerbox.js?v=2026-12-09d"></script>
+<script src="items.js?v=2026-12-09d"></script>
+<script src="../../diagnostic/estimate.js?v=2026-12-05g"></script>
+<script>
+(async function () {
+  const PREVIEW = new URLSearchParams(location.search).has('preview');
+  const KEY = STORE + 'diagnostic';
+  const $main = document.getElementById('main');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const today = () => new Date().toISOString().slice(0, 10);
+
+  // ---------- data
+  const [smap, sw] = await Promise.all([
+    fetch('skill-map.json?v=' + SITE_VERSION).then(r => r.json()),
+    fetch('skill-weights.json?v=' + SITE_VERSION).then(r => r.json())
+  ]);
+  const model = DiagModel.create(smap, sw);
+  const SK = Object.fromEntries(smap.skills.map(s => [s.id, s]));
+  const topicById = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+  const colourOf = id => SK[id].topic === 'F' ? FOUNDATION_AREA.color : AREAS[topicById[SK[id].topic].area].color;
+  const badgeOf = id => SK[id].topic === 'F' ? id : topicById[SK[id].topic].num;
+  const topicName = id => SK[id].topic === 'F' ? `Foundations ${id}` : `Topic ${topicById[SK[id].topic].num}: ${topicById[SK[id].topic].name}`;
+  const topicOf = id => SK[id].topic === 'F' ? id : SK[id].topic;
+  const hasItems = sec => DIAG_ITEMS.some(it => sec.skills.includes(it.skill));
+
+  // ---------- storage: one record per student, the current attempt plus a summary of the one before
+  function load() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!d || d.schema !== DIAG_SCHEMA) d = { schema: DIAG_SCHEMA, name: '', taken: [], attempt: null, previous: null };
+    return d;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  let D = load();
+
+  function newAttempt() {
+    if (D.attempt && allResponses().length) {
+      const R = report();
+      D.previous = { date: D.attempt.date, version: D.attempt.version, skills: Object.fromEntries(R.done.map(id => [id, R.verdict(id)])) };
+    }
+    const version = DIAG_VERSIONS.find(v => !D.taken.includes(v)) || DIAG_VERSIONS[D.taken.length % DIAG_VERSIONS.length];
+    if (!D.taken.includes(version)) D.taken.push(version);
+    D.attempt = { version, date: today(), sections: {} };
+    save();
+  }
+  const secState = id => (D.attempt.sections[id] = D.attempt.sections[id] || { done: false, responses: [] });
+  const allResponses = () => DIAG_SECTIONS.flatMap(s => (D.attempt.sections[s.id] || { responses: [] }).responses);
+  const doneSkills = () => DIAG_SECTIONS.filter(s => (D.attempt.sections[s.id] || {}).done).flatMap(s => s.skills.concat(s.found)).filter((v, i, a) => a.indexOf(v) === i);
+
+  // ---------- maths rendering
+  function md(s) {
+    return Engine.typingHTML(s, t => katex.renderToString(t, { throwOnError: false, displayMode: false }), esc);
+  }
+  const calcIcon = calc => calc
+    ? '<svg width="20" height="22" viewBox="0 0 20 22" aria-label="Calculator allowed" role="img"><rect x="2" y="1" width="16" height="20" rx="2" fill="none" stroke="#1d2733" stroke-width="1.6"/><rect x="5" y="4" width="10" height="4" fill="#1d2733"/><g fill="#1d2733"><rect x="5" y="11" width="2.4" height="2.4"/><rect x="8.8" y="11" width="2.4" height="2.4"/><rect x="12.6" y="11" width="2.4" height="2.4"/><rect x="5" y="15" width="2.4" height="2.4"/><rect x="8.8" y="15" width="2.4" height="2.4"/><rect x="12.6" y="15" width="2.4" height="2.4"/></g></svg>'
+    : '<svg width="22" height="22" viewBox="0 0 22 22" aria-label="No calculator" role="img"><rect x="3" y="1" width="16" height="20" rx="2" fill="none" stroke="#1d2733" stroke-width="1.6"/><rect x="6" y="4" width="10" height="4" fill="#1d2733"/><g fill="#1d2733"><rect x="6" y="11" width="2.4" height="2.4"/><rect x="9.8" y="11" width="2.4" height="2.4"/><rect x="13.6" y="11" width="2.4" height="2.4"/><rect x="6" y="15" width="2.4" height="2.4"/><rect x="9.8" y="15" width="2.4" height="2.4"/><rect x="13.6" y="15" width="2.4" height="2.4"/></g><line x1="1" y1="21" x2="21" y2="1" stroke="#b42318" stroke-width="1.8"/></svg>';
+
+  // ---------- answer box helpers: shared/answerbox.js (same behaviour as the booklets)
+  const { tidy, NEEDS_MATHS, KEYSETS, DEFAULT_KEYS, HELP } = AnswerBox;
+
+  // ---------- choosing the next question in a section
+  function plan(sec) {
+    const st = secState(sec.id);
+    const used = new Set(allResponses().map(r => r.item));
+    const post = DiagModel.posterior(model, allResponses());
+    if (st.done || st.responses.length >= sec.cap) return { post, item: null };
+    const avail = id => DIAG_ITEMS.some(it => it.skill === id && !used.has(it.id));
+    const askedTopics = new Set(st.responses.map(r => topicOf(r.skill)));
+    const must = sec.skills.filter(id => !askedTopics.has(topicOf(id)));
+    // every section asks at least half as many questions as it has skills, so a confident start
+    // can't end a section early: extra questions go to skills not yet asked, the most important first
+    const minQ = Math.min(sec.cap, Math.ceil(sec.skills.concat(sec.found).length / 2));
+    let pick = null;
+    if (!must.length && st.responses.length < minQ) {
+      const askedSkills = new Set(st.responses.map(r => r.skill));
+      pick = DiagModel.next(model, post, sec.skills.filter(id => !askedSkills.has(id)), avail, null, [0, 1]);
+      if (pick) pick.why = 'not asked yet in this section';
+    }
+    pick = pick || DiagModel.next(model, post, sec.skills.concat(sec.found), avail, must);
+    if (!pick) return { post, item: null };
+    const items = DIAG_ITEMS.filter(it => it.skill === pick.skill && !used.has(it.id));
+    const item = items.find(it => it.v === D.attempt.version) || items[0];
+    return { post, item, pick };
+  }
+
+  // ---------- views
+  function who() {
+    document.getElementById('who').innerHTML = D.name ? `${esc(D.name)}${D.attempt ? ` · Version ${esc(D.attempt.version)}` : ''}` : '';
+  }
+
+  function viewName() {
+    who();
+    $main.innerHTML = `<div class="card">
+      <h2>Before you start</h2>
+      <p>This diagnostic finds the topics you most need to work on. It asks short questions one at a time and chooses each question from your answers so far, so it's quicker than a full test.</p>
+      <p class="muted small">Have your calculator ready: questions with the calculator icon allow it, and the others don't. There are no hints and you won't be told if you're right until the end. If you can't do a question, press <b>Don't know</b> rather than guessing: that gives you a more useful result.</p>
+      <label for="nm"><b>Your name</b></label>
+      <div class="row" style="margin-top:6px"><input class="text" id="nm" autocomplete="name" value="${esc(D.name)}"><button class="btn" id="go">Continue</button></div>
+    </div>`;
+    const nm = document.getElementById('nm'), go = document.getElementById('go');
+    const submit = () => { const v = nm.value.trim(); if (!v) { nm.focus(); return; } D.name = v; if (!D.attempt) newAttempt(); save(); viewSections(); };
+    go.onclick = submit; nm.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); }); nm.focus();
+    drawPreview();
+  }
+
+  function viewSections() {
+    who();
+    const rows = DIAG_SECTIONS.map(sec => {
+      const area = AREAS[sec.id] || FOUNDATION_AREA;
+      const st = D.attempt.sections[sec.id];
+      const ready = hasItems(sec);
+      const tag = !ready ? '<span class="tag">Coming soon</span>' : st && st.done ? '<span class="tag done">Done</span>' : st && st.responses.length ? `<span class="tag prog">${st.responses.length} answered</span>` : '';
+      const btn = ready && !(st && st.done) ? `<button class="btn${st && st.responses.length ? '' : ' ghost'}" data-sec="${sec.id}">${st && st.responses.length ? 'Continue' : 'Start'}</button>` : '';
+      return `<div class="sec"><span class="sw" style="background:${area.color}"></span><span class="nm">${esc(sec.name)}<small>About 10 minutes · up to ${sec.cap} questions</small></span>${tag}${btn}</div>`;
+    }).join('');
+    const anyDone = DIAG_SECTIONS.some(s => (D.attempt.sections[s.id] || {}).done);
+    $main.innerHTML = `<div class="card">
+      <h2>Sections</h2>
+      <p class="muted">Do the sections in any order, one sitting or several. Your answers are saved on this device.</p>
+      <div class="secs">${rows}</div>
+      ${anyDone ? '<div class="row" style="margin-top:16px"><button class="btn ghost" id="rep">See my results so far</button></div>' : ''}
+    </div>`;
+    $main.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => viewQuestion(DIAG_SECTIONS.find(s => s.id === b.dataset.sec)));
+    const rep = document.getElementById('rep'); if (rep) rep.onclick = viewReport;
+    drawPreview();
+  }
+
+  function viewQuestion(sec) {
+    who();
+    const { post, item, pick } = plan(sec);
+    const st = secState(sec.id);
+    if (!item) { st.done = true; save(); return viewSectionDone(sec); }
+    const n = st.responses.length + 1;
+    const eqs = item.eqs ? `<span class="eqs">${item.eqs.map(e => md('$' + e + '$')).join('')}</span>` : '';
+    $main.innerHTML = `<div class="card">
+      <div class="qhead"><span><b>${esc(sec.name)}</b> · Question ${n}</span><span class="dots" aria-hidden="true">${Array.from({ length: sec.cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span></div>
+      <div class="q"><span class="ic">${calcIcon(item.calc)}</span><div>${md(item.q)}${eqs}</div></div>
+      <input class="text" id="ans" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Your answer" placeholder="Your answer">
+      <div class="pv" id="pv" aria-live="polite"></div>
+      ${item.type ? `<div class="typing">${md(item.type)}</div>` : ''}
+      <div class="keys" id="keys">${(item.keys || sec.keys || DEFAULT_KEYS).map(k => `<button type="button" class="key" tabindex="-1" data-k="${k}">${esc(KEYSETS[k][0])}</button>`).join('')}<button type="button" class="helpbtn" id="helpbtn" aria-expanded="false">How to type answers</button></div>
+      <div class="help" id="help" hidden>${HELP}</div>
+      <div class="row" style="margin-top:16px"><button class="btn" id="sub">Submit answer</button><button class="btn ghost" id="dk">Don't know</button></div>
+      <p class="note" id="msg" hidden></p>
+      <div class="row" style="margin-top:18px"><a href="#" id="pause" class="small">Stop for now: your answers are saved</a></div>
+    </div>`;
+    const ans = document.getElementById('ans'), msg = document.getElementById('msg'), pv = document.getElementById('pv');
+    const refresh = () => {
+      const v = ans.value;
+      if (v && NEEDS_MATHS.test(v)) { const r = Engine.preview(v, item.part); pv.innerHTML = r && !r.error ? katex.renderToString(r.tex, { throwOnError: false }) : ''; }
+      else pv.innerHTML = '';
+    };
+    ans.addEventListener('input', e => { tidy(ans, e); refresh(); msg.hidden = true; });
+    document.querySelectorAll('#keys .key').forEach(b => {
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.addEventListener('click', () => {
+        const [, ins, back] = KEYSETS[b.dataset.k];
+        const st0 = ans.selectionStart ?? ans.value.length, en = ans.selectionEnd ?? st0;
+        ans.value = ans.value.slice(0, st0) + ins + ans.value.slice(en);
+        const pos = st0 + ins.length - (back || 0);
+        ans.focus(); ans.setSelectionRange(pos, pos); refresh();
+      });
+    });
+    const hb = document.getElementById('helpbtn'), hp = document.getElementById('help');
+    hb.onclick = () => { hp.hidden = !hp.hidden; hb.setAttribute('aria-expanded', !hp.hidden); };
+    const record = (input, result, note) => {
+      st.responses.push({ item: item.id, skill: item.skill, input, result, note: note || '' });
+      save(); viewQuestion(sec);
+    };
+    const submit = () => {
+      const v = ans.value.trim();
+      if (!v) { ans.focus(); return; }
+      const r = Engine.check(v, item.part);
+      if (r.status === 'invalid') { msg.hidden = false; msg.textContent = (r.msg || "I can't read that answer.") + ' Check how you typed it, or press Don\'t know.'; return; }
+      const result = r.status === 'correct' ? 'right' : r.status === 'partial' ? 'partial' : 'wrong';
+      record(v, result, r.status === 'correct' ? '' : r.msg);
+    };
+    document.getElementById('sub').onclick = submit;
+    ans.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+    document.getElementById('dk').onclick = () => record('', 'dk');
+    document.getElementById('pause').onclick = e => { e.preventDefault(); viewSections(); };
+    ans.focus();
+    drawPreview(post, sec, item, pick);
+  }
+
+  // A small summary the hub reads to tag its topic rows (localStorage '0580-diagnostic' → summary)
+  function saveSummary() {
+    const R = report();
+    if (!R.done.length) return;
+    const topics = {};
+    const byTopic = {};
+    R.done.forEach(id => { const t = SK[id].topic === 'F' ? id : SK[id].topic; (byTopic[t] = byTopic[t] || []).push(id); });
+    for (const [t, ids] of Object.entries(byTopic)) {
+      topics[t] = ids.some(id => R.top.includes(id)) ? 'priority' : ids.some(id => R.later.includes(id)) ? 'recommended' : 'secure';
+    }
+    const brief = id => ({ id, name: SK[id].name, topic: SK[id].topic === 'F' ? id : SK[id].topic, link: DIAG_LINKS[id] || '' });
+    D.summary = { date: D.attempt.date, version: D.attempt.version, topics, top: R.top.map(brief), next: R.later.map(brief) };
+    save();
+  }
+
+  function viewSectionDone(sec) {
+    saveSummary();
+    who();
+    const left = DIAG_SECTIONS.filter(s => hasItems(s) && !(D.attempt.sections[s.id] || {}).done);
+    $main.innerHTML = `<div class="card">
+      <h2>${esc(sec.name)}: done</h2>
+      <p>Thank you. ${left.length ? `You have ${left.length} more section${left.length > 1 ? 's' : ''} to do. You can do ${left.length > 1 ? 'them' : 'it'} now or another time.` : 'That was the last section.'}</p>
+      <div class="row" style="margin-top:12px"><button class="btn" id="rep">See my results</button><button class="btn ghost" id="secs">Back to the diagnostic</button></div>
+    </div>`;
+    document.getElementById('rep').onclick = viewReport;
+    const b = document.getElementById('secs'); if (b) b.onclick = viewSections;
+    drawPreview(DiagModel.posterior(model, allResponses()), sec);
+  }
+
+  // ---------- report (first version: to be refined once all sections exist)
+  // Turning the model's estimates into the report. Two rules keep it honest:
+  //  - a skill the student answered directly is judged mainly on those answers: all right can't be a weakness,
+  //    all wrong or "Don't know" can't be a strength, whatever the linked skills suggest;
+  //  - a skill that wasn't asked is only called weak when the evidence is strong (chance secure 35% or less).
+  function report() {
+    const post = DiagModel.posterior(model, allResponses());
+    const direct = {};
+    allResponses().forEach(r => (direct[r.skill] = direct[r.skill] || []).push(r.result));
+    const P = id => {
+      let p = post[model.ix[id]];
+      const d = direct[id];
+      if (d && d.every(x => x === 'right')) p = Math.max(p, 0.8);
+      else if (d && d.every(x => x === 'wrong' || x === 'dk')) p = Math.min(p, 0.3);
+      return p;
+    };
+    const isWeak = id => direct[id] ? P(id) < DiagModel.SET.secure : P(id) <= DiagModel.SET.notyet;
+    const done = doneSkills();
+    const val = id => model.val[model.ix[id]];
+    const weak = new Set(done.filter(isWeak));
+    const blockers = id => SK[id].needs.filter(isWeak);
+    const start = [...weak].filter(id => !blockers(id).length).sort((a, b) => (1 - P(b)) * val(b) - (1 - P(a)) * val(a));
+    const top = start.slice(0, 3);
+    const later = [...weak].filter(id => !top.includes(id));
+    const chainTo = id => { // the path back to the first weak skill it waits on
+      const path = [id]; let cur = id;
+      for (let g = 0; g < 8; g++) { const b = blockers(cur).sort((x, y) => P(x) - P(y))[0]; if (!b) break; path.unshift(b); cur = b; }
+      return path;
+    };
+    const secure = done.filter(id => !weak.has(id));
+    const verdict = id => !weak.has(id) ? 'secure' : P(id) <= DiagModel.SET.notyet ? 'notyet' : 'shaky';
+    return { post, P, top, later, secure, chainTo, done, verdict };
+  }
+
+  function skillRow(id, extra, compact) {
+    const link = DIAG_LINKS[id];
+    const href = link ? `../booklet.html?t=${link.split('#')[0]}${link.includes('#') ? '#' + link.split('#')[1] : ''}` : null;
+    const inner = `<span class="id" style="background:${colourOf(id)}">${esc(badgeOf(id))}</span><span class="nm">${esc(SK[id].name)}${compact ? '' : `<small>${esc(topicName(id))}</small>`}${extra || ''}</span>`;
+    return href ? `<a class="skill" href="${href}">${inner}</a>` : `<div class="skill">${inner}</div>`;
+  }
+
+  // Strengths, one expandable group per topic (foundations as one group), in course order
+  function strengthGroups(ids, was) {
+    const groups = [];
+    for (const id of ids) {
+      const key = SK[id].topic;
+      let g = groups.find(x => x.key === key);
+      if (!g) groups.push(g = { key, ids: [] });
+      g.ids.push(id);
+    }
+    const order = k => k === 'F' ? 999 : TOPICS.findIndex(t => t.id === k);
+    groups.sort((a, b) => order(a.key) - order(b.key));
+    return groups.map(g => {
+      const isF = g.key === 'F', t = topicById[g.key];
+      const total = smap.skills.filter(s => s.topic === g.key && doneSkills().includes(s.id)).length;
+      const badge = `<span class="id" style="background:${isF ? FOUNDATION_AREA.color : AREAS[t.area].color}">${isF ? 'F' : esc(t.num)}</span>`;
+      return `<details class="skill-group"><summary>${badge}<span class="t">${isF ? 'Foundations' : esc(t.name)}</span><span class="n">${g.ids.length} of ${total}</span></summary>
+        <div class="items">${g.ids.map(id => skillRow(id, was(id), true)).join('')}</div></details>`;
+    }).join('');
+  }
+
+  function viewReport() {
+    who();
+    saveSummary();
+    const R = report();
+    const prev = D.previous;
+    const was = id => prev && prev.skills[id] ? ` <small>Last time: ${{ secure: 'Secure', shaky: 'Shaky', notyet: 'Not yet' }[prev.skills[id]]}</small>` : '';
+    const left = DIAG_SECTIONS.filter(s => hasItems(s) && !(D.attempt.sections[s.id] || {}).done);
+    $main.innerHTML = `<div class="card">
+      <a href="#" id="back" class="small">← Back to the diagnostic</a>
+      <h2 style="margin-top:8px">Your results${left.length ? ' so far' : ''}</h2>
+      <p class="muted small">Based on ${allResponses().length} answers. ${left.length ? `Finish the other sections for a full picture.` : ''}</p>
+      <div class="cols">
+        <section class="col strong"><h3><span class="light" style="background:#1a7f37"></span>Strengths<span class="count">${R.secure.length}</span></h3>
+          <div class="items">${R.secure.length ? strengthGroups(R.secure, was) : '<p class="empty">None yet.</p>'}</div></section>
+        <section class="col"><h3><span class="light" style="background:#b42318"></span>Top priorities<span class="count">${R.top.length}</span></h3>
+          ${R.top.length ? '<p class="lead">Work on these first. Click one to go to its booklet.</p>' : ''}
+          <div class="items">${R.top.length ? R.top.map(id => skillRow(id, was(id))).join('') : '<p class="empty">Nothing urgent in the sections you\'ve done.</p>'}</div></section>
+        <section class="col"><h3><span class="light" style="background:#d99a00"></span>Next steps<span class="count">${R.later.length}</span></h3>
+          ${R.later.length ? '<p class="lead">These build on your top priorities, so come back to them afterwards.</p>' : ''}
+          <div class="items">${R.later.length ? R.later.map(id => { const before = R.chainTo(id).slice(0, -1); return skillRow(id, `<small>${before.length ? 'After ' + before.map(c => esc(SK[c].name)).join(' → ') : 'Once your top priorities are done'}</small>${was(id)}`, true); }).join('') : '<p class="empty">Nothing else to work on yet.</p>'}</div></section>
+      </div>
+      <section class="mapsec">
+        <h3>How your skills connect</h3>
+        <p class="muted small" style="margin:6px 0 0">Each skill builds on the ones to its left, starting from the Year 9 foundations. Your top priorities are the ones marked <b>Top priority</b>: fixing them unlocks the skills to their right. Click any skill to see what it needs and what it leads to.</p>
+        <div class="mapkey"><span><i style="background:#e9f6ed;border-color:#b9e0c4"></i>Strength</span><span><i style="background:#fdecea;border-color:#b42318"></i>Top priority</span><span><i style="background:#fff5e1;border-color:#ecc56b"></i>Next step</span><span><i style="background:#f1f2f4;border-color:#e0e3e7"></i>Not tested yet</span></div>
+        <div class="smapbox"><div class="smap" id="smap"><svg id="smapedges"></svg></div></div>
+        <div class="mapinfo" id="mapinfo"><span class="muted">Click a skill on the map.</span></div>
+      </section>
+      <div class="row" style="margin-top:20px">
+        <button class="btn${left.length ? '' : ' ghost'}" id="secs">Back to the diagnostic</button>
+        <button class="btn ghost" id="csv">Download my results</button>
+        <button class="btn ghost" id="again">Start a new attempt</button>
+      </div>
+    </div>`;
+    document.getElementById('secs').onclick = viewSections;
+    document.getElementById('back').onclick = e => { e.preventDefault(); viewSections(); };
+    document.getElementById('csv').onclick = () => downloadCSV(R);
+    const again = document.getElementById('again');
+    again.onclick = () => {
+      if (again.dataset.sure) { newAttempt(); viewSections(); return; }
+      again.dataset.sure = 1; again.textContent = 'Click again to start again';
+    };
+    drawStudentMap(R);
+    drawPreview(R.post);
+  }
+
+  // ---------- the student's own skill map: every skill coloured by their result
+  function drawStudentMap(R) {
+    const map = document.getElementById('smap'), svg = document.getElementById('smapedges'), info = document.getElementById('mapinfo');
+    const done = new Set(R.done), top = new Set(R.top), later = new Set(R.later);
+    const status = id => !done.has(id) ? 'untested' : top.has(id) ? 'top' : later.has(id) ? 'next' : 'secure';
+    const label = { secure: 'Strength', top: 'Top priority', next: 'Next step', untested: 'Not tested yet' };
+    const lvl = id => sw.skills[id].level;
+    const order = ['F', 'num', 'fun', 'geo', 'stat', 'calc'];
+    const areaKey = id => SK[id].topic === 'F' ? 'F' : topicById[SK[id].topic].area;
+    const NW = 144, NH = 54, GX = 22, GY = 7, TOP = 34, LEFT = 12;
+    const levels = Math.max(...smap.skills.map(s => lvl(s.id))) + 1;
+    const cols = Array.from({ length: levels }, () => []);
+    smap.skills.forEach(s => cols[lvl(s.id)].push(s.id));
+    cols.forEach(c => c.sort((a, b) => order.indexOf(areaKey(a)) - order.indexOf(areaKey(b)) || a.localeCompare(b, 'en', { numeric: true })));
+    const tallest = Math.max(...cols.map(c => c.length));
+    const W = LEFT * 2 + levels * NW + (levels - 1) * GX, H = TOP + tallest * (NH + GY) + 10;
+    map.style.width = W + 'px'; map.style.height = H + 'px';
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    const pos = {}, els = {};
+    cols.forEach((c, i) => {
+      const x = LEFT + i * (NW + GX);
+      map.insertAdjacentHTML('beforeend', `<div class="colh" style="left:${x}px;width:${NW}px">${i === 0 ? 'Foundations' : 'Step ' + i}</div>`);
+      const off = TOP + (tallest - c.length) * (NH + GY) / 2;
+      c.forEach((id, j) => { pos[id] = { x, y: off + j * (NH + GY) }; });
+    });
+    for (const s of smap.skills) {
+      const st = status(s.id), b = document.createElement('button');
+      b.className = 'sn ' + st;
+      b.style.cssText = `left:${pos[s.id].x}px;top:${pos[s.id].y}px;width:${NW}px;height:${NH}px`;
+      b.innerHTML = `<span class="t">${esc(s.name)}</span><span class="s">${label[st]}</span>`;
+      b.setAttribute('aria-label', `${s.name}: ${label[st]}`);
+      b.onclick = () => select(s.id);
+      map.appendChild(b); els[s.id] = b;
+    }
+    const children = Object.fromEntries(smap.skills.map(s => [s.id, []]));
+    smap.skills.forEach(s => s.needs.forEach(n => children[n].push(s.id)));
+    const edges = [];
+    smap.skills.forEach(s => s.needs.forEach(n => {
+      const a = pos[n], b = pos[s.id], x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2, mx = (x1 + x2) / 2;
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      el.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+      svg.appendChild(el); edges.push({ from: n, to: s.id, el });
+    }));
+    const walk = (id, next, acc = new Set()) => { next(id).forEach(n => { if (!acc.has(n)) { acc.add(n); walk(n, next, acc); } }); return acc; };
+    const names = ids => ids.length ? ids.map(i => esc(SK[i].name)).join(', ') : 'nothing: it is a starting point';
+    function select(id) {
+      const up = walk(id, i => SK[i].needs), down = walk(id, i => children[i]);
+      for (const [i, el] of Object.entries(els)) {
+        el.classList.toggle('sel', i === id);
+        el.classList.toggle('dim', i !== id && !up.has(i) && !down.has(i));
+      }
+      edges.forEach(e => e.el.setAttribute('class', up.has(e.from) && (e.to === id || up.has(e.to)) ? 'up' : (e.from === id || down.has(e.from)) && down.has(e.to) ? 'down' : 'dim'));
+      const link = DIAG_LINKS[id];
+      const href = link ? `../booklet.html?t=${link.split('#')[0]}${link.includes('#') ? '#' + link.split('#')[1] : ''}` : null;
+      const st = status(id);
+      info.innerHTML = `<b>${esc(SK[id].name)}</b> · <span class="sn-${st}">${label[st]}</span>${href ? ` · <a href="${href}">Go to the booklet</a>` : ''}
+        <div class="ln">${esc(SK[id].covers)}.</div>
+        <div class="ln"><b style="font-size:14px;color:var(--ink)">Builds on:</b> ${names(SK[id].needs)}</div>
+        <div class="ln"><b style="font-size:14px;color:var(--ink)">Leads to:</b> ${children[id].length ? names(children[id]) : 'nothing further in the course'}</div>`;
+    }
+    // start by showing the student's first top priority, so the map opens on something useful
+    if (R.top.length) select(R.top[0]);
+  }
+
+  // ---------- export: one row per skill, ready for a spreadsheet (and later a Power Automate flow)
+  function downloadCSV(R) {
+    const q = v => `"${String(v).replace(/"/g, '""')}"`;
+    const names = { secure: 'Secure', shaky: 'Shaky', notyet: 'Not yet' };
+    const head = ['Name', 'Date', 'Version', 'Section', 'Skill ID', 'Skill', 'Result', 'Chance secure (%)', 'Top priority', 'Previous result'];
+    const rows = [head.map(q).join(',')];
+    for (const sec of DIAG_SECTIONS) {
+      if (!(D.attempt.sections[sec.id] || {}).done) continue;
+      for (const id of sec.skills.concat(sec.found)) {
+        const p = R.P(id);
+        rows.push([D.name, D.attempt.date, D.attempt.version, sec.name, id, SK[id].name, names[R.verdict(id)], Math.round(100 * p), R.top.includes(id) ? 'Yes' : '', D.previous && D.previous.skills[id] ? names[D.previous.skills[id]] : ''].map(q).join(','));
+      }
+    }
+    const blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `0580-diagnostic-${D.name.replace(/[^A-Za-z0-9 _-]/g, '').trim().replace(/\s+/g, '-') || 'results'}-${D.attempt.date}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---------- teacher preview: what the diagnostic is thinking
+  function drawPreview(post, sec, item, pick) {
+    if (!PREVIEW) return;
+    const box = document.getElementById('preview');
+    box.hidden = false;
+    post = post || (D.attempt ? DiagModel.posterior(model, allResponses()) : null);
+    const asked = {};
+    if (D.attempt) allResponses().forEach(r => { (asked[r.skill] = asked[r.skill] || []).push(r.result); });
+    const shown = sec ? sec.skills.concat(sec.found) : DIAG_SECTIONS.filter(s => hasItems(s)).flatMap(s => s.skills.concat(s.found));
+    const mark = { right: '✓', wrong: '✗', partial: '½', dk: '?' };
+    const col = p => p >= DiagModel.SET.secure ? '#1a7f37' : p <= DiagModel.SET.notyet ? '#b42318' : '#c58a00';
+    const answer = item ? (Array.isArray(item.part.a) ? item.part.a.join(', ') : item.part.a) : '';
+    box.innerHTML = `<h3>Teacher preview</h3>
+      <p>Only visible with <code>?preview</code> in the address. Students don't see this.</p>
+      ${item ? `<p><b>This question:</b> ${esc(item.id)} tests <b>${esc(item.skill)} ${esc(SK[item.skill].name)}</b>.<br>Why: ${esc(pick.why)}${pick.why.startsWith('most') ? ` (chance secure ${Math.round(100 * pick.p)}%, importance ${pick.val.toFixed(1)})` : ''}.</p>
+        <div>Accepted answer:</div><div class="ans">${esc(answer)}</div>` : ''}
+      ${post ? `<b>Chance secure</b>${sec ? ` · ${esc(sec.name)}` : ''}
+      <table>${shown.map(id => { const p = post[model.ix[id]]; return `<tr><td>${esc(badgeOf(id))}</td><td class="n">${esc(SK[id].name)}</td><td><span class="pbar"><i style="width:${Math.round(100 * p)}%;background:${col(p)}"></i></span></td><td>${Math.round(100 * p)}%</td><td>${(asked[id] || []).map(r => mark[r]).join('')}</td></tr>`; }).join('')}</table>
+      <p class="small">✓ right · ✗ wrong · ½ partly right · ? don't know. Green ⩾ 75% (Secure), red ⩽ 35% (Not yet).</p>` : ''}
+      <div class="pv-btns"><button id="pv-rep">Show report</button><button id="pv-reset">Reset everything</button></div>`;
+    document.getElementById('pv-rep').onclick = () => { if (D.attempt) viewReport(); };
+    document.getElementById('pv-reset').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} D = load(); viewName(); };
+  }
+
+  // ---------- start
+  if (!D.name || !D.attempt) viewName();
+  else if (location.hash === '#results' && DIAG_SECTIONS.some(s => (D.attempt.sections[s.id] || {}).done)) viewReport();
+  else viewSections();
+})();
+</script>
+</body>
+</html>

@@ -23,6 +23,8 @@ sys.path.insert(0, str(HERE))
 import importlib  # noqa: E402
 TOPIC_BOOKLETS, FOUNDATION_BOOKLETS = [], []
 for _f in sorted(HERE.glob('specs_*.py')):
+    if _f.stem in ('specs_diagnostic', 'specs_exam'):
+        continue
     _m = importlib.import_module(_f.stem)
     for _b in _m.BOOKLETS:
         (FOUNDATION_BOOKLETS if _b['id'].startswith('F') else TOPIC_BOOKLETS).append(_b)

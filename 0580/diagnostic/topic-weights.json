@@ -1,0 +1,920 @@
+{
+ "papers": {
+  "P2": 10,
+  "P4": 10
+ },
+ "variants_left_out": [],
+ "booklets": {
+  "1": {
+   "name": "Types of number and sets",
+   "marks": 57,
+   "marks_P2": 46,
+   "marks_P4": 11,
+   "share": 0.0285,
+   "per_P2": 4.6,
+   "per_P4": 1.1,
+   "papers_with_topic": 13,
+   "marks_also_used_in": 10
+  },
+  "2": {
+   "name": "Powers, indices and standard form",
+   "marks": 83,
+   "marks_P2": 60,
+   "marks_P4": 23,
+   "share": 0.0415,
+   "per_P2": 6.0,
+   "per_P4": 2.3,
+   "papers_with_topic": 14,
+   "marks_also_used_in": 23
+  },
+  "3": {
+   "name": "Fractions, decimals and ordering",
+   "marks": 47,
+   "marks_P2": 40,
+   "marks_P4": 7,
+   "share": 0.0235,
+   "per_P2": 4.0,
+   "per_P4": 0.7,
+   "papers_with_topic": 13,
+   "marks_also_used_in": 7
+  },
+  "4": {
+   "name": "Estimation and limits of accuracy",
+   "marks": 40,
+   "marks_P2": 5,
+   "marks_P4": 35,
+   "share": 0.02,
+   "per_P2": 0.5,
+   "per_P4": 3.5,
+   "papers_with_topic": 12,
+   "marks_also_used_in": 11
+  },
+  "5": {
+   "name": "Ratio, rates, time and money",
+   "marks": 43,
+   "marks_P2": 7,
+   "marks_P4": 36,
+   "share": 0.0215,
+   "per_P2": 0.7,
+   "per_P4": 3.6,
+   "papers_with_topic": 9,
+   "marks_also_used_in": 51
+  },
+  "6": {
+   "name": "Percentages and exponential growth",
+   "marks": 97,
+   "marks_P2": 10,
+   "marks_P4": 87,
+   "share": 0.0485,
+   "per_P2": 1.0,
+   "per_P4": 8.7,
+   "papers_with_topic": 14,
+   "marks_also_used_in": 18
+  },
+  "7": {
+   "name": "Surds",
+   "marks": 45,
+   "marks_P2": 45,
+   "marks_P4": 0,
+   "share": 0.0225,
+   "per_P2": 4.5,
+   "per_P4": 0.0,
+   "papers_with_topic": 10,
+   "marks_also_used_in": 37
+  },
+  "8": {
+   "name": "Algebraic manipulation",
+   "marks": 140,
+   "marks_P2": 88,
+   "marks_P4": 52,
+   "share": 0.07,
+   "per_P2": 8.8,
+   "per_P4": 5.2,
+   "papers_with_topic": 19,
+   "marks_also_used_in": 42
+  },
+  "9": {
+   "name": "Linear equations and formulas",
+   "marks": 90,
+   "marks_P2": 46,
+   "marks_P4": 44,
+   "share": 0.045,
+   "per_P2": 4.6,
+   "per_P4": 4.4,
+   "papers_with_topic": 16,
+   "marks_also_used_in": 68
+  },
+  "10": {
+   "name": "Quadratic equations",
+   "marks": 77,
+   "marks_P2": 42,
+   "marks_P4": 35,
+   "share": 0.0385,
+   "per_P2": 4.2,
+   "per_P4": 3.5,
+   "papers_with_topic": 11,
+   "marks_also_used_in": 50
+  },
+  "11": {
+   "name": "Inequalities",
+   "marks": 33,
+   "marks_P2": 12,
+   "marks_P4": 21,
+   "share": 0.0165,
+   "per_P2": 1.2,
+   "per_P4": 2.1,
+   "papers_with_topic": 10,
+   "marks_also_used_in": 0
+  },
+  "12": {
+   "name": "Sequences",
+   "marks": 43,
+   "marks_P2": 18,
+   "marks_P4": 25,
+   "share": 0.0215,
+   "per_P2": 1.8,
+   "per_P4": 2.5,
+   "papers_with_topic": 10,
+   "marks_also_used_in": 13
+  },
+  "13": {
+   "name": "Proportion",
+   "marks": 19,
+   "marks_P2": 7,
+   "marks_P4": 12,
+   "share": 0.0095,
+   "per_P2": 0.7,
+   "per_P4": 1.2,
+   "papers_with_topic": 6,
+   "marks_also_used_in": 4
+  },
+  "14": {
+   "name": "Graphs in practical situations",
+   "marks": 19,
+   "marks_P2": 2,
+   "marks_P4": 17,
+   "share": 0.0095,
+   "per_P2": 0.2,
+   "per_P4": 1.7,
+   "papers_with_topic": 6,
+   "marks_also_used_in": 0
+  },
+  "15": {
+   "name": "Graphs of functions",
+   "marks": 58,
+   "marks_P2": 13,
+   "marks_P4": 45,
+   "share": 0.029,
+   "per_P2": 1.3,
+   "per_P4": 4.5,
+   "papers_with_topic": 10,
+   "marks_also_used_in": 9
+  },
+  "16": {
+   "name": "Differentiation",
+   "marks": 47,
+   "marks_P2": 30,
+   "marks_P4": 17,
+   "share": 0.0235,
+   "per_P2": 3.0,
+   "per_P4": 1.7,
+   "papers_with_topic": 9,
+   "marks_also_used_in": 8
+  },
+  "17": {
+   "name": "Functions",
+   "marks": 77,
+   "marks_P2": 28,
+   "marks_P4": 49,
+   "share": 0.0385,
+   "per_P2": 2.8,
+   "per_P4": 4.9,
+   "papers_with_topic": 11,
+   "marks_also_used_in": 4
+  },
+  "18": {
+   "name": "Coordinate geometry",
+   "marks": 76,
+   "marks_P2": 55,
+   "marks_P4": 21,
+   "share": 0.038,
+   "per_P2": 5.5,
+   "per_P4": 2.1,
+   "papers_with_topic": 12,
+   "marks_also_used_in": 1
+  },
+  "19": {
+   "name": "Geometrical terms, constructions and bearings",
+   "marks": 38,
+   "marks_P2": 17,
+   "marks_P4": 21,
+   "share": 0.019,
+   "per_P2": 1.7,
+   "per_P4": 2.1,
+   "papers_with_topic": 13,
+   "marks_also_used_in": 8
+  },
+  "20": {
+   "name": "Similarity",
+   "marks": 43,
+   "marks_P2": 22,
+   "marks_P4": 21,
+   "share": 0.0215,
+   "per_P2": 2.2,
+   "per_P4": 2.1,
+   "papers_with_topic": 12,
+   "marks_also_used_in": 14
+  },
+  "21": {
+   "name": "Angles and polygons",
+   "marks": 55,
+   "marks_P2": 38,
+   "marks_P4": 17,
+   "share": 0.0275,
+   "per_P2": 3.8,
+   "per_P4": 1.7,
+   "papers_with_topic": 16,
+   "marks_also_used_in": 20
+  },
+  "22": {
+   "name": "Circle theorems",
+   "marks": 49,
+   "marks_P2": 38,
+   "marks_P4": 11,
+   "share": 0.0245,
+   "per_P2": 3.8,
+   "per_P4": 1.1,
+   "papers_with_topic": 11,
+   "marks_also_used_in": 11
+  },
+  "23": {
+   "name": "Area, perimeter and circles",
+   "marks": 63,
+   "marks_P2": 31,
+   "marks_P4": 32,
+   "share": 0.0315,
+   "per_P2": 3.1,
+   "per_P4": 3.2,
+   "papers_with_topic": 15,
+   "marks_also_used_in": 32
+  },
+  "24": {
+   "name": "Surface area and volume",
+   "marks": 87,
+   "marks_P2": 41,
+   "marks_P4": 46,
+   "share": 0.0435,
+   "per_P2": 4.1,
+   "per_P4": 4.6,
+   "papers_with_topic": 16,
+   "marks_also_used_in": 0
+  },
+  "25": {
+   "name": "Pythagoras and right-angled trigonometry",
+   "marks": 56,
+   "marks_P2": 33,
+   "marks_P4": 23,
+   "share": 0.028,
+   "per_P2": 3.3,
+   "per_P4": 2.3,
+   "papers_with_topic": 14,
+   "marks_also_used_in": 60
+  },
+  "26": {
+   "name": "Trigonometric graphs, sine and cosine rules",
+   "marks": 121,
+   "marks_P2": 18,
+   "marks_P4": 103,
+   "share": 0.0605,
+   "per_P2": 1.8,
+   "per_P4": 10.3,
+   "papers_with_topic": 14,
+   "marks_also_used_in": 11
+  },
+  "27": {
+   "name": "Pythagoras and trigonometry in 3D",
+   "marks": 39,
+   "marks_P2": 8,
+   "marks_P4": 31,
+   "share": 0.0195,
+   "per_P2": 0.8,
+   "per_P4": 3.1,
+   "papers_with_topic": 9,
+   "marks_also_used_in": 0
+  },
+  "28": {
+   "name": "Transformations",
+   "marks": 63,
+   "marks_P2": 43,
+   "marks_P4": 20,
+   "share": 0.0315,
+   "per_P2": 4.3,
+   "per_P4": 2.0,
+   "papers_with_topic": 10,
+   "marks_also_used_in": 0
+  },
+  "29": {
+   "name": "Vectors",
+   "marks": 76,
+   "marks_P2": 52,
+   "marks_P4": 24,
+   "share": 0.038,
+   "per_P2": 5.2,
+   "per_P4": 2.4,
+   "papers_with_topic": 15,
+   "marks_also_used_in": 0
+  },
+  "30": {
+   "name": "Probability",
+   "marks": 77,
+   "marks_P2": 45,
+   "marks_P4": 32,
+   "share": 0.0385,
+   "per_P2": 4.5,
+   "per_P4": 3.2,
+   "papers_with_topic": 16,
+   "marks_also_used_in": 3
+  },
+  "31": {
+   "name": "Averages, charts and scatter diagrams",
+   "marks": 99,
+   "marks_P2": 41,
+   "marks_P4": 58,
+   "share": 0.0495,
+   "per_P2": 4.1,
+   "per_P4": 5.8,
+   "papers_with_topic": 19,
+   "marks_also_used_in": 7
+  },
+  "32": {
+   "name": "Cumulative frequency and histograms",
+   "marks": 43,
+   "marks_P2": 19,
+   "marks_P4": 24,
+   "share": 0.0215,
+   "per_P2": 1.9,
+   "per_P4": 2.4,
+   "papers_with_topic": 10,
+   "marks_also_used_in": 7
+  },
+  "F1": {
+   "name": "Number skills",
+   "marks": 0,
+   "marks_P2": 0,
+   "marks_P4": 0,
+   "share": 0.0,
+   "per_P2": 0.0,
+   "per_P4": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 0
+  },
+  "F2": {
+   "name": "Fractions, decimals and percentages",
+   "marks": 0,
+   "marks_P2": 0,
+   "marks_P4": 0,
+   "share": 0.0,
+   "per_P2": 0.0,
+   "per_P4": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 0
+  },
+  "F3": {
+   "name": "Algebra basics",
+   "marks": 0,
+   "marks_P2": 0,
+   "marks_P4": 0,
+   "share": 0.0,
+   "per_P2": 0.0,
+   "per_P4": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 0
+  },
+  "F4": {
+   "name": "Solving simple equations",
+   "marks": 0,
+   "marks_P2": 0,
+   "marks_P4": 0,
+   "share": 0.0,
+   "per_P2": 0.0,
+   "per_P4": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 0
+  },
+  "F5": {
+   "name": "Coordinates and straight-line graphs",
+   "marks": 0,
+   "marks_P2": 0,
+   "marks_P4": 0,
+   "share": 0.0,
+   "per_P2": 0.0,
+   "per_P4": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 0
+  },
+  "F6": {
+   "name": "Angles, area and perimeter",
+   "marks": 0,
+   "marks_P2": 0,
+   "marks_P4": 0,
+   "share": 0.0,
+   "per_P2": 0.0,
+   "per_P4": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 0
+  },
+  "F7": {
+   "name": "Data and probability basics",
+   "marks": 0,
+   "marks_P2": 0,
+   "marks_P4": 0,
+   "share": 0.0,
+   "per_P2": 0.0,
+   "per_P4": 0.0,
+   "papers_with_topic": 0,
+   "marks_also_used_in": 0
+  }
+ },
+ "sections": {
+  "1.sets": {
+   "marks_P2": 14,
+   "marks_P4": 6,
+   "per_paper_P4": 0.6
+  },
+  "1.types": {
+   "marks_P2": 32,
+   "marks_P4": 5,
+   "per_paper_P4": 0.5
+  },
+  "2.algebra": {
+   "marks_P2": 23,
+   "marks_P4": 18,
+   "per_paper_P4": 1.8
+  },
+  "2.rules": {
+   "marks_P2": 21,
+   "marks_P4": 1,
+   "per_paper_P4": 0.1
+  },
+  "2.standard": {
+   "marks_P2": 16,
+   "marks_P4": 4,
+   "per_paper_P4": 0.4
+  },
+  "3.fractions": {
+   "marks_P2": 17,
+   "marks_P4": 2,
+   "per_paper_P4": 0.2
+  },
+  "3.ordering": {
+   "marks_P2": 3,
+   "marks_P4": 5,
+   "per_paper_P4": 0.5
+  },
+  "3.recurring": {
+   "marks_P2": 20,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "4.bounds": {
+   "marks_P2": 2,
+   "marks_P4": 26,
+   "per_paper_P4": 2.6
+  },
+  "4.calculator": {
+   "marks_P2": 0,
+   "marks_P4": 8,
+   "per_paper_P4": 0.8
+  },
+  "4.rounding": {
+   "marks_P2": 3,
+   "marks_P4": 1,
+   "per_paper_P4": 0.1
+  },
+  "5.rates": {
+   "marks_P2": 0,
+   "marks_P4": 25,
+   "per_paper_P4": 2.5
+  },
+  "5.ratio": {
+   "marks_P2": 7,
+   "marks_P4": 8,
+   "per_paper_P4": 0.8
+  },
+  "5.time": {
+   "marks_P2": 0,
+   "marks_P4": 3,
+   "per_paper_P4": 0.3
+  },
+  "6.change": {
+   "marks_P2": 7,
+   "marks_P4": 21,
+   "per_paper_P4": 2.1
+  },
+  "6.growth": {
+   "marks_P2": 0,
+   "marks_P4": 23,
+   "per_paper_P4": 2.3
+  },
+  "6.interest": {
+   "marks_P2": 3,
+   "marks_P4": 32,
+   "per_paper_P4": 3.2
+  },
+  "6.reverse": {
+   "marks_P2": 0,
+   "marks_P4": 11,
+   "per_paper_P4": 1.1
+  },
+  "7.expand": {
+   "marks_P2": 13,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "7.rationalise": {
+   "marks_P2": 23,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "7.simplify": {
+   "marks_P2": 9,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "8.expanding": {
+   "marks_P2": 11,
+   "marks_P4": 15,
+   "per_paper_P4": 1.5
+  },
+  "8.factorising": {
+   "marks_P2": 26,
+   "marks_P4": 17,
+   "per_paper_P4": 1.7
+  },
+  "8.fractions": {
+   "marks_P2": 38,
+   "marks_P4": 15,
+   "per_paper_P4": 1.5
+  },
+  "8.substitution": {
+   "marks_P2": 13,
+   "marks_P4": 5,
+   "per_paper_P4": 0.5
+  },
+  "9.fractional": {
+   "marks_P2": 5,
+   "marks_P4": 7,
+   "per_paper_P4": 0.7
+  },
+  "9.linear": {
+   "marks_P2": 9,
+   "marks_P4": 9,
+   "per_paper_P4": 0.9
+  },
+  "9.simultaneous": {
+   "marks_P2": 16,
+   "marks_P4": 15,
+   "per_paper_P4": 1.5
+  },
+  "9.subject": {
+   "marks_P2": 16,
+   "marks_P4": 13,
+   "per_paper_P4": 1.3
+  },
+  "10.factorising": {
+   "marks_P2": 14,
+   "marks_P4": 4,
+   "per_paper_P4": 0.4
+  },
+  "10.forming": {
+   "marks_P2": 8,
+   "marks_P4": 15,
+   "per_paper_P4": 1.5
+  },
+  "10.formula": {
+   "marks_P2": 0,
+   "marks_P4": 6,
+   "per_paper_P4": 0.6
+  },
+  "10.nonlinear": {
+   "marks_P2": 16,
+   "marks_P4": 10,
+   "per_paper_P4": 1.0
+  },
+  "10.square": {
+   "marks_P2": 4,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "11.numberline": {
+   "marks_P2": 4,
+   "marks_P4": 6,
+   "per_paper_P4": 0.6
+  },
+  "11.regions": {
+   "marks_P2": 6,
+   "marks_P4": 10,
+   "per_paper_P4": 1.0
+  },
+  "11.solving": {
+   "marks_P2": 2,
+   "marks_P4": 5,
+   "per_paper_P4": 0.5
+  },
+  "12.continuing": {
+   "marks_P2": 2,
+   "marks_P4": 2,
+   "per_paper_P4": 0.2
+  },
+  "12.linear": {
+   "marks_P2": 5,
+   "marks_P4": 4,
+   "per_paper_P4": 0.4
+  },
+  "12.nonlinear": {
+   "marks_P2": 11,
+   "marks_P4": 19,
+   "per_paper_P4": 1.9
+  },
+  "13.direct": {
+   "marks_P2": 4,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "13.inverse": {
+   "marks_P2": 3,
+   "marks_P4": 12,
+   "per_paper_P4": 1.2
+  },
+  "14.gradient": {
+   "marks_P2": 2,
+   "marks_P4": 2,
+   "per_paper_P4": 0.2
+  },
+  "14.speed": {
+   "marks_P2": 0,
+   "marks_P4": 15,
+   "per_paper_P4": 1.5
+  },
+  "15.exponential": {
+   "marks_P2": 0,
+   "marks_P4": 8,
+   "per_paper_P4": 0.8
+  },
+  "15.sketching": {
+   "marks_P2": 10,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "15.tables": {
+   "marks_P2": 3,
+   "marks_P4": 37,
+   "per_paper_P4": 3.7
+  },
+  "16.differentiating": {
+   "marks_P2": 6,
+   "marks_P4": 4,
+   "per_paper_P4": 0.4
+  },
+  "16.tangents": {
+   "marks_P2": 3,
+   "marks_P4": 5,
+   "per_paper_P4": 0.5
+  },
+  "16.turning": {
+   "marks_P2": 21,
+   "marks_P4": 8,
+   "per_paper_P4": 0.8
+  },
+  "17.composite": {
+   "marks_P2": 11,
+   "marks_P4": 14,
+   "per_paper_P4": 1.4
+  },
+  "17.inverse": {
+   "marks_P2": 9,
+   "marks_P4": 20,
+   "per_paper_P4": 2.0
+  },
+  "17.notation": {
+   "marks_P2": 8,
+   "marks_P4": 15,
+   "per_paper_P4": 1.5
+  },
+  "18.equations": {
+   "marks_P2": 15,
+   "marks_P4": 6,
+   "per_paper_P4": 0.6
+  },
+  "18.gradient": {
+   "marks_P2": 24,
+   "marks_P4": 3,
+   "per_paper_P4": 0.3
+  },
+  "18.perpendicular": {
+   "marks_P2": 16,
+   "marks_P4": 12,
+   "per_paper_P4": 1.2
+  },
+  "19.bearings": {
+   "marks_P2": 11,
+   "marks_P4": 7,
+   "per_paper_P4": 0.7
+  },
+  "19.constructions": {
+   "marks_P2": 1,
+   "marks_P4": 8,
+   "per_paper_P4": 0.8
+  },
+  "19.symmetry": {
+   "marks_P2": 5,
+   "marks_P4": 3,
+   "per_paper_P4": 0.3
+  },
+  "19.vocabulary": {
+   "marks_P2": 0,
+   "marks_P4": 3,
+   "per_paper_P4": 0.3
+  },
+  "20.areavolume": {
+   "marks_P2": 15,
+   "marks_P4": 11,
+   "per_paper_P4": 1.1
+  },
+  "20.similar": {
+   "marks_P2": 7,
+   "marks_P4": 10,
+   "per_paper_P4": 1.0
+  },
+  "21.facts": {
+   "marks_P2": 14,
+   "marks_P4": 5,
+   "per_paper_P4": 0.5
+  },
+  "21.parallel": {
+   "marks_P2": 8,
+   "marks_P4": 3,
+   "per_paper_P4": 0.3
+  },
+  "21.polygons": {
+   "marks_P2": 16,
+   "marks_P4": 9,
+   "per_paper_P4": 0.9
+  },
+  "22.angles": {
+   "marks_P2": 36,
+   "marks_P4": 11,
+   "per_paper_P4": 1.1
+  },
+  "22.chords": {
+   "marks_P2": 2,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "23.area": {
+   "marks_P2": 4,
+   "marks_P4": 14,
+   "per_paper_P4": 1.4
+  },
+  "23.circles": {
+   "marks_P2": 27,
+   "marks_P4": 15,
+   "per_paper_P4": 1.5
+  },
+  "23.units": {
+   "marks_P2": 0,
+   "marks_P4": 3,
+   "per_paper_P4": 0.3
+  },
+  "24.compound": {
+   "marks_P2": 0,
+   "marks_P4": 19,
+   "per_paper_P4": 1.9
+  },
+  "24.cones": {
+   "marks_P2": 30,
+   "marks_P4": 13,
+   "per_paper_P4": 1.3
+  },
+  "24.prisms": {
+   "marks_P2": 11,
+   "marks_P4": 14,
+   "per_paper_P4": 1.4
+  },
+  "25.exact": {
+   "marks_P2": 26,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "25.problems": {
+   "marks_P2": 0,
+   "marks_P4": 11,
+   "per_paper_P4": 1.1
+  },
+  "25.pythagoras": {
+   "marks_P2": 6,
+   "marks_P4": 3,
+   "per_paper_P4": 0.3
+  },
+  "25.sohcahtoa": {
+   "marks_P2": 1,
+   "marks_P4": 9,
+   "per_paper_P4": 0.9
+  },
+  "26.cosine": {
+   "marks_P2": 3,
+   "marks_P4": 52,
+   "per_paper_P4": 5.2
+  },
+  "26.graphs": {
+   "marks_P2": 15,
+   "marks_P4": 21,
+   "per_paper_P4": 2.1
+  },
+  "26.sine": {
+   "marks_P2": 0,
+   "marks_P4": 30,
+   "per_paper_P4": 3.0
+  },
+  "27.angles": {
+   "marks_P2": 2,
+   "marks_P4": 21,
+   "per_paper_P4": 2.1
+  },
+  "27.lengths": {
+   "marks_P2": 6,
+   "marks_P4": 10,
+   "per_paper_P4": 1.0
+  },
+  "28.describing": {
+   "marks_P2": 23,
+   "marks_P4": 13,
+   "per_paper_P4": 1.3
+  },
+  "28.images": {
+   "marks_P2": 20,
+   "marks_P4": 7,
+   "per_paper_P4": 0.7
+  },
+  "29.column": {
+   "marks_P2": 14,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "29.geometry": {
+   "marks_P2": 27,
+   "marks_P4": 20,
+   "per_paper_P4": 2.0
+  },
+  "29.position": {
+   "marks_P2": 11,
+   "marks_P4": 4,
+   "per_paper_P4": 0.4
+  },
+  "30.combined": {
+   "marks_P2": 31,
+   "marks_P4": 23,
+   "per_paper_P4": 2.3
+  },
+  "30.conditional": {
+   "marks_P2": 4,
+   "marks_P4": 3,
+   "per_paper_P4": 0.3
+  },
+  "30.frequency": {
+   "marks_P2": 4,
+   "marks_P4": 0,
+   "per_paper_P4": 0.0
+  },
+  "30.single": {
+   "marks_P2": 6,
+   "marks_P4": 6,
+   "per_paper_P4": 0.6
+  },
+  "31.averages": {
+   "marks_P2": 17,
+   "marks_P4": 51,
+   "per_paper_P4": 5.1
+  },
+  "31.charts": {
+   "marks_P2": 15,
+   "marks_P4": 2,
+   "per_paper_P4": 0.2
+  },
+  "31.scatter": {
+   "marks_P2": 9,
+   "marks_P4": 5,
+   "per_paper_P4": 0.5
+  },
+  "32.cumulative": {
+   "marks_P2": 14,
+   "marks_P4": 4,
+   "per_paper_P4": 0.4
+  },
+  "32.histograms": {
+   "marks_P2": 5,
+   "marks_P4": 20,
+   "per_paper_P4": 2.0
+  }
+ }
+}
