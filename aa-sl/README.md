@@ -25,7 +25,7 @@ IB Mathematics: Analysis and Approaches SL. Lives at `aa-sl/` and is not linked 
 - Integrals use `plusC` (an answer without + C is marked partly right); `test.js` adds + C to the own answer.
 - Angles in degrees are typed as plain numbers (a ° sign is ignored). Engine trig functions work in radians, so a degree value in an answer string is written like sin(35pi/180).
 
-All 22 topic booklets (1–21 with 4B) and all 10 bridging booklets (B1–B10) are built. All 32 PDFs are in `pdfs/` (named `AA-SL-NN-….pdf` and `IB-Bridging-BN-….pdf`), so the remaining booklets can be built without re-uploading. Use the section ids in `diagnostic/sections.json`.
+All 22 topic booklets (1–21 with 4B) and all 10 bridging booklets (B1–B10) are built. All 32 PDFs are in `pdfs/` (named `AA-SL-NN-….pdf` and `IB-Bridging-BN-….pdf`). Section ids match `diagnostic/sections.json`, which the diagnostic and exam papers will use.
 
 Past-paper tags, topic weightings, grade boundaries and common errors are in `diagnostic/` (see its README).
 
