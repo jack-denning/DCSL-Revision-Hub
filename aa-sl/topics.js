@@ -5,7 +5,7 @@
    Aimed at students at the end of the course; a version that follows the teaching order may come later.
    To add a booklet: write its spec in aa-sl/tools/specs_*.py, run python3 aa-sl/tools/build.py and node aa-sl/tools/test.js,
    copy its PDF into aa-sl/pdfs/, then fill in "file" and "pdf" below. */
-const SITE_VERSION = '2026-12-09a';
+const SITE_VERSION = '2026-12-09b';
 const STORE = 'aasl-';
 const COURSE_SHORT = 'AA SL';
 
@@ -26,10 +26,10 @@ const TOPICS = [
   { id: '5', num: '5', name: 'Graphs, key features and transformations', area: 'fun', refs: 'SL 2.3, 2.4, 2.11', file: 'booklets/05-graphs-transformations.js', pdf: 'pdfs/AA-SL-05-graphs-key-features-and-transformations.pdf' },
   { id: '6', num: '6', name: 'Quadratic functions', area: 'fun', refs: 'SL 2.6, 2.7', file: 'booklets/06-quadratic-functions.js', pdf: 'pdfs/AA-SL-06-quadratic-functions.pdf' },
   { id: '7', num: '7', name: 'Rational, exponential and logarithmic functions', area: 'fun', refs: 'SL 2.8, 2.9, 2.10', file: 'booklets/07-rational-exp-log-functions.js', pdf: 'pdfs/AA-SL-07-rational-exponential-and-logarithmic-functions.pdf' },
-  { id: '8', num: '8', name: '3D geometry and right-angled trigonometry', area: 'geo', refs: 'SL 3.1, 3.3' },
-  { id: '9', num: '9', name: 'Sine and cosine rules, radians, arcs and sectors', area: 'geo', refs: 'SL 3.2, 3.4, 3.5' },
-  { id: '10', num: '10', name: 'Unit circle, exact values and identities', area: 'geo', refs: 'SL 3.5, 3.6' },
-  { id: '11', num: '11', name: 'Trigonometric functions and equations', area: 'geo', refs: 'SL 3.7, 3.8' },
+  { id: '8', num: '8', name: '3D geometry and right-angled trigonometry', area: 'geo', refs: 'SL 3.1, 3.3', file: 'booklets/08-3d-geometry-trigonometry.js', pdf: 'pdfs/AA-SL-08-3d-geometry-and-right-angled-trigonometry.pdf' },
+  { id: '9', num: '9', name: 'Sine and cosine rules, radians, arcs and sectors', area: 'geo', refs: 'SL 3.2, 3.4, 3.5', file: 'booklets/09-sine-cosine-rules-radians.js', pdf: 'pdfs/AA-SL-09-sine-and-cosine-rules-radians-arcs-and-sectors.pdf' },
+  { id: '10', num: '10', name: 'Unit circle, exact values and identities', area: 'geo', refs: 'SL 3.5, 3.6', file: 'booklets/10-unit-circle-identities.js', pdf: 'pdfs/AA-SL-10-unit-circle-exact-values-and-identities.pdf' },
+  { id: '11', num: '11', name: 'Trigonometric functions and equations', area: 'geo', refs: 'SL 3.7, 3.8', file: 'booklets/11-trig-functions-equations.js', pdf: 'pdfs/AA-SL-11-trigonometric-functions-and-equations.pdf' },
   { id: '12', num: '12', name: 'Sampling and presenting data', area: 'stat', refs: 'SL 4.1, 4.2' },
   { id: '13', num: '13', name: 'Averages, spread, correlation and regression', area: 'stat', refs: 'SL 4.3, 4.4, 4.10' },
   { id: '14', num: '14', name: 'Probability', area: 'stat', refs: 'SL 4.5, 4.6, 4.11' },
@@ -52,8 +52,8 @@ const FOUNDATIONS = [
   { id: 'B4', num: 'B4', name: 'Rearranging and substitution', file: 'booklets/B4-rearranging-substitution.js', pdf: 'pdfs/IB-Bridging-B4-rearranging-and-substitution.pdf' },
   { id: 'B5', num: 'B5', name: 'Linear equations, inequalities and sets', file: 'booklets/B5-linear-equations-inequalities-sets.js', pdf: 'pdfs/IB-Bridging-B5-linear-equations-inequalities-and-sets.pdf' },
   { id: 'B6', num: 'B6', name: 'Quadratics', file: 'booklets/B6-quadratics.js', pdf: 'pdfs/IB-Bridging-B6-quadratics.pdf' },
-  { id: 'B7', num: 'B7', name: 'Straight lines and coordinates' },
-  { id: 'B8', num: 'B8', name: 'Functions and graphs' },
-  { id: 'B9', num: 'B9', name: 'Trigonometry and mensuration' },
+  { id: 'B7', num: 'B7', name: 'Straight lines and coordinates', file: 'booklets/B7-straight-lines-coordinates.js', pdf: 'pdfs/IB-Bridging-B7-straight-lines-and-coordinates.pdf' },
+  { id: 'B8', num: 'B8', name: 'Functions and graphs', file: 'booklets/B8-functions-graphs.js', pdf: 'pdfs/IB-Bridging-B8-functions-and-graphs.pdf' },
+  { id: 'B9', num: 'B9', name: 'Trigonometry and mensuration', file: 'booklets/B9-trigonometry-mensuration.js', pdf: 'pdfs/IB-Bridging-B9-trigonometry-and-mensuration.pdf' },
   { id: 'B10', num: 'B10', name: 'Data, probability and rates' }
 ];

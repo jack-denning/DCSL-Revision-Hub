@@ -148,6 +148,9 @@ footer{max-width:960px;margin:0 auto;padding:6px 20px 30px;color:var(--faint);fo
 .notegraph{margin:-6px 0 18px}
 .notegraph .plotwrap{margin:0 auto}
 .qbody .notegraph{margin:8px 0 12px}
+.qfig{margin:8px 0 12px}
+.qfig svg{display:block;max-width:360px;width:100%;height:auto}
+.qfig text{font-size:13px;fill:currentColor}
 .ex{background:var(--card);border:1px solid var(--line);border-left:4px solid #8fb0cf;border-radius:0 10px 10px 0;margin:0 0 18px}
 .ex summary{cursor:pointer;padding:10px 16px;font-weight:650;color:var(--accent);list-style:none;display:flex;align-items:center;gap:8px}
 .ex summary::-webkit-details-marker{display:none}

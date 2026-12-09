@@ -104,6 +104,7 @@
       qd.appendChild(el('div', 'qn', `<span>${q.n}</span><span class="calc" title="${q.calc ? 'Calculator allowed' : 'No calculator'}">${q.calc ? CALC : NOCALC}</span>`));
       const body = el('div', 'qbody');
       if (q.stem) body.appendChild(el('div', 'stem', rich(q.stem)));
+      if (q.fig) body.appendChild(el('div', 'qfig', q.fig));   // a diagram given in the question (SVG)
       if (q.graph) { const g = el('div', 'notegraph'); g.appendChild(plot(GRAPHS[q.graph], 'q' + q.n)); body.appendChild(g); }   // a graph given in the question
       const partsEl = el('div', 'parts');
       let prevL = null;
@@ -251,7 +252,7 @@
       // plot the key points on a grid; the real graph appears once they are all right
       const G = GRAPHS[p.g], sn = Engine.plotSnap(G);
       const box = el('div', 'graph');
-      const bar = el('div', 'plotbar', `<span class="snap">Points snap to every ${sn.x} across and every ${sn.y} up. Tap a point again to remove it.</span>`);
+      const bar = el('div', 'plotbar', `<span class="snap">Points snap to every ${G.snapLabel || sn.x} across and every ${sn.y} up. Tap a point again to remove it.</span>`);
       const undo = el('button', 'btn small', 'Undo'); undo.type = 'button';
       const clr = el('button', 'btn small ghost', 'Clear'); clr.type = 'button';
       const chk = el('button', 'btn small primary', 'Check'); chk.type = 'button';
@@ -481,11 +482,13 @@
       for (let x = Math.ceil(x0 / o.snap.x) * o.snap.x; x <= x1 + 1e-9; x += o.snap.x) s += `<line x1="${sx(x)}" y1="${pt}" x2="${sx(x)}" y2="${Ht - pbm}" class="gs"/>`;
       for (let y = Math.ceil(y0 / o.snap.y) * o.snap.y; y <= y1 + 1e-9; y += o.snap.y) s += `<line x1="${pl}" y1="${sy(y)}" x2="${Wd - pr}" y2="${sy(y)}" class="gs"/>`;
     }
-    for (let x = Math.ceil(x0 / xs) * xs; x <= x1 + 1e-9; x += xs) s += `<line x1="${sx(x)}" y1="${pt}" x2="${sx(x)}" y2="${Ht - pbm}" class="gl"/>`;
+    // g.xticks: [[x, 'label'], ...] replaces the evenly spaced x grid, e.g. multiples of π for trig graphs
+    const XT = g.xticks || (() => { const a = []; for (let x = Math.ceil(x0 / xs) * xs; x <= x1 + 1e-9; x += xs) a.push([x, String(+x.toFixed(2))]); return a; })();
+    XT.forEach(([x]) => { s += `<line x1="${sx(x)}" y1="${pt}" x2="${sx(x)}" y2="${Ht - pbm}" class="gl"/>`; });
     for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys) s += `<line x1="${pl}" y1="${sy(y)}" x2="${Wd - pr}" y2="${sy(y)}" class="gl"/>`;
     const ax = Math.min(Math.max(0, y0), y1), ay = Math.min(Math.max(0, x0), x1);
     s += `<line x1="${pl}" y1="${sy(ax)}" x2="${Wd - pr}" y2="${sy(ax)}" class="ax"/><line x1="${sx(ay)}" y1="${pt}" x2="${sx(ay)}" y2="${Ht - pbm}" class="ax"/>`;
-    for (let x = Math.ceil(x0 / xs) * xs; x <= x1 + 1e-9; x += xs) if (Math.abs(x) > 1e-9) s += `<text x="${sx(x)}" y="${Math.min(sy(ax) + 13, Ht - 6)}" class="tk" text-anchor="middle">${+x.toFixed(2)}</text>`;
+    XT.forEach(([x, lab]) => { if (Math.abs(x) > 1e-9) s += `<text x="${sx(x)}" y="${Math.min(sy(ax) + 13, Ht - 6)}" class="tk" text-anchor="middle">${esc(lab)}</text>`; });
     for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys) if (Math.abs(y) > 1e-9) s += `<text x="${Math.max(sx(ay) - 5, pl - 4)}" y="${sy(y) + 4}" class="tk" text-anchor="end">${+y.toFixed(2)}</text>`;
     s += `<text x="${Wd - pr - 2}" y="${sy(ax) - 5}" class="axl" text-anchor="end">x</text><text x="${sx(ay) + 6}" y="${pt + 10}" class="axl">y</text>`;
     s += `<g clip-path="url(#c${uid})">`;

@@ -22,10 +22,12 @@ SITE = HERE.parent
 sys.path.insert(0, str(HERE))
 from specs_topics import BOOKLETS as TOPICS_1_3  # noqa: E402
 from specs_topics_4_7 import BOOKLETS as TOPICS_4_7  # noqa: E402
-TOPIC_BOOKLETS = TOPICS_1_3 + TOPICS_4_7
+from specs_topics_8_11 import BOOKLETS as TOPICS_8_11  # noqa: E402
+TOPIC_BOOKLETS = TOPICS_1_3 + TOPICS_4_7 + TOPICS_8_11
 from specs_bridging import BOOKLETS as BRIDGING_1_3  # noqa: E402
 from specs_bridging_4_6 import BOOKLETS as BRIDGING_4_6  # noqa: E402
-BRIDGING_BOOKLETS = BRIDGING_1_3 + BRIDGING_4_6
+from specs_bridging_7_9 import BOOKLETS as BRIDGING_7_9  # noqa: E402
+BRIDGING_BOOKLETS = BRIDGING_1_3 + BRIDGING_4_6 + BRIDGING_7_9
 
 COURSE = 'Mathematics: analysis and approaches SL'
 ENGINE_KEYS = {'t', 'a', 'exact', 'vars', 'form', 'wrong', 'hints', 'reject', 'pieces', 'slots', 'opts', 'dom', 'plusC', 'noX', 'letter', 'wrongs', 'through', 'interval'}
@@ -35,13 +37,15 @@ KEYS = ['x2', 'pow', 'sqrt', 'frac', 'exp', 'ln', 'log', 'logb', 'br', 'ge', 'ne
 def value(s):
     """Evaluate a simple answer string such as 4sqrt(3), (1+sqrt(3))/2, ln(2)/0.035 or 2^3*3^5."""
     e = re.sub(r'log_(\d+)\(([^()]*)\)', r'LOGB(\2,\1)', s)
-    e = re.sub(r'\blog\(', 'LGT(', e)
-    e = re.sub(r'\bln\(', 'LN(', e)
-    e = re.sub(r'\bsqrt', 'SQRT', e).replace('pi', 'PI').replace('^', '**')
+    e = re.sub(r'(?<![A-Za-z])log\(', 'LGT(', e)
+    e = re.sub(r'(?<![A-Za-z])ln\(', 'LN(', e)
+    e = re.sub(r'(?<![A-Za-z])(sin|cos|tan)\(', lambda m: m.group(1).upper() + '(', e)
+    e = re.sub(r'(?<![A-Za-z])sqrt', 'SQRT', e).replace('pi', 'PI').replace('^', '**')
     e = re.sub(r'(?<![A-Za-z])e(?![A-Za-z])', 'E', e)
     e = re.sub(r'(\d)([A-Z(])', r'\1*\2', e)
     e = re.sub(r'\)([\dA-Z(])', r')*\1', e)
-    env = {'LOGB': lambda x, b: math.log(x, b), 'LGT': math.log10, 'LN': math.log, 'SQRT': math.sqrt, 'PI': math.pi, 'E': math.e}
+    env = {'LOGB': lambda x, b: math.log(x, b), 'LGT': math.log10, 'LN': math.log, 'SQRT': math.sqrt, 'PI': math.pi, 'E': math.e,
+           'SIN': math.sin, 'COS': math.cos, 'TAN': math.tan}
     return eval(e, env)
 
 
@@ -112,8 +116,9 @@ def web_booklet(b, foundation):
                         part[k] = p[k]
                 parts.append(part)
             qd = {'n': n, 'stem': stem, 'calc': q['calc'], 'hint': q['hint'], 'parts': parts}
-            if q.get('graph'):
-                qd['graph'] = q['graph']
+            for k in ('graph', 'fig'):
+                if q.get(k):
+                    qd[k] = q[k]
             qs.append(qd)
         exs = []
         for ex in sec['examples']:
