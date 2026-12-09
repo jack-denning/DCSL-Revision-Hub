@@ -20,12 +20,16 @@
   // ---------- Course lock (see welcome.html). The choice is remembered on this device under TRACK_KEY:
   // 'igcse' or 'ib' for students, 'all' for teacher access (set on teacher.html). IGCSE pages send IB students
   // to their own hub, and the other way round. Pages with no choice yet go to the landing page first.
+  // COURSE_LOCK switches the lock on or off. Off: no redirects, and every course menu lists IGCSE and IB.
+  // Keep it the same as COURSE_LOCK in welcome.html.
+  const COURSE_LOCK = false;
   const TRACK_KEY = 'dcsl-track';
   const TRACK_OF = { '0606': 'igcse', '0580': 'igcse', aasl: 'ib', aahl: 'ib' };
   const HOME_OF = { igcse: 'index.html', ib: 'aa-sl/index.html' };
   let track = null;
   try { track = localStorage.getItem(TRACK_KEY); } catch (e) {}
   if (track && !['igcse', 'ib', 'all'].includes(track)) track = null;
+  if (!COURSE_LOCK) track = 'all';
   const pageTrack = TRACK_OF[course] || null;
   const go = url => { document.documentElement.style.visibility = 'hidden'; location.replace(url); };
   if (pageTrack && !track) {

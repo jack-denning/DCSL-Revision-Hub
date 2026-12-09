@@ -41,6 +41,8 @@ Answers and progress are saved in each student's browser (`localStorage` keys st
 
 ## Choosing IGCSE or IB (9 Dec 2026)
 
+**Currently switched off for testing** (`COURSE_LOCK = false` in `shared/nav.js` and in `welcome.html`). While it is off, nothing redirects, every course menu lists both IGCSE and IB, and `welcome.html` just links to the courses. Set both to `true` to switch the lock on as described below.
+
 The first time a student opens any IGCSE or IB page, they are sent to `welcome.html` to choose **IGCSE** or **IB**. After a "check your choice" step, the choice is saved on that device (`localStorage` key `dcsl-track`: `igcse`, `ib` or `all`) and they go to the page they first tried to open, or their course's topic page.
 
 - From then on, `shared/nav.js` sends IGCSE students away from IB pages and the other way round. Opening `welcome.html` again goes straight to their own topic page.

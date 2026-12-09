@@ -9,10 +9,13 @@
 /* Landing page. A student chooses IGCSE or IB once; the choice is saved on this device (key 'dcsl-track')
    and every page in shared/nav.js checks it. Students who have already chosen go straight to their revision.
    Teachers can clear the choice, or see both courses, on teacher.html. */
+// COURSE_LOCK switches the lock on or off; keep it the same as COURSE_LOCK in shared/nav.js.
+// Off: this page still works, but choosing a course doesn't save anything and nothing is locked.
+var COURSE_LOCK = false;
 (function () {
   var t = null;
   try { t = localStorage.getItem('dcsl-track'); } catch (e) {}
-  if (t === 'igcse' || t === 'ib') {
+  if (COURSE_LOCK && (t === 'igcse' || t === 'ib')) {
     document.documentElement.style.visibility = 'hidden';
     location.replace(t === 'ib' ? 'aa-sl/index.html' : 'index.html');
   }
@@ -129,6 +132,7 @@ footer{text-align:center;font-size:13px;color:#6b7480;padding:0 24px 28px}
   const COL = { igcse: '#1f4e79', ib: '#0b7568' };
   let teacher = false;
   try { teacher = localStorage.getItem(KEY) === 'all'; } catch (e) {}
+  if (!COURSE_LOCK) teacher = true;
   // ?next= is the page the student first tried to open (set by shared/nav.js). Only plain paths inside this site are allowed.
   let next = new URLSearchParams(location.search).get('next') || '';
   if (!/^[A-Za-z0-9][A-Za-z0-9_\-./?=&%]*$/.test(next) || next.includes('..') || next.includes('//')) next = '';
@@ -136,7 +140,7 @@ footer{text-align:center;font-size:13px;color:#6b7480;padding:0 24px 28px}
   const dest = t => next && trackOf(next) === t ? next : HOME[t];
 
   const cards = document.getElementById('cards'), box = document.getElementById('confirm');
-  if (teacher) document.getElementById('teach').hidden = false;
+  if (teacher && COURSE_LOCK) document.getElementById('teach').hidden = false;
   let picked = null;
   cards.addEventListener('click', e => {
     const b = e.target.closest('[data-pick]');
