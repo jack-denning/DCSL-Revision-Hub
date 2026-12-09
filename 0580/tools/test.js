@@ -116,6 +116,18 @@ const typed = [
   // 13 Proportion
   ['13.1a', '4x', 'correct'], ['13.1a', 'y = 4x', 'correct'], ['13.2a', '2x^2', 'correct'], ['13.3a', '4sqrt(x)', 'correct'], ['13.3a', '4√x', 'correct'], ['13.3c', '2.25', 'correct'],
   ['13.6a', '20/x^2', 'correct'], ['13.6a', '20x^-2', 'correct'], ['13.8a', '720/d^2', 'correct'], ['13.8a', 'F = 720/d²', 'correct'], ['13.9a', '108', 'correct'],
+  // 16 Differentiation
+  ['16.1a', '4x^3', 'correct'], ['16.1a', '4x³', 'correct'], ['16.1b', '6x-5', 'correct'], ['16.1f', '8x+4', 'correct'], ['16.2b', '1', 'correct'],
+  ['16.3a', '(5, -4)', 'correct'], ['16.3b', '±2', 'correct'], ['16.4', 'y = 5x - 1', 'correct'], ['16.4', 'y=5x+1', 'wrong'],
+  ['16.5a', '(4, -13)', 'correct'], ['16.5b', '(0, 0), (2, -4)', 'correct'], ['16.5d', '(1,-6),(-2,21)', 'correct'], ['16.6b', '1250', 'correct'],
+  ['16.7a', '3x^2-12x+9', 'correct'], ['16.7b', '(1, 4), (3, 0)', 'correct'], ['16.8', ['-6', '7'], 'correct'], ['16.9a', 'y=4x-8', 'correct'], ['16.9b', '(-2/3, -32/27)', 'correct'],
+  ['16.10a', '30-10t', 'correct'], ['16.10b', '45', 'correct'],
+  // 17 Functions
+  ['17.1d', '6', 'correct'], ['17.2a', '0 <= f(x) <= 9', 'correct'], ['17.2a', '0<=y<=9', 'correct'], ['17.2b', '{-1, 1, 3, 5}', 'correct'],
+  ['17.3a', '(x-7)/2', 'correct'], ['17.3a', 'x/2-7/2', 'correct'], ['17.3d', '3/x-2', 'correct'], ['17.3d', '(3-2x)/x', 'correct'], ['17.3e', '(x+1)^3', 'correct'], ['17.3e', '(x+1)³', 'correct'],
+  ['17.4c', '2x^2-5', 'correct'], ['17.4d', '(2x+1)^2-3', 'correct'], ['17.4d', '4x^2+4x-2', 'correct'], ['17.5', '1/(x+1)', 'correct'], ['17.5', '2/(2x+2)', 'correct'], ['17.52', '(3x+1)/(x-1)', 'correct'],
+  ['17.6a', '0, -4', 'correct'], ['17.7c', '(x+3)/4', 'correct'], ['17.8', '(3x+1)/(x-2)', 'correct'], ['17.9a', '1/(3x-1)', 'correct'], ['17.9b2', '0.85, -1.18', 'correct'],
+  ['17.10a', '(x+3)^2-4', 'correct'], ['17.10b', 'f(x) >= -4', 'correct'], ['17.10c', '-3+√(x+4)', 'correct'], ['17.10c', 'sqrt(x+4)-3', 'correct'],
 ];
 for (const [key, input, want] of typed) {
   const p = parts[key];
