@@ -81,3 +81,21 @@ def ratio(*xs):
             pieces.append({"tex": ":"})
         pieces.append({"s": i})
     return {"t": "fill", "pieces": pieces, "slots": [{"a": str(x)} for x in xs], "show": ":".join(str(x) for x in xs)}
+
+SURDS = r"^(?:[^()]|sqrt\(?[0-9]+\)?)*$"                      # no brackets, except round a number under a root
+RAT = r"^(?!.*/\s*\(?[^)]*sqrt).*$"                          # no surd in the denominator
+SURD_MSG = "Right value. Now expand and simplify fully."
+RAT_MSG = "Right value. Now rationalise the denominator."
+
+
+def money(a, unit='$'):
+    """A money answer to the cent: '2.50' must have two decimal places."""
+    return {"t": "num", "a": a, "show": f"\\{unit}{a}" if unit == '$' else f"{unit}{a}",
+            "form": {"re": r"^-?[0-9]+(\.[0-9]{2})?$", "msg": "Money needs two decimal places, e.g. 4.80."}}
+
+ONEFRAC = r"^[^/]*/[^/]*$"                                   # a single fraction
+ONEFRAC_MSG = "Right expression. Now write it as a single fraction."
+COMPSQ = r"^-?[0-9.]*\*?\(x[-+][^()]*\)\^\(?2\)?([-+][^()]+)?$"   # a(x + p)^2 + q
+COMPSQ_MSG = "Right expression, but not in completed-square form."
+EXPANDED = r"^(?:[^(]|\^\()*$"
+EXP_MSG = "Right expression. Now expand the brackets and simplify."

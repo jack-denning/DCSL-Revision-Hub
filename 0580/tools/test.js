@@ -73,6 +73,38 @@ const typed = [
   ['4.3a', '3.55', 'correct'], ['4.4b', ['3.65', '3.75'], 'correct'], ['4.5', '13.5 <= l < 14.5', 'correct'], ['4.5', '13.5<=l<=14.5', 'wrong'],
   ['4.8', ['7.44', '8.14'], 'correct'], ['4.9a', ['3', '15'], 'correct'], ['4.9b', '2.67', 'correct'], ['4.9c', '4.80', 'correct'], ['4.9c', '4.8', 'partial'],
   ['4.10b', '131', 'correct'], ['4.12', '13.2', 'correct'], ['4.13a', '7.11', 'correct'],
+  // 5 Ratio
+  ['5.1b', ['5', '2'], 'correct'], ['5.1b', ['15', '6'], 'wrong'], ['5.2a', '150, 90', 'correct'], ['5.2a', '$150, $90', 'invalid'], ['5.7a', '543.75', 'correct'],
+  ['5.7b', ['444.5', '157.48'], 'correct'], ['5.8c', '15', 'correct'], ['5.9b', '3967', 'correct'], ['5.10a', ['5', '35'], 'correct'], ['5.10a', ['05', '35'], 'correct'],
+  ['5.11b', ['11', '9', '16'], 'correct'], ['5.12c', ['12', '45'], 'correct'], ['5.14a', '631.80', 'correct'], ['5.14a', '631.8', 'partial'],
+  // 6 Percentages
+  ['6.2c', '15', 'correct'], ['6.4a', '75', 'correct'], ['6.4a', '72', 'wrong'], ['6.5b', ['5624.32', '624.32'], 'correct'], ['6.7', '7', 'correct'],
+  ['6.8', '10794.52', 'correct'], ['6.9a', '33598', 'correct'], ['6.11b', '85.71', 'correct'], ['6.11c2', '2', 'correct'], ['6.13', '11.2', 'correct'],
+  ['6.14b', '500*2^(t/3)', 'correct'], ['6.14b', '500(2^(t/3))', 'correct'], ['6.14b', '500*2^t', 'wrong'],
+  // 7 Surds
+  ['7.1a', '2sqrt5', 'correct'], ['7.1a', '2√5', 'correct'], ['7.1a', 'sqrt20', 'partial'], ['7.1a', '4.47', 'partial'], ['7.1e', '5√3', 'correct'],
+  ['7.3a', '4√3 + 3', 'correct'], ['7.3a', '3+4sqrt3', 'correct'], ['7.3a', 'sqrt3(4+sqrt3)', 'partial'], ['7.3c', '11-4√7', 'correct'],
+  ['7.5a', '2√5', 'correct'], ['7.5a', '10/√5', 'partial'], ['7.5c', '(√5+1)/2', 'correct'], ['7.5c', '2/(√5-1)', 'partial'], ['7.5e', '3+2√2', 'correct'],
+  ['7.6b', '6+2√2', 'correct'], ['7.7a', '√14', 'correct'], ['7.7b', '0.5', 'correct'], ['7.8', '(5+√3)/11', 'correct'], ['7.8', '2/(5-√3)', 'partial'],
+  // 8 Algebraic manipulation
+  ['8.2', '3x^2+3xy+4', 'correct'], ['8.2', '3x²+3xy+4', 'correct'], ['8.3b', 'x^2+2x-15', 'correct'], ['8.3b', '(x+5)(x-3)', 'partial'], ['8.3c', '3x²-11xy-4y²', 'correct'],
+  ['8.4a', '3x(3x+5y)', 'correct'], ['8.4b', '(a+b)(x+3y)', 'correct'], ['8.4d', '(x+5)^2', 'correct'], ['8.4d', '(x+5)(x+5)', 'correct'],
+  ['8.4h', 'x(x-3)(x+3)', 'correct'], ['8.4h', 'x(x^2-9)', 'correct'], ['8.4i', '2x(x+3)(x-2)', 'correct'],
+  ['8.5a', '(x+4)^2-13', 'correct'], ['8.5a', '(x+4)²-13', 'correct'], ['8.5a', 'x^2+8x+3', 'partial'], ['8.5b', '(x-5/2)^2-17/4', 'correct'], ['8.5b', '(x-2.5)^2-4.25', 'correct'], ['8.5c', '2(x-3)^2-11', 'correct'],
+  ['8.6a', '(5x-12)/6', 'correct'], ['8.6a', 'x/3+(x-4)/2', 'partial'], ['8.6d', '(x^2-5)/((x-2)(x-3))', 'correct'], ['8.6d', '(x^2-5)/(x^2-5x+6)', 'correct'],
+  ['8.7a', 'x/(x-3)', 'correct'], ['8.7c', '(2x-1)/(3x)', 'correct'], ['8.9', '1', 'correct'], ['8.11c', ['5', '3'], 'correct'],
+  // 9 Linear equations
+  ['9.1b', '-16/5', 'correct'], ['9.1b', '-3.2', 'correct'], ['9.1d', '4.4', 'correct'], ['9.2', '35', 'correct'], ['9.3', '4n^2+4n', 'correct'], ['9.3', '2n(2n+2)', 'partial'],
+  ['9.4b', '0, 3.5', 'correct'], ['9.4b', '0, 7/2', 'correct'], ['9.4c', '3, -2', 'correct'], ['9.5b', ['3', '-1'], 'correct'], ['9.6', ['1', '0.55'], 'correct'],
+  ['9.7a', '(y+3)/5', 'correct'], ['9.7a', 'y/5+3/5', 'correct'], ['9.7b', '(pr-q)/2', 'correct'], ['9.7c', 'sqrt((A-k)/3)', 'correct'], ['9.7c', '√((A-k)/3)', 'correct'],
+  ['9.7d', 'gT^2/(4pi^2)', 'correct'], ['9.7d', 'gT²/(4π²)', 'correct'], ['9.7e', '(d-b)/(a-c)', 'correct'], ['9.7e', '(b-d)/(c-a)', 'correct'], ['9.7f', '(3y+2)/(y-1)', 'correct'],
+  ['9.8', '3, -3', 'correct'], ['9.8', '±3', 'correct'], ['9.9', '(2+3a)/(3-b)', 'correct'], ['9.10a', ['13', '7'], 'correct'], ['9.11', '52', 'correct'],
+  // 10 Quadratics
+  ['10.1a', '2, 3', 'correct'], ['10.1a', 'x = 2, 3', 'correct'], ['10.1d', '4', 'partial'], ['10.1e', '±3/2', 'correct'], ['10.1e', '1.5, -1.5', 'correct'],
+  ['10.2a', '(x+3)^2-13', 'correct'], ['10.2b', '-3±√13', 'correct'], ['10.2b', '-3+sqrt13, -3-sqrt13', 'correct'], ['10.2b', '0.606, -6.61', 'partial'], ['10.3', '2±√5', 'correct'],
+  ['10.4a', '-0.44, -4.56', 'correct'], ['10.4b', '2.35, -0.85', 'correct'], ['10.5', '(3±√7)/2', 'correct'], ['10.6', ['9', '4'], 'correct'], ['10.7', '5', 'correct'], ['10.7', '-3', 'wrong'],
+  ['10.8a', '(3,4), (-4,-3)', 'correct'], ['10.8c', '(3, 4), (4, 3)', 'correct'], ['10.8c', '(3, 4)', 'partial'],
+  ['10.9a', '(3x-4)(2x+3)', 'correct'], ['10.9b', '4/3, -3/2', 'correct'], ['10.11b', '4.39, 0.11', 'correct'], ['10.12b', '(2, 1)', 'correct'], ['10.13a', '1, 3', 'correct'], ['10.13b', ['20', '2'], 'correct'],
 ];
 for (const [key, input, want] of typed) {
   const p = parts[key];
