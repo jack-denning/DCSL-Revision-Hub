@@ -31,7 +31,7 @@ for _f in sorted(HERE.glob('specs_*.py')):
 TOPIC_BOOKLETS.sort(key=lambda b: int(b['id']))
 
 COURSE = 'Mathematics 0580'
-ENGINE_KEYS = {'t', 'a', 'exact', 'vars', 'form', 'wrong', 'hints', 'reject', 'pieces', 'slots', 'opts', 'dom', 'plusC', 'noX', 'letter', 'wrongs', 'through', 'interval', 'within', 'simplest'}
+ENGINE_KEYS = {'t', 'a', 'exact', 'vars', 'form', 'wrong', 'hints', 'reject', 'pieces', 'slots', 'opts', 'dom', 'plusC', 'noX', 'letter', 'wrongs', 'through', 'interval', 'within', 'simplest', 'grid'}
 KEYS = ['x2', 'pow', 'sqrt', 'frac', 'pi', 'br', 'ge', 'ne', 'pm']
 
 

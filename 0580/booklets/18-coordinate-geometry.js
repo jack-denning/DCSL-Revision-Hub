@@ -372,7 +372,7 @@ const WORKSHEET = {
        "show": "y=-\\tfrac32x+2"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/18-q5.png\" alt=\"Straight line through (0, 2) and (2, −1)\" style=\"max-width:220px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/18-q5.png\" alt=\"Straight line through (0, 2) and (2, −1)\" style=\"width:220px;max-width:100%\">"
     },
     {
      "n": 6,

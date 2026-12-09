@@ -238,6 +238,15 @@ const WORKSHEET = {
          "a": "150"
         }
        ],
+       "grid": {
+        "head": [
+         "Activity",
+         "$\\text{sport}$",
+         "$\\text{music}$",
+         "$\\text{art}$"
+        ],
+        "label": "Angle (°)"
+       },
        "show": "\\text{sport }120^\\circ,\\ \\text{music }90^\\circ,\\ \\text{art }150^\\circ"
       }
      ]

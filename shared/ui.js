@@ -257,6 +257,35 @@
       ctrl.appendChild(wrap);
       reg.input = inp;
       if (inp.value) setTimeout(() => updatePreview(id, inp.value));
+    } else if (p.t === 'fill' && p.grid) {
+      // answer table: a header row (e.g. the classes or x values) over a row of boxes, like the table in the question.
+      // grid: { head: [row label, ...column labels], label: label of the answer row }  (labels are text with $maths$, like a data table)
+      row.classList.add('has-grid');
+      const vals = Array.isArray(state.values[id]) ? state.values[id] : [];
+      reg.slots = [];
+      const box = el('div', 'fgrid');
+      const tb = document.createElement('table'); tb.className = 'ftab';
+      const tr1 = document.createElement('tr'), tr2 = document.createElement('tr');
+      p.grid.head.forEach((h, i) => { const c = document.createElement('th'); c.innerHTML = rich(h); if (i === 0) c.className = 'rl'; tr1.appendChild(c); });
+      const lab = document.createElement('th'); lab.className = 'rl'; lab.innerHTML = rich(p.grid.label); tr2.appendChild(lab);
+      p.slots.forEach((sl, si) => {
+        const c = document.createElement('td');
+        const inp = el('input', 'slot');
+        inp.setAttribute('aria-label', `Question ${q.n} ${p.l ? '(' + p.l + ')' : ''} column ${si + 1}`);
+        inp.value = vals[si] || '';
+        hookInput(inp, id, secId, () => {
+          const v = Array.isArray(state.values[id]) ? state.values[id] : [];
+          v[si] = inp.value; state.values[id] = v; save(); setStatus(id, null); updateSlotPreview(id, si, inp.value);
+        });
+        reg.slots[si] = inp;
+        c.appendChild(inp); tr2.appendChild(c);
+      });
+      tb.appendChild(tr1); tb.appendChild(tr2);
+      box.appendChild(tb);
+      const wrap = el('div', 'fill');
+      wrap.appendChild(box);
+      wrap.appendChild(el('span', 'icon', ''));
+      ctrl.appendChild(wrap);
     } else if (p.t === 'fill') {
       const wrap = el('div', 'fill');
       const vals = Array.isArray(state.values[id]) ? state.values[id] : [];

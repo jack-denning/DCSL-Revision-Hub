@@ -80,6 +80,15 @@ const WORKSHEET = {
          "within": 0.006
         }
        ],
+       "grid": {
+        "head": [
+         "$x$",
+         "$-1$",
+         "$1$",
+         "$3$"
+        ],
+        "label": "$y$"
+       },
        "show": "0,\\ -4,\\ 0"
       },
       {
@@ -245,6 +254,21 @@ const WORKSHEET = {
          "within": 0.006
         }
        ],
+       "grid": {
+        "head": [
+         "$x$",
+         "$-2$",
+         "$-1.5$",
+         "$-1$",
+         "$-0.5$",
+         "$0$",
+         "$0.5$",
+         "$1$",
+         "$1.5$",
+         "$2$"
+        ],
+        "label": "$y$"
+       },
        "show": "-1,\\ 2.13,\\ 3,\\ 2.38,\\ 1,\\ -0.38,\\ -1,\\ -0.13,\\ 3"
       },
       {
@@ -386,6 +410,19 @@ const WORKSHEET = {
          "within": 0.006
         }
        ],
+       "grid": {
+        "head": [
+         "$x$",
+         "$0.5$",
+         "$1$",
+         "$1.5$",
+         "$2$",
+         "$2.5$",
+         "$3$",
+         "$4$"
+        ],
+        "label": "$y$"
+       },
        "show": "7,\\ 5,\\ 5,\\ 5.5,\\ 6.2,\\ 7,\\ 8.75"
       },
       {
@@ -568,7 +605,7 @@ const WORKSHEET = {
        "show": "y=x^3+2"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/15-q6.png\" alt=\"Four small graphs labelled Graph 1 to Graph 4\" style=\"max-width:420px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/15-q6.png\" alt=\"Four small graphs labelled Graph 1 to Graph 4\" style=\"width:420px;max-width:100%\">"
     }
    ]
   },
@@ -695,6 +732,16 @@ const WORKSHEET = {
          "within": 0.006
         }
        ],
+       "grid": {
+        "head": [
+         "$x$",
+         "$1$",
+         "$2$",
+         "$3$",
+         "$4$"
+        ],
+        "label": "$y$"
+       },
        "show": "-2.5,\\ 0.5,\\ 3.5,\\ 7.25",
        "marks": 3
       },

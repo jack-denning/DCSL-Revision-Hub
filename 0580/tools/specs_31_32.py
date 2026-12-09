@@ -9,12 +9,17 @@ def tbl(head, rows):
     return f'<table class="dtab">{h}{b}</table>'
 
 
-def fill_row(labels, vals, w=None):
+def fill_row(labels, vals, w=None, table=None):
+    """Several answers in one part. With table=(column heading, row label) they are shown on the page as a two-row
+    table: the labels across the top and a box under each, like the data table in the question."""
     pieces = []
     for i, l in enumerate(labels):
         pieces += [{"tex": ("\\quad " if i else "") + l + ":\\ "}, {"s": i}]
-    return {"t": "fill", "pieces": pieces, "slots": [dict({"a": str(v)}, **({"within": w} if w else {})) for v in vals],
-            "show": ",\\ ".join(str(v) for v in vals)}
+    d = {"t": "fill", "pieces": pieces, "slots": [dict({"a": str(v)}, **({"within": w} if w else {})) for v in vals],
+         "show": ",\\ ".join(str(v) for v in vals)}
+    if table:
+        d["grid"] = {"head": [table[0]] + [f"${l}$" for l in labels], "label": table[1]}
+    return d
 
 
 CLASSES_T = ["0 < t ⩽ 10", "10 < t ⩽ 20", "20 < t ⩽ 30", "30 < t ⩽ 50"]
@@ -60,7 +65,7 @@ BOOKLETS = [
      "rows": [["\\dfrac{25}{60}\\times360=150^\\circ", ""]]}],
    "qs": [
     {"stem": "72 students chose their favourite activity: 24 chose sport, 18 chose music and 30 chose art.", "calc": False, "hint": "Each student is $360\\div72=5^\\circ$.",
-     "parts": [{"l": "", "q": "Find the angle for each sector of a pie chart.", **fill_row(["\\text{sport}", "\\text{music}", "\\text{art}"], [120, 90, 150]), "show": "\\text{sport }120^\\circ,\\ \\text{music }90^\\circ,\\ \\text{art }150^\\circ"}]},
+     "parts": [{"l": "", "q": "Find the angle for each sector of a pie chart.", **fill_row(["\\text{sport}", "\\text{music}", "\\text{art}"], [120, 90, 150], table=("Activity", "Angle (°)")), "show": "\\text{sport }120^\\circ,\\ \\text{music }90^\\circ,\\ \\text{art }150^\\circ"}]},
     {"stem": "The stem-and-leaf diagram shows the scores of 15 players. Find", "calc": False,
      "web": '<table class="dtab"><tr><th>1</th><td style="text-align:left">2 5 7 8</td></tr><tr><th>2</th><td style="text-align:left">0 3 3 8</td></tr><tr><th>3</th><td style="text-align:left">1 4 6 9</td></tr><tr><th>4</th><td style="text-align:left">0 2 5</td></tr></table> Key: 1 | 2 means 12',
      "hint": "With 15 values, the median is the 8th, the LQ the 4th and the UQ the 12th.",
@@ -118,7 +123,7 @@ BOOKLETS = [
     {"stem": "The masses of 60 apples are shown. Complete the cumulative frequency table.", "calc": False,
      "web": tbl(("Mass ($m$ g)", ["$0<m\\leqslant20$", "$20<m\\leqslant40$", "$40<m\\leqslant60$", "$60<m\\leqslant80$", "$80<m\\leqslant100$"]), [("Frequency", [8, 15, 22, 11, 4])]),
      "hint": "Keep a running total: 8, then $8+15$, and so on. The last one should be 60.",
-     "parts": [{"l": "", "q": "Cumulative frequencies:", **fill_row(["\\le20", "\\le40", "\\le60", "\\le80", "\\le100"], [8, 23, 45, 56, 60])}]},
+     "parts": [{"l": "", "q": "", **fill_row(["m\\leqslant20", "m\\leqslant40", "m\\leqslant60", "m\\leqslant80", "m\\leqslant100"], [8, 23, 45, 56, 60], table=("Mass ($m$ g)", "Cumulative frequency"))}]},
     {"stem": "The cumulative frequency diagram shows the data from Question 1. Use it to estimate", "calc": False, "fig": img('32-q2', 'Cumulative frequency curve of apple masses', 320),
      "hint": "Median: go across from 30. Quartiles: from 15 and 45. Heavier than 70 g: read the cumulative frequency at 70 and subtract from 60. 90th percentile: go across from 54.",
      "parts": [
@@ -136,11 +141,11 @@ BOOKLETS = [
     {"stem": "Calculate the frequency density for each class.", "calc": False,
      "web": tbl(("Time ($t$ s)", ["$0<t\\leqslant10$", "$10<t\\leqslant15$", "$15<t\\leqslant20$", "$20<t\\leqslant30$", "$30<t\\leqslant50$"]), [("Frequency", [12, 20, 25, 18, 10])]),
      "hint": "Divide each frequency by its class width: 10, 5, 5, 10 and 20.",
-     "parts": [{"l": "", "q": "Frequency densities:", **fill_row(["0\\text{–}10", "10\\text{–}15", "15\\text{–}20", "20\\text{–}30", "30\\text{–}50"], [1.2, 4, 5, 1.8, 0.5])}]},
+     "parts": [{"l": "", "q": "", **fill_row(["0<t\\leqslant10", "10<t\\leqslant15", "15<t\\leqslant20", "20<t\\leqslant30", "30<t\\leqslant50"], [1.2, 4, 5, 1.8, 0.5], table=("Time ($t$ s)", "Frequency density"))}]},
     {"stem": "The histogram shows the ages of the people at an event.", "calc": False, "fig": img('32-q4', 'Histogram of ages with unequal class widths', 320),
      "hint": "Frequency = frequency density × class width. For (c), take half of the 20–30 bar, all of the 30–35 bar and a third of the 35–50 bar.",
      "parts": [
-      {"l": "a", "q": "Find the number of people in each class.", **fill_row(["0\\text{–}20", "20\\text{–}30", "30\\text{–}35", "35\\text{–}50", "50\\text{–}80"], [10, 24, 20, 18, 9])},
+      {"l": "a", "q": "Find the number of people in each class.", **fill_row(["0<a\\leqslant20", "20<a\\leqslant30", "30<a\\leqslant35", "35<a\\leqslant50", "50<a\\leqslant80"], [10, 24, 20, 18, 9], table=("Age ($a$ years)", "Frequency"))},
       {"l": "b", "q": "How many people were at the event?", "t": "num", "a": "81", "show": "81"},
       {"l": "c", "q": "Estimate the number of people aged between 25 and 40.", "t": "num", "a": "38", "show": "12+20+6=38"}]}]},
   {"id": "exam", "tab": "Exam style", "title": "Exam-style questions",
@@ -151,8 +156,8 @@ BOOKLETS = [
      "web": tbl(("Age ($a$ years)", ["$0<a\\leqslant20$", "$20<a\\leqslant30$", "$30<a\\leqslant40$", "$40<a\\leqslant60$", "$60<a\\leqslant80$"]), [("Frequency", [18, 26, 34, 30, 12])]),
      "hint": "(b) Divide by the widths 20, 10, 10, 20, 20. (c) Midpoints 10, 25, 35, 50, 70. (d) Half of the 40–60 class, plus all of 60–80.",
      "parts": [
-      {"l": "a", "q": "Complete a cumulative frequency table.", **fill_row(["\\le20", "\\le30", "\\le40", "\\le60", "\\le80"], [18, 44, 78, 108, 120]), "marks": 2},
-      {"l": "b", "q": "Calculate the frequency densities needed to draw a histogram.", **fill_row(["0\\text{–}20", "20\\text{–}30", "30\\text{–}40", "40\\text{–}60", "60\\text{–}80"], [0.9, 2.6, 3.4, 1.5, 0.6]), "marks": 3},
+      {"l": "a", "q": "Complete a cumulative frequency table.", **fill_row(["a\\leqslant20", "a\\leqslant30", "a\\leqslant40", "a\\leqslant60", "a\\leqslant80"], [18, 44, 78, 108, 120], table=("Age ($a$ years)", "Cumulative frequency")), "marks": 2},
+      {"l": "b", "q": "Calculate the frequency densities needed to draw a histogram.", **fill_row(["0<a\\leqslant20", "20<a\\leqslant30", "30<a\\leqslant40", "40<a\\leqslant60", "60<a\\leqslant80"], [0.9, 2.6, 3.4, 1.5, 0.6], table=("Age ($a$ years)", "Frequency density")), "marks": 3},
       {"l": "c", "q": "Calculate an estimate of the mean age.", "t": "num", "a": "36.3", "show": "\\tfrac{4360}{120}=36.3\\text{ years}", "marks": 3, "chk": 4360 / 120, "tol": 0.05},
       {"l": "d", "q": "Estimate the number of people aged over 50.", "t": "num", "a": "27", "show": "15+12=27", "marks": 2}]},
     {"stem": "In a histogram, the bar for the class $10<x\\leqslant25$ has a height of 2.4. The class $25<x\\leqslant30$ contains 18 people.", "calc": False,

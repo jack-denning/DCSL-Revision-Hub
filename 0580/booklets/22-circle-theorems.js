@@ -65,7 +65,7 @@ const WORKSHEET = {
        "show": "55^\\circ"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/22-q1.png\" alt=\"Circle with diameter AB and C on the circle; angle CAB = 35°\" style=\"max-width:180px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/22-q1.png\" alt=\"Circle with diameter AB and C on the circle; angle CAB = 35°\" style=\"width:180px;max-width:100%\">"
     },
     {
      "n": 2,
@@ -94,7 +94,7 @@ const WORKSHEET = {
        "show": "\\text{Tangent ⊥ radius}"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/22-q2.png\" alt=\"Circle centre O with tangent PT at T; angle TOP = 62°\" style=\"max-width:200px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/22-q2.png\" alt=\"Circle centre O with tangent PT at T; angle TOP = 62°\" style=\"width:200px;max-width:100%\">"
     },
     {
      "n": 3,
@@ -123,7 +123,7 @@ const WORKSHEET = {
        "show": "\\text{Angle at the centre is twice the angle at the circumference}"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/22-q3.png\" alt=\"Circle centre O; angle AOB = 130°, C on the circle\" style=\"max-width:170px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/22-q3.png\" alt=\"Circle centre O; angle AOB = 130°, C on the circle\" style=\"width:170px;max-width:100%\">"
     },
     {
      "n": 4,
@@ -152,7 +152,7 @@ const WORKSHEET = {
        "show": "\\text{Angles in the same segment}"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/22-q4.png\" alt=\"Circle with A, B, C, D; angle ADB = 48°\" style=\"max-width:170px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/22-q4.png\" alt=\"Circle with A, B, C, D; angle ADB = 48°\" style=\"width:170px;max-width:100%\">"
     },
     {
      "n": 5,
@@ -192,7 +192,7 @@ const WORKSHEET = {
        "show": "BCD=105^\\circ,\\ CDA=70^\\circ"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/22-q5.png\" alt=\"Cyclic quadrilateral ABCD\" style=\"max-width:170px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/22-q5.png\" alt=\"Cyclic quadrilateral ABCD\" style=\"width:170px;max-width:100%\">"
     },
     {
      "n": 6,
@@ -221,7 +221,7 @@ const WORKSHEET = {
        "show": "\\text{Alternate segment theorem}"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/22-q6.png\" alt=\"Circle with tangent TA; angle TAB = 58°, C on the circle\" style=\"max-width:200px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/22-q6.png\" alt=\"Circle with tangent TA; angle TAB = 58°, C on the circle\" style=\"width:200px;max-width:100%\">"
     }
    ]
   },
@@ -285,7 +285,7 @@ const WORKSHEET = {
        "show": "PAB=65^\\circ\\ (PA=PB);\\ AOB=130^\\circ"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/22-q7.png\" alt=\"Two tangents PA and PB to a circle centre O; angle APB = 50°\" style=\"max-width:220px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/22-q7.png\" alt=\"Two tangents PA and PB to a circle centre O; angle APB = 50°\" style=\"width:220px;max-width:100%\">"
     },
     {
      "n": 8,
@@ -343,7 +343,7 @@ const WORKSHEET = {
        "marks": 2
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/22-q9.png\" alt=\"Circle centre O with tangent TA at A; angle TAB = 54°\" style=\"max-width:200px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/22-q9.png\" alt=\"Circle centre O with tangent TA at A; angle TAB = 54°\" style=\"width:200px;max-width:100%\">"
     },
     {
      "n": 10,
@@ -384,7 +384,7 @@ const WORKSHEET = {
        "marks": 4
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/22-q10.png\" alt=\"Cyclic quadrilateral ABCD with AB = AD\" style=\"max-width:160px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/22-q10.png\" alt=\"Cyclic quadrilateral ABCD with AB = AD\" style=\"width:160px;max-width:100%\">"
     },
     {
      "n": 11,

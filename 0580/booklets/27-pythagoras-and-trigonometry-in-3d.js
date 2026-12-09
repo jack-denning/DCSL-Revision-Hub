@@ -63,7 +63,7 @@ const WORKSHEET = {
        "show": "\\tan^{-1}\\tfrac5{10}=26.6^\\circ"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/27-q1.png\" alt=\"Cuboid ABCDEFGH with diagonal AG\" style=\"max-width:230px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/27-q1.png\" alt=\"Cuboid ABCDEFGH with diagonal AG\" style=\"width:230px;max-width:100%\">"
     },
     {
      "n": 2,
@@ -139,7 +139,7 @@ const WORKSHEET = {
        "show": "\\tan^{-1}\\tfrac{12}5=67.4^\\circ"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/27-q3.png\" alt=\"Square-based pyramid VABCD with V above the centre M\" style=\"max-width:220px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/27-q3.png\" alt=\"Square-based pyramid VABCD with V above the centre M\" style=\"width:220px;max-width:100%\">"
     },
     {
      "n": 4,
@@ -197,7 +197,7 @@ const WORKSHEET = {
        "marks": 3
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/27-q5.png\" alt=\"Wedge with horizontal base ABCD and vertical face CDEF\" style=\"max-width:230px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/27-q5.png\" alt=\"Wedge with horizontal base ABCD and vertical face CDEF\" style=\"width:230px;max-width:100%\">"
     },
     {
      "n": 6,

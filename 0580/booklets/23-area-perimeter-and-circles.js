@@ -314,7 +314,7 @@ const WORKSHEET = {
        "show": "26+3\\pi\\text{ cm}"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/23-q5.png\" alt=\"Rectangle 10 cm by 6 cm with a semicircle on the 6 cm side\" style=\"max-width:260px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/23-q5.png\" alt=\"Rectangle 10 cm by 6 cm with a semicircle on the 6 cm side\" style=\"width:260px;max-width:100%\">"
     }
    ]
   },
@@ -416,7 +416,7 @@ const WORKSHEET = {
        "marks": 2
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/23-q9.png\" alt=\"Square of side 8 cm with a quarter circle; the corner outside the arc is shaded\" style=\"max-width:160px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/23-q9.png\" alt=\"Square of side 8 cm with a quarter circle; the corner outside the arc is shaded\" style=\"width:160px;max-width:100%\">"
     }
    ]
   }

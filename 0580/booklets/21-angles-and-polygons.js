@@ -182,7 +182,7 @@ const WORKSHEET = {
        "show": "\\text{vertically opposite to }a"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/21-q3.png\" alt=\"Two parallel lines crossed by a line, with 65° at the top and angles a, b, c at the bottom\" style=\"max-width:240px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/21-q3.png\" alt=\"Two parallel lines crossed by a line, with 65° at the top and angles a, b, c at the bottom\" style=\"width:240px;max-width:100%\">"
     }
    ]
   },
@@ -327,7 +327,7 @@ const WORKSHEET = {
        "marks": 3
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/21-q7.png\" alt=\"Parallel lines PQ and RS with T between them on the right\" style=\"max-width:200px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/21-q7.png\" alt=\"Parallel lines PQ and RS with T between them on the right\" style=\"width:200px;max-width:100%\">"
     },
     {
      "n": 8,

@@ -97,7 +97,7 @@ const WORKSHEET = {
        "hint": "$AC=3\\times2.5=7.5$, then subtract $AE$."
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/20-q2.png\" alt=\"Triangle ABC with DE parallel to BC\" style=\"max-width:200px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/20-q2.png\" alt=\"Triangle ABC with DE parallel to BC\" style=\"width:200px;max-width:100%\">"
     },
     {
      "n": 3,
@@ -119,7 +119,7 @@ const WORKSHEET = {
        "show": "\\dfrac{AY}{AB}=\\dfrac{AX}{AC};\\ AY=4.8\\text{ cm}"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/20-q3.png\" alt=\"Triangle ABC with X on AB and Y on AC\" style=\"max-width:220px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/20-q3.png\" alt=\"Triangle ABC with X on AB and Y on AC\" style=\"width:220px;max-width:100%\">"
     }
    ]
   },
@@ -298,7 +298,7 @@ const WORKSHEET = {
        "marks": 2
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/20-q8.png\" alt=\"Two triangles ABC and EDC meeting at C, with AB parallel to DE\" style=\"max-width:180px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/20-q8.png\" alt=\"Two triangles ABC and EDC meeting at C, with AB parallel to DE\" style=\"width:180px;max-width:100%\">"
     },
     {
      "n": 9,

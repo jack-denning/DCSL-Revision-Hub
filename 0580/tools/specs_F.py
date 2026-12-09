@@ -280,7 +280,7 @@ BOOKLETS = [
     {"stem": "Complete the table of values for $y=2x-3$.", "calc": False, "hint": "Substitute each $x$: double it, then subtract 3.",
      "parts": [{"l": "", "q": "", "t": "fill",
                 "pieces": [{"tex": "x=-1:\\ y="}, {"s": 0}, {"tex": "\\quad x=0:\\ y="}, {"s": 1}, {"tex": "\\quad x=2:\\ y="}, {"s": 2}, {"tex": "\\quad x=4:\\ y="}, {"s": 3}],
-                "slots": [{"a": "-5"}, {"a": "-3"}, {"a": "1"}, {"a": "5"}], "show": "-5,\\ -3,\\ 1,\\ 5"}]},
+                "slots": [{"a": "-5"}, {"a": "-3"}, {"a": "1"}, {"a": "5"}], "grid": {"head": ["$x$", "$-1$", "$0$", "$2$", "$4$"], "label": "$y$"}, "show": "-5,\\ -3,\\ 1,\\ 5"}]},
     {"stem": None, "calc": False, "hint": "A vertical line has the same $x$ all the way along; a horizontal line has the same $y$.",
      "parts": [
       {"l": "a", "q": "Write down the equation of the vertical line through $(4, -1)$.", "t": "line", "a": "x=4", "show": "x=4", "web": "Type it like x = 2."},

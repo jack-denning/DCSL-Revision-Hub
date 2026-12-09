@@ -22,11 +22,13 @@ def read(*vals, w=0.15, labels=None):
 
 
 def table(xs, ys, w=0.006):
-    """Fill in a table of values: x row as labels, one box per y."""
+    """Fill in a table of values: shown on the page as an x row over a row of y boxes (grid);
+    the pieces are the same answer written in a line, for the PDF and as a fallback."""
     pieces = []
     for i, (x, y) in enumerate(zip(xs, ys)):
         pieces += [{"tex": ("\\quad " if i else "") + f"x={x}:\\ y="}, {"s": i}]
     return {"t": "fill", "pieces": pieces, "slots": [{"a": str(y), "within": w} for y in ys],
+            "grid": {"head": ["$x$"] + [f"${x}$" for x in xs], "label": "$y$"},
             "show": ",\\ ".join(str(y) for y in ys)}
 
 

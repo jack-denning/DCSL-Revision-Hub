@@ -48,14 +48,14 @@ const WORKSHEET = {
      "parts": [
       {
        "l": "a",
-       "q": "<img class=\"qimg\" src=\"figs/11-q1a.png\" alt=\"Number line from −2 (open circle) to 3 (filled circle)\" style=\"max-width:280px\">",
+       "q": "<img class=\"qimg\" src=\"figs/11-q1a.png\" alt=\"Number line from −2 (open circle) to 3 (filled circle)\" style=\"width:280px;max-width:100%\">",
        "t": "ineq",
        "a": "-2<x<=3",
        "show": "-2<x\\leqslant3"
       },
       {
        "l": "b",
-       "q": "<img class=\"qimg\" src=\"figs/11-q1b.png\" alt=\"Number line with an arrow to the left from 1 (filled circle)\" style=\"max-width:280px\">",
+       "q": "<img class=\"qimg\" src=\"figs/11-q1b.png\" alt=\"Number line with an arrow to the left from 1 (filled circle)\" style=\"width:280px;max-width:100%\">",
        "t": "ineq",
        "a": "x<=1",
        "show": "x\\leqslant1"
@@ -262,7 +262,7 @@ const WORKSHEET = {
        "show": "y < 4"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/11-q5.png\" alt=\"Region R between x = 1, y = x and the broken line y = 4\" style=\"max-width:220px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/11-q5.png\" alt=\"Region R between x = 1, y = x and the broken line y = 4\" style=\"width:220px;max-width:100%\">"
     },
     {
      "n": 6,
@@ -376,7 +376,7 @@ const WORKSHEET = {
        "show": "x + y \\leqslant  6"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/11-q8.png\" alt=\"Shaded triangle between y = 1, y = 2x and x + y = 6\" style=\"max-width:220px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/11-q8.png\" alt=\"Shaded triangle between y = 1, y = 2x and x + y = 6\" style=\"width:220px;max-width:100%\">"
     },
     {
      "n": 9,

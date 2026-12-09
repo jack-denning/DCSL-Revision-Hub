@@ -47,7 +47,7 @@ def frac_form(msg=FRAC_MSG):
 
 def img(name, alt, w=300):
     """A diagram copied from the PDF (0580/figs/<name>.png)."""
-    return f'<img class="qimg" src="figs/{name}.png" alt="{alt}" style="max-width:{w}px">'
+    return f'<img class="qimg" src="figs/{name}.png" alt="{alt}" style="width:{w}px;max-width:100%">'
 
 
 def choice(opts, a, show=None):

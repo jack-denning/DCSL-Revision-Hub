@@ -37,35 +37,35 @@ const WORKSHEET = {
      "parts": [
       {
        "l": "",
-       "q": "Cumulative frequencies:",
+       "q": "",
        "t": "fill",
        "pieces": [
         {
-         "tex": "\\le20:\\ "
+         "tex": "m\\leqslant20:\\ "
         },
         {
          "s": 0
         },
         {
-         "tex": "\\quad \\le40:\\ "
+         "tex": "\\quad m\\leqslant40:\\ "
         },
         {
          "s": 1
         },
         {
-         "tex": "\\quad \\le60:\\ "
+         "tex": "\\quad m\\leqslant60:\\ "
         },
         {
          "s": 2
         },
         {
-         "tex": "\\quad \\le80:\\ "
+         "tex": "\\quad m\\leqslant80:\\ "
         },
         {
          "s": 3
         },
         {
-         "tex": "\\quad \\le100:\\ "
+         "tex": "\\quad m\\leqslant100:\\ "
         },
         {
          "s": 4
@@ -88,6 +88,17 @@ const WORKSHEET = {
          "a": "60"
         }
        ],
+       "grid": {
+        "head": [
+         "Mass ($m$ g)",
+         "$m\\leqslant20$",
+         "$m\\leqslant40$",
+         "$m\\leqslant60$",
+         "$m\\leqslant80$",
+         "$m\\leqslant100$"
+        ],
+        "label": "Cumulative frequency"
+       },
        "show": "8,\\ 23,\\ 45,\\ 56,\\ 60"
       }
      ]
@@ -164,7 +175,7 @@ const WORKSHEET = {
        "show": "\\text{about }76\\text{ g}"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/32-q2.png\" alt=\"Cumulative frequency curve of apple masses\" style=\"max-width:320px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/32-q2.png\" alt=\"Cumulative frequency curve of apple masses\" style=\"width:320px;max-width:100%\">"
     }
    ]
   },
@@ -198,35 +209,35 @@ const WORKSHEET = {
      "parts": [
       {
        "l": "",
-       "q": "Frequency densities:",
+       "q": "",
        "t": "fill",
        "pieces": [
         {
-         "tex": "0\\text{–}10:\\ "
+         "tex": "0<t\\leqslant10:\\ "
         },
         {
          "s": 0
         },
         {
-         "tex": "\\quad 10\\text{–}15:\\ "
+         "tex": "\\quad 10<t\\leqslant15:\\ "
         },
         {
          "s": 1
         },
         {
-         "tex": "\\quad 15\\text{–}20:\\ "
+         "tex": "\\quad 15<t\\leqslant20:\\ "
         },
         {
          "s": 2
         },
         {
-         "tex": "\\quad 20\\text{–}30:\\ "
+         "tex": "\\quad 20<t\\leqslant30:\\ "
         },
         {
          "s": 3
         },
         {
-         "tex": "\\quad 30\\text{–}50:\\ "
+         "tex": "\\quad 30<t\\leqslant50:\\ "
         },
         {
          "s": 4
@@ -249,6 +260,17 @@ const WORKSHEET = {
          "a": "0.5"
         }
        ],
+       "grid": {
+        "head": [
+         "Time ($t$ s)",
+         "$0<t\\leqslant10$",
+         "$10<t\\leqslant15$",
+         "$15<t\\leqslant20$",
+         "$20<t\\leqslant30$",
+         "$30<t\\leqslant50$"
+        ],
+        "label": "Frequency density"
+       },
        "show": "1.2,\\ 4,\\ 5,\\ 1.8,\\ 0.5"
       }
      ]
@@ -265,31 +287,31 @@ const WORKSHEET = {
        "t": "fill",
        "pieces": [
         {
-         "tex": "0\\text{–}20:\\ "
+         "tex": "0<a\\leqslant20:\\ "
         },
         {
          "s": 0
         },
         {
-         "tex": "\\quad 20\\text{–}30:\\ "
+         "tex": "\\quad 20<a\\leqslant30:\\ "
         },
         {
          "s": 1
         },
         {
-         "tex": "\\quad 30\\text{–}35:\\ "
+         "tex": "\\quad 30<a\\leqslant35:\\ "
         },
         {
          "s": 2
         },
         {
-         "tex": "\\quad 35\\text{–}50:\\ "
+         "tex": "\\quad 35<a\\leqslant50:\\ "
         },
         {
          "s": 3
         },
         {
-         "tex": "\\quad 50\\text{–}80:\\ "
+         "tex": "\\quad 50<a\\leqslant80:\\ "
         },
         {
          "s": 4
@@ -312,6 +334,17 @@ const WORKSHEET = {
          "a": "9"
         }
        ],
+       "grid": {
+        "head": [
+         "Age ($a$ years)",
+         "$0<a\\leqslant20$",
+         "$20<a\\leqslant30$",
+         "$30<a\\leqslant35$",
+         "$35<a\\leqslant50$",
+         "$50<a\\leqslant80$"
+        ],
+        "label": "Frequency"
+       },
        "show": "10,\\ 24,\\ 20,\\ 18,\\ 9"
       },
       {
@@ -329,7 +362,7 @@ const WORKSHEET = {
        "show": "12+20+6=38"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/32-q4.png\" alt=\"Histogram of ages with unequal class widths\" style=\"max-width:320px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/32-q4.png\" alt=\"Histogram of ages with unequal class widths\" style=\"width:320px;max-width:100%\">"
     }
    ]
   },
@@ -353,31 +386,31 @@ const WORKSHEET = {
        "t": "fill",
        "pieces": [
         {
-         "tex": "\\le20:\\ "
+         "tex": "a\\leqslant20:\\ "
         },
         {
          "s": 0
         },
         {
-         "tex": "\\quad \\le30:\\ "
+         "tex": "\\quad a\\leqslant30:\\ "
         },
         {
          "s": 1
         },
         {
-         "tex": "\\quad \\le40:\\ "
+         "tex": "\\quad a\\leqslant40:\\ "
         },
         {
          "s": 2
         },
         {
-         "tex": "\\quad \\le60:\\ "
+         "tex": "\\quad a\\leqslant60:\\ "
         },
         {
          "s": 3
         },
         {
-         "tex": "\\quad \\le80:\\ "
+         "tex": "\\quad a\\leqslant80:\\ "
         },
         {
          "s": 4
@@ -400,6 +433,17 @@ const WORKSHEET = {
          "a": "120"
         }
        ],
+       "grid": {
+        "head": [
+         "Age ($a$ years)",
+         "$a\\leqslant20$",
+         "$a\\leqslant30$",
+         "$a\\leqslant40$",
+         "$a\\leqslant60$",
+         "$a\\leqslant80$"
+        ],
+        "label": "Cumulative frequency"
+       },
        "show": "18,\\ 44,\\ 78,\\ 108,\\ 120",
        "marks": 2
       },
@@ -409,31 +453,31 @@ const WORKSHEET = {
        "t": "fill",
        "pieces": [
         {
-         "tex": "0\\text{–}20:\\ "
+         "tex": "0<a\\leqslant20:\\ "
         },
         {
          "s": 0
         },
         {
-         "tex": "\\quad 20\\text{–}30:\\ "
+         "tex": "\\quad 20<a\\leqslant30:\\ "
         },
         {
          "s": 1
         },
         {
-         "tex": "\\quad 30\\text{–}40:\\ "
+         "tex": "\\quad 30<a\\leqslant40:\\ "
         },
         {
          "s": 2
         },
         {
-         "tex": "\\quad 40\\text{–}60:\\ "
+         "tex": "\\quad 40<a\\leqslant60:\\ "
         },
         {
          "s": 3
         },
         {
-         "tex": "\\quad 60\\text{–}80:\\ "
+         "tex": "\\quad 60<a\\leqslant80:\\ "
         },
         {
          "s": 4
@@ -456,6 +500,17 @@ const WORKSHEET = {
          "a": "0.6"
         }
        ],
+       "grid": {
+        "head": [
+         "Age ($a$ years)",
+         "$0<a\\leqslant20$",
+         "$20<a\\leqslant30$",
+         "$30<a\\leqslant40$",
+         "$40<a\\leqslant60$",
+         "$60<a\\leqslant80$"
+        ],
+        "label": "Frequency density"
+       },
        "show": "0.9,\\ 2.6,\\ 3.4,\\ 1.5,\\ 0.6",
        "marks": 3
       },

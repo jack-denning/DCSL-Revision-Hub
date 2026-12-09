@@ -613,7 +613,7 @@ const WORKSHEET = {
      "parts": [
       {
        "l": "a",
-       "q": "<img class=\"qimg\" src=\"figs/01-q9a.png\" alt=\"Venn diagram: A without the overlap shaded\" style=\"max-width:200px\">",
+       "q": "<img class=\"qimg\" src=\"figs/01-q9a.png\" alt=\"Venn diagram: A without the overlap shaded\" style=\"width:200px;max-width:100%\">",
        "t": "choice",
        "opts": [
         "A ∩ B′",
@@ -626,7 +626,7 @@ const WORKSHEET = {
       },
       {
        "l": "b",
-       "q": "<img class=\"qimg\" src=\"figs/01-q9b.png\" alt=\"Venn diagram: outside both circles shaded\" style=\"max-width:200px\">",
+       "q": "<img class=\"qimg\" src=\"figs/01-q9b.png\" alt=\"Venn diagram: outside both circles shaded\" style=\"width:200px;max-width:100%\">",
        "t": "choice",
        "opts": [
         "A′ ∩ B",
@@ -639,7 +639,7 @@ const WORKSHEET = {
       },
       {
        "l": "c",
-       "q": "<img class=\"qimg\" src=\"figs/01-q9c.png\" alt=\"Venn diagram: the overlap of A and B shaded\" style=\"max-width:200px\">",
+       "q": "<img class=\"qimg\" src=\"figs/01-q9c.png\" alt=\"Venn diagram: the overlap of A and B shaded\" style=\"width:200px;max-width:100%\">",
        "t": "choice",
        "opts": [
         "A ∪ B",

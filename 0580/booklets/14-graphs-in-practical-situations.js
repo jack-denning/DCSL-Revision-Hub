@@ -84,7 +84,7 @@ const WORKSHEET = {
        "hint": "100 km in 4 hours."
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/14-q1.png\" alt=\"Distance–time graph from 08 00 to 12 00\" style=\"max-width:420px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/14-q1.png\" alt=\"Distance–time graph from 08 00 to 12 00\" style=\"width:420px;max-width:100%\">"
     }
    ]
   },
@@ -145,7 +145,7 @@ const WORKSHEET = {
        "show": "16\\text{ m/s}"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/14-q2.png\" alt=\"Speed–time graph: up to 20 m/s at 10 s, steady to 40 s, down to 0 at 50 s\" style=\"max-width:300px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/14-q2.png\" alt=\"Speed–time graph: up to 20 m/s at 10 s, steady to 40 s, down to 0 at 50 s\" style=\"width:300px;max-width:100%\">"
     },
     {
      "n": 3,
@@ -215,7 +215,7 @@ const WORKSHEET = {
        "show": "\\text{speeding up; the gradient increases}"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/14-q4.png\" alt=\"Curve of d against t from 0 to 8 seconds\" style=\"max-width:260px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/14-q4.png\" alt=\"Curve of d against t from 0 to 8 seconds\" style=\"width:260px;max-width:100%\">"
     }
    ]
   },

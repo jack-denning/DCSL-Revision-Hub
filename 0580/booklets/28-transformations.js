@@ -189,7 +189,7 @@ const WORKSHEET = {
        "show": "\\text{scale factor }2,\\ \\text{centre }(0,\\ 0)"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/28-q1.png\" alt=\"Grid with triangles A, B, C, D and E\" style=\"max-width:340px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/28-q1.png\" alt=\"Grid with triangles A, B, C, D and E\" style=\"width:340px;max-width:100%\">"
     }
    ]
   },
@@ -436,7 +436,7 @@ const WORKSHEET = {
        "marks": 2
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/28-q5.png\" alt=\"Grid with triangles T, U and V\" style=\"max-width:280px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/28-q5.png\" alt=\"Grid with triangles T, U and V\" style=\"width:280px;max-width:100%\">"
     },
     {
      "n": 6,

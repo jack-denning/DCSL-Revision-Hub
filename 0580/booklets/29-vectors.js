@@ -237,7 +237,7 @@ const WORKSHEET = {
        "show": "\\tfrac12\\mathbf c-\\mathbf a"
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/29-q5.png\" alt=\"Parallelogram OABC with M the midpoint of AB\" style=\"max-width:240px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/29-q5.png\" alt=\"Parallelogram OABC with M the midpoint of AB\" style=\"width:240px;max-width:100%\">"
     },
     {
      "n": 6,
@@ -313,7 +313,7 @@ const WORKSHEET = {
        "marks": 3
       }
      ],
-     "fig": "<img class=\"qimg\" src=\"figs/29-q7.png\" alt=\"Triangle OAB with P on AB and Q the midpoint of OB\" style=\"max-width:190px\">"
+     "fig": "<img class=\"qimg\" src=\"figs/29-q7.png\" alt=\"Triangle OAB with P on AB and Q the midpoint of OB\" style=\"width:190px;max-width:100%\">"
     },
     {
      "n": 8,
