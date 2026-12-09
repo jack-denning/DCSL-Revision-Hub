@@ -1,0 +1,28 @@
+"""Copy the diagrams from the department's 0580 PDFs into 0580/figs/*.png (shown in questions with img()).
+
+Run from the repository folder:  python3 0580/tools/make_figs.py   (needs PyMuPDF: pip install pymupdf)
+Each entry: name -> (booklet number, page, [x0, y0, x1, y1] in PDF points).
+"""
+import pathlib
+import fitz
+
+SITE = pathlib.Path(__file__).resolve().parents[1]
+FIGS = {
+    '01-q9a': (1, 2, [156, 62, 250, 124]),
+    '01-q9b': (1, 2, [279, 62, 373, 124]),
+    '01-q9c': (1, 2, [401, 62, 495, 124]),
+}
+
+
+def main():
+    out = SITE / 'figs'
+    out.mkdir(exist_ok=True)
+    for name, (n, page, rect) in FIGS.items():
+        pdf = next((SITE / 'pdfs').glob(f'0580-{n:02d}-*.pdf'))
+        p = fitz.open(pdf)[page - 1]
+        p.get_pixmap(matrix=fitz.Matrix(3, 3), clip=fitz.Rect(rect)).save(out / f'{name}.png')
+    print(len(FIGS), 'diagrams written')
+
+
+if __name__ == '__main__':
+    main()

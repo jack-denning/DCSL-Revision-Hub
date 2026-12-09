@@ -12,7 +12,7 @@
   const home = (me && me.dataset.home !== undefined) ? me.dataset.home : base;
   const brand = (me && me.dataset.brand) || 'Additional Mathematics 0606';
   const only = me && me.dataset.links !== undefined ? me.dataset.links.split(',') : null;
-  // data-course says which course the page belongs to: 0606 (default), aasl or comp (competitions, open to everyone).
+  // data-course says which course the page belongs to: 0606 (default), 0580, aasl or comp (competitions, open to everyone).
   // data-short is a shorter name for the brand on phones.
   const course = (me && me.dataset.course) || '0606';
   const short = (me && me.dataset.short) || (course === '0606' ? '0606' : brand);
@@ -116,7 +116,7 @@ html.mono .sitenav .sn-mi svg{stroke:#111 !important}
     ? `<a class="sn-mi sn-cur" role="menuitem" aria-current="page" href="${home}index.html">${label}${CHECK}</a>`
     : href ? `<a class="sn-mi" role="menuitem" href="${href}">${label}</a>`
     : `<span class="sn-mi sn-off" role="menuitem" aria-disabled="true">${label}<span class="sn-later">Coming later</span></span>`;
-  const IGCSE = '<div class="sn-mh">IGCSE</div>' + item('0606', 'Additional Mathematics 0606', base + 'index.html') + item('0580', 'Mathematics 0580', '');
+  const IGCSE = '<div class="sn-mh">IGCSE</div>' + item('0606', 'Additional Mathematics 0606', base + 'index.html') + item('0580', 'Mathematics 0580', base + '0580/index.html');
   const IB = '<div class="sn-mh">IB DIPLOMA</div>' + item('aasl', 'Analysis and Approaches SL', base + 'aa-sl/index.html') + item('aahl', 'Analysis and Approaches HL', '');
   const COMP = '<div class="sn-div"></div>' + item('comp', `<span style="display:flex;align-items:center;gap:10px">${TROPHY}Competitions</span>`, base + 'competitions/index.html');
   const menu = (track === 'igcse' ? IGCSE : track === 'ib' ? IB : track === 'all' ? IGCSE + IB

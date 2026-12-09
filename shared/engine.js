@@ -33,6 +33,8 @@ const Engine = (() => {
   function normalise(s) {
     return String(s)
       .replace(/[−–—]/g, '-').replace(/[×·∙]/g, '*').replace(/÷/g, '/')
+      // mixed numbers: 2 3/4 means 2 + 3/4 (a whole number, a space, then a fraction)
+      .replace(/(^|[\s=(,+\-*<>])(\d+)\s+(\d+)\s*\/\s*(\d+)(?![\d.])/g, '$1($2+$3/$4)')
       // superscripts typed or tidied in the box: x², x⁻¹, 2¹⁰
       .replace(/⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^(' + [...m].map(c => SUP[c]).join('') + ')').replace(/⁻/g, '^-')
       .replace(/½/g, '(1/2)').replace(/⅓/g, '(1/3)').replace(/¼/g, '(1/4)').replace(/⅔/g, '(2/3)').replace(/¾/g, '(3/4)')
@@ -376,6 +378,9 @@ const Engine = (() => {
     const formOK = () => !part.form || (typeof part.form.re === 'string' ? new RegExp(part.form.re) : part.form.re).test(s.replace(/\s+/g, ''));
     // within: an estimate read from a graph, accepted within this distance of the answer
     if (part.within != null && Math.abs(r.v - c) <= part.within + 1e-9) return formOK() ? R('correct') : R('partial', part.form.msg);
+    // simplest: a fraction must be in its lowest terms (also in a mixed number)
+    const lowest = () => !part.simplest || ![...s.matchAll(/(\d+)\s*\/\s*(\d+)/g)].some(x => { let a = +x[1], b = +x[2]; while (b) [a, b] = [b, a % b]; return a > 1; });
+    if (m === 'exact' && !lowest()) return R('partial', 'Right value. Now simplify the fraction fully.');
     if (m === 'exact') return formOK() ? R('correct') : R('partial', part.form.msg);
     if (m === '3sf') return part.exact ? R('partial', 'Right value. Now give it exactly, without rounding.') : formOK() ? R('correct') : R('partial', part.form.msg);
     if (m === 'close') return R('partial', 'Very close. Check your rounding: give your answer to 3 significant figures.');
