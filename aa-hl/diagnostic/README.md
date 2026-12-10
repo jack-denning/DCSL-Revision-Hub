@@ -1,6 +1,6 @@
 # AA HL diagnostic
 
-The diagnostic test (`index.html`, version A) and the skill map (`skill-map.html`) are built. The exam-style papers are not built yet. Both pages work like the AA SL versions. See `diagnostic/README.md` at the top of the repository for how the adaptive test, the report and the hub tags work.
+The diagnostic test (`index.html`, version A) and the skill map (`skill-map.html`) are built, and so are the exam-style papers in `../exam/`. Both pages work like the AA SL versions. See `diagnostic/README.md` at the top of the repository for how the adaptive test, the report and the hub tags work.
 
 HL papers test the SL content as well as the HL content, so the HL diagnostic covers both. The HL skills have new questions. The SL-core and bridging skills reuse the AA SL questions, and their links go to the SL booklets with `&from=hl`.
 
