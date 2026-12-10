@@ -1,0 +1,8816 @@
+{
+ "about": "Every question part of the uploaded IB Mathematics: analysis and approaches HL past papers (Paper 1, 2 and 3 of 11 session-zones: May 2024 TZ1–2, Nov 2024, May 2025 TZ1–3, Nov 2025 TZ1 and TZ3, May 2026 TZ1–3), tagged to booklet sections. HL sections are H1–H17 (aa-hl/diagnostic/sections.json, key 'hl'); the SL core uses the AA SL topic ids (1–21, 4B) and the bridging booklets B1–B10. Each part is [question, part, marks, main section, other sections it also uses, what it tests (own words)]. No question text is stored: the papers themselves are not in this repository. Paper 1 is non-calculator; Papers 2 and 3 allow a GDC. Re-run aa-hl/diagnostic/weights.py after adding papers.",
+ "papers": {
+  "May 2024 TZ1 P1": {
+   "session": "May 2024",
+   "zone": "TZ1",
+   "paper": "P1",
+   "code": "2224-7101",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     5,
+     "13.averages",
+     [
+      "B5.simultaneous"
+     ],
+     "Unknown frequencies from the total and the mean"
+    ],
+    [
+     1,
+     "b",
+     1,
+     "13.changes",
+     [],
+     "Mean after every value is scaled"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "1.logs",
+     [],
+     "Log of a quotient from a given log"
+    ],
+    [
+     2,
+     "b",
+     3,
+     "1.logs",
+     [],
+     "Change of base to base 1000"
+    ],
+    [
+     3,
+     "a",
+     4,
+     "9.radians",
+     [
+      "B3.expand"
+     ],
+     "Sector perimeter and area give a quadratic in r"
+    ],
+    [
+     3,
+     "b",
+     4,
+     "9.radians",
+     [
+      "B6.factorising"
+     ],
+     "Solve for the radius and the angle"
+    ],
+    [
+     4,
+     "a",
+     3,
+     "11.analytic",
+     [
+      "10.identities"
+     ],
+     "Intersections of cos x and sin 2x using the double angle"
+    ],
+    [
+     4,
+     "b",
+     4,
+     "20.definite",
+     [
+      "18.standard"
+     ],
+     "Area between two trig curves"
+    ],
+    [
+     5,
+     "a",
+     1,
+     "2.geometric",
+     [],
+     "Geometric sum in a given form"
+    ],
+    [
+     5,
+     "b",
+     4,
+     "2.geometric",
+     [
+      "2.arithmetic"
+     ],
+     "Show a formula for a sum of geometric sums"
+    ],
+    [
+     6,
+     "",
+     6,
+     "H15.xvolumes",
+     [
+      "H14.substitution"
+     ],
+     "Volume of revolution needing a substitution"
+    ],
+    [
+     7,
+     "",
+     7,
+     "H4.induction",
+     [
+      "3.terms"
+     ],
+     "Induction on a sum of binomial coefficients"
+    ],
+    [
+     8,
+     "a",
+     5,
+     "H17.standard",
+     [],
+     "Maclaurin series of sin(x²) and its square by substitution"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "H17.standard",
+     [
+      "10.identities"
+     ],
+     "Series of a product using the double angle"
+    ],
+    [
+     9,
+     "a",
+     2,
+     "H6.transformations",
+     [],
+     "Sketch y = f(|x|) from a given graph"
+    ],
+    [
+     9,
+     "b",
+     2,
+     "H6.symmetry",
+     [],
+     "Sketch an odd function from half of its graph"
+    ],
+    [
+     9,
+     "c",
+     2,
+     "H6.symmetry",
+     [
+      "20.definite"
+     ],
+     "Integrals of an odd function by symmetry"
+    ],
+    [
+     10,
+     "a",
+     5,
+     "7.rational",
+     [],
+     "Sketch a rational function with intercepts and asymptotes"
+    ],
+    [
+     10,
+     "b",
+     1,
+     "7.rational",
+     [],
+     "Range of a rational function"
+    ],
+    [
+     10,
+     "c",
+     1,
+     "6.forms",
+     [],
+     "Second root from the axis of symmetry"
+    ],
+    [
+     10,
+     "d",
+     3,
+     "6.forms",
+     [
+      "B3.expand"
+     ],
+     "Coefficients of a quadratic from its roots"
+    ],
+    [
+     10,
+     "e",
+     2,
+     "6.forms",
+     [],
+     "y-coordinate of the vertex"
+    ],
+    [
+     10,
+     "f",
+     4,
+     "H5.roots",
+     [
+      "B3.simplify"
+     ],
+     "Product of the solutions of f(x) = g(x) from the resulting cubic"
+    ],
+    [
+     11,
+     "a",
+     2,
+     "H5.factor",
+     [],
+     "Factor theorem"
+    ],
+    [
+     11,
+     "b",
+     3,
+     "H5.factor",
+     [
+      "B6.factorising"
+     ],
+     "Cubic as a product of linear factors"
+    ],
+    [
+     11,
+     "c",
+     3,
+     "H1.partial",
+     [],
+     "Partial fractions with two linear factors"
+    ],
+    [
+     11,
+     "d",
+     2,
+     "H1.partial",
+     [
+      "B3.addsub"
+     ],
+     "Show a further partial fraction identity"
+    ],
+    [
+     11,
+     "e",
+     4,
+     "H14.partial",
+     [
+      "H14.standard"
+     ],
+     "Integrate using partial fractions"
+    ],
+    [
+     11,
+     "f",
+     3,
+     "H13.limits",
+     [
+      "7.rational"
+     ],
+     "Limits of a rational function at a point and at infinity"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "H2.arithmetic",
+     [
+      "3.terms"
+     ],
+     "Real and imaginary parts of (a + bi)³"
+    ],
+    [
+     12,
+     "b",
+     2,
+     "H2.arithmetic",
+     [],
+     "Show a complex number is a cube root"
+    ],
+    [
+     12,
+     "c",
+     2,
+     "H3.demoivre",
+     [
+      "H3.conjugate"
+     ],
+     "The other cube roots in Cartesian form"
+    ],
+    [
+     12,
+     "d",
+     3,
+     "H2.argand",
+     [
+      "9.cosine"
+     ],
+     "Area of the triangle formed by the roots"
+    ],
+    [
+     12,
+     "e",
+     4,
+     "H3.polar",
+     [],
+     "Rotate the roots and give them in Euler form"
+    ],
+    [
+     12,
+     "f",
+     3,
+     "H3.demoivre",
+     [],
+     "Equation whose roots are the rotated points"
+    ],
+    [
+     12,
+     "g",
+     3,
+     "H3.demoivre",
+     [],
+     "Smallest n for which all six points are nth roots of a real number"
+    ]
+   ]
+  },
+  "May 2024 TZ1 P2": {
+   "session": "May 2024",
+   "zone": "TZ1",
+   "paper": "P2",
+   "code": "2224-7102",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "2.finance",
+     [],
+     "Value after a percentage depreciation"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "2.finance",
+     [
+      "2.geometric"
+     ],
+     "Value after further years of depreciation"
+    ],
+    [
+     1,
+     "c",
+     3,
+     "2.finance",
+     [
+      "7.solving"
+     ],
+     "Least n for the value to fall below a percentage"
+    ],
+    [
+     2,
+     "a",
+     3,
+     "8.rightangled",
+     [],
+     "Radius of a cone from an angle of elevation"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "8.volume",
+     [],
+     "Volume of the cone"
+    ],
+    [
+     3,
+     "a",
+     2,
+     "16.probabilities",
+     [],
+     "Probability above a number of standard deviations"
+    ],
+    [
+     3,
+     "b",
+     2,
+     "16.inverse",
+     [],
+     "Number of standard deviations for a given probability"
+    ],
+    [
+     4,
+     "a",
+     2,
+     "21.differentiating",
+     [
+      "5.features"
+     ],
+     "When a particle changes direction from a velocity graph"
+    ],
+    [
+     4,
+     "b",
+     2,
+     "21.differentiating",
+     [
+      "5.features"
+     ],
+     "Times when displacement is increasing"
+    ],
+    [
+     4,
+     "c",
+     2,
+     "21.integrating",
+     [],
+     "Displacement by integrating velocity"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "13.regression",
+     [],
+     "Pearson correlation coefficient"
+    ],
+    [
+     5,
+     "b",
+     1,
+     "13.regression",
+     [],
+     "Why extrapolation is unreliable"
+    ],
+    [
+     5,
+     "c",
+     4,
+     "13.regression",
+     [],
+     "Use the regression line of x on y"
+    ],
+    [
+     6,
+     "a",
+     2,
+     "15.binomial",
+     [],
+     "Binomial probability of exactly k"
+    ],
+    [
+     6,
+     "b",
+     2,
+     "15.binomial",
+     [],
+     "Binomial probability of at least k"
+    ],
+    [
+     6,
+     "c",
+     2,
+     "14.combined",
+     [],
+     "First success on a given trial"
+    ],
+    [
+     7,
+     "",
+     7,
+     "H16.integrating",
+     [],
+     "Linear differential equation with an integrating factor"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "H12.continuous",
+     [],
+     "Unknown in a piecewise pdf"
+    ],
+    [
+     8,
+     "b",
+     4,
+     "H12.continuous",
+     [
+      "7.solving"
+     ],
+     "Median of a piecewise pdf"
+    ],
+    [
+     9,
+     "a",
+     3,
+     "H1.counting",
+     [],
+     "Seating with two people together"
+    ],
+    [
+     9,
+     "b",
+     4,
+     "H1.counting",
+     [],
+     "Seating with one pair together and another pair apart"
+    ],
+    [
+     10,
+     "a",
+     3,
+     "11.modelling",
+     [
+      "5.features"
+     ],
+     "Time between low and high tide"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "11.modelling",
+     [
+      "7.solving"
+     ],
+     "Time the height stays below a level"
+    ],
+    [
+     10,
+     "c",
+     2,
+     "11.modelling",
+     [
+      "18.chain"
+     ],
+     "Rate of change of a trig model"
+    ],
+    [
+     10,
+     "d",
+     7,
+     "11.graphs",
+     [
+      "11.modelling"
+     ],
+     "Parameters of a sine model from high and low tide"
+    ],
+    [
+     10,
+     "e",
+     2,
+     "11.modelling",
+     [
+      "7.solving"
+     ],
+     "When two models first give the same height"
+    ],
+    [
+     11,
+     "a",
+     5,
+     "H13.implicit",
+     [
+      "18.chain"
+     ],
+     "Implicit differentiation with an exponential"
+    ],
+    [
+     11,
+     "b",
+     9,
+     "H13.implicit",
+     [
+      "1.logs",
+      "7.solving"
+     ],
+     "Points with horizontal tangents"
+    ],
+    [
+     11,
+     "c",
+     1,
+     "H13.implicit",
+     [
+      "4.inverse"
+     ],
+     "Vertical tangents by symmetry in y = x"
+    ],
+    [
+     11,
+     "d",
+     4,
+     "H13.implicit",
+     [
+      "7.solving"
+     ],
+     "Point with a given gradient"
+    ],
+    [
+     12,
+     "a",
+     2,
+     "H11.vector",
+     [
+      "H9.scalar"
+     ],
+     "Identity linking scalar and vector products"
+    ],
+    [
+     12,
+     "b",
+     13,
+     "H11.vector",
+     [
+      "H9.scalar",
+      "H9.basics",
+      "B5.simultaneous"
+     ],
+     "Unknown coordinates from a scalar product and an area"
+    ],
+    [
+     12,
+     "c",
+     5,
+     "H11.vector",
+     [
+      "H9.scalar"
+     ],
+     "Vector perpendicular to two others with a given area"
+    ]
+   ]
+  },
+  "May 2024 TZ1 P3": {
+   "session": "May 2024",
+   "zone": "TZ1",
+   "paper": "P3",
+   "code": "2224-7103",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a(i)",
+     2,
+     "14.combined",
+     [],
+     "First success on a given trial"
+    ],
+    [
+     1,
+     "a(ii)",
+     3,
+     "14.combined",
+     [],
+     "At least one success in n trials"
+    ],
+    [
+     1,
+     "b(i)",
+     1,
+     "14.combined",
+     [],
+     "Explain the geometric probability formula"
+    ],
+    [
+     1,
+     "b(ii)",
+     1,
+     "15.drv",
+     [],
+     "Expected value as an infinite sum"
+    ],
+    [
+     1,
+     "c(i)",
+     4,
+     "2.infinity",
+     [
+      "17.differentiating"
+     ],
+     "Differentiate an infinite geometric series"
+    ],
+    [
+     1,
+     "c(ii)",
+     2,
+     "15.drv",
+     [
+      "2.infinity"
+     ],
+     "Expected value of a geometric distribution"
+    ],
+    [
+     1,
+     "d",
+     2,
+     "H12.discrete",
+     [],
+     "Mean and variance for a given p"
+    ],
+    [
+     1,
+     "e",
+     2,
+     "14.combined",
+     [],
+     "Probability with a changing success probability"
+    ],
+    [
+     1,
+     "f",
+     1,
+     "14.combined",
+     [],
+     "Explain why the variable is bounded"
+    ],
+    [
+     1,
+     "g(i)",
+     2,
+     "15.drv",
+     [],
+     "Missing probabilities in a distribution"
+    ],
+    [
+     1,
+     "g(ii)",
+     2,
+     "15.drv",
+     [],
+     "Show an expected value"
+    ],
+    [
+     1,
+     "g(iii)",
+     2,
+     "H12.discrete",
+     [],
+     "Variance of a discrete distribution"
+    ],
+    [
+     1,
+     "h(i)",
+     1,
+     "15.drv",
+     [],
+     "Parameter giving equal means"
+    ],
+    [
+     1,
+     "h(ii)",
+     1,
+     "H12.discrete",
+     [],
+     "Variance for that parameter"
+    ],
+    [
+     1,
+     "h(iii)",
+     1,
+     "H12.discrete",
+     [],
+     "Compare two models by their variances"
+    ],
+    [
+     2,
+     "a",
+     3,
+     "18.second",
+     [],
+     "Second derivative of a quartic"
+    ],
+    [
+     2,
+     "b",
+     4,
+     "19.inflexion",
+     [],
+     "Points of inflexion"
+    ],
+    [
+     2,
+     "c",
+     2,
+     "4.lines",
+     [],
+     "Line through the two points of inflexion"
+    ],
+    [
+     2,
+     "d",
+     2,
+     "5.features",
+     [
+      "7.solving"
+     ],
+     "Further intersection of the line and the curve with a GDC"
+    ],
+    [
+     2,
+     "e",
+     3,
+     "19.inflexion",
+     [],
+     "Points of inflexion of a general quartic"
+    ],
+    [
+     2,
+     "f(i)",
+     1,
+     "19.inflexion",
+     [],
+     "Coordinates of one point of inflexion"
+    ],
+    [
+     2,
+     "f(ii)",
+     2,
+     "19.inflexion",
+     [],
+     "Coordinates of the other in terms of parameters"
+    ],
+    [
+     2,
+     "g",
+     2,
+     "4.lines",
+     [
+      "B3.expand"
+     ],
+     "Line through the points of inflexion in general"
+    ],
+    [
+     2,
+     "h",
+     7,
+     "H5.roots",
+     [
+      "H5.factor",
+      "B6.formula"
+     ],
+     "Other intersections from a quartic with known roots"
+    ],
+    [
+     2,
+     "i",
+     2,
+     "B2.surds",
+     [
+      "H5.roots"
+     ],
+     "Exact ratio of lengths (golden ratio)"
+    ]
+   ]
+  },
+  "May 2024 TZ2 P1": {
+   "session": "May 2024",
+   "zone": "TZ2",
+   "paper": "P1",
+   "code": "2224-7106",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "",
+     4,
+     "11.analytic",
+     [],
+     "Tan equation in degrees on an interval"
+    ],
+    [
+     2,
+     "",
+     5,
+     "1.equations",
+     [
+      "B6.factorising"
+     ],
+     "Exponential equation as a quadratic in 3ˣ"
+    ],
+    [
+     3,
+     "a",
+     4,
+     "4.lines",
+     [
+      "B7.equations"
+     ],
+     "Midpoint and a line of symmetry"
+    ],
+    [
+     3,
+     "b",
+     3,
+     "B9.rightangled",
+     [
+      "B7.parallel"
+     ],
+     "Area of a kite from coordinates"
+    ],
+    [
+     4,
+     "a",
+     2,
+     "14.combined",
+     [],
+     "Complete a tree diagram in terms of k"
+    ],
+    [
+     4,
+     "b",
+     4,
+     "14.combined",
+     [
+      "6.equations"
+     ],
+     "Form and solve a quadratic in k; reject the invalid root"
+    ],
+    [
+     5,
+     "a",
+     1,
+     "7.rational",
+     [],
+     "Horizontal asymptote"
+    ],
+    [
+     5,
+     "b",
+     7,
+     "6.discriminant",
+     [
+      "7.rational",
+      "5.features"
+     ],
+     "Number of intersections of a line and a rational curve"
+    ],
+    [
+     6,
+     "a",
+     1,
+     "16.properties",
+     [],
+     "Percentage beyond two standard deviations"
+    ],
+    [
+     6,
+     "b",
+     4,
+     "H12.bayes",
+     [
+      "16.properties"
+     ],
+     "Conditional probability across two normal populations"
+    ],
+    [
+     7,
+     "a",
+     1,
+     "H5.roots",
+     [],
+     "Sum of the roots of a cubic"
+    ],
+    [
+     7,
+     "b",
+     3,
+     "H3.conjugate",
+     [
+      "H5.roots"
+     ],
+     "Conjugate roots and the sum of the roots of a quintic"
+    ],
+    [
+     7,
+     "c",
+     3,
+     "H5.roots",
+     [
+      "H5.factor"
+     ],
+     "Product of roots to find the remaining roots"
+    ],
+    [
+     8,
+     "",
+     6,
+     "H13.limits",
+     [
+      "H14.standard"
+     ],
+     "l'Hôpital's rule with reciprocal trig functions"
+    ],
+    [
+     9,
+     "a",
+     1,
+     "H1.counting",
+     [],
+     "Number of ways to choose a group"
+    ],
+    [
+     9,
+     "b",
+     6,
+     "H1.counting",
+     [
+      "B6.factorising"
+     ],
+     "Count with two people kept apart and solve for n"
+    ],
+    [
+     10,
+     "a",
+     2,
+     "2.arithmetic",
+     [],
+     "Show a relation between terms of an arithmetic sequence"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "2.geometric",
+     [],
+     "Show a relation between terms of a geometric sequence"
+    ],
+    [
+     10,
+     "c",
+     2,
+     "2.arithmetic",
+     [
+      "B5.inequalities"
+     ],
+     "Show an inequality between the sequences"
+    ],
+    [
+     10,
+     "d",
+     4,
+     "2.geometric",
+     [
+      "2.arithmetic"
+     ],
+     "First four terms of both sequences"
+    ],
+    [
+     10,
+     "e",
+     6,
+     "2.arithmetic",
+     [
+      "1.logs"
+     ],
+     "Sum of a sequence with log terms"
+    ],
+    [
+     11,
+     "a",
+     1,
+     "H11.planes",
+     [],
+     "Verify a point lies on a plane"
+    ],
+    [
+     11,
+     "b",
+     5,
+     "H11.planes",
+     [
+      "H9.scalar"
+     ],
+     "Perpendicular planes and a point on the plane"
+    ],
+    [
+     11,
+     "c",
+     2,
+     "H11.planes",
+     [],
+     "Parallel planes: proportional normals"
+    ],
+    [
+     11,
+     "d",
+     7,
+     "H11.intersections",
+     [
+      "H10.equations"
+     ],
+     "Line meets a plane; distance between parallel planes"
+    ],
+    [
+     11,
+     "e",
+     4,
+     "H11.planes",
+     [],
+     "Third parallel plane at a given distance"
+    ],
+    [
+     12,
+     "a",
+     8,
+     "H4.induction",
+     [
+      "18.chain"
+     ],
+     "Induction for the nth derivative"
+    ],
+    [
+     12,
+     "b",
+     2,
+     "H17.finding",
+     [],
+     "Maclaurin series from the derivatives"
+    ],
+    [
+     12,
+     "c",
+     4,
+     "H17.standard",
+     [
+      "H1.binomial"
+     ],
+     "Multiply two series"
+    ],
+    [
+     12,
+     "d",
+     1,
+     "H1.binomial",
+     [],
+     "Interval of validity"
+    ],
+    [
+     12,
+     "e",
+     5,
+     "H17.standard",
+     [
+      "B2.surds"
+     ],
+     "Use the series to approximate a surd"
+    ]
+   ]
+  },
+  "May 2024 TZ2 P2": {
+   "session": "May 2024",
+   "zone": "TZ2",
+   "paper": "P2",
+   "code": "2224-7107",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     3,
+     "7.solving",
+     [],
+     "Intersections of a quadratic and an exponential with a GDC"
+    ],
+    [
+     1,
+     "b",
+     3,
+     "20.definite",
+     [
+      "5.features"
+     ],
+     "Area between the two curves"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "13.regression",
+     [],
+     "Regression line passes through the mean point"
+    ],
+    [
+     2,
+     "b",
+     4,
+     "13.averages",
+     [
+      "B5.simultaneous"
+     ],
+     "Missing data values from the means"
+    ],
+    [
+     3,
+     "a",
+     1,
+     "B4.substitution",
+     [],
+     "Read a value from the context"
+    ],
+    [
+     3,
+     "b",
+     2,
+     "1.logs",
+     [
+      "B4.substitution"
+     ],
+     "Loudness from a log formula"
+    ],
+    [
+     3,
+     "c",
+     3,
+     "1.equations",
+     [],
+     "Solve a log equation for the intensity"
+    ],
+    [
+     4,
+     "a",
+     1,
+     "21.differentiating",
+     [],
+     "Velocity at a given time"
+    ],
+    [
+     4,
+     "b",
+     2,
+     "5.features",
+     [
+      "21.differentiating"
+     ],
+     "Maximum velocity with a GDC"
+    ],
+    [
+     4,
+     "c",
+     3,
+     "21.differentiating",
+     [
+      "5.features"
+     ],
+     "Acceleration when the particle changes direction"
+    ],
+    [
+     5,
+     "",
+     5,
+     "15.binomial",
+     [
+      "7.solving"
+     ],
+     "Least n for P(X ≥ 1) above a value"
+    ],
+    [
+     6,
+     "",
+     6,
+     "H13.rates",
+     [
+      "8.volume"
+     ],
+     "Rate of change of the radius of a growing sphere"
+    ],
+    [
+     7,
+     "",
+     5,
+     "H15.yvolumes",
+     [
+      "1.equations"
+     ],
+     "Volume of revolution about the y-axis"
+    ],
+    [
+     8,
+     "a",
+     7,
+     "H3.polar",
+     [
+      "10.identities"
+     ],
+     "Modulus and argument using double-angle identities"
+    ],
+    [
+     8,
+     "b",
+     3,
+     "H3.demoivre",
+     [
+      "11.analytic"
+     ],
+     "Solve an equation linking argument and modulus"
+    ],
+    [
+     9,
+     "",
+     8,
+     "H6.rational",
+     [
+      "18.productquotient",
+      "19.maxmin"
+     ],
+     "Parameters of a rational function from a minimum and an asymptote"
+    ],
+    [
+     10,
+     "a",
+     2,
+     "H12.continuous",
+     [
+      "19.maxmin"
+     ],
+     "Mode of a continuous distribution"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "H12.continuous",
+     [],
+     "Probability from a pdf"
+    ],
+    [
+     10,
+     "c",
+     3,
+     "H12.continuous",
+     [
+      "7.solving"
+     ],
+     "Median of a pdf"
+    ],
+    [
+     10,
+     "d",
+     3,
+     "H12.continuous",
+     [
+      "B4.substitution"
+     ],
+     "Probability of spending at most an amount"
+    ],
+    [
+     10,
+     "e",
+     5,
+     "H12.continuous",
+     [
+      "15.drv"
+     ],
+     "Expected cost with a discount"
+    ],
+    [
+     11,
+     "a",
+     3,
+     "B9.rightangled",
+     [],
+     "Chord length from a right-angled triangle"
+    ],
+    [
+     11,
+     "b",
+     1,
+     "9.radians",
+     [],
+     "Angular speed in radians"
+    ],
+    [
+     11,
+     "c",
+     4,
+     "9.radians",
+     [
+      "B9.rightangled"
+     ],
+     "Time a chord is watered"
+    ],
+    [
+     11,
+     "d",
+     1,
+     "9.radians",
+     [],
+     "Angle turned in terms of t"
+    ],
+    [
+     11,
+     "e",
+     3,
+     "9.sine",
+     [],
+     "Sine rule to model a distance"
+    ],
+    [
+     11,
+     "f",
+     1,
+     "B4.substitution",
+     [],
+     "Initial distance from a model"
+    ],
+    [
+     11,
+     "g",
+     4,
+     "7.solving",
+     [
+      "11.modelling"
+     ],
+     "When two models meet"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "H16.euler",
+     [],
+     "Euler's method"
+    ],
+    [
+     12,
+     "b",
+     4,
+     "H14.standard",
+     [
+      "18.chain"
+     ],
+     "Derivative of a log of a trig function"
+    ],
+    [
+     12,
+     "c",
+     4,
+     "H16.integrating",
+     [],
+     "Show an integrating factor"
+    ],
+    [
+     12,
+     "d",
+     5,
+     "H16.integrating",
+     [
+      "H14.standard"
+     ],
+     "Solve the linear differential equation"
+    ],
+    [
+     12,
+     "e",
+     3,
+     "H16.euler",
+     [
+      "18.productquotient"
+     ],
+     "Why Euler's method underestimates here"
+    ],
+    [
+     12,
+     "f",
+     2,
+     "17.increasing",
+     [
+      "H8.reciprocal"
+     ],
+     "Positive gradient from the differential equation"
+    ]
+   ]
+  },
+  "May 2024 TZ2 P3": {
+   "session": "May 2024",
+   "zone": "TZ2",
+   "paper": "P3",
+   "code": "2224-7108",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a(i)",
+     2,
+     "18.chain",
+     [],
+     "Derivative of a reciprocal function"
+    ],
+    [
+     1,
+     "a(ii)",
+     2,
+     "17.differentiating",
+     [
+      "B3.simplify"
+     ],
+     "Product of two derivatives"
+    ],
+    [
+     1,
+     "a(iii)",
+     4,
+     "18.productquotient",
+     [
+      "B3.addsub"
+     ],
+     "Show the product rule gives the same result"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "B4.rearranging",
+     [
+      "18.productquotient"
+     ],
+     "Rearrange a differential identity"
+    ],
+    [
+     1,
+     "c",
+     2,
+     "H16.separable",
+     [
+      "20.inspection"
+     ],
+     "Integrate to find f as an exponential"
+    ],
+    [
+     1,
+     "d",
+     5,
+     "20.indefinite",
+     [
+      "18.productquotient"
+     ],
+     "Find f for a given g"
+    ],
+    [
+     1,
+     "e",
+     7,
+     "H14.standard",
+     [
+      "10.identities"
+     ],
+     "Find f for a trig g, integrating cot x"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "H1.counting",
+     [],
+     "Number of outcomes from three dice"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "6.discriminant",
+     [],
+     "Verify a repeated root"
+    ],
+    [
+     2,
+     "c",
+     6,
+     "6.discriminant",
+     [
+      "14.samplespace"
+     ],
+     "Probability that a random quadratic has a repeated root"
+    ],
+    [
+     2,
+     "d",
+     3,
+     "6.discriminant",
+     [
+      "B5.inequalities"
+     ],
+     "Possible values of ac for two roots"
+    ],
+    [
+     2,
+     "e(i)",
+     1,
+     "H1.counting",
+     [
+      "6.discriminant"
+     ],
+     "Count quadratics with two roots for one case"
+    ],
+    [
+     2,
+     "e(ii)",
+     2,
+     "H1.counting",
+     [
+      "6.discriminant"
+     ],
+     "Count quadratics for another case"
+    ],
+    [
+     2,
+     "f",
+     6,
+     "14.samplespace",
+     [
+      "H1.counting",
+      "6.discriminant"
+     ],
+     "Probability of two distinct roots"
+    ],
+    [
+     2,
+     "g",
+     3,
+     "16.probabilities",
+     [
+      "6.discriminant"
+     ],
+     "Probability of two intercepts with a normal coefficient"
+    ],
+    [
+     2,
+     "h",
+     7,
+     "16.probabilities",
+     [
+      "B5.inequalities",
+      "B6.inequalities"
+     ],
+     "Conditional probability that both roots exceed a value"
+    ]
+   ]
+  },
+  "November 2024 P1": {
+   "session": "November 2024",
+   "zone": "TZ0",
+   "paper": "P1",
+   "code": "8824-9700",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     3,
+     "9.radians",
+     [],
+     "Radius from the area of a sector"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "9.radians",
+     [],
+     "Perimeter of the sector"
+    ],
+    [
+     2,
+     "a",
+     3,
+     "14.samplespace",
+     [],
+     "P(A ∩ B) from P(A ∪ B)"
+    ],
+    [
+     2,
+     "b",
+     3,
+     "14.conditional",
+     [],
+     "Conditional probability of complements"
+    ],
+    [
+     3,
+     "",
+     4,
+     "3.proof",
+     [
+      "B3.expand"
+     ],
+     "Prove an expression is a multiple of 12"
+    ],
+    [
+     4,
+     "",
+     6,
+     "9.cosine",
+     [
+      "10.identities"
+     ],
+     "Cosine rule then a double-angle identity"
+    ],
+    [
+     5,
+     "",
+     6,
+     "2.arithmetic",
+     [
+      "B5.simultaneous"
+     ],
+     "Term number of a zero term from a term and a sum"
+    ],
+    [
+     6,
+     "a",
+     3,
+     "6.equations",
+     [
+      "B6.inequalities"
+     ],
+     "Quadratic inequality"
+    ],
+    [
+     6,
+     "b",
+     2,
+     "4.inverse",
+     [
+      "6.forms"
+     ],
+     "Largest domain for an inverse to exist"
+    ],
+    [
+     7,
+     "a",
+     3,
+     "H8.reciprocal",
+     [],
+     "Range of a sec function"
+    ],
+    [
+     7,
+     "b",
+     4,
+     "H15.xvolumes",
+     [
+      "H14.standard"
+     ],
+     "Volume of revolution of sec x"
+    ],
+    [
+     8,
+     "a",
+     1,
+     "H9.basics",
+     [],
+     "Position vector of a point on a line segment"
+    ],
+    [
+     8,
+     "b",
+     7,
+     "H9.scalar",
+     [],
+     "Perpendicular vectors with a scalar product"
+    ],
+    [
+     9,
+     "a",
+     6,
+     "H8.compound",
+     [
+      "10.identities"
+     ],
+     "Prove a compound-angle identity"
+    ],
+    [
+     9,
+     "b",
+     3,
+     "H8.compound",
+     [
+      "11.analytic"
+     ],
+     "Use the identity to solve an equation"
+    ],
+    [
+     10,
+     "a",
+     3,
+     "8.volume",
+     [],
+     "Surface area of a hollow cylinder"
+    ],
+    [
+     10,
+     "b",
+     6,
+     "8.volume",
+     [
+      "B4.rearranging"
+     ],
+     "Volume in terms of r"
+    ],
+    [
+     10,
+     "c",
+     2,
+     "17.differentiating",
+     [],
+     "Differentiate the volume"
+    ],
+    [
+     10,
+     "d",
+     3,
+     "19.optimisation",
+     [],
+     "Radius for maximum volume"
+    ],
+    [
+     10,
+     "e",
+     3,
+     "19.optimisation",
+     [
+      "B2.surds"
+     ],
+     "Exact maximum volume"
+    ],
+    [
+     11,
+     "a",
+     2,
+     "H13.limits",
+     [],
+     "Limit at infinity (l'Hôpital or otherwise)"
+    ],
+    [
+     11,
+     "b",
+     6,
+     "18.productquotient",
+     [
+      "B3.simplify"
+     ],
+     "Quotient rule and a related identity"
+    ],
+    [
+     11,
+     "c",
+     5,
+     "H13.implicit",
+     [
+      "18.chain"
+     ],
+     "Higher derivatives in terms of y"
+    ],
+    [
+     11,
+     "d",
+     4,
+     "H17.finding",
+     [],
+     "Maclaurin series from derivatives"
+    ],
+    [
+     12,
+     "a",
+     6,
+     "H3.demoivre",
+     [],
+     "Fourth roots of a complex number"
+    ],
+    [
+     12,
+     "b",
+     3,
+     "H3.polar",
+     [
+      "2.geometric"
+     ],
+     "Common ratio of the roots in Cartesian form"
+    ],
+    [
+     12,
+     "c",
+     3,
+     "H2.argand",
+     [],
+     "Plot the roots on an Argand diagram"
+    ],
+    [
+     12,
+     "d",
+     3,
+     "H3.conjugate",
+     [
+      "H3.demoivre"
+     ],
+     "Equation whose roots are the conjugates"
+    ],
+    [
+     12,
+     "e",
+     5,
+     "H3.demoivre",
+     [
+      "H2.argand"
+     ],
+     "Least power whose roots include the midpoints"
+    ]
+   ]
+  },
+  "November 2024 P2": {
+   "session": "November 2024",
+   "zone": "TZ0",
+   "paper": "P2",
+   "code": "8824-9701",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "5.features",
+     [],
+     "Function values from a GDC"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "5.features",
+     [
+      "7.solving"
+     ],
+     "Roots with a GDC"
+    ],
+    [
+     1,
+     "c",
+     3,
+     "5.features",
+     [],
+     "Sketch a graph on a grid"
+    ],
+    [
+     2,
+     "",
+     4,
+     "3.terms",
+     [],
+     "Coefficient of a term in a binomial expansion"
+    ],
+    [
+     3,
+     "a",
+     2,
+     "15.drv",
+     [],
+     "Unknown in a probability distribution"
+    ],
+    [
+     3,
+     "b",
+     3,
+     "15.drv",
+     [],
+     "Expected value"
+    ],
+    [
+     4,
+     "a",
+     3,
+     "4.lines",
+     [
+      "B9.rightangled"
+     ],
+     "Angle from a gradient"
+    ],
+    [
+     4,
+     "b",
+     5,
+     "B9.rightangled",
+     [
+      "8.rightangled"
+     ],
+     "Lengths in a roof cross-section"
+    ],
+    [
+     5,
+     "",
+     5,
+     "6.discriminant",
+     [
+      "7.explog"
+     ],
+     "Values for which a log of a quadratic is defined for all x"
+    ],
+    [
+     6,
+     "a",
+     3,
+     "H12.continuous",
+     [],
+     "Mean of a piecewise pdf"
+    ],
+    [
+     6,
+     "b",
+     2,
+     "H12.discrete",
+     [],
+     "E(aX + b)"
+    ],
+    [
+     6,
+     "c",
+     3,
+     "H12.continuous",
+     [
+      "7.solving"
+     ],
+     "Median of a piecewise pdf"
+    ],
+    [
+     7,
+     "a",
+     3,
+     "H1.counting",
+     [],
+     "Seating with three people not all together"
+    ],
+    [
+     7,
+     "b",
+     3,
+     "H1.counting",
+     [],
+     "Seating with three people together"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "H2.arithmetic",
+     [],
+     "Prove ww* = |w|²"
+    ],
+    [
+     8,
+     "b",
+     4,
+     "H2.equations",
+     [
+      "H2.arithmetic"
+     ],
+     "Solve simultaneous complex equations"
+    ],
+    [
+     9,
+     "a",
+     3,
+     "2.infinity",
+     [
+      "1.logs"
+     ],
+     "Condition for a series with a log ratio to converge"
+    ],
+    [
+     9,
+     "b",
+     4,
+     "2.infinity",
+     [
+      "7.solving"
+     ],
+     "Least n for a partial sum close to the limit"
+    ],
+    [
+     10,
+     "a",
+     3,
+     "13.regression",
+     [],
+     "Linear regression and the meaning of the gradient"
+    ],
+    [
+     10,
+     "b",
+     1,
+     "13.regression",
+     [],
+     "Reliability of extrapolation"
+    ],
+    [
+     10,
+     "c",
+     3,
+     "7.explog",
+     [
+      "B4.substitution"
+     ],
+     "Exponential model: prediction and growth factor"
+    ],
+    [
+     10,
+     "d",
+     1,
+     "B4.substitution",
+     [],
+     "Prediction from a logistic model"
+    ],
+    [
+     10,
+     "e",
+     3,
+     "5.features",
+     [
+      "7.solving"
+     ],
+     "When two models differ most"
+    ],
+    [
+     10,
+     "f",
+     2,
+     "5.features",
+     [
+      "18.chain"
+     ],
+     "Rates of change of two models"
+    ],
+    [
+     10,
+     "g",
+     2,
+     "18.chain",
+     [],
+     "Interpret rates of change in context"
+    ],
+    [
+     11,
+     "a",
+     3,
+     "H10.equations",
+     [],
+     "Cartesian to vector form of a line"
+    ],
+    [
+     11,
+     "b",
+     5,
+     "H10.relationships",
+     [
+      "H9.scalar"
+     ],
+     "Shortest distance from the origin to a line"
+    ],
+    [
+     11,
+     "c",
+     3,
+     "H11.planes",
+     [
+      "H10.equations"
+     ],
+     "Verify a plane contains a line"
+    ],
+    [
+     11,
+     "d",
+     7,
+     "H10.equations",
+     [
+      "H11.planes",
+      "H9.scalar"
+     ],
+     "Line parallel to a plane through a point, meeting the z-axis"
+    ],
+    [
+     12,
+     "a",
+     4,
+     "18.productquotient",
+     [],
+     "Derivative of a rational function"
+    ],
+    [
+     12,
+     "b",
+     4,
+     "6.discriminant",
+     [
+      "19.maxmin"
+     ],
+     "Parameter values for stationary points to exist"
+    ],
+    [
+     12,
+     "c",
+     1,
+     "H6.rational",
+     [],
+     "Vertical asymptote"
+    ],
+    [
+     12,
+     "d",
+     4,
+     "H6.rational",
+     [],
+     "Oblique asymptote"
+    ],
+    [
+     12,
+     "e",
+     4,
+     "H6.rational",
+     [
+      "B6.completing"
+     ],
+     "Show the gradient exceeds a value"
+    ],
+    [
+     12,
+     "f",
+     4,
+     "H6.rational",
+     [],
+     "Sketch with both asymptotes"
+    ]
+   ]
+  },
+  "November 2024 P3": {
+   "session": "November 2024",
+   "zone": "TZ0",
+   "paper": "P3",
+   "code": "8824-9702",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "2.geometric",
+     [
+      "B4.substitution"
+     ],
+     "Verify a term from a recurrence"
+    ],
+    [
+     1,
+     "b(i)",
+     1,
+     "B4.substitution",
+     [],
+     "Verify the next term"
+    ],
+    [
+     1,
+     "b(ii)",
+     2,
+     "B4.substitution",
+     [],
+     "Next term of a recurrence"
+    ],
+    [
+     1,
+     "c(i)",
+     2,
+     "2.geometric",
+     [
+      "B3.simplify"
+     ],
+     "Simplify a closed form using a geometric sum"
+    ],
+    [
+     1,
+     "c(ii)",
+     2,
+     "2.geometric",
+     [],
+     "Evaluate a term from the closed form"
+    ],
+    [
+     1,
+     "d(i)",
+     3,
+     "2.geometric",
+     [
+      "B2.laws"
+     ],
+     "Difference of consecutive terms"
+    ],
+    [
+     1,
+     "d(ii)",
+     1,
+     "2.geometric",
+     [],
+     "Deduce the sequence is decreasing"
+    ],
+    [
+     1,
+     "e",
+     4,
+     "2.geometric",
+     [
+      "1.logs"
+     ],
+     "First year the model reaches zero"
+    ],
+    [
+     1,
+     "f",
+     3,
+     "2.geometric",
+     [
+      "B4.rearranging"
+     ],
+     "Removal rate for a constant population"
+    ],
+    [
+     1,
+     "g",
+     7,
+     "H4.induction",
+     [
+      "2.geometric"
+     ],
+     "Induction proof of a closed form for a recurrence"
+    ],
+    [
+     2,
+     "a(i)",
+     3,
+     "6.equations",
+     [
+      "B2.surds"
+     ],
+     "Exact roots of a quadratic"
+    ],
+    [
+     2,
+     "a(ii)",
+     2,
+     "B2.rationalise",
+     [],
+     "Show the roots are reciprocals"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "H2.arithmetic",
+     [],
+     "Complex roots are reciprocals"
+    ],
+    [
+     2,
+     "c",
+     2,
+     "B3.simplify",
+     [
+      "B8.notation"
+     ],
+     "Verify a polynomial identity"
+    ],
+    [
+     2,
+     "d",
+     2,
+     "H5.roots",
+     [
+      "B8.notation"
+     ],
+     "Reciprocal of a root is a root"
+    ],
+    [
+     2,
+     "e",
+     4,
+     "H5.factor",
+     [
+      "B8.notation"
+     ],
+     "Product of palindromic polynomials is palindromic"
+    ],
+    [
+     2,
+     "f",
+     6,
+     "H5.factor",
+     [
+      "B5.simultaneous"
+     ],
+     "Factorise a quartic by comparing coefficients"
+    ],
+    [
+     2,
+     "g",
+     3,
+     "H2.equations",
+     [
+      "6.equations"
+     ],
+     "All exact roots of the quartic"
+    ],
+    [
+     2,
+     "h",
+     4,
+     "H5.factor",
+     [],
+     "Show −1 is always a root (factor theorem)"
+    ]
+   ]
+  },
+  "May 2025 TZ1 P1": {
+   "session": "May 2025",
+   "zone": "TZ1",
+   "paper": "P1",
+   "code": "2225-7106",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "",
+     5,
+     "19.maxmin",
+     [
+      "17.differentiating"
+     ],
+     "Local minimum of a polynomial"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "2.finance",
+     [],
+     "Quarterly rate from a nominal rate"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "3.expansions",
+     [],
+     "Expand (1 + x)⁴"
+    ],
+    [
+     2,
+     "c",
+     4,
+     "3.expansions",
+     [
+      "2.finance"
+     ],
+     "Use the expansion to evaluate compound interest"
+    ],
+    [
+     3,
+     "",
+     4,
+     "20.definite",
+     [
+      "5.features"
+     ],
+     "Area between two exponential curves"
+    ],
+    [
+     4,
+     "a",
+     3,
+     "14.conditional",
+     [
+      "14.samplespace"
+     ],
+     "P(A ∩ B) from conditional probabilities"
+    ],
+    [
+     4,
+     "b",
+     3,
+     "14.conditional",
+     [],
+     "Show two events are independent"
+    ],
+    [
+     5,
+     "a",
+     5,
+     "2.geometric",
+     [
+      "13.averages"
+     ],
+     "Geometric areas and their mean"
+    ],
+    [
+     5,
+     "b",
+     3,
+     "13.averages",
+     [
+      "2.geometric",
+      "B2.surds"
+     ],
+     "Median of geometric terms"
+    ],
+    [
+     6,
+     "",
+     6,
+     "H10.relationships",
+     [
+      "H9.scalar"
+     ],
+     "Perpendicular intersecting lines: find the parameters"
+    ],
+    [
+     7,
+     "a",
+     1,
+     "1.logs",
+     [],
+     "Write 3 as a power of e"
+    ],
+    [
+     7,
+     "b",
+     4,
+     "H3.polar",
+     [
+      "1.logs"
+     ],
+     "Real parts using Euler form"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "1.logs",
+     [],
+     "Log inequality"
+    ],
+    [
+     8,
+     "b",
+     5,
+     "H4.induction",
+     [
+      "1.logs"
+     ],
+     "Induction proof of an inequality"
+    ],
+    [
+     9,
+     "",
+     8,
+     "H16.homogeneous",
+     [
+      "H14.partial"
+     ],
+     "Homogeneous differential equation by substitution"
+    ],
+    [
+     10,
+     "a",
+     4,
+     "6.forms",
+     [
+      "B6.completing"
+     ],
+     "Vertex form of a quadratic"
+    ],
+    [
+     10,
+     "b",
+     4,
+     "6.forms",
+     [
+      "5.features"
+     ],
+     "Sketch with intercepts and vertex"
+    ],
+    [
+     10,
+     "c",
+     4,
+     "6.equations",
+     [
+      "B6.inequalities"
+     ],
+     "Quadratic inequality"
+    ],
+    [
+     10,
+     "d",
+     3,
+     "4.composite",
+     [
+      "1.equations",
+      "7.explog"
+     ],
+     "Composite with ln and an inequality"
+    ],
+    [
+     10,
+     "e",
+     3,
+     "4.composite",
+     [
+      "B8.domain"
+     ],
+     "Domain of a composite function"
+    ],
+    [
+     11,
+     "a",
+     6,
+     "H11.intersections",
+     [
+      "H9.scalar"
+     ],
+     "Angle between two planes"
+    ],
+    [
+     11,
+     "b",
+     4,
+     "H11.planes",
+     [
+      "H9.scalar"
+     ],
+     "Plane perpendicular to two planes through a point"
+    ],
+    [
+     11,
+     "c",
+     7,
+     "H8.compound",
+     [
+      "9.sine",
+      "B2.rationalise"
+     ],
+     "Compound angle exact value and the sine rule"
+    ],
+    [
+     12,
+     "a",
+     4,
+     "H14.parts",
+     [
+      "10.identities"
+     ],
+     "Reduction formula by parts"
+    ],
+    [
+     12,
+     "b",
+     2,
+     "H14.parts",
+     [
+      "B4.rearranging"
+     ],
+     "Rearrange the reduction formula"
+    ],
+    [
+     12,
+     "c",
+     4,
+     "H14.parts",
+     [],
+     "Use the reduction formula for cos⁴x"
+    ],
+    [
+     12,
+     "d",
+     4,
+     "H15.xvolumes",
+     [
+      "H14.parts"
+     ],
+     "Volume of revolution using the result"
+    ],
+    [
+     12,
+     "e",
+     5,
+     "H17.finding",
+     [
+      "H13.limits"
+     ],
+     "Maclaurin series and a limit"
+    ]
+   ]
+  },
+  "May 2025 TZ1 P2": {
+   "session": "May 2025",
+   "zone": "TZ1",
+   "paper": "P2",
+   "code": "2225-7107",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     3,
+     "9.radians",
+     [],
+     "Area of a sector"
+    ],
+    [
+     1,
+     "b",
+     3,
+     "9.radians",
+     [
+      "8.volume"
+     ],
+     "Radius of a cone made from a sector"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "11.graphs",
+     [],
+     "Period of a tan function"
+    ],
+    [
+     2,
+     "b",
+     3,
+     "11.graphs",
+     [
+      "B5.simultaneous"
+     ],
+     "Parameters of a tan function from two points"
+    ],
+    [
+     3,
+     "",
+     6,
+     "20.definite",
+     [
+      "20.indefinite"
+     ],
+     "Population from a rate of change"
+    ],
+    [
+     4,
+     "a",
+     2,
+     "13.regression",
+     [],
+     "Choose the correct regression line"
+    ],
+    [
+     4,
+     "b",
+     3,
+     "13.regression",
+     [
+      "B5.simultaneous"
+     ],
+     "Mean point from both regression lines"
+    ],
+    [
+     4,
+     "c",
+     3,
+     "16.unknown",
+     [
+      "16.inverse"
+     ],
+     "Unknown standard deviation"
+    ],
+    [
+     5,
+     "a",
+     3,
+     "18.chain",
+     [
+      "17.tangents"
+     ],
+     "Gradient of a tangent to a cos curve"
+    ],
+    [
+     5,
+     "b",
+     3,
+     "17.tangents",
+     [
+      "4.lines",
+      "7.solving"
+     ],
+     "Points where a tangent has a given angle"
+    ],
+    [
+     6,
+     "a",
+     3,
+     "H8.reciprocal",
+     [
+      "5.features"
+     ],
+     "Rewrite and sketch a cot function"
+    ],
+    [
+     6,
+     "b",
+     1,
+     "4.inverse",
+     [
+      "7.solving"
+     ],
+     "Value of an inverse with a GDC"
+    ],
+    [
+     6,
+     "c",
+     3,
+     "H8.reciprocal",
+     [
+      "10.identities"
+     ],
+     "Exact value from sec α"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "H10.equations",
+     [
+      "H9.basics"
+     ],
+     "Speed from a velocity vector"
+    ],
+    [
+     7,
+     "b",
+     3,
+     "H9.scalar",
+     [
+      "B9.rightangled"
+     ],
+     "Angle of descent"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "H3.polar",
+     [],
+     "Sum of sines as the imaginary part of exponentials"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "H3.polar",
+     [],
+     "Euler form of a sum"
+    ],
+    [
+     8,
+     "c",
+     3,
+     "H3.polar",
+     [
+      "11.graphs"
+     ],
+     "Write the sum as one sine"
+    ],
+    [
+     9,
+     "a",
+     3,
+     "H16.euler",
+     [],
+     "Euler's method"
+    ],
+    [
+     9,
+     "b",
+     3,
+     "H16.euler",
+     [],
+     "Overestimate or underestimate"
+    ],
+    [
+     10,
+     "a",
+     1,
+     "B4.substitution",
+     [],
+     "Count from a pattern"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "2.arithmetic",
+     [],
+     "Next term of a pattern"
+    ],
+    [
+     10,
+     "c",
+     3,
+     "2.arithmetic",
+     [],
+     "Show a formula for the total"
+    ],
+    [
+     10,
+     "d",
+     3,
+     "6.equations",
+     [
+      "B6.inequalities"
+     ],
+     "Maximum rows from a limit"
+    ],
+    [
+     10,
+     "e",
+     2,
+     "7.solving",
+     [],
+     "Least n meeting a divisibility condition"
+    ],
+    [
+     10,
+     "f",
+     5,
+     "B9.rightangled",
+     [
+      "6.equations"
+     ],
+     "Cards for a stack taller than a height"
+    ],
+    [
+     11,
+     "a",
+     4,
+     "H12.continuous",
+     [],
+     "Area, mode and median comparison"
+    ],
+    [
+     11,
+     "b",
+     2,
+     "H12.continuous",
+     [],
+     "Probability from a pdf"
+    ],
+    [
+     11,
+     "c",
+     3,
+     "H12.continuous",
+     [
+      "14.conditional"
+     ],
+     "Conditional probability from a pdf"
+    ],
+    [
+     11,
+     "d",
+     3,
+     "H12.continuous",
+     [
+      "7.solving"
+     ],
+     "Lower quartile"
+    ],
+    [
+     11,
+     "e",
+     5,
+     "H12.discrete",
+     [
+      "B5.simultaneous"
+     ],
+     "Linear transformation of a mean"
+    ],
+    [
+     11,
+     "f",
+     2,
+     "H12.discrete",
+     [],
+     "Variance of a linear transformation"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "H6.symmetry",
+     [],
+     "Show a function is even"
+    ],
+    [
+     12,
+     "b",
+     2,
+     "2.geometric",
+     [],
+     "Write out terms of a series"
+    ],
+    [
+     12,
+     "c",
+     5,
+     "2.infinity",
+     [
+      "B5.inequalities"
+     ],
+     "Convergence interval and the sum to infinity"
+    ],
+    [
+     12,
+     "d",
+     6,
+     "4.inverse",
+     [
+      "17.increasing"
+     ],
+     "Existence and expression of an inverse"
+    ],
+    [
+     12,
+     "e",
+     4,
+     "20.definite",
+     [
+      "4.inverse"
+     ],
+     "Area between a function and its inverse"
+    ]
+   ]
+  },
+  "May 2025 TZ1 P3": {
+   "session": "May 2025",
+   "zone": "TZ1",
+   "paper": "P3",
+   "code": "2225-7108",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "15.drv",
+     [],
+     "Expected value"
+    ],
+    [
+     1,
+     "b",
+     1,
+     "B4.substitution",
+     [],
+     "Evaluate a generating function at 1"
+    ],
+    [
+     1,
+     "c(i)",
+     2,
+     "17.differentiating",
+     [],
+     "Differentiate a polynomial"
+    ],
+    [
+     1,
+     "c(ii)",
+     3,
+     "15.drv",
+     [
+      "17.differentiating"
+     ],
+     "Show the derivative at 1 is the mean"
+    ],
+    [
+     1,
+     "d",
+     5,
+     "14.combined",
+     [
+      "H1.counting"
+     ],
+     "Probabilities without replacement as coefficients"
+    ],
+    [
+     1,
+     "e(i)",
+     2,
+     "14.combined",
+     [],
+     "Biased-coin probability from a coefficient"
+    ],
+    [
+     1,
+     "e(ii)",
+     4,
+     "14.combined",
+     [
+      "15.drv"
+     ],
+     "Generating polynomial for two coins"
+    ],
+    [
+     1,
+     "f",
+     4,
+     "18.productquotient",
+     [
+      "15.drv"
+     ],
+     "Mean of a sum via the product rule"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "18.second",
+     [],
+     "Second derivative of a linear function"
+    ],
+    [
+     2,
+     "b(i)",
+     1,
+     "19.maxmin",
+     [],
+     "Where a derivative is zero"
+    ],
+    [
+     2,
+     "b(ii)",
+     2,
+     "B4.substitution",
+     [],
+     "Maximum value in terms of a"
+    ],
+    [
+     2,
+     "b(iii)",
+     2,
+     "H13.limits",
+     [],
+     "Limit at infinity and its meaning"
+    ],
+    [
+     2,
+     "b(iv)",
+     2,
+     "B4.substitution",
+     [],
+     "Compare two maxima"
+    ],
+    [
+     2,
+     "c(i)",
+     2,
+     "19.maxmin",
+     [
+      "B2.surds"
+     ],
+     "Exact x of a maximum"
+    ],
+    [
+     2,
+     "c(ii)",
+     4,
+     "B2.surds",
+     [
+      "B4.substitution"
+     ],
+     "Exact maximum value"
+    ],
+    [
+     2,
+     "d(i)",
+     5,
+     "19.maxmin",
+     [
+      "1.logs"
+     ],
+     "Exact maximum for an exponential"
+    ],
+    [
+     2,
+     "d(ii)",
+     1,
+     "4.inverse",
+     [],
+     "Inverse functions have the same curvature"
+    ],
+    [
+     2,
+     "e(i)",
+     6,
+     "H13.implicit",
+     [
+      "18.chain"
+     ],
+     "Second derivative of a semicircle"
+    ],
+    [
+     2,
+     "e(ii)",
+     5,
+     "18.second",
+     [
+      "B3.simplify"
+     ],
+     "Show curvature is constant"
+    ]
+   ]
+  },
+  "May 2025 TZ2 P1": {
+   "session": "May 2025",
+   "zone": "TZ2",
+   "paper": "P1",
+   "code": "2225-7111",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     1,
+     "B4.substitution",
+     [],
+     "Value of a rational function at 0"
+    ],
+    [
+     1,
+     "b",
+     1,
+     "7.rational",
+     [],
+     "Horizontal asymptote"
+    ],
+    [
+     1,
+     "c",
+     3,
+     "H6.transformations",
+     [
+      "7.rational",
+      "B8.domain"
+     ],
+     "Range of a reflected rational function"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "H10.equations",
+     [],
+     "Cartesian to vector equation of a line"
+    ],
+    [
+     2,
+     "b",
+     3,
+     "H10.relationships",
+     [
+      "B5.simultaneous"
+     ],
+     "Intersection of two lines"
+    ],
+    [
+     3,
+     "a",
+     3,
+     "9.sine",
+     [
+      "10.identities"
+     ],
+     "Sine rule with a double angle"
+    ],
+    [
+     3,
+     "b",
+     2,
+     "10.identities",
+     [],
+     "sin from cos exactly"
+    ],
+    [
+     3,
+     "c",
+     2,
+     "9.sine",
+     [
+      "B2.surds"
+     ],
+     "Length from the area of a triangle"
+    ],
+    [
+     4,
+     "a",
+     3,
+     "14.samplespace",
+     [],
+     "Probability from union and intersection information"
+    ],
+    [
+     4,
+     "b",
+     4,
+     "14.conditional",
+     [
+      "6.equations"
+     ],
+     "Conditional probability with independence"
+    ],
+    [
+     5,
+     "a",
+     5,
+     "6.discriminant",
+     [
+      "B6.inequalities"
+     ],
+     "Values of k for two distinct roots"
+    ],
+    [
+     5,
+     "b",
+     2,
+     "H5.roots",
+     [
+      "6.discriminant"
+     ],
+     "Roots of the same sign from the product of roots"
+    ],
+    [
+     6,
+     "a",
+     1,
+     "B7.equations",
+     [],
+     "Distance from the origin to a point on a curve"
+    ],
+    [
+     6,
+     "b",
+     6,
+     "H13.rates",
+     [
+      "H14.standard",
+      "19.maxmin"
+     ],
+     "Closest point on a curve to the origin"
+    ],
+    [
+     7,
+     "",
+     5,
+     "H5.factor",
+     [
+      "B5.simultaneous"
+     ],
+     "Divisible by a repeated factor: find the coefficients"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "H8.reciprocal",
+     [],
+     "Sketch arccos"
+    ],
+    [
+     8,
+     "b",
+     6,
+     "H8.compound",
+     [
+      "H8.reciprocal"
+     ],
+     "Equation with a sum of inverse cosines"
+    ],
+    [
+     9,
+     "",
+     6,
+     "H4.contradiction",
+     [
+      "B5.inequalities"
+     ],
+     "Proof by contradiction of an inequality"
+    ],
+    [
+     10,
+     "a",
+     3,
+     "1.logs",
+     [
+      "4.inverse"
+     ],
+     "Inverse of an exponential at a value"
+    ],
+    [
+     10,
+     "b",
+     4,
+     "4.inverse",
+     [
+      "5.transformations"
+     ],
+     "Inverse of a log function and transformations"
+    ],
+    [
+     10,
+     "c",
+     3,
+     "4.composite",
+     [
+      "B2.laws"
+     ],
+     "Show a composite simplifies"
+    ],
+    [
+     10,
+     "d",
+     7,
+     "H14.standard",
+     [
+      "H5.factor",
+      "20.definite"
+     ],
+     "Divide a rational function and integrate"
+    ],
+    [
+     11,
+     "a",
+     4,
+     "H1.binomial",
+     [],
+     "Extended binomial expansion of a square root"
+    ],
+    [
+     11,
+     "b",
+     3,
+     "H1.binomial",
+     [],
+     "Expansion of a product with a negative power"
+    ],
+    [
+     11,
+     "c",
+     4,
+     "H1.binomial",
+     [
+      "B5.simultaneous"
+     ],
+     "Match coefficients to find the parameters"
+    ],
+    [
+     11,
+     "d",
+     6,
+     "H1.binomial",
+     [],
+     "Rational approximation to a surd and its accuracy"
+    ],
+    [
+     12,
+     "a",
+     4,
+     "H3.demoivre",
+     [],
+     "Square roots of a complex number in polar form"
+    ],
+    [
+     12,
+     "b",
+     4,
+     "H3.polar",
+     [
+      "H3.conjugate"
+     ],
+     "Roots in Cartesian form"
+    ],
+    [
+     12,
+     "c",
+     4,
+     "H2.argand",
+     [
+      "B9.rightangled"
+     ],
+     "Plot the roots and find the area of the polygon"
+    ],
+    [
+     12,
+     "d",
+     3,
+     "H5.roots",
+     [
+      "H2.arithmetic"
+     ],
+     "Equation with reciprocal roots"
+    ],
+    [
+     12,
+     "e",
+     4,
+     "H2.arithmetic",
+     [
+      "H2.argand"
+     ],
+     "Reciprocal of a root and the new area"
+    ]
+   ]
+  },
+  "May 2025 TZ2 P2": {
+   "session": "May 2025",
+   "zone": "TZ2",
+   "paper": "P2",
+   "code": "2225-7112",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "13.regression",
+     [],
+     "Regression line with a GDC"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "13.regression",
+     [],
+     "Estimate from the regression line"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "H9.basics",
+     [],
+     "Distance between two points in 3D"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "B9.rightangled",
+     [],
+     "Diagonal of a square"
+    ],
+    [
+     2,
+     "c",
+     2,
+     "8.angles",
+     [
+      "B9.rightangled"
+     ],
+     "Angle between an edge and the base"
+    ],
+    [
+     3,
+     "a",
+     3,
+     "17.increasing",
+     [
+      "7.solving"
+     ],
+     "Where a function is decreasing"
+    ],
+    [
+     3,
+     "b",
+     3,
+     "19.inflexion",
+     [
+      "18.second"
+     ],
+     "Where a function is concave up"
+    ],
+    [
+     4,
+     "a",
+     2,
+     "2.finance",
+     [],
+     "Depreciation"
+    ],
+    [
+     4,
+     "b",
+     4,
+     "2.finance",
+     [
+      "7.solving"
+     ],
+     "Real value of an investment with inflation"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "21.differentiating",
+     [
+      "5.features"
+     ],
+     "Maximum speed"
+    ],
+    [
+     5,
+     "b",
+     2,
+     "21.distance",
+     [],
+     "Total distance travelled"
+    ],
+    [
+     5,
+     "c",
+     3,
+     "21.differentiating",
+     [
+      "5.features"
+     ],
+     "Acceleration when the particle changes direction"
+    ],
+    [
+     6,
+     "",
+     6,
+     "9.radians",
+     [
+      "7.solving"
+     ],
+     "Segment and triangle areas in a ratio"
+    ],
+    [
+     7,
+     "a",
+     3,
+     "2.geometric",
+     [],
+     "Common ratio from two terms"
+    ],
+    [
+     7,
+     "b",
+     4,
+     "2.arithmetic",
+     [
+      "6.forms"
+     ],
+     "Greatest arithmetic sum"
+    ],
+    [
+     8,
+     "",
+     7,
+     "13.averages",
+     [
+      "B5.simultaneous"
+     ],
+     "Unknowns from a mean and variance"
+    ],
+    [
+     9,
+     "a",
+     4,
+     "H11.planes",
+     [
+      "H11.vector"
+     ],
+     "Plane containing a line and a point"
+    ],
+    [
+     9,
+     "b",
+     4,
+     "H4.systems",
+     [
+      "H11.intersections"
+     ],
+     "Three planes meeting in a line"
+    ],
+    [
+     10,
+     "a",
+     2,
+     "16.probabilities",
+     [],
+     "Normal probability"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "16.inverse",
+     [],
+     "Inverse normal"
+    ],
+    [
+     10,
+     "c",
+     2,
+     "16.probabilities",
+     [],
+     "Normal probability between two values"
+    ],
+    [
+     10,
+     "d",
+     3,
+     "15.binomial",
+     [
+      "16.probabilities"
+     ],
+     "Binomial probability using a normal probability"
+    ],
+    [
+     10,
+     "e",
+     2,
+     "15.binomial",
+     [],
+     "Binomial on a binomial result"
+    ],
+    [
+     10,
+     "f",
+     6,
+     "16.unknown",
+     [
+      "16.standardise",
+      "B5.simultaneous"
+     ],
+     "Unknown mean from two conditions"
+    ],
+    [
+     11,
+     "a",
+     3,
+     "H1.counting",
+     [],
+     "Split a class into three equal teams"
+    ],
+    [
+     11,
+     "b",
+     4,
+     "H14.parts",
+     [
+      "H12.continuous"
+     ],
+     "Integrate a pdf by parts"
+    ],
+    [
+     11,
+     "c",
+     5,
+     "H13.limits",
+     [
+      "H12.continuous"
+     ],
+     "l'Hôpital limit to find the constant in a pdf"
+    ],
+    [
+     11,
+     "d",
+     2,
+     "H12.continuous",
+     [
+      "7.solving"
+     ],
+     "Median of a pdf"
+    ],
+    [
+     12,
+     "a",
+     4,
+     "H13.implicit",
+     [],
+     "Implicit differentiation"
+    ],
+    [
+     12,
+     "b",
+     4,
+     "B6.completing",
+     [
+      "B6.inequalities"
+     ],
+     "Domain of an implicit curve"
+    ],
+    [
+     12,
+     "c",
+     3,
+     "19.maxmin",
+     [
+      "H13.implicit"
+     ],
+     "Maximum point of an implicit curve"
+    ],
+    [
+     12,
+     "d",
+     4,
+     "6.discriminant",
+     [
+      "17.tangents"
+     ],
+     "Tangent lines through the origin"
+    ],
+    [
+     12,
+     "e",
+     3,
+     "6.equations",
+     [
+      "B5.linquad"
+     ],
+     "Point of contact of a tangent"
+    ],
+    [
+     12,
+     "f",
+     4,
+     "H15.yvolumes",
+     [
+      "B4.rearranging"
+     ],
+     "Volume about the y-axis"
+    ]
+   ]
+  },
+  "May 2025 TZ2 P3": {
+   "session": "May 2025",
+   "zone": "TZ2",
+   "paper": "P3",
+   "code": "2225-7113",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a(i)",
+     1,
+     "5.features",
+     [],
+     "Sketch with a GDC"
+    ],
+    [
+     1,
+     "a(ii)",
+     1,
+     "5.features",
+     [],
+     "x-intercepts"
+    ],
+    [
+     1,
+     "a(iii)",
+     2,
+     "5.features",
+     [],
+     "Turning points with a GDC"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "H6.symmetry",
+     [],
+     "Odd, even or neither"
+    ],
+    [
+     1,
+     "c",
+     4,
+     "B3.simplify",
+     [
+      "B2.surds"
+     ],
+     "Show a value is independent of a parameter"
+    ],
+    [
+     1,
+     "d(i)",
+     2,
+     "B3.addsub",
+     [],
+     "Rewrite a rational function"
+    ],
+    [
+     1,
+     "d(ii)",
+     1,
+     "H6.rational",
+     [],
+     "Oblique asymptote"
+    ],
+    [
+     1,
+     "d(iii)",
+     1,
+     "17.tangents",
+     [
+      "H6.rational"
+     ],
+     "Point where the tangent is parallel to the asymptote"
+    ],
+    [
+     1,
+     "e",
+     5,
+     "H14.partial",
+     [
+      "H1.partial"
+     ],
+     "Integrate using partial fractions"
+    ],
+    [
+     1,
+     "f",
+     5,
+     "H16.homogeneous",
+     [
+      "1.logs"
+     ],
+     "Solve a homogeneous differential equation"
+    ],
+    [
+     1,
+     "g",
+     4,
+     "H16.homogeneous",
+     [
+      "B4.rearranging"
+     ],
+     "Particular solution as y = f(x)"
+    ],
+    [
+     2,
+     "a(i)",
+     2,
+     "B9.rightangled",
+     [],
+     "Pythagoras' theorem"
+    ],
+    [
+     2,
+     "a(ii)",
+     3,
+     "B9.bearings",
+     [],
+     "Bearing"
+    ],
+    [
+     2,
+     "b(i)",
+     2,
+     "H9.scalar",
+     [],
+     "Angle between two vectors"
+    ],
+    [
+     2,
+     "b(ii)",
+     2,
+     "9.radians",
+     [],
+     "Arc length"
+    ],
+    [
+     2,
+     "c(i)",
+     2,
+     "H11.vector",
+     [],
+     "Vector product"
+    ],
+    [
+     2,
+     "c(ii)",
+     3,
+     "H9.scalar",
+     [
+      "H11.vector"
+     ],
+     "Angle between two vector products"
+    ],
+    [
+     2,
+     "d",
+     2,
+     "9.radians",
+     [],
+     "Angle from an arc length"
+    ],
+    [
+     2,
+     "e",
+     5,
+     "H9.scalar",
+     [
+      "9.radians"
+     ],
+     "Great-circle distance"
+    ],
+    [
+     2,
+     "f",
+     6,
+     "H11.vector",
+     [
+      "H9.scalar"
+     ],
+     "Spherical bearing from vector products"
+    ]
+   ]
+  },
+  "May 2025 TZ3 P1": {
+   "session": "May 2025",
+   "zone": "TZ3",
+   "paper": "P1",
+   "code": "2225-7116",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     3,
+     "1.logs",
+     [],
+     "Log of a product in terms of given logs"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "1.logs",
+     [],
+     "Change of base"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "B8.notation",
+     [],
+     "Read a value from a graph"
+    ],
+    [
+     2,
+     "b",
+     1,
+     "4.inverse",
+     [
+      "B8.domain"
+     ],
+     "Domain of an inverse from a graph"
+    ],
+    [
+     2,
+     "c",
+     3,
+     "4.inverse",
+     [
+      "B5.linear"
+     ],
+     "Solve an equation involving an inverse"
+    ],
+    [
+     3,
+     "",
+     5,
+     "11.analytic",
+     [
+      "10.identities",
+      "B6.factorising"
+     ],
+     "Trig equation via a double-angle identity"
+    ],
+    [
+     4,
+     "a",
+     2,
+     "B5.linquad",
+     [],
+     "Equation where a line meets a curve"
+    ],
+    [
+     4,
+     "b",
+     5,
+     "6.discriminant",
+     [
+      "B5.linquad"
+     ],
+     "Values of m for a tangent line"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "16.standardise",
+     [],
+     "Symmetry of two normals with the same spread"
+    ],
+    [
+     5,
+     "b",
+     1,
+     "16.properties",
+     [],
+     "Percentage within one standard deviation"
+    ],
+    [
+     5,
+     "c",
+     3,
+     "16.properties",
+     [],
+     "Approximate probability from the empirical rule"
+    ],
+    [
+     6,
+     "a",
+     4,
+     "H6.transformations",
+     [
+      "H7.modulus"
+     ],
+     "Sketch y = |f(x)|"
+    ],
+    [
+     6,
+     "b",
+     3,
+     "H6.transformations",
+     [],
+     "Sketch y = 1/f(x)"
+    ],
+    [
+     7,
+     "",
+     6,
+     "H15.yvolumes",
+     [],
+     "Volume about the y-axis in terms of r"
+    ],
+    [
+     8,
+     "a",
+     3,
+     "H3.polar",
+     [],
+     "Euler form of a complex number"
+    ],
+    [
+     8,
+     "b",
+     5,
+     "H3.demoivre",
+     [
+      "H3.polar"
+     ],
+     "Cube roots of a quotient"
+    ],
+    [
+     9,
+     "",
+     6,
+     "H13.limits",
+     [
+      "18.productquotient"
+     ],
+     "Limit using l'Hôpital's rule twice"
+    ],
+    [
+     10,
+     "a",
+     5,
+     "2.arithmetic",
+     [
+      "B5.linear"
+     ],
+     "Parameter for an arithmetic sequence"
+    ],
+    [
+     10,
+     "b",
+     4,
+     "2.geometric",
+     [
+      "2.infinity"
+     ],
+     "Show geometric; why no sum to infinity"
+    ],
+    [
+     10,
+     "c",
+     7,
+     "2.geometric",
+     [
+      "B6.factorising"
+     ],
+     "Second geometric case and the sum of 2m terms"
+    ],
+    [
+     11,
+     "a",
+     2,
+     "H9.basics",
+     [],
+     "Fourth vertex of a parallelogram"
+    ],
+    [
+     11,
+     "b",
+     2,
+     "H9.basics",
+     [],
+     "Midpoint of a diagonal"
+    ],
+    [
+     11,
+     "c",
+     4,
+     "H11.vector",
+     [],
+     "Vector product and the area of a parallelogram"
+    ],
+    [
+     11,
+     "d",
+     2,
+     "H11.planes",
+     [],
+     "Cartesian equation of a plane"
+    ],
+    [
+     11,
+     "e",
+     3,
+     "H11.intersections",
+     [
+      "H9.scalar"
+     ],
+     "Angle between two planes"
+    ],
+    [
+     11,
+     "f",
+     5,
+     "H11.intersections",
+     [
+      "H10.equations"
+     ],
+     "Line perpendicular to a plane meets another plane"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "H2.argand",
+     [
+      "B6.completing"
+     ],
+     "Locus of a fixed modulus as a circle"
+    ],
+    [
+     12,
+     "b",
+     7,
+     "H2.arithmetic",
+     [
+      "H3.polar"
+     ],
+     "Locus from an argument condition"
+    ],
+    [
+     12,
+     "c",
+     7,
+     "H2.equations",
+     [
+      "B5.simultaneous"
+     ],
+     "Intersection of two loci"
+    ],
+    [
+     12,
+     "d",
+     4,
+     "H5.roots",
+     [
+      "H3.conjugate"
+     ],
+     "Coefficient from the sum of roots"
+    ]
+   ]
+  },
+  "May 2025 TZ3 P2": {
+   "session": "May 2025",
+   "zone": "TZ3",
+   "paper": "P2",
+   "code": "2225-7117",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     3,
+     "9.cosine",
+     [],
+     "Cosine rule for a side"
+    ],
+    [
+     1,
+     "b",
+     3,
+     "9.sine",
+     [],
+     "Sine rule for an angle"
+    ],
+    [
+     2,
+     "",
+     5,
+     "H5.factor",
+     [
+      "B5.simultaneous"
+     ],
+     "Factor and remainder theorems"
+    ],
+    [
+     3,
+     "a",
+     3,
+     "15.drv",
+     [],
+     "Unknown in a distribution and the mode"
+    ],
+    [
+     3,
+     "b",
+     2,
+     "15.drv",
+     [],
+     "Mean of a distribution"
+    ],
+    [
+     3,
+     "c",
+     1,
+     "12.sampling",
+     [],
+     "Identify a sampling method"
+    ],
+    [
+     4,
+     "",
+     5,
+     "9.radians",
+     [
+      "9.sine"
+     ],
+     "Radius from a triangle area, then a major arc"
+    ],
+    [
+     5,
+     "a",
+     3,
+     "18.productquotient",
+     [
+      "18.chain"
+     ],
+     "Quotient rule with a parameter"
+    ],
+    [
+     5,
+     "b",
+     4,
+     "17.tangents",
+     [
+      "4.lines",
+      "7.solving"
+     ],
+     "Parameter from the angle of a tangent"
+    ],
+    [
+     6,
+     "a",
+     3,
+     "H9.scalar",
+     [],
+     "Scalar products"
+    ],
+    [
+     6,
+     "b",
+     5,
+     "H9.scalar",
+     [
+      "7.solving"
+     ],
+     "Equal angles between vectors"
+    ],
+    [
+     7,
+     "",
+     6,
+     "3.terms",
+     [
+      "1.equations"
+     ],
+     "Unknown from a coefficient in a binomial expansion"
+    ],
+    [
+     8,
+     "",
+     5,
+     "H1.counting",
+     [
+      "6.equations"
+     ],
+     "Number of games in a round robin"
+    ],
+    [
+     9,
+     "a",
+     2,
+     "H8.reciprocal",
+     [
+      "B9.rightangled"
+     ],
+     "Angle as a difference of arctans"
+    ],
+    [
+     9,
+     "b",
+     7,
+     "H13.rates",
+     [
+      "H14.standard",
+      "7.solving"
+     ],
+     "Related rates with an arctan"
+    ],
+    [
+     10,
+     "a",
+     3,
+     "5.features",
+     [
+      "7.solving"
+     ],
+     "Value and time from a velocity model"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "21.differentiating",
+     [
+      "7.solving"
+     ],
+     "Time for a given acceleration"
+    ],
+    [
+     10,
+     "c",
+     3,
+     "H13.limits",
+     [
+      "11.modelling"
+     ],
+     "Limit of a model and its validity"
+    ],
+    [
+     10,
+     "d",
+     6,
+     "21.distance",
+     [
+      "7.solving"
+     ],
+     "Distances from two velocity models"
+    ],
+    [
+     11,
+     "a",
+     5,
+     "15.binomial",
+     [
+      "14.conditional"
+     ],
+     "Binomial and conditional binomial probability"
+    ],
+    [
+     11,
+     "b",
+     3,
+     "15.binomial",
+     [
+      "7.solving"
+     ],
+     "Unknown n from a binomial probability"
+    ],
+    [
+     11,
+     "c",
+     6,
+     "H12.bayes",
+     [
+      "14.combined"
+     ],
+     "Total probability and Bayes"
+    ],
+    [
+     11,
+     "d",
+     4,
+     "H12.bayes",
+     [
+      "B5.linear"
+     ],
+     "Unknown probability from an equal condition"
+    ],
+    [
+     12,
+     "a",
+     6,
+     "H14.parts",
+     [],
+     "Integration by parts twice"
+    ],
+    [
+     12,
+     "b",
+     4,
+     "H16.integrating",
+     [
+      "H14.parts"
+     ],
+     "Integrating factor solution"
+    ],
+    [
+     12,
+     "c",
+     5,
+     "H16.integrating",
+     [
+      "5.features"
+     ],
+     "Sketch a particular solution"
+    ],
+    [
+     12,
+     "d",
+     6,
+     "17.tangents",
+     [
+      "H16.integrating",
+      "B5.simultaneous"
+     ],
+     "Tangents from a family of solutions meet at a point"
+    ]
+   ]
+  },
+  "May 2025 TZ3 P3": {
+   "session": "May 2025",
+   "zone": "TZ3",
+   "paper": "P3",
+   "code": "2225-7118",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a(i)",
+     3,
+     "4.composite",
+     [
+      "B3.expand"
+     ],
+     "Self-composite of a linear function"
+    ],
+    [
+     1,
+     "a(ii)",
+     2,
+     "4.composite",
+     [],
+     "Third composite"
+    ],
+    [
+     1,
+     "b(i)",
+     1,
+     "4.composite",
+     [],
+     "Fourth composite from the pattern"
+    ],
+    [
+     1,
+     "b(ii)",
+     2,
+     "2.geometric",
+     [
+      "4.composite"
+     ],
+     "General form from the pattern"
+    ],
+    [
+     1,
+     "b(iii)",
+     3,
+     "2.arithmetic",
+     [],
+     "Special case m = 1"
+    ],
+    [
+     1,
+     "c",
+     8,
+     "H4.induction",
+     [
+      "2.geometric",
+      "4.composite"
+     ],
+     "Induction for the nth composite"
+    ],
+    [
+     1,
+     "d",
+     4,
+     "2.infinity",
+     [],
+     "Limit line as n tends to infinity"
+    ],
+    [
+     1,
+     "e(i)",
+     2,
+     "B4.substitution",
+     [],
+     "Odd n when m = −1"
+    ],
+    [
+     1,
+     "e(ii)",
+     2,
+     "B4.substitution",
+     [],
+     "Even n when m = −1"
+    ],
+    [
+     2,
+     "a(i)",
+     1,
+     "B4.substitution",
+     [],
+     "Volume at x = 0"
+    ],
+    [
+     2,
+     "a(ii)",
+     1,
+     "B4.substitution",
+     [],
+     "Volume at the other end"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "B3.expand",
+     [],
+     "Expand the volume"
+    ],
+    [
+     2,
+     "c",
+     6,
+     "19.optimisation",
+     [
+      "6.equations"
+     ],
+     "Stationary points by the quadratic formula"
+    ],
+    [
+     2,
+     "d",
+     5,
+     "19.maxmin",
+     [
+      "18.second"
+     ],
+     "Second derivative test"
+    ],
+    [
+     2,
+     "e",
+     1,
+     "19.optimisation",
+     [],
+     "Local maximum is the overall maximum"
+    ],
+    [
+     2,
+     "f",
+     2,
+     "B5.inequalities",
+     [
+      "B6.factorising"
+     ],
+     "Deduce an inequality between parameters"
+    ],
+    [
+     2,
+     "g",
+     3,
+     "B3.simplify",
+     [
+      "B4.substitution"
+     ],
+     "Simplify in terms of s and t"
+    ],
+    [
+     2,
+     "h(i)",
+     2,
+     "3.proof",
+     [],
+     "Explain why the volume is an integer"
+    ],
+    [
+     2,
+     "h(ii)",
+     1,
+     "3.proof",
+     [],
+     "Another condition for integers"
+    ],
+    [
+     2,
+     "h(iii)",
+     4,
+     "B4.substitution",
+     [
+      "19.optimisation"
+     ],
+     "Find an integer case"
+    ]
+   ]
+  },
+  "November 2025 TZ1 P1": {
+   "session": "November 2025",
+   "zone": "TZ1",
+   "paper": "P1",
+   "code": "8825-7106",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     4,
+     "2.arithmetic",
+     [
+      "B5.simultaneous"
+     ],
+     "Term of an arithmetic sequence from two terms"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "2.arithmetic",
+     [],
+     "n for a zero sum"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "B3.simplify",
+     [
+      "B3.factorise"
+     ],
+     "Simplify an algebraic fraction"
+    ],
+    [
+     2,
+     "b",
+     4,
+     "1.equations",
+     [
+      "1.logs",
+      "B3.simplify"
+     ],
+     "Log equation using the simplified fraction"
+    ],
+    [
+     3,
+     "a",
+     3,
+     "6.forms",
+     [
+      "B4.substitution"
+     ],
+     "Parabola through two points"
+    ],
+    [
+     3,
+     "b",
+     4,
+     "20.definite",
+     [
+      "6.forms"
+     ],
+     "Area between a line and a parabola"
+    ],
+    [
+     4,
+     "a",
+     3,
+     "6.forms",
+     [
+      "B6.completing"
+     ],
+     "Vertex on a line: find a parameter"
+    ],
+    [
+     4,
+     "b",
+     5,
+     "6.forms",
+     [
+      "6.equations"
+     ],
+     "Second vertex on the line"
+    ],
+    [
+     5,
+     "a",
+     5,
+     "H1.binomial",
+     [
+      "H17.standard"
+     ],
+     "Expansion of a negative power"
+    ],
+    [
+     5,
+     "b",
+     2,
+     "H1.binomial",
+     [
+      "2.finance"
+     ],
+     "Use the expansion to estimate a value"
+    ],
+    [
+     6,
+     "",
+     6,
+     "H4.systems",
+     [],
+     "Values for infinitely many solutions"
+    ],
+    [
+     7,
+     "a",
+     6,
+     "H16.separable",
+     [
+      "10.identities"
+     ],
+     "Separate variables with cos²x"
+    ],
+    [
+     7,
+     "b",
+     2,
+     "H16.separable",
+     [],
+     "Constant from a condition"
+    ],
+    [
+     8,
+     "a",
+     4,
+     "H8.compound",
+     [
+      "10.identities"
+     ],
+     "Prove a triple-angle identity"
+    ],
+    [
+     8,
+     "b",
+     4,
+     "5.transformations",
+     [
+      "H8.compound"
+     ],
+     "Transformations using the identity"
+    ],
+    [
+     9,
+     "a",
+     3,
+     "17.increasing",
+     [
+      "6.equations"
+     ],
+     "Where the tangent is horizontal"
+    ],
+    [
+     9,
+     "b",
+     2,
+     "19.maxmin",
+     [],
+     "Nature from a sign diagram"
+    ],
+    [
+     9,
+     "c",
+     3,
+     "19.inflexion",
+     [
+      "18.second"
+     ],
+     "Where f″ = 0"
+    ],
+    [
+     9,
+     "d",
+     2,
+     "19.inflexion",
+     [],
+     "Point of inflexion from a sign diagram"
+    ],
+    [
+     9,
+     "e",
+     4,
+     "20.indefinite",
+     [],
+     "f from f′ and a point"
+    ],
+    [
+     10,
+     "a",
+     5,
+     "H1.binomial",
+     [
+      "20.indefinite"
+     ],
+     "Series of 1/(1 + x²) and its integral"
+    ],
+    [
+     10,
+     "b",
+     5,
+     "H1.binomial",
+     [
+      "20.indefinite"
+     ],
+     "Series of 1/√(1 − x²) and its integral"
+    ],
+    [
+     10,
+     "c",
+     4,
+     "H17.standard",
+     [
+      "H8.reciprocal"
+     ],
+     "Approximate arcsin from the series"
+    ],
+    [
+     10,
+     "d",
+     4,
+     "H17.standard",
+     [
+      "H8.reciprocal"
+     ],
+     "Approximate π"
+    ],
+    [
+     11,
+     "a",
+     2,
+     "H2.arithmetic",
+     [],
+     "Divide complex numbers"
+    ],
+    [
+     11,
+     "b",
+     3,
+     "H3.polar",
+     [],
+     "Modulus and argument"
+    ],
+    [
+     11,
+     "c",
+     4,
+     "H3.demoivre",
+     [],
+     "Square roots by De Moivre"
+    ],
+    [
+     11,
+     "d",
+     8,
+     "H2.equations",
+     [
+      "B5.simultaneous",
+      "B6.factorising"
+     ],
+     "Square root by equating real and imaginary parts"
+    ],
+    [
+     11,
+     "e",
+     5,
+     "H3.polar",
+     [
+      "B2.rationalise"
+     ],
+     "Exact tan of an angle from the root"
+    ]
+   ]
+  },
+  "November 2025 TZ1 P2": {
+   "session": "November 2025",
+   "zone": "TZ1",
+   "paper": "P2",
+   "code": "8825-7107",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     3,
+     "9.radians",
+     [],
+     "Angle and radius from an arc"
+    ],
+    [
+     1,
+     "b",
+     3,
+     "9.radians",
+     [
+      "9.sine"
+     ],
+     "Area of a segment region"
+    ],
+    [
+     2,
+     "",
+     4,
+     "H1.counting",
+     [],
+     "Committee with roles"
+    ],
+    [
+     3,
+     "a",
+     2,
+     "13.averages",
+     [],
+     "Mean"
+    ],
+    [
+     3,
+     "b",
+     4,
+     "13.regression",
+     [
+      "13.averages"
+     ],
+     "Mean point and a missing value"
+    ],
+    [
+     3,
+     "c",
+     1,
+     "13.regression",
+     [],
+     "Correlation coefficient"
+    ],
+    [
+     4,
+     "a",
+     3,
+     "11.graphs",
+     [],
+     "Amplitude and period parameters"
+    ],
+    [
+     4,
+     "b",
+     1,
+     "11.graphs",
+     [],
+     "Period"
+    ],
+    [
+     4,
+     "c",
+     3,
+     "11.graphs",
+     [
+      "5.transformations"
+     ],
+     "Rewrite cos as a shifted sine"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "13.averages",
+     [],
+     "Mean and SD of grouped data"
+    ],
+    [
+     5,
+     "b",
+     3,
+     "16.inverse",
+     [],
+     "IQR from a normal approximation"
+    ],
+    [
+     6,
+     "a",
+     3,
+     "2.infinity",
+     [],
+     "Exact sum to infinity"
+    ],
+    [
+     6,
+     "b",
+     2,
+     "2.infinity",
+     [],
+     "Recurring decimal as a fraction"
+    ],
+    [
+     7,
+     "a",
+     4,
+     "15.binomial",
+     [
+      "14.combined"
+     ],
+     "Binomial with a random choice of machine"
+    ],
+    [
+     7,
+     "b",
+     3,
+     "H12.bayes",
+     [
+      "15.binomial"
+     ],
+     "Bayes' theorem with binomial probabilities"
+    ],
+    [
+     8,
+     "",
+     6,
+     "H15.yvolumes",
+     [
+      "B4.rearranging"
+     ],
+     "Volume about the y-axis from two curves"
+    ],
+    [
+     9,
+     "",
+     7,
+     "H13.rates",
+     [
+      "9.cosine",
+      "9.sine"
+     ],
+     "Related rates in a triangle"
+    ],
+    [
+     10,
+     "a",
+     2,
+     "B4.substitution",
+     [],
+     "Initial speeds"
+    ],
+    [
+     10,
+     "b",
+     3,
+     "7.solving",
+     [],
+     "When speeds are equal"
+    ],
+    [
+     10,
+     "c",
+     7,
+     "21.integrating",
+     [
+      "20.indefinite"
+     ],
+     "Distance function from velocities"
+    ],
+    [
+     10,
+     "d",
+     2,
+     "7.solving",
+     [],
+     "When the gap closes"
+    ],
+    [
+     10,
+     "e",
+     3,
+     "21.distance",
+     [],
+     "Distance travelled"
+    ],
+    [
+     11,
+     "a",
+     4,
+     "H14.parts",
+     [
+      "H8.reciprocal"
+     ],
+     "Integrate arccos by parts"
+    ],
+    [
+     11,
+     "b",
+     6,
+     "H12.continuous",
+     [
+      "H14.substitution",
+      "7.solving"
+     ],
+     "Upper limit of a pdf"
+    ],
+    [
+     11,
+     "c",
+     5,
+     "H12.continuous",
+     [],
+     "Mean and variance of a pdf"
+    ],
+    [
+     11,
+     "d",
+     3,
+     "H12.continuous",
+     [],
+     "Probability within one SD"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "H10.relationships",
+     [
+      "H10.equations"
+     ],
+     "Intersection of two lines"
+    ],
+    [
+     12,
+     "b",
+     3,
+     "H11.planes",
+     [
+      "H11.vector"
+     ],
+     "Plane containing two lines"
+    ],
+    [
+     12,
+     "c",
+     2,
+     "H11.planes",
+     [],
+     "Axis intercepts of a plane"
+    ],
+    [
+     12,
+     "d",
+     5,
+     "H11.vector",
+     [],
+     "Area of a triangle by the vector product"
+    ],
+    [
+     12,
+     "e",
+     2,
+     "H10.equations",
+     [
+      "H11.planes"
+     ],
+     "Normal line through a point"
+    ],
+    [
+     12,
+     "f",
+     2,
+     "H10.equations",
+     [],
+     "Parameter of a point on a line"
+    ],
+    [
+     12,
+     "g",
+     4,
+     "H11.vector",
+     [
+      "H11.intersections"
+     ],
+     "Volume of a pyramid"
+    ]
+   ]
+  },
+  "November 2025 TZ1 P3": {
+   "session": "November 2025",
+   "zone": "TZ1",
+   "paper": "P3",
+   "code": "8825-7108",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a(i)",
+     2,
+     "17.tangents",
+     [],
+     "Gradient of a normal"
+    ],
+    [
+     1,
+     "a(ii)",
+     1,
+     "17.tangents",
+     [],
+     "Equation of a normal"
+    ],
+    [
+     1,
+     "b(i)",
+     4,
+     "6.equations",
+     [
+      "B4.rearranging"
+     ],
+     "Eliminate a parameter"
+    ],
+    [
+     1,
+     "b(ii)",
+     1,
+     "B5.inequalities",
+     [],
+     "Values for which a normal exists"
+    ],
+    [
+     1,
+     "c(i)",
+     1,
+     "B5.inequalities",
+     [],
+     "Exactly one normal"
+    ],
+    [
+     1,
+     "c(ii)",
+     2,
+     "B5.inequalities",
+     [],
+     "Exactly two normals"
+    ],
+    [
+     1,
+     "d(i)",
+     1,
+     "B8.keygraphs",
+     [],
+     "Sketch a reciprocal curve"
+    ],
+    [
+     1,
+     "d(ii)",
+     2,
+     "17.tangents",
+     [
+      "B8.keygraphs"
+     ],
+     "Sketch two normals"
+    ],
+    [
+     1,
+     "e(i)",
+     3,
+     "B5.linquad",
+     [],
+     "Quadratic for the intersections"
+    ],
+    [
+     1,
+     "e(ii)",
+     3,
+     "H5.roots",
+     [
+      "B5.linquad"
+     ],
+     "Second intersection from the product of roots"
+    ],
+    [
+     1,
+     "f",
+     6,
+     "4.lines",
+     [
+      "3.proof"
+     ],
+     "Prove an angle is a right angle using gradients"
+    ],
+    [
+     2,
+     "a(i)",
+     1,
+     "11.modelling",
+     [],
+     "Assumption in a logistic model"
+    ],
+    [
+     2,
+     "a(ii)",
+     2,
+     "7.explog",
+     [],
+     "Parameter from the initial value"
+    ],
+    [
+     2,
+     "a(iii)",
+     2,
+     "1.equations",
+     [
+      "7.explog"
+     ],
+     "Rate constant"
+    ],
+    [
+     2,
+     "a(iv)",
+     2,
+     "7.explog",
+     [],
+     "Prediction"
+    ],
+    [
+     2,
+     "b(i)",
+     1,
+     "B4.substitution",
+     [],
+     "Rate at the carrying capacity"
+    ],
+    [
+     2,
+     "b(ii)",
+     1,
+     "11.modelling",
+     [],
+     "Interpret in context"
+    ],
+    [
+     2,
+     "b(iii)",
+     2,
+     "18.chain",
+     [
+      "1.logs"
+     ],
+     "Derivative of a nested log"
+    ],
+    [
+     2,
+     "b(iv)",
+     5,
+     "H16.separable",
+     [
+      "18.chain"
+     ],
+     "Solve by separation of variables"
+    ],
+    [
+     2,
+     "b(v)",
+     2,
+     "1.logs",
+     [],
+     "Constant from the initial value"
+    ],
+    [
+     2,
+     "b(vi)",
+     2,
+     "1.equations",
+     [],
+     "Rate constant"
+    ],
+    [
+     2,
+     "b(vii)",
+     3,
+     "B4.substitution",
+     [
+      "1.logs"
+     ],
+     "Prediction from the model"
+    ],
+    [
+     2,
+     "c",
+     1,
+     "11.modelling",
+     [],
+     "Compare models"
+    ],
+    [
+     2,
+     "d(i)",
+     4,
+     "H16.euler",
+     [],
+     "Euler's method"
+    ],
+    [
+     2,
+     "d(ii)",
+     1,
+     "11.modelling",
+     [],
+     "Comment on the estimate"
+    ]
+   ]
+  },
+  "November 2025 TZ3 P1": {
+   "session": "November 2025",
+   "zone": "TZ3",
+   "paper": "P1",
+   "code": "8825-7116",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "",
+     5,
+     "2.arithmetic",
+     [
+      "B5.simultaneous"
+     ],
+     "First term and difference from two conditions"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "14.conditional",
+     [],
+     "P(A ∩ B) from a conditional probability"
+    ],
+    [
+     2,
+     "b",
+     4,
+     "14.conditional",
+     [
+      "14.samplespace"
+     ],
+     "Conditional probability given a complement"
+    ],
+    [
+     3,
+     "a",
+     3,
+     "7.rational",
+     [
+      "B5.simultaneous"
+     ],
+     "Parameters of a rational function from two points"
+    ],
+    [
+     3,
+     "b",
+     5,
+     "5.transformations",
+     [
+      "H6.rational"
+     ],
+     "Transformations from 1/x to a rational function"
+    ],
+    [
+     4,
+     "",
+     5,
+     "1.equations",
+     [
+      "1.logs"
+     ],
+     "Log equation with different bases"
+    ],
+    [
+     5,
+     "a",
+     4,
+     "H6.transformations",
+     [
+      "H7.modulus"
+     ],
+     "Sketch f(|x|) and |f(x)|"
+    ],
+    [
+     5,
+     "b",
+     4,
+     "H7.modulus",
+     [
+      "H7.polynomial"
+     ],
+     "Inequality with |f(x)|"
+    ],
+    [
+     6,
+     "",
+     7,
+     "H16.integrating",
+     [
+      "H8.reciprocal"
+     ],
+     "Integrating factor with a given integral"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "15.drv",
+     [
+      "B5.inequalities"
+     ],
+     "Range of a parameter in a distribution"
+    ],
+    [
+     7,
+     "b",
+     6,
+     "H12.discrete",
+     [
+      "15.drv"
+     ],
+     "Variance of a linear transformation"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "H8.reciprocal",
+     [
+      "B4.substitution"
+     ],
+     "Time in terms of an angle"
+    ],
+    [
+     8,
+     "b",
+     3,
+     "H14.standard",
+     [
+      "H8.reciprocal"
+     ],
+     "Differentiate sec and tan"
+    ],
+    [
+     8,
+     "c",
+     4,
+     "19.optimisation",
+     [
+      "H8.reciprocal",
+      "B9.rightangled"
+     ],
+     "Minimum time and the distance"
+    ],
+    [
+     9,
+     "a",
+     2,
+     "6.discriminant",
+     [],
+     "Greatest parameter for no real roots"
+    ],
+    [
+     9,
+     "b",
+     3,
+     "6.forms",
+     [],
+     "Axis of symmetry and minimum point"
+    ],
+    [
+     9,
+     "c",
+     5,
+     "17.tangents",
+     [],
+     "Equation of a normal"
+    ],
+    [
+     9,
+     "d",
+     5,
+     "20.definite",
+     [
+      "6.forms"
+     ],
+     "Area between a curve, a normal and the y-axis"
+    ],
+    [
+     10,
+     "a",
+     1,
+     "H10.equations",
+     [],
+     "Vector equation of a line"
+    ],
+    [
+     10,
+     "b",
+     2,
+     "H10.equations",
+     [],
+     "Line through two points"
+    ],
+    [
+     10,
+     "c",
+     5,
+     "H10.relationships",
+     [
+      "B5.simultaneous"
+     ],
+     "Show lines are skew"
+    ],
+    [
+     10,
+     "d",
+     4,
+     "H9.scalar",
+     [
+      "H10.equations"
+     ],
+     "Scalar product in terms of a parameter"
+    ],
+    [
+     10,
+     "e",
+     3,
+     "H10.relationships",
+     [
+      "H9.scalar"
+     ],
+     "Closest point on a line"
+    ],
+    [
+     10,
+     "f",
+     4,
+     "H11.planes",
+     [
+      "H11.vector"
+     ],
+     "Plane through three points"
+    ],
+    [
+     11,
+     "a",
+     6,
+     "H3.demoivre",
+     [
+      "H3.polar"
+     ],
+     "Euler form and a power"
+    ],
+    [
+     11,
+     "b",
+     3,
+     "H3.demoivre",
+     [
+      "H8.compound"
+     ],
+     "Identity with tan and De Moivre"
+    ],
+    [
+     11,
+     "c",
+     4,
+     "H3.demoivre",
+     [
+      "11.analytic"
+     ],
+     "Roots of a quartic using tan"
+    ],
+    [
+     11,
+     "d",
+     7,
+     "H5.roots",
+     [
+      "3.expansions",
+      "B2.surds"
+     ],
+     "Exact tan value from the binomial expansion and roots"
+    ]
+   ]
+  },
+  "November 2025 TZ3 P2": {
+   "session": "November 2025",
+   "zone": "TZ3",
+   "paper": "P2",
+   "code": "8825-7117",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "10.identities",
+     [],
+     "Double-angle identity"
+    ],
+    [
+     1,
+     "b",
+     3,
+     "11.analytic",
+     [
+      "B6.factorising"
+     ],
+     "Trig equation as a quadratic in sin x"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "12.boxplots",
+     [],
+     "Median unchanged by extreme values"
+    ],
+    [
+     2,
+     "b",
+     5,
+     "13.changes",
+     [
+      "13.averages",
+      "B5.simultaneous"
+     ],
+     "Two scores from the new mean and range"
+    ],
+    [
+     3,
+     "a",
+     3,
+     "9.radians",
+     [
+      "B4.rearranging"
+     ],
+     "Perimeter of a sector"
+    ],
+    [
+     3,
+     "b",
+     3,
+     "9.radians",
+     [
+      "7.solving"
+     ],
+     "Angle from equal areas"
+    ],
+    [
+     4,
+     "a",
+     3,
+     "16.standardise",
+     [
+      "16.inverse"
+     ],
+     "z-value for an upper quartile"
+    ],
+    [
+     4,
+     "b",
+     4,
+     "16.unknown",
+     [
+      "B5.simultaneous"
+     ],
+     "Mean and SD from two normal conditions"
+    ],
+    [
+     5,
+     "",
+     5,
+     "H15.yvolumes",
+     [
+      "1.logs"
+     ],
+     "Volume about the y-axis of an exponential"
+    ],
+    [
+     6,
+     "",
+     7,
+     "H5.roots",
+     [
+      "H5.factor"
+     ],
+     "Coefficients from roots and a remainder"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "H4.systems",
+     [],
+     "General solution of two equations"
+    ],
+    [
+     7,
+     "b",
+     2,
+     "H4.systems",
+     [],
+     "Unique solution of three equations"
+    ],
+    [
+     7,
+     "c",
+     2,
+     "H4.systems",
+     [],
+     "Values for no unique solution or infinitely many"
+    ],
+    [
+     8,
+     "a",
+     1,
+     "H1.counting",
+     [],
+     "Arrangements in a line"
+    ],
+    [
+     8,
+     "b",
+     3,
+     "H1.counting",
+     [],
+     "Grouped arrangements"
+    ],
+    [
+     8,
+     "c",
+     3,
+     "H1.counting",
+     [],
+     "Choices from one group"
+    ],
+    [
+     9,
+     "",
+     5,
+     "H4.contradiction",
+     [
+      "B2.surds"
+     ],
+     "Proof by contradiction of the AM–GM inequality"
+    ],
+    [
+     10,
+     "a",
+     5,
+     "21.differentiating",
+     [
+      "5.features"
+     ],
+     "Maximum displacement and velocity"
+    ],
+    [
+     10,
+     "b",
+     3,
+     "5.features",
+     [],
+     "Minimum and a value of displacement"
+    ],
+    [
+     10,
+     "c",
+     3,
+     "21.distance",
+     [],
+     "Total distance travelled"
+    ],
+    [
+     10,
+     "d",
+     1,
+     "5.features",
+     [],
+     "First return to the origin"
+    ],
+    [
+     10,
+     "e",
+     5,
+     "2.infinity",
+     [
+      "21.distance"
+     ],
+     "Geometric sequence of maxima and total distance"
+    ],
+    [
+     11,
+     "a",
+     4,
+     "H12.continuous",
+     [
+      "20.definite"
+     ],
+     "Area of a pdf equals 1"
+    ],
+    [
+     11,
+     "b",
+     4,
+     "H12.continuous",
+     [
+      "B5.simultaneous"
+     ],
+     "Parameters of a pdf"
+    ],
+    [
+     11,
+     "c",
+     5,
+     "H12.continuous",
+     [
+      "19.maxmin"
+     ],
+     "Median less than mode"
+    ],
+    [
+     11,
+     "d",
+     4,
+     "H12.continuous",
+     [
+      "14.conditional"
+     ],
+     "Conditional probability from a pdf"
+    ],
+    [
+     12,
+     "a",
+     6,
+     "H16.euler",
+     [
+      "19.inflexion"
+     ],
+     "Gradient, Euler's method and concavity"
+    ],
+    [
+     12,
+     "b",
+     6,
+     "H13.implicit",
+     [
+      "18.productquotient"
+     ],
+     "Second derivative by implicit differentiation"
+    ],
+    [
+     12,
+     "c",
+     2,
+     "H1.partial",
+     [],
+     "Partial fractions"
+    ],
+    [
+     12,
+     "d",
+     8,
+     "H16.homogeneous",
+     [
+      "H14.partial"
+     ],
+     "Solve a homogeneous differential equation"
+    ]
+   ]
+  },
+  "November 2025 TZ3 P3": {
+   "session": "November 2025",
+   "zone": "TZ3",
+   "paper": "P3",
+   "code": "8825-7118",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     4,
+     "11.graphs",
+     [
+      "4.composite"
+     ],
+     "Sketch sin x and sin(sin x)"
+    ],
+    [
+     1,
+     "b(i)",
+     1,
+     "11.graphs",
+     [],
+     "Maximum of sin x"
+    ],
+    [
+     1,
+     "b(ii)",
+     1,
+     "4.composite",
+     [],
+     "Maximum of a composite"
+    ],
+    [
+     1,
+     "b(iii)",
+     1,
+     "4.composite",
+     [],
+     "Maximum of a triple composite"
+    ],
+    [
+     1,
+     "c",
+     3,
+     "4.composite",
+     [
+      "7.solving"
+     ],
+     "Least n for a maximum below a value"
+    ],
+    [
+     1,
+     "d",
+     6,
+     "18.chain",
+     [
+      "11.analytic"
+     ],
+     "Stationary points of a composite"
+    ],
+    [
+     1,
+     "e",
+     1,
+     "18.chain",
+     [],
+     "Derivative of a triple composite"
+    ],
+    [
+     1,
+     "f",
+     6,
+     "H4.induction",
+     [
+      "18.chain"
+     ],
+     "Induction proof of a derivative formula"
+    ],
+    [
+     1,
+     "g",
+     3,
+     "H13.limits",
+     [
+      "18.chain"
+     ],
+     "l'Hôpital limit"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "2.infinity",
+     [],
+     "Sum to infinity"
+    ],
+    [
+     2,
+     "b",
+     3,
+     "H17.standard",
+     [
+      "20.indefinite"
+     ],
+     "Series for arctan by integration"
+    ],
+    [
+     2,
+     "c",
+     3,
+     "H17.standard",
+     [],
+     "Approximate π"
+    ],
+    [
+     2,
+     "d",
+     3,
+     "H17.standard",
+     [
+      "7.solving"
+     ],
+     "Terms needed for an error bound"
+    ],
+    [
+     2,
+     "e",
+     4,
+     "H14.parts",
+     [
+      "H14.substitution"
+     ],
+     "Integrate arctan by parts"
+    ],
+    [
+     2,
+     "f",
+     2,
+     "20.definite",
+     [],
+     "Integral of a polynomial"
+    ],
+    [
+     2,
+     "g",
+     2,
+     "B4.rearranging",
+     [],
+     "Approximate π from two results"
+    ],
+    [
+     2,
+     "h",
+     5,
+     "H17.standard",
+     [
+      "20.definite"
+     ],
+     "Verify an error bound"
+    ],
+    [
+     2,
+     "i",
+     5,
+     "H17.standard",
+     [
+      "7.solving"
+     ],
+     "Terms for a required accuracy"
+    ]
+   ]
+  },
+  "May 2026 TZ1 P1": {
+   "session": "May 2026",
+   "zone": "TZ1",
+   "paper": "P1",
+   "code": "2226-5015",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "6.forms",
+     [],
+     "Parameter from the axis of symmetry"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "6.forms",
+     [],
+     "Vertex of a quadratic"
+    ],
+    [
+     1,
+     "c",
+     1,
+     "6.forms",
+     [
+      "B8.domain"
+     ],
+     "Range of a quadratic"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "H14.parts",
+     [],
+     "Integrate by parts"
+    ],
+    [
+     2,
+     "b",
+     3,
+     "21.integrating",
+     [
+      "H14.parts"
+     ],
+     "Displacement from velocity with an initial condition"
+    ],
+    [
+     3,
+     "a",
+     3,
+     "2.geometric",
+     [],
+     "Common ratio from two terms"
+    ],
+    [
+     3,
+     "b",
+     3,
+     "2.geometric",
+     [
+      "1.standard"
+     ],
+     "First term in standard form"
+    ],
+    [
+     4,
+     "a",
+     4,
+     "1.logs",
+     [],
+     "Change of base and log laws"
+    ],
+    [
+     4,
+     "b",
+     3,
+     "1.equations",
+     [
+      "1.logs"
+     ],
+     "Solve a log equation"
+    ],
+    [
+     5,
+     "a",
+     3,
+     "14.samplespace",
+     [],
+     "Probability of A from a Venn diagram"
+    ],
+    [
+     5,
+     "b",
+     6,
+     "14.conditional",
+     [
+      "6.equations"
+     ],
+     "Independence leads to a quadratic"
+    ],
+    [
+     6,
+     "",
+     4,
+     "9.radians",
+     [
+      "B2.surds"
+     ],
+     "Sector areas in a ratio"
+    ],
+    [
+     7,
+     "a",
+     3,
+     "H12.bayes",
+     [
+      "14.combined"
+     ],
+     "Total probability of a positive test"
+    ],
+    [
+     7,
+     "b",
+     3,
+     "H12.bayes",
+     [],
+     "Bayes' theorem"
+    ],
+    [
+     8,
+     "a",
+     5,
+     "H5.roots",
+     [
+      "H3.conjugate"
+     ],
+     "Sum and product of roots with conjugate pairs"
+    ],
+    [
+     8,
+     "b",
+     3,
+     "H5.factor",
+     [
+      "H3.conjugate"
+     ],
+     "Factorise into real linear and quadratic factors"
+    ],
+    [
+     9,
+     "a",
+     2,
+     "H9.scalar",
+     [],
+     "Show a scalar product is zero"
+    ],
+    [
+     9,
+     "b",
+     4,
+     "H11.vector",
+     [
+      "H9.scalar"
+     ],
+     "Scalar products with a vector product"
+    ],
+    [
+     9,
+     "c",
+     2,
+     "H11.vector",
+     [
+      "H9.scalar"
+     ],
+     "Deduce two vectors are parallel"
+    ],
+    [
+     10,
+     "a",
+     6,
+     "19.inflexion",
+     [
+      "B5.simultaneous"
+     ],
+     "Coefficients of a cubic from a point of inflexion"
+    ],
+    [
+     10,
+     "b",
+     7,
+     "19.maxmin",
+     [
+      "18.second",
+      "B6.factorising"
+     ],
+     "Stationary points and their nature"
+    ],
+    [
+     10,
+     "c",
+     2,
+     "17.tangents",
+     [],
+     "Show a tangent passes through a point"
+    ],
+    [
+     11,
+     "a",
+     3,
+     "H8.reciprocal",
+     [
+      "10.identities"
+     ],
+     "Prove a cot double-angle identity"
+    ],
+    [
+     11,
+     "b",
+     6,
+     "H8.reciprocal",
+     [
+      "11.analytic"
+     ],
+     "Solve an equation using the identity"
+    ],
+    [
+     11,
+     "c",
+     5,
+     "H14.standard",
+     [
+      "H8.reciprocal"
+     ],
+     "Differentiate an identity of reciprocal trig functions"
+    ],
+    [
+     11,
+     "d",
+     5,
+     "H8.reciprocal",
+     [
+      "B9.rightangled"
+     ],
+     "Ratio of a length to an area in a triangle"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "H1.partial",
+     [],
+     "Partial fractions"
+    ],
+    [
+     12,
+     "b",
+     8,
+     "H16.separable",
+     [
+      "H14.partial"
+     ],
+     "Separate variables using partial fractions"
+    ],
+    [
+     12,
+     "c",
+     5,
+     "B4.rearranging",
+     [
+      "1.logs"
+     ],
+     "Rearrange to make N the subject"
+    ],
+    [
+     12,
+     "d",
+     2,
+     "H13.limits",
+     [],
+     "Long-term limit"
+    ]
+   ]
+  },
+  "May 2026 TZ1 P2": {
+   "session": "May 2026",
+   "zone": "TZ1",
+   "paper": "P2",
+   "code": "2226-5016",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "12.cumfreq",
+     [],
+     "Median from a cumulative frequency graph"
+    ],
+    [
+     1,
+     "b",
+     5,
+     "13.averages",
+     [
+      "12.cumfreq"
+     ],
+     "Missing frequencies and an estimated mean"
+    ],
+    [
+     2,
+     "",
+     4,
+     "17.increasing",
+     [
+      "6.equations"
+     ],
+     "Where f is decreasing from f′"
+    ],
+    [
+     3,
+     "a",
+     4,
+     "11.modelling",
+     [],
+     "Parameters of a Ferris wheel model"
+    ],
+    [
+     3,
+     "b",
+     2,
+     "11.graphs",
+     [
+      "10.identities"
+     ],
+     "Phase shift to change cos to sin"
+    ],
+    [
+     4,
+     "a",
+     2,
+     "5.features",
+     [],
+     "Turning points with a GDC"
+    ],
+    [
+     4,
+     "b",
+     5,
+     "20.definite",
+     [
+      "4.lines"
+     ],
+     "Area between a curve and a line"
+    ],
+    [
+     5,
+     "",
+     7,
+     "16.unknown",
+     [
+      "14.conditional",
+      "B5.simultaneous"
+     ],
+     "Unknown mean and SD with a conditional probability"
+    ],
+    [
+     6,
+     "",
+     4,
+     "H13.rates",
+     [],
+     "Related rates"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "H12.continuous",
+     [],
+     "Area of a pdf equals 1"
+    ],
+    [
+     7,
+     "b",
+     4,
+     "H12.continuous",
+     [
+      "7.solving"
+     ],
+     "Unknown from E(X)"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "H3.demoivre",
+     [],
+     "Cube a complex number"
+    ],
+    [
+     8,
+     "b",
+     2,
+     "H3.demoivre",
+     [],
+     "Other cube roots"
+    ],
+    [
+     8,
+     "c",
+     2,
+     "H2.arithmetic",
+     [
+      "H3.demoivre"
+     ],
+     "Roots after multiplying by i"
+    ],
+    [
+     8,
+     "d",
+     2,
+     "H2.argand",
+     [
+      "9.sine"
+     ],
+     "Area of the triangle of roots"
+    ],
+    [
+     9,
+     "a",
+     6,
+     "H15.yvolumes",
+     [
+      "B4.rearranging"
+     ],
+     "Volume of a torus about the y-axis"
+    ],
+    [
+     9,
+     "b",
+     2,
+     "7.solving",
+     [],
+     "Solve for a parameter"
+    ],
+    [
+     10,
+     "a",
+     3,
+     "2.finance",
+     [],
+     "Compound interest quarterly"
+    ],
+    [
+     10,
+     "b",
+     3,
+     "2.finance",
+     [
+      "7.solving"
+     ],
+     "Year a target is first exceeded"
+    ],
+    [
+     10,
+     "c",
+     2,
+     "2.finance",
+     [],
+     "Depreciation rate"
+    ],
+    [
+     10,
+     "d",
+     5,
+     "2.finance",
+     [
+      "7.solving"
+     ],
+     "When savings exceed a depreciating cost"
+    ],
+    [
+     11,
+     "a",
+     3,
+     "H10.equations",
+     [
+      "H11.planes"
+     ],
+     "Line through a point perpendicular to a plane"
+    ],
+    [
+     11,
+     "b",
+     3,
+     "H11.intersections",
+     [],
+     "Line meets plane"
+    ],
+    [
+     11,
+     "c",
+     6,
+     "H9.basics",
+     [
+      "8.volume"
+     ],
+     "Radius and total surface area of a solid"
+    ],
+    [
+     11,
+     "d",
+     3,
+     "H9.scalar",
+     [],
+     "Angle between two vectors"
+    ],
+    [
+     11,
+     "e",
+     4,
+     "H11.planes",
+     [
+      "H11.vector"
+     ],
+     "Plane through three points"
+    ],
+    [
+     12,
+     "a",
+     4,
+     "H13.limits",
+     [
+      "H5.factor"
+     ],
+     "Finite limit and a factor"
+    ],
+    [
+     12,
+     "b",
+     1,
+     "H6.rational",
+     [],
+     "Vertical asymptote"
+    ],
+    [
+     12,
+     "c",
+     3,
+     "H6.rational",
+     [],
+     "Parameter from the oblique asymptote"
+    ],
+    [
+     12,
+     "d",
+     6,
+     "6.discriminant",
+     [
+      "18.productquotient"
+     ],
+     "Condition for a stationary point"
+    ],
+    [
+     12,
+     "e",
+     7,
+     "H6.transformations",
+     [
+      "H6.rational",
+      "H7.polynomial"
+     ],
+     "Sketch f(|x|) and solve an inequality"
+    ]
+   ]
+  },
+  "May 2026 TZ1 P3": {
+   "session": "May 2026",
+   "zone": "TZ1",
+   "paper": "P3",
+   "code": "2226-5017",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a(i)",
+     1,
+     "B4.substitution",
+     [],
+     "Sum of 1s"
+    ],
+    [
+     1,
+     "a(ii)",
+     1,
+     "B4.substitution",
+     [],
+     "Simplified sum"
+    ],
+    [
+     1,
+     "b",
+     3,
+     "2.arithmetic",
+     [],
+     "Sum of the first n integers"
+    ],
+    [
+     1,
+     "c",
+     1,
+     "B4.substitution",
+     [],
+     "Sum of the first five squares"
+    ],
+    [
+     1,
+     "d(i)",
+     1,
+     "B8.keygraphs",
+     [],
+     "Curve through the rectangle corners"
+    ],
+    [
+     1,
+     "d(ii)",
+     4,
+     "20.definite",
+     [
+      "B5.inequalities"
+     ],
+     "Bound a sum using area under a curve"
+    ],
+    [
+     1,
+     "d(iii)",
+     4,
+     "20.definite",
+     [
+      "B5.inequalities"
+     ],
+     "Second bound"
+    ],
+    [
+     1,
+     "e(i)",
+     1,
+     "B3.expand",
+     [],
+     "Term of a sequence"
+    ],
+    [
+     1,
+     "e(ii)",
+     1,
+     "B4.substitution",
+     [],
+     "Partial sum"
+    ],
+    [
+     1,
+     "f(i)",
+     1,
+     "2.arithmetic",
+     [],
+     "Conjecture a sum"
+    ],
+    [
+     1,
+     "f(ii)",
+     3,
+     "3.proof",
+     [],
+     "Prove a telescoping sum"
+    ],
+    [
+     1,
+     "g(i)",
+     2,
+     "3.expansions",
+     [],
+     "Expand a difference of cubes"
+    ],
+    [
+     1,
+     "g(ii)",
+     2,
+     "2.arithmetic",
+     [],
+     "Write a sum in terms of known sums"
+    ],
+    [
+     1,
+     "g(iii)",
+     3,
+     "B4.rearranging",
+     [
+      "B3.simplify"
+     ],
+     "Derive the sum of squares"
+    ],
+    [
+     1,
+     "g(iv)",
+     2,
+     "B5.inequalities",
+     [],
+     "Check consistency with bounds"
+    ],
+    [
+     2,
+     "a(i)",
+     1,
+     "H3.polar",
+     [],
+     "Purely real values of fixed modulus"
+    ],
+    [
+     2,
+     "a(ii)",
+     1,
+     "H3.polar",
+     [],
+     "Purely imaginary values"
+    ],
+    [
+     2,
+     "a(iii)",
+     1,
+     "H3.polar",
+     [],
+     "Value with a given argument"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "H2.argand",
+     [],
+     "Sketch a circle on an Argand diagram"
+    ],
+    [
+     2,
+     "c(i)",
+     1,
+     "11.graphs",
+     [],
+     "Maximum of a sine"
+    ],
+    [
+     2,
+     "c(ii)",
+     2,
+     "H3.polar",
+     [],
+     "Complex number from modulus and argument"
+    ],
+    [
+     2,
+     "d",
+     4,
+     "10.identities",
+     [
+      "B6.completing"
+     ],
+     "Convert a polar curve to Cartesian"
+    ],
+    [
+     2,
+     "e(i)",
+     3,
+     "H13.implicit",
+     [],
+     "Implicit differentiation"
+    ],
+    [
+     2,
+     "e(ii)",
+     2,
+     "H13.implicit",
+     [],
+     "Where the gradient is undefined"
+    ],
+    [
+     2,
+     "f",
+     1,
+     "H2.argand",
+     [],
+     "Sketch the circle"
+    ],
+    [
+     2,
+     "g",
+     5,
+     "18.chain",
+     [
+      "10.identities"
+     ],
+     "Parametric gradient of a polar curve"
+    ],
+    [
+     2,
+     "h",
+     2,
+     "11.analytic",
+     [],
+     "Angle for a horizontal tangent"
+    ]
+   ]
+  },
+  "May 2026 TZ2 P1": {
+   "session": "May 2026",
+   "zone": "TZ2",
+   "paper": "P1",
+   "code": "2226-5020",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "9.radians",
+     [],
+     "Arc length and perimeter in terms of r"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "9.radians",
+     [
+      "B5.linear"
+     ],
+     "Radius from the perimeter"
+    ],
+    [
+     1,
+     "c",
+     2,
+     "9.radians",
+     [],
+     "Area of a sector"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "11.graphs",
+     [],
+     "Parameter from the period"
+    ],
+    [
+     2,
+     "b",
+     5,
+     "20.definite",
+     [
+      "H14.standard"
+     ],
+     "Area under a cosine curve"
+    ],
+    [
+     3,
+     "",
+     6,
+     "4.composite",
+     [
+      "B6.factorising",
+      "1.equations"
+     ],
+     "Solve a composite equation with an exponential"
+    ],
+    [
+     4,
+     "a",
+     4,
+     "H5.factor",
+     [
+      "6.equations"
+     ],
+     "Remaining roots of a cubic"
+    ],
+    [
+     4,
+     "b",
+     2,
+     "H6.transformations",
+     [
+      "5.transformations"
+     ],
+     "Roots after a horizontal stretch"
+    ],
+    [
+     5,
+     "a",
+     5,
+     "1.logs",
+     [
+      "2.arithmetic"
+     ],
+     "Telescoping sum of logs"
+    ],
+    [
+     5,
+     "b",
+     1,
+     "1.logs",
+     [],
+     "Evaluate a telescoping sum"
+    ],
+    [
+     6,
+     "",
+     5,
+     "H1.counting",
+     [],
+     "Committees with a restriction"
+    ],
+    [
+     7,
+     "",
+     7,
+     "H4.induction",
+     [],
+     "Induction proof of divisibility"
+    ],
+    [
+     8,
+     "a",
+     4,
+     "H13.implicit",
+     [],
+     "Implicit differentiation"
+    ],
+    [
+     8,
+     "b",
+     3,
+     "H13.rates",
+     [
+      "H13.implicit"
+     ],
+     "Related rates on a curve"
+    ],
+    [
+     9,
+     "",
+     7,
+     "H16.separable",
+     [
+      "20.inspection"
+     ],
+     "Separable differential equation"
+    ],
+    [
+     10,
+     "a",
+     4,
+     "9.sine",
+     [
+      "B9.exact"
+     ],
+     "Area of a trapezium from triangles"
+    ],
+    [
+     10,
+     "b",
+     3,
+     "9.sine",
+     [
+      "10.identities"
+     ],
+     "Area as a function of the angle"
+    ],
+    [
+     10,
+     "c",
+     6,
+     "19.optimisation",
+     [
+      "10.identities",
+      "6.equations"
+     ],
+     "Maximum area"
+    ],
+    [
+     10,
+     "d",
+     2,
+     "H13.limits",
+     [],
+     "Limiting shape and area"
+    ],
+    [
+     11,
+     "a",
+     3,
+     "H1.partial",
+     [],
+     "Partial fractions"
+    ],
+    [
+     11,
+     "b",
+     5,
+     "H14.partial",
+     [
+      "1.logs"
+     ],
+     "Area using partial fractions"
+    ],
+    [
+     11,
+     "c",
+     4,
+     "H1.binomial",
+     [
+      "H1.partial"
+     ],
+     "Binomial expansion of a rational function"
+    ],
+    [
+     11,
+     "d",
+     3,
+     "20.definite",
+     [
+      "H1.binomial"
+     ],
+     "Integrate the approximation"
+    ],
+    [
+     11,
+     "e",
+     2,
+     "H1.binomial",
+     [],
+     "Overestimate or underestimate"
+    ],
+    [
+     12,
+     "a",
+     6,
+     "H2.equations",
+     [
+      "H3.polar"
+     ],
+     "Complex roots of a quadratic in both forms"
+    ],
+    [
+     12,
+     "b",
+     5,
+     "H3.demoivre",
+     [],
+     "Sixth roots of a negative number"
+    ],
+    [
+     12,
+     "c",
+     2,
+     "H2.argand",
+     [],
+     "Plot the roots"
+    ],
+    [
+     12,
+     "d",
+     2,
+     "H5.factor",
+     [],
+     "Verify a factor"
+    ],
+    [
+     12,
+     "e",
+     4,
+     "H3.conjugate",
+     [
+      "H5.factor"
+     ],
+     "Real quadratic factors from conjugate pairs"
+    ],
+    [
+     12,
+     "f",
+     3,
+     "H2.argand",
+     [
+      "B9.exact"
+     ],
+     "Sum of distances between roots"
+    ]
+   ]
+  },
+  "May 2026 TZ2 P2": {
+   "session": "May 2026",
+   "zone": "TZ2",
+   "paper": "P2",
+   "code": "2226-5021",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     1,
+     "13.averages",
+     [],
+     "Mode from a frequency table"
+    ],
+    [
+     1,
+     "b",
+     3,
+     "13.averages",
+     [],
+     "Mean, median and standard deviation"
+    ],
+    [
+     1,
+     "c",
+     2,
+     "12.boxplots",
+     [],
+     "Draw a box plot"
+    ],
+    [
+     2,
+     "a",
+     1,
+     "8.volume",
+     [
+      "B4.rearranging"
+     ],
+     "Height from the volume"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "8.volume",
+     [],
+     "Surface area in terms of r"
+    ],
+    [
+     2,
+     "c",
+     3,
+     "19.optimisation",
+     [
+      "5.features"
+     ],
+     "Minimum surface area with a GDC"
+    ],
+    [
+     3,
+     "a",
+     1,
+     "B4.substitution",
+     [],
+     "Initial velocity"
+    ],
+    [
+     3,
+     "b",
+     2,
+     "21.distance",
+     [],
+     "Distance travelled"
+    ],
+    [
+     3,
+     "c",
+     2,
+     "21.differentiating",
+     [
+      "7.solving"
+     ],
+     "Time for a given acceleration"
+    ],
+    [
+     4,
+     "a",
+     3,
+     "15.binomial",
+     [
+      "H12.discrete"
+     ],
+     "p from a relation between mean and SD"
+    ],
+    [
+     4,
+     "b",
+     3,
+     "15.binomial",
+     [
+      "14.conditional"
+     ],
+     "Conditional binomial probability"
+    ],
+    [
+     5,
+     "",
+     5,
+     "H15.yvolumes",
+     [
+      "B4.rearranging"
+     ],
+     "Volume about the y-axis"
+    ],
+    [
+     6,
+     "a",
+     2,
+     "H12.continuous",
+     [
+      "H14.standard"
+     ],
+     "Constant in a pdf"
+    ],
+    [
+     6,
+     "b",
+     3,
+     "H12.continuous",
+     [],
+     "Variance of a continuous distribution"
+    ],
+    [
+     7,
+     "a",
+     3,
+     "H4.systems",
+     [],
+     "Value giving infinitely many solutions"
+    ],
+    [
+     7,
+     "b",
+     3,
+     "H4.systems",
+     [
+      "H11.intersections"
+     ],
+     "Geometric meaning and parametric solution"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "H6.symmetry",
+     [],
+     "Show a function is odd"
+    ],
+    [
+     8,
+     "b",
+     6,
+     "18.productquotient",
+     [
+      "19.maxmin",
+      "B5.simultaneous"
+     ],
+     "Parameters from a local maximum"
+    ],
+    [
+     9,
+     "a",
+     2,
+     "10.identities",
+     [
+      "B3.simplify"
+     ],
+     "Show an identity for sec x"
+    ],
+    [
+     9,
+     "b",
+     6,
+     "H14.substitution",
+     [
+      "H14.partial"
+     ],
+     "Integrate sec x by substitution and partial fractions"
+    ],
+    [
+     10,
+     "a",
+     6,
+     "16.probabilities",
+     [
+      "14.conditional"
+     ],
+     "Normal and conditional normal probabilities"
+    ],
+    [
+     10,
+     "b",
+     6,
+     "16.unknown",
+     [
+      "16.standardise",
+      "B5.simultaneous"
+     ],
+     "Unknown mean and SD"
+    ],
+    [
+     10,
+     "c",
+     3,
+     "14.combined",
+     [
+      "16.probabilities"
+     ],
+     "At least one of two independent events"
+    ],
+    [
+     11,
+     "a",
+     5,
+     "H11.vector",
+     [],
+     "Vector product and the area of a triangle"
+    ],
+    [
+     11,
+     "b",
+     3,
+     "H9.basics",
+     [],
+     "Point dividing a segment in a ratio"
+    ],
+    [
+     11,
+     "c",
+     1,
+     "H10.equations",
+     [
+      "H11.planes"
+     ],
+     "Line perpendicular to a plane"
+    ],
+    [
+     11,
+     "d",
+     3,
+     "H11.vector",
+     [
+      "H9.basics"
+     ],
+     "Volume of a pyramid"
+    ],
+    [
+     11,
+     "e",
+     3,
+     "H11.intersections",
+     [
+      "H9.scalar"
+     ],
+     "Angle between a line and a plane"
+    ],
+    [
+     11,
+     "f",
+     6,
+     "H10.relationships",
+     [
+      "B5.simultaneous"
+     ],
+     "Show two lines are skew"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "H8.reciprocal",
+     [
+      "5.features"
+     ],
+     "Sketch an arctan graph with asymptotes"
+    ],
+    [
+     12,
+     "b",
+     4,
+     "5.transformations",
+     [
+      "19.inflexion"
+     ],
+     "Transformations and the point of inflexion"
+    ],
+    [
+     12,
+     "c",
+     6,
+     "4.inverse",
+     [
+      "H8.reciprocal"
+     ],
+     "Inverse of an arctan function and an intersection"
+    ],
+    [
+     12,
+     "d",
+     2,
+     "17.tangents",
+     [
+      "H14.standard"
+     ],
+     "Tangent to an arctan curve"
+    ],
+    [
+     12,
+     "e",
+     4,
+     "20.definite",
+     [
+      "7.solving"
+     ],
+     "Area between a tangent and the curve"
+    ]
+   ]
+  },
+  "May 2026 TZ2 P3": {
+   "session": "May 2026",
+   "zone": "TZ2",
+   "paper": "P3",
+   "code": "2226-5022",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a(i)",
+     1,
+     "14.combined",
+     [],
+     "Probability of a path through a tree"
+    ],
+    [
+     1,
+     "a(ii)",
+     2,
+     "14.combined",
+     [],
+     "Probability after several rounds"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "14.combined",
+     [],
+     "Probability over two more rounds"
+    ],
+    [
+     1,
+     "c",
+     1,
+     "B4.substitution",
+     [],
+     "Write down a recurrence relation"
+    ],
+    [
+     1,
+     "d",
+     2,
+     "B4.substitution",
+     [],
+     "Evaluate from the recurrence"
+    ],
+    [
+     1,
+     "e",
+     2,
+     "B4.rearranging",
+     [],
+     "Rearrange a recurrence"
+    ],
+    [
+     1,
+     "f(i)",
+     1,
+     "B4.substitution",
+     [],
+     "First difference"
+    ],
+    [
+     1,
+     "f(ii)",
+     2,
+     "2.geometric",
+     [],
+     "Next difference"
+    ],
+    [
+     1,
+     "f(iii)",
+     1,
+     "2.geometric",
+     [],
+     "General difference"
+    ],
+    [
+     1,
+     "g(i)",
+     4,
+     "2.geometric",
+     [],
+     "Telescoping sum gives a geometric series"
+    ],
+    [
+     1,
+     "g(ii)",
+     4,
+     "2.geometric",
+     [
+      "B3.simplify"
+     ],
+     "Closed form using the boundary condition"
+    ],
+    [
+     1,
+     "h",
+     4,
+     "7.solving",
+     [
+      "2.geometric"
+     ],
+     "Least starting value for a probability"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "H9.basics",
+     [],
+     "Space diagonal of a cuboid"
+    ],
+    [
+     2,
+     "b(i)",
+     2,
+     "H2.arithmetic",
+     [],
+     "Product with a conjugate"
+    ],
+    [
+     2,
+     "b(ii)",
+     1,
+     "H2.arithmetic",
+     [],
+     "Imaginary part"
+    ],
+    [
+     2,
+     "c(i)",
+     1,
+     "H2.arithmetic",
+     [],
+     "Expression for v"
+    ],
+    [
+     2,
+     "c(ii)",
+     4,
+     "B5.inequalities",
+     [
+      "H2.arithmetic"
+     ],
+     "Possible integer values"
+    ],
+    [
+     2,
+     "c(iii)",
+     5,
+     "H2.arithmetic",
+     [],
+     "Dimensions of the box"
+    ],
+    [
+     2,
+     "d",
+     6,
+     "H2.arithmetic",
+     [
+      "B5.simultaneous"
+     ],
+     "Construct a box from a sum of squares"
+    ],
+    [
+     2,
+     "e",
+     1,
+     "H2.arithmetic",
+     [],
+     "Show a complex quotient"
+    ],
+    [
+     2,
+     "f(i)",
+     2,
+     "H2.arithmetic",
+     [],
+     "Modulus condition"
+    ],
+    [
+     2,
+     "f(ii)",
+     5,
+     "H2.equations",
+     [
+      "H2.arithmetic"
+     ],
+     "Find the generating numbers"
+    ]
+   ]
+  },
+  "May 2026 TZ3 P1": {
+   "session": "May 2026",
+   "zone": "TZ3",
+   "paper": "P1",
+   "code": "2226-5025",
+   "calculator": false,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "12.sampling",
+     [],
+     "Stratified sample size"
+    ],
+    [
+     1,
+     "b",
+     1,
+     "12.boxplots",
+     [],
+     "Median from a box plot"
+    ],
+    [
+     1,
+     "c",
+     1,
+     "12.boxplots",
+     [],
+     "Upper quartile from the IQR"
+    ],
+    [
+     1,
+     "d",
+     2,
+     "12.boxplots",
+     [],
+     "Outlier boundary"
+    ],
+    [
+     2,
+     "a",
+     3,
+     "9.cosine",
+     [],
+     "Cosine rule for a side"
+    ],
+    [
+     2,
+     "b",
+     4,
+     "10.identities",
+     [
+      "9.sine",
+      "B2.surds"
+     ],
+     "Exact sine from cosine and the area of a triangle"
+    ],
+    [
+     3,
+     "a",
+     2,
+     "1.logs",
+     [],
+     "Log equation to a product"
+    ],
+    [
+     3,
+     "b",
+     4,
+     "1.equations",
+     [
+      "1.logs",
+      "B5.simultaneous"
+     ],
+     "Simultaneous log equations"
+    ],
+    [
+     4,
+     "",
+     5,
+     "H8.compound",
+     [
+      "H8.reciprocal",
+      "B2.rationalise"
+     ],
+     "Exact value of sec 75° via a compound angle"
+    ],
+    [
+     5,
+     "a",
+     2,
+     "18.chain",
+     [],
+     "Differentiate a polynomial minus a trig function"
+    ],
+    [
+     5,
+     "b",
+     3,
+     "20.inspection",
+     [
+      "H14.substitution"
+     ],
+     "Integrate by inspection"
+    ],
+    [
+     6,
+     "a",
+     3,
+     "4.inverse",
+     [
+      "B4.rearranging"
+     ],
+     "Inverse of a rational function"
+    ],
+    [
+     6,
+     "b",
+     3,
+     "4.composite",
+     [
+      "4.inverse"
+     ],
+     "Find g from a composite"
+    ],
+    [
+     7,
+     "a",
+     4,
+     "2.infinity",
+     [
+      "2.geometric",
+      "1.equations"
+     ],
+     "Geometric series with half the sum to infinity"
+    ],
+    [
+     7,
+     "b",
+     2,
+     "2.geometric",
+     [
+      "B2.laws"
+     ],
+     "A later term"
+    ],
+    [
+     8,
+     "",
+     6,
+     "H3.demoivre",
+     [
+      "H3.polar"
+     ],
+     "z⁵ real: values of an imaginary part"
+    ],
+    [
+     9,
+     "",
+     8,
+     "H4.induction",
+     [
+      "B5.inequalities"
+     ],
+     "Induction proof of an inequality with a sum"
+    ],
+    [
+     10,
+     "a",
+     6,
+     "11.analytic",
+     [
+      "10.identities"
+     ],
+     "Solve a trig equation using double angles"
+    ],
+    [
+     10,
+     "b",
+     4,
+     "11.graphs",
+     [],
+     "Sketch two trig graphs with intersections"
+    ],
+    [
+     10,
+     "c",
+     6,
+     "20.definite",
+     [
+      "H14.standard"
+     ],
+     "Area between two trig curves"
+    ],
+    [
+     11,
+     "a",
+     4,
+     "H11.intersections",
+     [
+      "H9.scalar"
+     ],
+     "Line parallel to a plane: parameters"
+    ],
+    [
+     11,
+     "b",
+     5,
+     "H11.intersections",
+     [
+      "H10.equations"
+     ],
+     "Line meets plane"
+    ],
+    [
+     11,
+     "c",
+     4,
+     "H11.intersections",
+     [
+      "H9.scalar"
+     ],
+     "Exact angle between a line and a plane"
+    ],
+    [
+     11,
+     "d",
+     2,
+     "B9.rightangled",
+     [
+      "H11.intersections"
+     ],
+     "Distance from a line to a plane"
+    ],
+    [
+     11,
+     "e",
+     5,
+     "H11.intersections",
+     [
+      "H10.equations"
+     ],
+     "Reflection of a line in a plane"
+    ],
+    [
+     12,
+     "a",
+     4,
+     "18.chain",
+     [
+      "H8.reciprocal"
+     ],
+     "Derivative of tan of a function"
+    ],
+    [
+     12,
+     "b",
+     5,
+     "18.second",
+     [
+      "18.chain"
+     ],
+     "Second derivative at a point"
+    ],
+    [
+     12,
+     "c",
+     2,
+     "H17.finding",
+     [],
+     "Maclaurin series"
+    ],
+    [
+     12,
+     "d",
+     3,
+     "H17.limits",
+     [],
+     "Limit using a series"
+    ],
+    [
+     12,
+     "e",
+     5,
+     "H17.standard",
+     [
+      "H1.binomial"
+     ],
+     "Match a binomial expansion"
+    ]
+   ]
+  },
+  "May 2026 TZ3 P2": {
+   "session": "May 2026",
+   "zone": "TZ3",
+   "paper": "P2",
+   "code": "2226-5026",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a",
+     2,
+     "13.regression",
+     [],
+     "Regression line with a GDC"
+    ],
+    [
+     1,
+     "b",
+     1,
+     "13.regression",
+     [],
+     "Correlation coefficient"
+    ],
+    [
+     1,
+     "c",
+     2,
+     "13.regression",
+     [],
+     "Prediction"
+    ],
+    [
+     1,
+     "d",
+     1,
+     "13.regression",
+     [],
+     "Regression of x on y"
+    ],
+    [
+     2,
+     "a",
+     2,
+     "B9.rightangled",
+     [],
+     "Trig ratios in terms of h and x"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "B9.rightangled",
+     [
+      "B5.simultaneous"
+     ],
+     "Solve for a distance"
+    ],
+    [
+     2,
+     "c",
+     2,
+     "B9.rightangled",
+     [],
+     "Height of a cliff"
+    ],
+    [
+     3,
+     "a",
+     1,
+     "B4.substitution",
+     [],
+     "Initial value"
+    ],
+    [
+     3,
+     "b",
+     2,
+     "1.equations",
+     [
+      "7.explog"
+     ],
+     "Rate constant of an exponential model"
+    ],
+    [
+     3,
+     "c",
+     2,
+     "1.equations",
+     [],
+     "Time to reach a value"
+    ],
+    [
+     4,
+     "a",
+     5,
+     "9.radians",
+     [
+      "B5.simultaneous"
+     ],
+     "Angle from sector area and perimeter"
+    ],
+    [
+     4,
+     "b",
+     2,
+     "9.radians",
+     [],
+     "Radius of a smaller sector"
+    ],
+    [
+     5,
+     "a",
+     4,
+     "21.integrating",
+     [
+      "7.solving"
+     ],
+     "Maximum displacement"
+    ],
+    [
+     5,
+     "b",
+     3,
+     "21.differentiating",
+     [
+      "7.solving"
+     ],
+     "Intervals of negative acceleration"
+    ],
+    [
+     6,
+     "a",
+     1,
+     "B4.substitution",
+     [],
+     "y-intercept"
+    ],
+    [
+     6,
+     "b",
+     5,
+     "H15.yvolumes",
+     [
+      "B4.rearranging"
+     ],
+     "Volume about the y-axis"
+    ],
+    [
+     7,
+     "a",
+     2,
+     "H12.continuous",
+     [],
+     "Probability from a pdf"
+    ],
+    [
+     7,
+     "b",
+     3,
+     "H12.continuous",
+     [
+      "15.drv"
+     ],
+     "Discrete distribution from a pdf"
+    ],
+    [
+     7,
+     "c",
+     2,
+     "15.drv",
+     [],
+     "Expected value"
+    ],
+    [
+     8,
+     "a",
+     2,
+     "B9.rightangled",
+     [
+      "B4.rearranging"
+     ],
+     "Radius in terms of depth"
+    ],
+    [
+     8,
+     "b",
+     5,
+     "H13.rates",
+     [
+      "18.chain"
+     ],
+     "Related rates in a bowl"
+    ],
+    [
+     9,
+     "a",
+     3,
+     "H1.counting",
+     [],
+     "Arrangements with no two boys together"
+    ],
+    [
+     9,
+     "b",
+     3,
+     "H1.counting",
+     [],
+     "Arrangements with extra conditions"
+    ],
+    [
+     10,
+     "a",
+     7,
+     "16.unknown",
+     [
+      "16.standardise",
+      "16.probabilities"
+     ],
+     "Unknown mean and SD, then a probability"
+    ],
+    [
+     10,
+     "b",
+     7,
+     "15.binomial",
+     [
+      "14.conditional"
+     ],
+     "Binomial and conditional binomial"
+    ],
+    [
+     10,
+     "c",
+     4,
+     "15.binomial",
+     [
+      "7.solving"
+     ],
+     "Greatest n for a probability"
+    ],
+    [
+     11,
+     "a",
+     1,
+     "H6.rational",
+     [],
+     "Vertical asymptote"
+    ],
+    [
+     11,
+     "b",
+     2,
+     "H6.rational",
+     [
+      "H5.factor"
+     ],
+     "Parameter from the oblique asymptote"
+    ],
+    [
+     11,
+     "c",
+     4,
+     "18.productquotient",
+     [
+      "19.maxmin"
+     ],
+     "Parameter from a local maximum"
+    ],
+    [
+     11,
+     "d",
+     4,
+     "H6.rational",
+     [
+      "5.features"
+     ],
+     "Sketch a rational function"
+    ],
+    [
+     11,
+     "e",
+     2,
+     "H7.modulus",
+     [
+      "H6.transformations"
+     ],
+     "Number of solutions of |f(x)| = k"
+    ],
+    [
+     11,
+     "f",
+     4,
+     "H6.transformations",
+     [
+      "6.equations"
+     ],
+     "Vertical asymptotes of 1/g(x)"
+    ],
+    [
+     12,
+     "a",
+     3,
+     "H16.euler",
+     [],
+     "Euler's method"
+    ],
+    [
+     12,
+     "b",
+     4,
+     "H16.homogeneous",
+     [
+      "18.chain"
+     ],
+     "Substitution to transform a differential equation"
+    ],
+    [
+     12,
+     "c",
+     7,
+     "H16.integrating",
+     [
+      "B4.rearranging"
+     ],
+     "Solve using an integrating factor"
+    ],
+    [
+     12,
+     "d",
+     3,
+     "B8.domain",
+     [],
+     "Domain and range of the solution"
+    ],
+    [
+     12,
+     "e",
+     1,
+     "H16.euler",
+     [
+      "19.inflexion"
+     ],
+     "Overestimate or underestimate"
+    ]
+   ]
+  },
+  "May 2026 TZ3 P3": {
+   "session": "May 2026",
+   "zone": "TZ3",
+   "paper": "P3",
+   "code": "2226-5027",
+   "calculator": true,
+   "parts": [
+    [
+     1,
+     "a(i)",
+     2,
+     "H5.graphs",
+     [],
+     "Sketch a quartic"
+    ],
+    [
+     1,
+     "a(ii)",
+     1,
+     "H5.graphs",
+     [],
+     "No real roots from the graph"
+    ],
+    [
+     1,
+     "b",
+     2,
+     "H5.graphs",
+     [],
+     "Sketch a quartic with repeated roots"
+    ],
+    [
+     1,
+     "c(i)",
+     2,
+     "17.differentiating",
+     [],
+     "Derivative of a quartic"
+    ],
+    [
+     1,
+     "c(ii)",
+     3,
+     "H6.symmetry",
+     [],
+     "Show a derivative is odd"
+    ],
+    [
+     1,
+     "d",
+     1,
+     "H5.graphs",
+     [],
+     "Graph feature of a double root"
+    ],
+    [
+     1,
+     "e",
+     4,
+     "H6.symmetry",
+     [
+      "H5.roots"
+     ],
+     "Symmetry of double roots"
+    ],
+    [
+     1,
+     "f(i)",
+     3,
+     "17.differentiating",
+     [
+      "B4.rearranging"
+     ],
+     "Condition from f′ = 0"
+    ],
+    [
+     1,
+     "f(ii)",
+     2,
+     "B4.substitution",
+     [],
+     "Relation between coefficients"
+    ],
+    [
+     1,
+     "g(i)",
+     1,
+     "B5.inequalities",
+     [],
+     "Values for real roots"
+    ],
+    [
+     1,
+     "g(ii)",
+     1,
+     "H2.equations",
+     [],
+     "Values for imaginary roots"
+    ],
+    [
+     1,
+     "h",
+     3,
+     "19.inflexion",
+     [
+      "18.second"
+     ],
+     "Solutions of f″ = 0"
+    ],
+    [
+     1,
+     "i",
+     5,
+     "17.tangents",
+     [
+      "B2.surds"
+     ],
+     "Tangent at a point of inflexion"
+    ],
+    [
+     2,
+     "a(i)",
+     1,
+     "11.graphs",
+     [],
+     "Amplitude"
+    ],
+    [
+     2,
+     "a(ii)",
+     2,
+     "B9.exact",
+     [],
+     "Initial displacement"
+    ],
+    [
+     2,
+     "a(iii)",
+     2,
+     "11.analytic",
+     [],
+     "First time at the origin"
+    ],
+    [
+     2,
+     "b",
+     2,
+     "18.chain",
+     [
+      "18.second"
+     ],
+     "Verify a solution of a second-order equation"
+    ],
+    [
+     2,
+     "c(i)",
+     1,
+     "18.chain",
+     [],
+     "Acceleration as v dv/ds"
+    ],
+    [
+     2,
+     "c(ii)",
+     5,
+     "H16.separable",
+     [],
+     "Separate variables"
+    ],
+    [
+     2,
+     "c(iii)",
+     2,
+     "19.maxmin",
+     [],
+     "Maximum speed"
+    ],
+    [
+     2,
+     "d",
+     4,
+     "H12.continuous",
+     [
+      "H14.standard",
+      "H8.reciprocal"
+     ],
+     "Probability via an arcsin integral"
+    ],
+    [
+     2,
+     "e",
+     3,
+     "H12.continuous",
+     [
+      "B4.rearranging"
+     ],
+     "Express the pdf using velocity"
+    ],
+    [
+     2,
+     "f(i)",
+     2,
+     "H12.continuous",
+     [
+      "H6.symmetry"
+     ],
+     "Mean by symmetry"
+    ],
+    [
+     2,
+     "f(ii)",
+     1,
+     "H12.continuous",
+     [],
+     "Interpret the mean"
+    ]
+   ]
+  }
+ }
+}

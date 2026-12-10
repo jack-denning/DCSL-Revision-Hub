@@ -1,0 +1,272 @@
+{
+ "about": "Common student errors noted in the IB AA HL subject reports (May 2025 TZ1–3, Nov 2025 TZ1 and TZ3, May 2026 TZ1–3), summarised in our own words and filed by HL booklet section. For the SL-core and bridging sections use aa-sl/diagnostic/common-errors.json. Use them for hints, 'wrong answer' messages and diagnostic distractors.",
+ "general": [
+  "\"Show that\": work forwards from the given information with every step shown; don't substitute the answer or work backwards",
+  "Use \"hence\": the previous part is meant to be used",
+  "Use the GDC for definite integrals, solving equations, systems, Euler's method and complex-number conversions instead of long hand methods",
+  "Keep full accuracy until the end; give the number of significant figures (or decimal places) asked for",
+  "Check the calculator mode: radians for calculus, degrees when the question uses °",
+  "Write vector equations with r =, and asymptotes and lines as equations",
+  "In long questions, earlier parts build up to later ones: look for the link before starting again",
+  "Lay out induction and contradiction proofs with the standard structure and a concluding statement"
+ ],
+ "sections": {
+  "H1.counting": [
+   "Splitting a group into unlabelled teams: divide by the number of ways to order the teams (3! for three teams)",
+   "Choosing (combinations) vs arranging (permutations): \"selected\" means order does not matter",
+   "Multiply the counts for independent stages; add only for separate cases",
+   "Restrictions: count the allowed cases directly, or subtract the forbidden ones from the total; don't mix the two",
+   "\"No two together\": arrange the others first, then place the restricted people in the gaps",
+   "Write a short sentence for each count so the method can be followed"
+  ],
+  "H1.binomial": [
+   "Sign errors from a negative index: put brackets round each substituted term, e.g. (−x²)³",
+   "The fourth term uses n(n−1)(n−2)/3!: check the arithmetic carefully",
+   "Give the expansion in ascending powers when asked",
+   "State the interval of validity, |kx| < 1",
+   "Choose x so that the expression matches the number to approximate, then compare how close that x is to 0 to judge accuracy",
+   "Overestimate or underestimate: compare the approximation with the true value; don't talk about the missing terms"
+  ],
+  "H1.partial": [
+   "Factorise the denominator fully first",
+   "Find the constants by substituting the roots, or compare coefficients; check by recombining"
+  ],
+  "H2.arithmetic": [
+   "Reciprocal of a complex number: multiply top and bottom by the conjugate",
+   "Group real and imaginary parts before naming Im(z): the imaginary part has no i",
+   "z·z* = |z|²: write out (a + bi)(a − bi) to prove it",
+   "Use the expression already found rather than multiplying out again"
+  ],
+  "H2.equations": [
+   "Equating real and imaginary parts gives two equations; the result is often a quadratic in a² or b²",
+   "Complex roots of a real quadratic come in conjugate pairs",
+   "Check every root is in the form asked (a + bi with a, b real)"
+  ],
+  "H2.argand": [
+   "Plot points with clear coordinates or labels on both axes",
+   "|z − (a + bi)| = r is a circle centred at (a, b), not at the origin",
+   "Roots of zⁿ = w lie equally spaced on a circle; use this to find areas and lengths"
+  ],
+  "H3.polar": [
+   "Argument: check the quadrant on an Argand diagram; arctan(b/a) alone is wrong in the 2nd and 3rd quadrants",
+   "Give the argument in the range asked (−π < θ ≤ π or 0 ≤ θ < 2π)",
+   "Practise converting between Cartesian, polar and Euler forms by hand as well as on the GDC",
+   "Write the answer in the exact form requested (e.g. p cos(ln q))"
+  ],
+  "H3.demoivre": [
+   "nth roots: there are n of them, arguments θ/n + 2πk/n; don't stop at one root",
+   "Take the nth root of the modulus (∛8 = 2), not of i or the argument",
+   "zⁿ real means sin(nθ) = 0; take the sign of θ from the condition on the imaginary part",
+   "Multiplying by i rotates by π/2; for (iz)³ = c divide the earlier roots by i"
+  ],
+  "H3.conjugate": [
+   "Real polynomial: if a + bi is a root, so is a − bi",
+   "Pair conjugate roots to form real quadratic factors: z² − 2Re(z)z + |z|²"
+  ],
+  "H4.induction": [
+   "State the assumption as \"assume true for n = k\", not \"let n = k\"",
+   "Check the base case properly (the smallest n in the question)",
+   "In the k + 1 step, start from one side and show where the assumption is used; never work on both sides at once",
+   "Divisibility: write the k + 1 expression as (multiple of the number from the assumption) + (a multiple of it); a product of consecutive integers is even",
+   "Finish with the full concluding sentence: true for n = 1, and true for k implies true for k + 1, so true for all n"
+  ],
+  "H4.contradiction": [
+   "Start by assuming the exact negation of the statement",
+   "Justify each step, e.g. multiplying an inequality by a positive quantity",
+   "End by naming the contradiction and concluding the original statement is true"
+  ],
+  "H4.systems": [
+   "Infinitely many solutions: row-reduce until a row is all zeros (coefficients and constant)",
+   "No solution: a row of zero coefficients with a non-zero constant",
+   "Describe geometrically as planes (three planes meeting in a line), not lines",
+   "Give the general solution in parametric form using one parameter",
+   "Use the GDC to solve a system with a unique solution"
+  ],
+  "H5.factor": [
+   "Remainder theorem: f(a) is the remainder on dividing by (x − a); quicker and less error-prone than long division",
+   "A repeated factor (x + 1)² means f(−1) = 0 and f′(−1) = 0",
+   "After one root of a cubic, divide or compare coefficients to get a quadratic; a cubic is not solved with the quadratic formula",
+   "To verify a factor, divide fully or substitute every root of the factor"
+  ],
+  "H5.roots": [
+   "Sum of roots −b/a and product of roots ±e/a: check the sign for the degree",
+   "Both roots positive or both negative means their product is positive",
+   "Reciprocal roots: replace z by 1/z and multiply through",
+   "Count all the roots (including conjugates) before using the sum and product"
+  ],
+  "H5.graphs": [
+   "A double root means the curve touches the x-axis at that point (a turning point on the axis), not two intercepts",
+   "A quartic in x² (biquadratic): treat as a quadratic in t = x²"
+  ],
+  "H6.rational": [
+   "Oblique asymptote: divide to get quotient + remainder/(x − a); the quotient is the asymptote",
+   "Write asymptotes as equations (x = 3, y = x + 7)",
+   "Sketch curves approaching the asymptotes, not moving away from them",
+   "Use a viewing window that shows every key feature"
+  ],
+  "H6.symmetry": [
+   "Odd function: show f(−x) = −f(x) for all x algebraically; one value or the highest power is not enough",
+   "Even function: show f(−x) = f(x) and write a conclusion",
+   "Use symmetry to get a mean or an integral without calculating"
+  ],
+  "H6.transformations": [
+   "y = f(|x|): keep the part for x ≥ 0 and reflect it in the y-axis",
+   "y = |f(x)|: reflect the parts below the x-axis upwards",
+   "y = 1/f(x): roots become vertical asymptotes and the x-axis becomes an asymptote; maxima become minima",
+   "Translation by (a, b) gives f(x − a) + b, not f(x + a)",
+   "Roots of f(x/2) are double the roots of f(x)",
+   "Give transformations in a correct order, using \"translation\" and \"stretch\""
+  ],
+  "H7.polynomial": [
+   "Solve the equality first, then use a sketch to choose the intervals"
+  ],
+  "H7.modulus": [
+   "|f(x)| ≥ f(x)² means |f(x)| ≤ 1 (or f(x) = 0)",
+   "Count solutions of |f(x)| = k from a sketch; check whether the boundary value of k is included"
+  ],
+  "H8.reciprocal": [
+   "Sketch arcsin/arccos/arctan with the correct domain, range and asymptotes (y = ±π/2 for arctan)",
+   "sin(arccos x) = √(1 − x²): draw a right-angled triangle",
+   "Use sec²x = 1 + tan²x and cosec²x = 1 + cot²x",
+   "Prove identities by working from one side only",
+   "Don't cancel a trig factor: set it equal to zero to keep the solutions; keep ± when square rooting"
+  ],
+  "H8.compound": [
+   "Check the sign in each identity: cos(A + B) = cos A cos B − sin A sin B",
+   "Exact values: split into known angles (75° = 45° + 30°) and rationalise the denominator",
+   "Inverse trig equations: take sin or cos of both sides, then use a compound-angle identity"
+  ],
+  "H9.basics": [
+   "Position vector of a point dividing [AB]: a + λ(b − a)",
+   "Midpoint is ½(b + c), not ½(c − b)",
+   "Distance: magnitude of the difference of position vectors"
+  ],
+  "H9.scalar": [
+   "Perpendicular vectors: scalar product is zero",
+   "Angle between vectors: use the direction vectors; give the acute angle when asked",
+   "Keep scalars, scalar products and vector products separate in abstract working"
+  ],
+  "H10.equations": [
+   "Write a vector equation as r = a + λb (not L = …)",
+   "Cartesian to vector form: read the point from the numerators (with signs reversed) and the direction from the denominators",
+   "Speed is the magnitude of the velocity vector, including any scalar factor"
+  ],
+  "H10.relationships": [
+   "Skew lines: show they are not parallel and do not intersect",
+   "Intersection: use different parameters for the two lines and check the third equation",
+   "Closest point: the vector from the point to the line is perpendicular to the direction"
+  ],
+  "H11.vector": [
+   "Area of a triangle is ½|AB × AC|; a parallelogram has no ½",
+   "Volume of a pyramid is ⅓ × base area × height",
+   "Check signs in each component of a vector product"
+  ],
+  "H11.planes": [
+   "Normal from the vector product of two directions in the plane; d from a point on the plane",
+   "A plane equation is r · n = d or ax + by + cz = d, not a line",
+   "Give integer coefficients when asked"
+  ],
+  "H11.intersections": [
+   "Angle between a line and a plane: use the complement of the angle with the normal (sin, not cos)",
+   "Angle between planes: angle between normals; take the acute angle if cos is negative",
+   "Line parallel to a plane: direction · normal = 0; not on the plane means the point does not satisfy the equation",
+   "Reflection in a plane: find the foot of the perpendicular, then go the same distance again"
+  ],
+  "H12.bayes": [
+   "A tree diagram makes total probability and Bayes clear",
+   "P(A | B) = P(A ∩ B)/P(B): find the intersection from the tree, don't multiply as if independent",
+   "Reuse the total probability already found"
+  ],
+  "H12.discrete": [
+   "Var(aX + b) = a²Var(X); a constant shift doesn't change the variance",
+   "E(X²) = Σx²P(X = x): square the values, not the probabilities",
+   "Probabilities must each lie between 0 and 1: this gives the range of a parameter"
+  ],
+  "H12.continuous": [
+   "Use the GDC to evaluate definite integrals and to solve for an unknown limit (median, quartile)",
+   "Area under a pdf can be a triangle: use geometry where it is quicker",
+   "Mode from the graph; compare median and mode by finding P(X < mode) and comparing with 0.5",
+   "Conditional probability with a pdf: divide by the probability of the condition",
+   "Use symmetry to find E(X)",
+   "Work in radians for trig pdfs"
+  ],
+  "H13.principles": [
+   "First principles: write the limit of [f(x + h) − f(x)]/h and simplify before letting h → 0"
+  ],
+  "H13.limits": [
+   "l'Hôpital: check the limit is 0/0 or ∞/∞ first, and say so",
+   "Differentiate top and bottom separately (not the quotient rule)",
+   "A limit at infinity may be found from the dominant terms; not every limit needs l'Hôpital"
+  ],
+  "H13.implicit": [
+   "Use the product rule on terms like xy",
+   "Differentiate before rearranging; the result may contain both x and y",
+   "Second derivatives: differentiate dy/dx again and substitute dy/dx"
+  ],
+  "H13.rates": [
+   "Use the chain rule with respect to t: dA/dt = dA/dx × dx/dt",
+   "A decreasing quantity has a negative rate",
+   "Find the value of the variable at the given instant before substituting",
+   "Instantaneous rate, not average rate"
+  ],
+  "H14.standard": [
+   "Include the 1/a factor: ∫1/(2x + 1) dx = ½ln|2x + 1|",
+   "Use the formula booklet results for sec, cosec, cot and the inverse trig functions",
+   "Integrate cos²x using cos 2x = 2cos²x − 1"
+  ],
+  "H14.partial": [
+   "Split into partial fractions before integrating",
+   "Keep the modulus in ln|…| and the minus sign in ∫1/(1 − u) du = −ln|1 − u|"
+  ],
+  "H14.substitution": [
+   "Change the limits as well as the variable, or substitute back"
+  ],
+  "H14.parts": [
+   "Choose u so that it gets simpler on differentiating (polynomials, ln x, arccos x)",
+   "Use brackets when applying parts a second time to keep the signs right",
+   "Reduction formulae: rearrange to make the original integral the subject"
+  ],
+  "H15.yaxis": [
+   "Area with respect to y: rewrite x in terms of y and use y-limits"
+  ],
+  "H15.xvolumes": [
+   "V = π∫y² dx: square the function, then integrate"
+  ],
+  "H15.yvolumes": [
+   "Rotating about the y-axis: make x the subject and use π∫x² dy",
+   "Use y-limits, not x-limits",
+   "Between two curves, subtract the squares (x₁² − x₂²), not the square of the difference",
+   "Use the GDC to evaluate the integral unless an exact value is asked for"
+  ],
+  "H16.euler": [
+   "Write the recurrence y_{n+1} = y_n + h f(x_n, y_n) and use the GDC",
+   "Overestimate or underestimate: refer to concavity (tangents above or below the curve)",
+   "Use x_n (not t) correctly in the formula"
+  ],
+  "H16.separable": [
+   "Separate variables before integrating; one constant is enough",
+   "Use the condition to find the constant, and convert units where needed (thousands)",
+   "Exponentiate carefully: e^(ln p + kt) = p e^(kt)"
+  ],
+  "H16.homogeneous": [
+   "Substitute y = vx and dy/dx = v + x dv/dx",
+   "Keep the modulus when integrating logs; deal with the constant before removing logs"
+  ],
+  "H16.integrating": [
+   "Write the equation as dy/dx + P(x)y = Q(x) first",
+   "Integrating factor e^(∫P dx); simplify e^(−2 ln x) = 1/x²",
+   "Every particular solution has its own constant C"
+  ],
+  "H17.finding": [
+   "Show f(0), f′(0), f″(0) explicitly; the derivatives often need the chain and product rules together"
+  ],
+  "H17.standard": [
+   "Substitute into the standard series (and the binomial series) rather than differentiating repeatedly",
+   "Multiply series term by term only as far as the power needed",
+   "Choose the x-value carefully when using a series to approximate a constant"
+  ],
+  "H17.limits": [
+   "Replace functions by their series, cancel, then let x → 0"
+  ]
+ }
+}

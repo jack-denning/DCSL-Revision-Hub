@@ -1,0 +1,1630 @@
+{
+  "sessions": 11,
+  "papers": 33,
+  "skills": {
+    "B1": {
+      "level": 0,
+      "direct": 0.0,
+      "supports": 29.73,
+      "unlocks": [
+        "1.exponents",
+        "2.finance"
+      ],
+      "later": 11,
+      "examples": []
+    },
+    "B2": {
+      "level": 0,
+      "direct": 0.73,
+      "supports": 107.27,
+      "unlocks": [
+        "1.exponents",
+        "17.differentiating",
+        "3.terms",
+        "H1.binomial"
+      ],
+      "later": 42,
+      "examples": [
+        "Exact ratio of lengths (golden ratio)",
+        "Show the roots are reciprocals",
+        "Exact maximum value"
+      ]
+    },
+    "B3": {
+      "level": 0,
+      "direct": 1.45,
+      "supports": 66.09,
+      "unlocks": [
+        "10.identities",
+        "3.terms",
+        "4.composite",
+        "7.rational",
+        "H1.partial",
+        "H2.arithmetic",
+        "H5.factor"
+      ],
+      "later": 26,
+      "examples": [
+        "Verify a polynomial identity",
+        "Show a value is independent of a parameter",
+        "Rewrite a rational function",
+        "Expand the volume"
+      ]
+    },
+    "B4": {
+      "level": 0,
+      "direct": 5.09,
+      "supports": 23.09,
+      "unlocks": [
+        "19.optimisation",
+        "4.inverse",
+        "H15.yvolumes"
+      ],
+      "later": 9,
+      "examples": [
+        "Read a value from the context",
+        "Initial distance from a model",
+        "Rearrange a differential identity",
+        "Prediction from a logistic model"
+      ]
+    },
+    "B5": {
+      "level": 0,
+      "direct": 1.64,
+      "supports": 70.45,
+      "unlocks": [
+        "1.equations",
+        "16.unknown",
+        "2.arithmetic",
+        "2.geometric",
+        "6.equations",
+        "H1.partial",
+        "H10.relationships",
+        "H4.systems"
+      ],
+      "later": 26,
+      "examples": [
+        "Equation where a line meets a curve",
+        "Deduce an inequality between parameters",
+        "Values for which a normal exists",
+        "Exactly one normal"
+      ]
+    },
+    "B6": {
+      "level": 0,
+      "direct": 0.36,
+      "supports": 37.27,
+      "unlocks": [
+        "6.equations",
+        "6.forms"
+      ],
+      "later": 15,
+      "examples": [
+        "Domain of an implicit curve"
+      ]
+    },
+    "B7": {
+      "level": 0,
+      "direct": 0.09,
+      "supports": 44.36,
+      "unlocks": [
+        "13.regression",
+        "4.lines",
+        "8.distance",
+        "H2.argand"
+      ],
+      "later": 15,
+      "examples": [
+        "Distance from the origin to a point on a curve"
+      ]
+    },
+    "B8": {
+      "level": 0,
+      "direct": 0.55,
+      "supports": 34.55,
+      "unlocks": [
+        "4.functions",
+        "5.features",
+        "5.transformations"
+      ],
+      "later": 19,
+      "examples": [
+        "Read a value from a graph",
+        "Sketch a reciprocal curve",
+        "Curve through the rectangle corners",
+        "Domain and range of the solution"
+      ]
+    },
+    "B9": {
+      "level": 0,
+      "direct": 3.18,
+      "supports": 59.45,
+      "unlocks": [
+        "8.rightangled",
+        "8.volume",
+        "9.cosine",
+        "9.radians",
+        "9.sine"
+      ],
+      "later": 22,
+      "examples": [
+        "Area of a kite from coordinates",
+        "Chord length from a right-angled triangle",
+        "Lengths in a roof cross-section",
+        "Cards for a stack taller than a height"
+      ]
+    },
+    "B10": {
+      "level": 0,
+      "direct": 0.0,
+      "supports": 45.09,
+      "unlocks": [
+        "12.boxplots",
+        "12.cumfreq",
+        "13.averages",
+        "13.regression",
+        "14.samplespace",
+        "16.probabilities",
+        "H1.counting"
+      ],
+      "later": 16,
+      "examples": []
+    },
+    "1.exponents": {
+      "level": 1,
+      "direct": 0.0,
+      "supports": 29.73,
+      "unlocks": [
+        "1.logs",
+        "2.geometric"
+      ],
+      "later": 10,
+      "examples": []
+    },
+    "1.logs": {
+      "level": 2,
+      "direct": 2.91,
+      "supports": 14.73,
+      "unlocks": [
+        "1.equations",
+        "7.explog",
+        "H16.separable"
+      ],
+      "later": 6,
+      "examples": [
+        "Log of a quotient from a given log",
+        "Change of base to base 1000",
+        "Loudness from a log formula",
+        "Write 3 as a power of e"
+      ]
+    },
+    "1.equations": {
+      "level": 3,
+      "direct": 2.91,
+      "supports": 1.82,
+      "unlocks": [
+        "7.solving"
+      ],
+      "later": 1,
+      "examples": [
+        "Exponential equation as a quadratic in 3ˣ",
+        "Solve a log equation for the intensity",
+        "Log equation using the simplified fraction",
+        "Rate constant"
+      ]
+    },
+    "2.arithmetic": {
+      "level": 1,
+      "direct": 4.55,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Show a relation between terms of an arithmetic sequence",
+        "Show an inequality between the sequences",
+        "Sum of a sequence with log terms",
+        "Term number of a zero term from a term and a sum"
+      ]
+    },
+    "2.geometric": {
+      "level": 2,
+      "direct": 6.36,
+      "supports": 5.73,
+      "unlocks": [
+        "2.finance",
+        "2.infinity"
+      ],
+      "later": 2,
+      "examples": [
+        "Geometric sum in a given form",
+        "Show a formula for a sum of geometric sums",
+        "Show a relation between terms of a geometric sequence",
+        "First four terms of both sequences"
+      ]
+    },
+    "2.infinity": {
+      "level": 3,
+      "direct": 3.27,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Differentiate an infinite geometric series",
+        "Condition for a series with a log ratio to converge",
+        "Least n for a partial sum close to the limit",
+        "Convergence interval and the sum to infinity"
+      ]
+    },
+    "2.finance": {
+      "level": 3,
+      "direct": 2.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Value after a percentage depreciation",
+        "Value after further years of depreciation",
+        "Least n for the value to fall below a percentage",
+        "Quarterly rate from a nominal rate"
+      ]
+    },
+    "3.terms": {
+      "level": 1,
+      "direct": 1.64,
+      "supports": 8.36,
+      "unlocks": [
+        "H1.binomial"
+      ],
+      "later": 2,
+      "examples": [
+        "Coefficient of a term in a binomial expansion",
+        "Expand (1 + x)⁴",
+        "Use the expansion to evaluate compound interest",
+        "Unknown from a coefficient in a binomial expansion"
+      ]
+    },
+    "4.lines": {
+      "level": 1,
+      "direct": 1.55,
+      "supports": 5.36,
+      "unlocks": [
+        "17.tangents"
+      ],
+      "later": 2,
+      "examples": [
+        "Line through the two points of inflexion",
+        "Line through the points of inflexion in general",
+        "Midpoint and a line of symmetry",
+        "Angle from a gradient"
+      ]
+    },
+    "4.functions": {
+      "level": 1,
+      "direct": 0.0,
+      "supports": 23.27,
+      "unlocks": [
+        "4.composite",
+        "4.inverse",
+        "7.rational"
+      ],
+      "later": 11,
+      "examples": []
+    },
+    "4.inverse": {
+      "level": 2,
+      "direct": 2.45,
+      "supports": 11.0,
+      "unlocks": [
+        "H6.symmetry",
+        "H8.reciprocal"
+      ],
+      "later": 5,
+      "examples": [
+        "Largest domain for an inverse to exist",
+        "Value of an inverse with a GDC",
+        "Existence and expression of an inverse",
+        "Inverse functions have the same curvature"
+      ]
+    },
+    "4.composite": {
+      "level": 2,
+      "direct": 2.64,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Composite with ln and an inequality",
+        "Domain of a composite function",
+        "Show a composite simplifies",
+        "Self-composite of a linear function"
+      ]
+    },
+    "5.features": {
+      "level": 1,
+      "direct": 2.64,
+      "supports": 0.55,
+      "unlocks": [
+        "H5.graphs"
+      ],
+      "later": 1,
+      "examples": [
+        "Further intersection of the line and the curve with a GDC",
+        "Maximum velocity with a GDC",
+        "Function values from a GDC",
+        "Roots with a GDC"
+      ]
+    },
+    "5.transformations": {
+      "level": 1,
+      "direct": 1.18,
+      "supports": 11.73,
+      "unlocks": [
+        "11.graphs",
+        "7.explog",
+        "H6.symmetry",
+        "H6.transformations"
+      ],
+      "later": 7,
+      "examples": [
+        "Transformations using the identity",
+        "Transformations from 1/x to a rational function",
+        "Transformations and the point of inflexion"
+      ]
+    },
+    "6.forms": {
+      "level": 1,
+      "direct": 3.0,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Second root from the axis of symmetry",
+        "Coefficients of a quadratic from its roots",
+        "y-coordinate of the vertex",
+        "Vertex form of a quadratic"
+      ]
+    },
+    "6.equations": {
+      "level": 1,
+      "direct": 1.82,
+      "supports": 32.45,
+      "unlocks": [
+        "11.analytic",
+        "17.increasing",
+        "6.discriminant",
+        "H2.equations",
+        "H5.factor",
+        "H7.modulus"
+      ],
+      "later": 13,
+      "examples": [
+        "Quadratic inequality",
+        "Exact roots of a quadratic",
+        "Maximum rows from a limit",
+        "Point of contact of a tangent"
+      ]
+    },
+    "6.discriminant": {
+      "level": 2,
+      "direct": 4.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Number of intersections of a line and a rational curve",
+        "Verify a repeated root",
+        "Probability that a random quadratic has a repeated root",
+        "Possible values of ac for two roots"
+      ]
+    },
+    "7.rational": {
+      "level": 2,
+      "direct": 1.0,
+      "supports": 6.18,
+      "unlocks": [
+        "H6.rational",
+        "H6.transformations"
+      ],
+      "later": 3,
+      "examples": [
+        "Sketch a rational function with intercepts and asymptotes",
+        "Range of a rational function",
+        "Horizontal asymptote",
+        "Parameters of a rational function from two points"
+      ]
+    },
+    "7.explog": {
+      "level": 3,
+      "direct": 0.64,
+      "supports": 1.82,
+      "unlocks": [
+        "7.solving"
+      ],
+      "later": 1,
+      "examples": [
+        "Exponential model: prediction and growth factor",
+        "Parameter from the initial value",
+        "Prediction"
+      ]
+    },
+    "7.solving": {
+      "level": 4,
+      "direct": 1.82,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Intersections of a quadratic and an exponential with a GDC",
+        "When two models meet",
+        "Least n meeting a divisibility condition",
+        "When speeds are equal"
+      ]
+    },
+    "8.distance": {
+      "level": 1,
+      "direct": 0.0,
+      "supports": 22.64,
+      "unlocks": [
+        "H9.basics"
+      ],
+      "later": 7,
+      "examples": []
+    },
+    "8.volume": {
+      "level": 1,
+      "direct": 1.27,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Volume of the cone",
+        "Surface area of a hollow cylinder",
+        "Volume in terms of r",
+        "Height from the volume"
+      ]
+    },
+    "8.rightangled": {
+      "level": 1,
+      "direct": 0.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Radius of a cone from an angle of elevation",
+        "Angle between an edge and the base"
+      ]
+    },
+    "9.sine": {
+      "level": 1,
+      "direct": 1.64,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Sine rule to model a distance",
+        "Sine rule with a double angle",
+        "Length from the area of a triangle",
+        "Sine rule for an angle"
+      ]
+    },
+    "9.cosine": {
+      "level": 1,
+      "direct": 1.09,
+      "supports": 18.73,
+      "unlocks": [
+        "H9.scalar"
+      ],
+      "later": 5,
+      "examples": [
+        "Cosine rule then a double-angle identity",
+        "Cosine rule for a side"
+      ]
+    },
+    "9.radians": {
+      "level": 1,
+      "direct": 6.27,
+      "supports": 30.0,
+      "unlocks": [
+        "10.unitcircle"
+      ],
+      "later": 12,
+      "examples": [
+        "Sector perimeter and area give a quadratic in r",
+        "Solve for the radius and the angle",
+        "Angular speed in radians",
+        "Time a chord is watered"
+      ]
+    },
+    "10.unitcircle": {
+      "level": 2,
+      "direct": 0.0,
+      "supports": 30.0,
+      "unlocks": [
+        "10.identities",
+        "11.graphs",
+        "H3.polar"
+      ],
+      "later": 11,
+      "examples": []
+    },
+    "10.identities": {
+      "level": 3,
+      "direct": 1.27,
+      "supports": 14.45,
+      "unlocks": [
+        "11.analytic",
+        "H8.compound",
+        "H8.reciprocal"
+      ],
+      "later": 6,
+      "examples": [
+        "sin from cos exactly",
+        "Double-angle identity",
+        "Convert a polar curve to Cartesian",
+        "Show an identity for sec x"
+      ]
+    },
+    "11.graphs": {
+      "level": 3,
+      "direct": 2.91,
+      "supports": 1.55,
+      "unlocks": [
+        "11.modelling"
+      ],
+      "later": 1,
+      "examples": [
+        "Parameters of a sine model from high and low tide",
+        "Period of a tan function",
+        "Parameters of a tan function from two points",
+        "Amplitude and period parameters"
+      ]
+    },
+    "11.modelling": {
+      "level": 4,
+      "direct": 1.55,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Time between low and high tide",
+        "Time the height stays below a level",
+        "Rate of change of a trig model",
+        "When two models first give the same height"
+      ]
+    },
+    "11.analytic": {
+      "level": 4,
+      "direct": 2.27,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Intersections of cos x and sin 2x using the double angle",
+        "Tan equation in degrees on an interval",
+        "Trig equation via a double-angle identity",
+        "Trig equation as a quadratic in sin x"
+      ]
+    },
+    "12.boxplots": {
+      "level": 1,
+      "direct": 0.91,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Identify a sampling method",
+        "Median unchanged by extreme values",
+        "Draw a box plot",
+        "Stratified sample size"
+      ]
+    },
+    "12.cumfreq": {
+      "level": 1,
+      "direct": 0.18,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Median from a cumulative frequency graph"
+      ]
+    },
+    "13.averages": {
+      "level": 1,
+      "direct": 3.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Unknown frequencies from the total and the mean",
+        "Mean after every value is scaled",
+        "Missing data values from the means",
+        "Median of geometric terms"
+      ]
+    },
+    "13.regression": {
+      "level": 1,
+      "direct": 2.91,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Pearson correlation coefficient",
+        "Why extrapolation is unreliable",
+        "Use the regression line of x on y",
+        "Regression line passes through the mean point"
+      ]
+    },
+    "14.samplespace": {
+      "level": 1,
+      "direct": 1.36,
+      "supports": 24.82,
+      "unlocks": [
+        "14.combined"
+      ],
+      "later": 7,
+      "examples": [
+        "Probability of two distinct roots",
+        "P(A ∩ B) from P(A ∪ B)",
+        "Probability from union and intersection information",
+        "Probability of A from a Venn diagram"
+      ]
+    },
+    "14.combined": {
+      "level": 2,
+      "direct": 3.27,
+      "supports": 21.55,
+      "unlocks": [
+        "14.conditional",
+        "15.drv"
+      ],
+      "later": 6,
+      "examples": [
+        "First success on a given trial",
+        "At least one success in n trials",
+        "Explain the geometric probability formula",
+        "Probability with a changing success probability"
+      ]
+    },
+    "14.conditional": {
+      "level": 3,
+      "direct": 2.27,
+      "supports": 2.09,
+      "unlocks": [
+        "H12.bayes"
+      ],
+      "later": 1,
+      "examples": [
+        "Conditional probability of complements",
+        "P(A ∩ B) from conditional probabilities",
+        "Show two events are independent",
+        "Conditional probability with independence"
+      ]
+    },
+    "15.drv": {
+      "level": 3,
+      "direct": 2.45,
+      "supports": 14.73,
+      "unlocks": [
+        "15.binomial",
+        "H12.discrete"
+      ],
+      "later": 3,
+      "examples": [
+        "Expected value as an infinite sum",
+        "Expected value of a geometric distribution",
+        "Missing probabilities in a distribution",
+        "Show an expected value"
+      ]
+    },
+    "15.binomial": {
+      "level": 4,
+      "direct": 3.91,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Binomial probability of exactly k",
+        "Binomial probability of at least k",
+        "Least n for P(X ≥ 1) above a value",
+        "Binomial probability using a normal probability"
+      ]
+    },
+    "16.probabilities": {
+      "level": 1,
+      "direct": 2.45,
+      "supports": 4.09,
+      "unlocks": [
+        "16.inverse"
+      ],
+      "later": 2,
+      "examples": [
+        "Probability above a number of standard deviations",
+        "Percentage beyond two standard deviations",
+        "Probability of two intercepts with a normal coefficient",
+        "Conditional probability that both roots exceed a value"
+      ]
+    },
+    "16.inverse": {
+      "level": 2,
+      "direct": 0.64,
+      "supports": 3.45,
+      "unlocks": [
+        "16.unknown"
+      ],
+      "later": 1,
+      "examples": [
+        "Number of standard deviations for a given probability",
+        "Inverse normal",
+        "IQR from a normal approximation"
+      ]
+    },
+    "16.unknown": {
+      "level": 3,
+      "direct": 3.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Unknown standard deviation",
+        "Unknown mean from two conditions",
+        "Symmetry of two normals with the same spread",
+        "z-value for an upper quartile"
+      ]
+    },
+    "17.differentiating": {
+      "level": 1,
+      "direct": 1.0,
+      "supports": 80.55,
+      "unlocks": [
+        "17.increasing",
+        "17.tangents",
+        "18.standard",
+        "20.indefinite",
+        "21.differentiating"
+      ],
+      "later": 31,
+      "examples": [
+        "Product of two derivatives",
+        "Differentiate the volume",
+        "Differentiate a polynomial",
+        "Derivative of a quartic"
+      ]
+    },
+    "17.increasing": {
+      "level": 2,
+      "direct": 1.09,
+      "supports": 8.73,
+      "unlocks": [
+        "19.maxmin"
+      ],
+      "later": 3,
+      "examples": [
+        "Positive gradient from the differential equation",
+        "Where a function is decreasing",
+        "Where the tangent is horizontal",
+        "Where f is decreasing from f′"
+      ]
+    },
+    "17.tangents": {
+      "level": 2,
+      "direct": 3.0,
+      "supports": 2.36,
+      "unlocks": [
+        "H16.euler"
+      ],
+      "later": 1,
+      "examples": [
+        "Points where a tangent has a given angle",
+        "Point where the tangent is parallel to the asymptote",
+        "Parameter from the angle of a tangent",
+        "Tangents from a family of solutions meet at a point"
+      ]
+    },
+    "18.standard": {
+      "level": 2,
+      "direct": 0.0,
+      "supports": 48.36,
+      "unlocks": [
+        "18.chain",
+        "18.second"
+      ],
+      "later": 19,
+      "examples": []
+    },
+    "18.chain": {
+      "level": 3,
+      "direct": 2.73,
+      "supports": 36.55,
+      "unlocks": [
+        "18.productquotient",
+        "20.inspection",
+        "H13.limits",
+        "H13.rates",
+        "H14.standard",
+        "H17.finding"
+      ],
+      "later": 14,
+      "examples": [
+        "Derivative of a reciprocal function",
+        "Interpret rates of change in context",
+        "Gradient of a tangent to a cos curve",
+        "Derivative of a nested log"
+      ]
+    },
+    "18.productquotient": {
+      "level": 4,
+      "direct": 2.82,
+      "supports": 9.82,
+      "unlocks": [
+        "H13.implicit",
+        "H14.parts",
+        "H16.homogeneous"
+      ],
+      "later": 3,
+      "examples": [
+        "Show the product rule gives the same result",
+        "Quotient rule and a related identity",
+        "Derivative of a rational function",
+        "Mean of a sum via the product rule"
+      ]
+    },
+    "18.second": {
+      "level": 3,
+      "direct": 1.36,
+      "supports": 17.0,
+      "unlocks": [
+        "19.inflexion",
+        "19.maxmin",
+        "H17.finding"
+      ],
+      "later": 6,
+      "examples": [
+        "Second derivative of a quartic",
+        "Second derivative of a linear function",
+        "Show curvature is constant",
+        "Second derivative at a point"
+      ]
+    },
+    "19.maxmin": {
+      "level": 4,
+      "direct": 2.91,
+      "supports": 5.82,
+      "unlocks": [
+        "19.optimisation"
+      ],
+      "later": 2,
+      "examples": [
+        "Local minimum of a polynomial",
+        "Where a derivative is zero",
+        "Exact x of a maximum",
+        "Exact maximum for an exponential"
+      ]
+    },
+    "19.inflexion": {
+      "level": 4,
+      "direct": 2.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Points of inflexion",
+        "Points of inflexion of a general quartic",
+        "Coordinates of one point of inflexion",
+        "Coordinates of the other in terms of parameters"
+      ]
+    },
+    "19.optimisation": {
+      "level": 5,
+      "direct": 2.36,
+      "supports": 3.45,
+      "unlocks": [
+        "H13.rates"
+      ],
+      "later": 1,
+      "examples": [
+        "Radius for maximum volume",
+        "Exact maximum volume",
+        "Stationary points by the quadratic formula",
+        "Local maximum is the overall maximum"
+      ]
+    },
+    "20.indefinite": {
+      "level": 2,
+      "direct": 0.82,
+      "supports": 39.18,
+      "unlocks": [
+        "20.definite",
+        "20.inspection",
+        "21.integrating"
+      ],
+      "later": 14,
+      "examples": [
+        "Find f for a given g",
+        "f from f′ and a point"
+      ]
+    },
+    "20.inspection": {
+      "level": 4,
+      "direct": 0.27,
+      "supports": 13.55,
+      "unlocks": [
+        "H14.partial",
+        "H14.standard",
+        "H14.substitution",
+        "H16.separable"
+      ],
+      "later": 6,
+      "examples": [
+        "Integrate by inspection"
+      ]
+    },
+    "20.definite": {
+      "level": 3,
+      "direct": 5.73,
+      "supports": 18.18,
+      "unlocks": [
+        "21.distance",
+        "H12.continuous",
+        "H14.parts",
+        "H15.xvolumes",
+        "H15.yvolumes"
+      ],
+      "later": 5,
+      "examples": [
+        "Area between two trig curves",
+        "Area between the two curves",
+        "Area between two exponential curves",
+        "Population from a rate of change"
+      ]
+    },
+    "21.differentiating": {
+      "level": 2,
+      "direct": 2.27,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "When a particle changes direction from a velocity graph",
+        "Times when displacement is increasing",
+        "Velocity at a given time",
+        "Acceleration when the particle changes direction"
+      ]
+    },
+    "21.integrating": {
+      "level": 3,
+      "direct": 1.45,
+      "supports": 1.45,
+      "unlocks": [
+        "21.distance"
+      ],
+      "later": 1,
+      "examples": [
+        "Displacement by integrating velocity",
+        "Distance function from velocities",
+        "Displacement from velocity with an initial condition",
+        "Maximum displacement"
+      ]
+    },
+    "21.distance": {
+      "level": 4,
+      "direct": 1.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Total distance travelled",
+        "Distances from two velocity models",
+        "Distance travelled"
+      ]
+    },
+    "H1.counting": {
+      "level": 1,
+      "direct": 4.91,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Seating with two people together",
+        "Seating with one pair together and another pair apart",
+        "Number of ways to choose a group",
+        "Count with two people kept apart and solve for n"
+      ]
+    },
+    "H1.binomial": {
+      "level": 2,
+      "direct": 3.73,
+      "supports": 4.64,
+      "unlocks": [
+        "H17.standard"
+      ],
+      "later": 1,
+      "examples": [
+        "Interval of validity",
+        "Extended binomial expansion of a square root",
+        "Expansion of a product with a negative power",
+        "Match coefficients to find the parameters"
+      ]
+    },
+    "H1.partial": {
+      "level": 1,
+      "direct": 1.18,
+      "supports": 1.27,
+      "unlocks": [
+        "H14.partial"
+      ],
+      "later": 1,
+      "examples": [
+        "Partial fractions with two linear factors",
+        "Show a further partial fraction identity",
+        "Partial fractions"
+      ]
+    },
+    "H2.arithmetic": {
+      "level": 1,
+      "direct": 3.82,
+      "supports": 15.91,
+      "unlocks": [
+        "H2.argand",
+        "H2.equations"
+      ],
+      "later": 5,
+      "examples": [
+        "Real and imaginary parts of (a + bi)³",
+        "Show a complex number is a cube root",
+        "Prove ww* = |w|²",
+        "Complex roots are reciprocals"
+      ]
+    },
+    "H2.equations": {
+      "level": 2,
+      "direct": 3.09,
+      "supports": 0.91,
+      "unlocks": [
+        "H3.conjugate"
+      ],
+      "later": 1,
+      "examples": [
+        "Solve simultaneous complex equations",
+        "All exact roots of the quartic",
+        "Intersection of two loci",
+        "Square root by equating real and imaginary parts"
+      ]
+    },
+    "H2.argand": {
+      "level": 2,
+      "direct": 2.09,
+      "supports": 9.82,
+      "unlocks": [
+        "H3.polar"
+      ],
+      "later": 2,
+      "examples": [
+        "Area of the triangle formed by the roots",
+        "Plot the roots on an Argand diagram",
+        "Plot the roots and find the area of the polygon",
+        "Locus of a fixed modulus as a circle"
+      ]
+    },
+    "H3.polar": {
+      "level": 3,
+      "direct": 4.09,
+      "supports": 5.73,
+      "unlocks": [
+        "H3.demoivre"
+      ],
+      "later": 1,
+      "examples": [
+        "Rotate the roots and give them in Euler form",
+        "Modulus and argument using double-angle identities",
+        "Common ratio of the roots in Cartesian form",
+        "Real parts using Euler form"
+      ]
+    },
+    "H3.demoivre": {
+      "level": 4,
+      "direct": 5.73,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "The other cube roots in Cartesian form",
+        "Equation whose roots are the rotated points",
+        "Smallest n for which all six points are nth roots of a real number",
+        "Solve an equation linking argument and modulus"
+      ]
+    },
+    "H3.conjugate": {
+      "level": 3,
+      "direct": 0.91,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Conjugate roots and the sum of the roots of a quintic",
+        "Equation whose roots are the conjugates",
+        "Real quadratic factors from conjugate pairs"
+      ]
+    },
+    "H4.systems": {
+      "level": 1,
+      "direct": 2.0,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Three planes meeting in a line",
+        "Values for infinitely many solutions",
+        "General solution of two equations",
+        "Unique solution of three equations"
+      ]
+    },
+    "H5.factor": {
+      "level": 2,
+      "direct": 3.45,
+      "supports": 8.82,
+      "unlocks": [
+        "H3.conjugate",
+        "H5.graphs",
+        "H5.roots",
+        "H6.rational"
+      ],
+      "later": 4,
+      "examples": [
+        "Factor theorem",
+        "Cubic as a product of linear factors",
+        "Product of palindromic polynomials is palindromic",
+        "Factorise a quartic by comparing coefficients"
+      ]
+    },
+    "H5.roots": {
+      "level": 3,
+      "direct": 4.36,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Product of the solutions of f(x) = g(x) from the resulting cubic",
+        "Other intersections from a quartic with known roots",
+        "Sum of the roots of a cubic",
+        "Product of roots to find the remaining roots"
+      ]
+    },
+    "H5.graphs": {
+      "level": 3,
+      "direct": 0.55,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Sketch a quartic",
+        "No real roots from the graph",
+        "Sketch a quartic with repeated roots",
+        "Graph feature of a double root"
+      ]
+    },
+    "H6.rational": {
+      "level": 3,
+      "direct": 3.0,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Parameters of a rational function from a minimum and an asymptote",
+        "Vertical asymptote",
+        "Oblique asymptote",
+        "Show the gradient exceeds a value"
+      ]
+    },
+    "H6.symmetry": {
+      "level": 3,
+      "direct": 1.64,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Sketch an odd function from half of its graph",
+        "Integrals of an odd function by symmetry",
+        "Show a function is even",
+        "Odd, even or neither"
+      ]
+    },
+    "H6.transformations": {
+      "level": 3,
+      "direct": 2.64,
+      "supports": 0.55,
+      "unlocks": [
+        "H7.modulus"
+      ],
+      "later": 1,
+      "examples": [
+        "Sketch y = f(|x|) from a given graph",
+        "Range of a reflected rational function",
+        "Sketch y = |f(x)|",
+        "Sketch y = 1/f(x)"
+      ]
+    },
+    "H7.modulus": {
+      "level": 4,
+      "direct": 0.55,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Inequality with |f(x)|",
+        "Number of solutions of |f(x)| = k"
+      ]
+    },
+    "H8.reciprocal": {
+      "level": 4,
+      "direct": 2.91,
+      "supports": 6.45,
+      "unlocks": [
+        "H14.standard"
+      ],
+      "later": 3,
+      "examples": [
+        "Range of a sec function",
+        "Rewrite and sketch a cot function",
+        "Exact value from sec α",
+        "Sketch arccos"
+      ]
+    },
+    "H8.compound": {
+      "level": 4,
+      "direct": 2.82,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Prove a compound-angle identity",
+        "Use the identity to solve an equation",
+        "Compound angle exact value and the sine rule",
+        "Equation with a sum of inverse cosines"
+      ]
+    },
+    "H9.basics": {
+      "level": 2,
+      "direct": 1.64,
+      "supports": 21.0,
+      "unlocks": [
+        "H10.equations",
+        "H9.scalar"
+      ],
+      "later": 6,
+      "examples": [
+        "Position vector of a point on a line segment",
+        "Distance between two points in 3D",
+        "Fourth vertex of a parallelogram",
+        "Midpoint of a diagonal"
+      ]
+    },
+    "H9.scalar": {
+      "level": 3,
+      "direct": 3.36,
+      "supports": 15.36,
+      "unlocks": [
+        "H10.relationships",
+        "H11.vector"
+      ],
+      "later": 4,
+      "examples": [
+        "Perpendicular vectors with a scalar product",
+        "Angle of descent",
+        "Angle between two vectors",
+        "Angle between two vector products"
+      ]
+    },
+    "H10.equations": {
+      "level": 3,
+      "direct": 2.27,
+      "supports": 10.36,
+      "unlocks": [
+        "H10.relationships",
+        "H11.planes"
+      ],
+      "later": 3,
+      "examples": [
+        "Cartesian to vector form of a line",
+        "Line parallel to a plane through a point, meeting the z-axis",
+        "Speed from a velocity vector",
+        "Cartesian to vector equation of a line"
+      ]
+    },
+    "H10.relationships": {
+      "level": 4,
+      "direct": 2.82,
+      "supports": 4.09,
+      "unlocks": [
+        "H11.intersections"
+      ],
+      "later": 1,
+      "examples": [
+        "Shortest distance from the origin to a line",
+        "Perpendicular intersecting lines: find the parameters",
+        "Intersection of two lines",
+        "Show lines are skew"
+      ]
+    },
+    "H11.vector": {
+      "level": 4,
+      "direct": 5.0,
+      "supports": 7.55,
+      "unlocks": [
+        "H11.planes"
+      ],
+      "later": 2,
+      "examples": [
+        "Identity linking scalar and vector products",
+        "Unknown coordinates from a scalar product and an area",
+        "Vector perpendicular to two others with a given area",
+        "Vector product"
+      ]
+    },
+    "H11.planes": {
+      "level": 5,
+      "direct": 3.45,
+      "supports": 4.09,
+      "unlocks": [
+        "H11.intersections"
+      ],
+      "later": 1,
+      "examples": [
+        "Verify a point lies on a plane",
+        "Perpendicular planes and a point on the plane",
+        "Parallel planes: proportional normals",
+        "Third parallel plane at a given distance"
+      ]
+    },
+    "H11.intersections": {
+      "level": 6,
+      "direct": 4.09,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Line meets a plane; distance between parallel planes",
+        "Angle between two planes",
+        "Line perpendicular to a plane meets another plane",
+        "Line meets plane"
+      ]
+    },
+    "H12.bayes": {
+      "level": 4,
+      "direct": 2.09,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Conditional probability across two normal populations",
+        "Total probability and Bayes",
+        "Unknown probability from an equal condition",
+        "Bayes' theorem with binomial probabilities"
+      ]
+    },
+    "H12.discrete": {
+      "level": 4,
+      "direct": 1.91,
+      "supports": 8.91,
+      "unlocks": [
+        "H12.continuous"
+      ],
+      "later": 1,
+      "examples": [
+        "Mean and variance for a given p",
+        "Variance of a discrete distribution",
+        "Variance for that parameter",
+        "Compare two models by their variances"
+      ]
+    },
+    "H12.continuous": {
+      "level": 5,
+      "direct": 8.91,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Unknown in a piecewise pdf",
+        "Median of a piecewise pdf",
+        "Mode of a continuous distribution",
+        "Probability from a pdf"
+      ]
+    },
+    "H13.limits": {
+      "level": 4,
+      "direct": 3.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Limits of a rational function at a point and at infinity",
+        "l'Hôpital's rule with reciprocal trig functions",
+        "Limit at infinity (l'Hôpital or otherwise)",
+        "Limit at infinity and its meaning"
+      ]
+    },
+    "H13.implicit": {
+      "level": 5,
+      "direct": 4.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Implicit differentiation with an exponential",
+        "Points with horizontal tangents",
+        "Vertical tangents by symmetry in y = x",
+        "Point with a given gradient"
+      ]
+    },
+    "H13.rates": {
+      "level": 6,
+      "direct": 3.45,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Rate of change of the radius of a growing sphere",
+        "Closest point on a curve to the origin",
+        "Related rates with an arctan",
+        "Related rates in a triangle"
+      ]
+    },
+    "H14.standard": {
+      "level": 5,
+      "direct": 2.36,
+      "supports": 4.09,
+      "unlocks": [
+        "H14.substitution",
+        "H16.integrating"
+      ],
+      "later": 2,
+      "examples": [
+        "Derivative of a log of a trig function",
+        "Find f for a trig g, integrating cot x",
+        "Divide a rational function and integrate",
+        "Differentiate sec and tan"
+      ]
+    },
+    "H14.partial": {
+      "level": 5,
+      "direct": 1.27,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Integrate using partial fractions",
+        "Area using partial fractions"
+      ]
+    },
+    "H14.substitution": {
+      "level": 6,
+      "direct": 0.55,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Integrate sec x by substitution and partial fractions"
+      ]
+    },
+    "H14.parts": {
+      "level": 5,
+      "direct": 2.73,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Reduction formula by parts",
+        "Rearrange the reduction formula",
+        "Use the reduction formula for cos⁴x",
+        "Integrate a pdf by parts"
+      ]
+    },
+    "H15.xvolumes": {
+      "level": 4,
+      "direct": 1.27,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Volume of revolution needing a substitution",
+        "Volume of revolution of sec x",
+        "Volume of revolution using the result"
+      ]
+    },
+    "H15.yvolumes": {
+      "level": 4,
+      "direct": 3.82,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Volume of revolution about the y-axis",
+        "Volume about the y-axis",
+        "Volume about the y-axis in terms of r",
+        "Volume about the y-axis from two curves"
+      ]
+    },
+    "H16.euler": {
+      "level": 3,
+      "direct": 2.36,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Euler's method",
+        "Why Euler's method underestimates here",
+        "Overestimate or underestimate",
+        "Gradient, Euler's method and concavity"
+      ]
+    },
+    "H16.separable": {
+      "level": 5,
+      "direct": 3.18,
+      "supports": 6.18,
+      "unlocks": [
+        "H16.homogeneous",
+        "H16.integrating"
+      ],
+      "later": 2,
+      "examples": [
+        "Integrate to find f as an exponential",
+        "Separate variables with cos²x",
+        "Constant from a condition",
+        "Solve by separation of variables"
+      ]
+    },
+    "H16.homogeneous": {
+      "level": 6,
+      "direct": 2.64,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Homogeneous differential equation by substitution",
+        "Solve a homogeneous differential equation",
+        "Particular solution as y = f(x)",
+        "Substitution to transform a differential equation"
+      ]
+    },
+    "H16.integrating": {
+      "level": 6,
+      "direct": 3.55,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Linear differential equation with an integrating factor",
+        "Show an integrating factor",
+        "Solve the linear differential equation",
+        "Integrating factor solution"
+      ]
+    },
+    "H17.finding": {
+      "level": 4,
+      "direct": 1.18,
+      "supports": 4.64,
+      "unlocks": [
+        "H17.standard"
+      ],
+      "later": 1,
+      "examples": [
+        "Maclaurin series from the derivatives",
+        "Maclaurin series from derivatives",
+        "Maclaurin series and a limit",
+        "Maclaurin series"
+      ]
+    },
+    "H17.standard": {
+      "level": 5,
+      "direct": 4.64,
+      "supports": 0.0,
+      "unlocks": [],
+      "later": 0,
+      "examples": [
+        "Maclaurin series of sin(x²) and its square by substitution",
+        "Series of a product using the double angle",
+        "Multiply two series",
+        "Use the series to approximate a surd"
+      ]
+    }
+  }
+}

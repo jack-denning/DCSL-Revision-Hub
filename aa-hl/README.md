@@ -5,7 +5,7 @@ IB Mathematics: Analysis and Approaches HL. Lives at `aa-hl/`; the course menu's
 - **HL topics:** the department's 17 AA HL revision booklets (H1–H17, the AHL content), numbered as the PDFs students have. Each PDF section is a tab with its rules box, a worked example and the PDF's questions; the Section A, Section B and Paper 3 style questions form the last tab, "Exam style".
 - **SL core and Foundations:** the hub also lists the 22 AA SL booklets and the bridging booklets B1–B10. These open the SL pages (`../aa-sl/booklet.html?t=…&from=hl`, whose back link then returns to the HL hub), so a student's progress on them is shared between the SL and HL hubs (`aasl-` keys).
 - Progress keys for the HL booklets start with `aahl-` (`STORE` in `topics.js`). The hub's Reset clears only these.
-- No diagnostic or exam-style papers yet (they need HL past papers to be tagged), so the top bar shows Practice only (`data-links="practice"`).
+- **Diagnostic and skill map:** `diagnostic/` (see `diagnostic/README.md`), built from 33 tagged HL past papers. The exam-style papers aren't built yet, so the top bar shows Practice and Diagnostic (`data-links="practice,diagnostic"`).
 
 ## Building booklets
 
