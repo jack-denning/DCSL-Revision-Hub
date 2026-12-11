@@ -6,7 +6,7 @@
 <title>0580 revision</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../shared/katex/katex.min.css">
-<link rel="stylesheet" href="../shared/style.css?v=2026-12-09i">
+<link rel="stylesheet" href="../shared/style.css?v=2026-12-11c">
 </head>
 <body>
 <script src="../shared/nav.js" data-base="../" data-home="" data-active="practice" data-course="0580" data-brand="Mathematics 0580" data-short="0580"></script>
@@ -54,9 +54,15 @@
   var s = document.createElement('script');
   s.src = t.file + '?v=' + SITE_VERSION;
   s.onload = function () {
-    var u = document.createElement('script');
-    u.src = '../shared/ui.js?v=' + SITE_VERSION;
-    document.body.appendChild(u);
+    // then the Challenge questions (challenges.js), then the page; the page still loads if challenges.js is missing
+    var c = document.createElement('script');
+    c.src = 'challenges.js?v=' + SITE_VERSION;
+    c.onload = c.onerror = function () {
+      var u = document.createElement('script');
+      u.src = '../shared/ui.js?v=' + SITE_VERSION;
+      document.body.appendChild(u);
+    };
+    document.body.appendChild(c);
   };
   s.onerror = function () { document.getElementById('main').innerHTML = '<p class="missing">This booklet could not be loaded. Check that <code>' + t.file + '</code> has been uploaded.</p>'; };
   document.body.appendChild(s);

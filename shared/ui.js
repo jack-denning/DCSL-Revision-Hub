@@ -1,6 +1,10 @@
 /* ===== Page UI ===== */
 (() => {
   const W = WORKSHEET;
+  // The Challenge tab (challenges.js next to booklet.html: one harder question per topic) goes after Exam style.
+  // It is extension work, so it doesn't count towards the topic's progress.
+  if (typeof CHALLENGES !== 'undefined' && CHALLENGES[W.id] && !W.sections.some(s => s.id === 'challenge'))
+    W.sections.push(Object.assign({ id: 'challenge', tab: 'Challenge', num: '★', isChallenge: true }, CHALLENGES[W.id]));
   // Other courses (e.g. aa-sl/) set STORE and COURSE_SHORT in their topics.js; 0606 has neither.
   const PREFIX = typeof STORE !== 'undefined' ? STORE : '0606-';
   const SHORT = typeof COURSE_SHORT !== 'undefined' ? COURSE_SHORT : '0606';
@@ -152,6 +156,7 @@
   W.sections.forEach(sec => {
     const b = el('button', 'tab', `<span class="tab-num">${sec.num}</span><span class="tab-label">${esc(sec.tab)}</span><span class="badge" hidden></span>`);
     b.setAttribute('role', 'tab'); b.dataset.id = sec.id;
+    if (sec.isChallenge) b.classList.add('chal');
     b.addEventListener('click', () => { location.hash = sec.id; });
     tabsEl.appendChild(b); tabBtns[sec.id] = b;
 
@@ -467,10 +472,14 @@
     save();
   }
   function saveProgress() {
-    const ids = Object.keys(registry);
+    const all = Object.keys(registry);
+    const ids = all.filter(id => registry[id].secId !== 'challenge');   // the Challenge tab is not part of the progress
+    const chIds = all.filter(id => registry[id].secId === 'challenge');
     const c = ids.filter(id => state.status[id] === 'correct').length;
     const tried = ids.filter(id => state.checked[id]).length;
-    try { localStorage.setItem(PREFIX + 'progress-' + W.id, JSON.stringify({ c, t: ids.length, tried, at: Date.now() })); } catch (e) {}
+    const rec = { c, t: ids.length, tried, at: Date.now() };
+    if (chIds.length) rec.ch = { c: chIds.filter(id => state.status[id] === 'correct').length, t: chIds.length };
+    try { localStorage.setItem(PREFIX + 'progress-' + W.id, JSON.stringify(rec)); } catch (e) {}
   }
   function partsOf(secId) { return Object.keys(registry).filter(id => registry[id].secId === secId); }
   function checkSection(secId) {

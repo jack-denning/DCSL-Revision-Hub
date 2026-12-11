@@ -5,7 +5,7 @@
    (../aa-sl/booklet.html), so a student's progress on them is shared between the SL and HL hubs.
    refs = syllabus sections (AA guide, first assessment 2021), as listed on each booklet's front page.
    To add or change a booklet: edit its spec in aa-hl/tools/specs_*.py, run python3 aa-hl/tools/build.py and node aa-hl/tools/test.js. */
-const SITE_VERSION = '2026-12-10a';
+const SITE_VERSION = '2026-12-11c';
 const STORE = 'aahl-';
 const COURSE_SHORT = 'AA HL';
 

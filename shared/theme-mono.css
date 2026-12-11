@@ -65,6 +65,8 @@ html.mono .reset.confirm{border-color:#111;color:#111}
 /* ================= booklets (shared/style.css, ui.js) ================= */
 html.mono .tab.on{color:#111;border-bottom-color:var(--hl-edge)}
 html.mono .tab.on .tab-num{background:#111;color:var(--hl)}
+html.mono .tab.chal .tab-num{background:var(--hl);color:#111}
+html.mono .tab.chal.on .tab-num{background:#111;color:var(--hl)}
 html.mono .badge.full{background:#111;color:var(--hl)}
 html.mono .toolbar,html.mono .help{background:#fafafa}
 html.mono .key:hover{border-color:#111;color:#111}

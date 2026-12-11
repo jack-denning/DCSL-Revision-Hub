@@ -24,6 +24,8 @@ h1 .n{color:var(--accent);margin-right:.35em}
 .tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:650}
 .tab-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bg);font-size:.78rem;font-weight:700}
 .tab.on .tab-num{background:var(--accent);color:#fff}
+.tab.chal .tab-num{background:#fdf0d5;color:#9a6200}
+.tab.chal.on .tab-num{background:#c77d00;color:#fff}
 .badge{font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:10px;background:var(--bg);color:var(--muted)}
 .badge.full{background:var(--ok-bg);color:var(--ok)}
 .toolbar{border-top:1px solid var(--line);background:#fafbfc}

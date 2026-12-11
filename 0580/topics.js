@@ -4,7 +4,7 @@
    refs = syllabus sections (0580 syllabus 2025–2027), as listed on each booklet's front page.
    A booklet appears once its "file" is filled in. To add one: write its spec in 0580/tools/specs_*.py,
    run python3 0580/tools/build.py and node 0580/tools/test.js, then set "file" to the "js" path below. */
-const SITE_VERSION = '2026-12-09d';
+const SITE_VERSION = '2026-12-11c';
 const STORE = '0580-';
 const COURSE_SHORT = '0580';
 
