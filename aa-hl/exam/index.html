@@ -171,10 +171,7 @@ h2.sechead{margin:8px 0 -4px;font-size:20px}
   const $main = document.getElementById('main'), $bar = document.getElementById('barslot');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const today = () => new Date().toISOString().slice(0, 10);
-  const [smap, GB] = await Promise.all([fetch('../diagnostic/skill-map.json?v=' + SITE_VERSION).then(r => r.json()),
-    fetch('../diagnostic/grade-boundaries.json?v=' + SITE_VERSION).then(r => r.json())]);
-  // approximate IB grade for one paper, from the median grade boundaries of recent sessions
-  const gradeOf = (paper, score) => { const b = GB['median_P' + paper.paper]; let g = 1; b.forEach((lo, i) => { if (score >= lo) g = i + 1; }); return g; };
+  const smap = await fetch('../diagnostic/skill-map.json?v=' + SITE_VERSION).then(r => r.json());
   const SK = Object.fromEntries(smap.skills.map(s => [s.id, s]));
   const topicById = Object.fromEntries(TOPICS.concat(CORE).map(t => [t.id, t]));
   const topicOf = skill => SK[skill].topic === 'F' ? skill : SK[skill].topic;
@@ -319,7 +316,7 @@ h2.sechead{margin:8px 0 -4px;font-size:20px}
           if (r && r.finished) {
             const res = r.result;
             return `<div class="ver"><div class="vh"><b>Version ${esc(p.version)}</b><span class="tag done">Finished ${esc(r.date || '')}</span></div>
-              <div class="score">${res.score}<span> / ${res.total} · ${Math.round(100 * res.score / res.total)}% · about grade ${gradeOf(p, res.score)}</span></div>
+              <div class="score">${res.score}<span> / ${res.total} · ${Math.round(100 * res.score / res.total)}%</span></div>
               <div><div class="small" style="font-weight:650;margin-bottom:6px">Topics to follow up</div>${recChips(res)}</div>
               <div class="row"><a class="btn" href="#${p.id}/results">See the breakdown</a><button class="btn ghost" data-again="${p.id}">Try again</button></div></div>`;
           }
@@ -330,7 +327,7 @@ h2.sechead{margin:8px 0 -4px;font-size:20px}
     $main.innerHTML = `<div class="card">
         <h2>Practise under exam conditions</h2>
         <p>Each paper matches the format of the real HL exam: Papers 1 and 2 have 120 minutes and 110 marks, and Paper 3 has 60 minutes and 55 marks. Work through it like the real thing, with your working on paper, and type your final answers here. Your answers are saved as you go, so you can stop and come back.</p>
-        <p class="small muted">When you finish, you'll get your score, an approximate IB grade, a breakdown by topic and the topics to follow up on. Online, marks are given for the final answer only; in the real exam you also earn marks for your working.</p>
+        <p class="small muted">When you finish, you'll get your score, a breakdown by topic and the topics to follow up on. Online, marks are given for the final answer only; in the real exam you also earn marks for your working.</p>
       </div>
       ${SETS.filter(set => EXAM_PAPERS.some(p => (p.set || 'exam') === set.id)).map(setHTML).join('')}`;
     $main.querySelectorAll('[data-again]').forEach(b => b.onclick = () => {
@@ -467,8 +464,7 @@ h2.sechead{margin:8px 0 -4px;font-size:20px}
     $main.innerHTML = `<div class="card">
         <p class="small" style="margin:0 0 6px"><a href="#">← Back to the exam papers</a></p>
         <h2>${paper.title} · ${paper.calc ? 'Technology (GDC)' : 'No technology'} · Version ${esc(paper.version)}</h2>
-        <div class="big"><span class="score">${res.score}<span> / ${res.total}</span></span><span class="score" style="font-size:28px;color:var(--muted)">${pct}%</span><span class="score" style="font-size:28px;color:var(--muted)">about grade ${gradeOf(paper, res.score)}</span></div>
-        <p class="small muted">The grade is a rough guide for this paper alone, from the median ${paper.title} grade boundaries of recent IB sessions. Boundaries change every session, and November ones are usually higher.</p>
+        <div class="big"><span class="score">${res.score}<span> / ${res.total}</span></span><span class="score" style="font-size:28px;color:var(--muted)">${pct}%</span></div>
         <p class="small muted">Marks are for final answers only. In the real exam you can also earn method marks for correct working, so your real score could be higher. A partly right answer, such as one of two solutions, earns half the marks.</p>
       </div>
       <div class="card"><h3>Topics to follow up</h3>
