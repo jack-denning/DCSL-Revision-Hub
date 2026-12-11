@@ -31,5 +31,10 @@ for (const p of EXAM_PAPERS) for (const q of p.questions) for (const pt of q.par
   const r = Engine.check(typed, pt.part);
   if (r.status !== 'correct') { bad++; console.log('Typed form not accepted', p.id, q.n + pt.l, JSON.stringify(typed), r.status, r.msg || ''); }
 }
+// mock papers cover Units 1-10 only: no DRVs, binomial, normal, integration or standard derivatives of e^x, ln x, sin x, cos x
+const OUT = /^(15|16|20)\.|^18\.standard$|^21\.(integrating|distance)$/;
+for (const p of EXAM_PAPERS.filter(p => p.set === 'mock')) for (const q of p.questions) for (const pt of q.parts) {
+  if (OUT.test(pt.skill)) { bad++; console.log('Left-out topic in a mock paper', p.id, q.n + pt.l, pt.skill); }
+}
 console.log(bad ? `${bad} problems` : 'all good');
 process.exit(bad ? 1 : 0);

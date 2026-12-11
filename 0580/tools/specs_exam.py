@@ -8,7 +8,7 @@ The mock papers (set 'mock') cover everything except Topic 16 (differentiation).
 Each part: l, q, marks, skill (diagnostic/skill-map.json), part (engine), show (LaTeX answer), optional type
 (a key of TYPING) and a check (see build_assess.py)."""
 import math
-from assess_maths import num, D
+from assess_maths import num, D, root
 from common import PRIMES, SURDS, RAT, EXPANDED, COMPSQ, ONEFRAC
 
 TYPING = {
@@ -505,6 +505,187 @@ M4A = {
               chk=[round((3 + math.sqrt(33)) / 4, 2), round((3 - math.sqrt(33)) / 4, 2)])]),
     ]}
 
+# ======================================================================== Mock Paper 2, version B (no calculator, no Topic 16)
+M2B = {
+    'id': 'M2B', 'set': 'mock', 'paper': 2, 'version': 'B', 'calc': False, 'title': 'Paper 2', 'time': '2 hours', 'minutes': 120, 'total': 100,
+    'questions': [
+        Q(1, [
+            P('a', 'Work out $0.8\\times0.05$.', 1, '3.fractions', {'t': 'num', 'a': '0.04', 'wrong': [{'v': '0.4', 'msg': 'count the decimal places: 8 × 5 = 40, then 3 places'}]}, '0.04', chk=0.04),
+            P('b', 'Work out $5+12\\div(-3)$.', 1, '3.fractions', {'t': 'num', 'a': '1', 'wrong': [{'v': '-17/3', 'msg': 'divide before you add'}]}, '1', chk=5 - 4)]),
+        Q(2, [
+            P('a', 'Find the highest common factor (HCF) of 84 and 126.', 1, '1.types', {'t': 'num', 'a': '42'}, '42', chk=math.gcd(84, 126)),
+            P('b', 'Write 126 as a product of its prime factors.', 2, '1.types', {'t': 'num', 'a': '2*3^2*7', 'form': {'re': PRIMES, 'msg': 'Right value. Now write it as a product of prime factors.'}}, '2\\times3^2\\times7', 'pf', chk=126)]),
+        Q(3, [
+            P('', 'A number is chosen at random from $\\mathscr{E}$. Find the probability that it is in $A\\cap B$.', 2, '30.single', {'t': 'num', 'a': '1/6', 'wrong': [{'v': '2', 'msg': 'that is the number of elements: give a probability'}]}, '\\dfrac{2}{12}=\\dfrac16',
+              chk=len({2, 4, 6, 8, 10, 12} & {3, 6, 9, 12}) / 12)],
+          stem='$\\mathscr{E}=\\{\\text{integers from 1 to 12}\\}$, $A=\\{\\text{even numbers}\\}$ and $B=\\{\\text{multiples of }3\\}$.'),
+        Q(4, [
+            P('a', 'Simplify $\\left(2x^3y\\right)^4$.', 2, '2.algebra', {'t': 'expr', 'a': '16x^12*y^4', 'vars': ['x', 'y'], 'dom': [0.5, 1.5], 'hints': [{'e': '8x^12*y^4', 'msg': '2⁴ = 16'}]}, '16x^{12}y^4', vx={'x': 1.1, 'y': 0.9}, chk=16 * 1.1 ** 12 * 0.9 ** 4),
+            P('b', 'Find the value of $125^{\\frac23}$.', 2, '2.rules', {'t': 'num', 'a': '25'}, '25', chk=125 ** (2 / 3)),
+            P('c', 'Work out $\\left(6\\times10^{5}\\right)\\times\\left(4\\times10^{-2}\\right)$. Give your answer in standard form.', 2, '2.standard', {'t': 'num', 'a': '2.4*10^4', 'form': STD}, '2.4\\times10^{4}', 'sform', chk=6e5 * 4e-2)]),
+        Q(5, [
+            P('a', 'Work out $2\\tfrac23\\div1\\tfrac35$. Give your answer as a mixed number in its simplest form.', 3, '3.fractions', {'t': 'num', 'a': '1 2/3', 'exact': True, 'simplest': True}, '1\\tfrac23', 'mixed', chk=(8 / 3) / (8 / 5)),
+            P('b', 'Write the recurring decimal $0.\\dot2\\dot7$ as a fraction in its simplest form.', 3, '3.recurring', {'t': 'num', 'a': '3/11', 'exact': True, 'simplest': True}, '\\dfrac{27}{99}=\\dfrac{3}{11}', chk=27 / 99)]),
+        Q(6, [
+            P('a', 'Simplify $\\sqrt{50}+\\sqrt{18}$.', 2, '7.simplify', {'t': 'num', 'a': '8sqrt(2)', 'exact': True, 'form': {'re': SURDS, 'msg': 'Right value. Now simplify the surds.'}}, '8\\sqrt2', 'exact', chk=math.sqrt(50) + math.sqrt(18)),
+            P('b', 'Rationalise the denominator and simplify $\\dfrac{\\sqrt5+1}{\\sqrt5-1}$.', 2, '7.rationalise', {'t': 'num', 'a': '(3+sqrt(5))/2', 'exact': True, 'form': {'re': RAT, 'msg': 'Right value. Now rationalise the denominator.'}}, '\\dfrac{3+\\sqrt5}{2}', 'exact',
+              chk=(math.sqrt(5) + 1) / (math.sqrt(5) - 1))]),
+        Q(7, [
+            P('a', 'Expand and simplify $(2x-3)(x+4)-(x-1)^2$.', 2, '8.expanding', {'t': 'expr', 'a': 'x^2+7x-13', 'form': EXPF}, 'x^2+7x-13', 'x', fx=lambda x: (2 * x - 3) * (x + 4) - (x - 1) ** 2),
+            P('b', 'Factorise $6x^2-x-2$.', 2, '8.factorising', {'t': 'expr', 'a': '(3x-2)(2x+1)', 'form': PROD}, '(3x-2)(2x+1)', fx=lambda x: 6 * x * x - x - 2),
+            P('c', 'Factorise completely $2x^3-18x$.', 2, '8.factorising', {'t': 'expr', 'a': '2x(x-3)(x+3)', 'form': {'re': r'^2x\(', 'msg': 'Right expression, but not fully factorised.'}}, '2x(x-3)(x+3)', fx=lambda x: 2 * x ** 3 - 18 * x),
+            P('d', 'Simplify $\\dfrac{x^2-9}{x^2+x-6}$.', 3, '8.fractions', {'t': 'expr', 'a': '(x-3)/(x-2)', 'dom': [3.5, 6], 'form': {'re': r'^[^/^]*/[^/^]*$', 'msg': 'Right expression. Now factorise and cancel.'}}, '\\dfrac{x-3}{x-2}', 'x', fx=lambda x: (x * x - 9) / (x * x + x - 6)),
+            P('e', 'Find the value of $3a-b^2$ when $a=-2$ and $b=-3$.', 1, '8.substitution', {'t': 'num', 'a': '-15', 'wrong': [{'v': '3', 'msg': '(−3)² = 9, so 3a − b² = −6 − 9'}]}, '-15', chk=3 * -2 - (-3) ** 2)]),
+        Q(8, [
+            P('a', 'Solve $5(x-2)=3x+4$.', 2, '9.linear', {'t': 'num', 'a': '7'}, 'x=7', chk=14 / 2),
+            P('b', 'Make $r$ the subject of $V=\\tfrac13\\pi r^2h$.', 2, '9.subject', {'t': 'expr', 'a': 'sqrt(3V/(pi*h))', 'vars': ['V', 'h'], 'noX': True, 'dom': [1, 4]}, 'r=\\sqrt{\\dfrac{3V}{\\pi h}}', vx={'V': 2.3, 'h': 1.7}, chk=math.sqrt(3 * 2.3 / (math.pi * 1.7))),
+            P('c', 'Solve the simultaneous equations $3x+2y=4$ and $5x-3y=13$.', 3, '9.simultaneous', {'t': 'point', 'a': '(2,-1)'}, 'x=2,\\ y=-1', 'point', pchk=[2, -1]),
+            P('d', 'Solve $\\dfrac{4}{x+1}=\\dfrac{3}{x-2}$.', 2, '9.fractional', {'t': 'num', 'a': '11'}, 'x=11', chk=11)]),
+        Q(9, [
+            P('a', 'Solve $x^2+2x-15=0$.', 2, '10.factorising', {'t': 'list', 'a': ['3', '-5']}, 'x=3,\\ x=-5', 'list', chk=[3, -5]),
+            P('b', 'Write $x^2-8x+3$ in the form $(x+p)^2+q$.', 2, '10.square', {'t': 'expr', 'a': '(x-4)^2-13', 'form': {'re': COMPSQ, 'msg': 'Right expression, but not in completed-square form.'}}, '(x-4)^2-13', fx=lambda x: x * x - 8 * x + 3),
+            P('c', 'Hence solve $x^2-8x+3=0$. Give your answers in surd form.', 2, '10.square', {'t': 'list', 'a': ['4+sqrt(13)', '4-sqrt(13)'], 'exact': True}, '4\\pm\\sqrt{13}', 'list', chk=[4 + math.sqrt(13), 4 - math.sqrt(13)])]),
+        Q(10, [
+            P('a', 'Solve $3-2x<11$.', 2, '11.solving', {'t': 'ineq', 'a': 'x>-4', 'wrong': [{'v': 'x<-4', 'msg': 'dividing by −2 reverses the inequality'}]}, 'x>-4', 'ineq'),
+            P('b', 'List the integer values of $n$ that satisfy $-3\\leqslant2n+1<7$.', 2, '11.numberline', {'t': 'list', 'a': ['-2', '-1', '0', '1', '2']}, '-2,\\,-1,\\,0,\\,1,\\,2', 'list', chk=[n for n in range(-10, 10) if -3 <= 2 * n + 1 < 7])]),
+        Q(11, [
+            P('', 'Find the $n$th term of the sequence $5,\\ 8,\\ 13,\\ 20,\\ 29,\\ \\dots$', 2, '12.nonlinear', {'t': 'expr', 'a': 'n^2+4', 'vars': ['n'], 'noX': True}, 'n^2+4', 'n', vx={'n': 2.3}, chk=2.3 ** 2 + 4)]),
+        Q(12, [
+            P('', '$y$ is inversely proportional to $x^2$. When $x=3$, $y=8$. Find $y$ when $x=6$.', 3, '13.direct', {'t': 'num', 'a': '2', 'wrong': [{'v': '4', 'msg': 'inversely proportional to x²: doubling x divides y by 4'}]}, 'y=2', chk=72 / 36)]),
+        Q(13, [
+            P('a', 'Find $f(-4)$.', 1, '17.notation', {'t': 'num', 'a': '-10'}, '-10', chk=3 * -4 + 2),
+            P('b', 'Find $f^{-1}(x)$.', 2, '17.inverse', {'t': 'expr', 'a': '(x-2)/3'}, 'f^{-1}(x)=\\dfrac{x-2}{3}', 'x', fx=lambda x: (x - 2) / 3),
+            P('c', 'Find $gf(x)$. Give your answer in the form $ax^2+bx+c$.', 3, '17.composite', {'t': 'expr', 'a': '9x^2+12x+3', 'form': EXPF, 'hints': [{'e': '3x^2-1', 'msg': 'that is fg(x): gf(x) means do f first'}]}, '9x^2+12x+3', 'x', fx=lambda x: (3 * x + 2) ** 2 - 1)],
+          stem='$f(x)=3x+2$ and $g(x)=x^2-1$.'),
+        Q(14, [
+            P('a', 'Find the coordinates of the midpoint of $AB$.', 1, '18.gradient', {'t': 'point', 'a': '(2,1)'}, '(2,\\,1)', 'point', pchk=[2, 1]),
+            P('b', 'Find the gradient of $AB$.', 1, '18.gradient', {'t': 'num', 'a': '-1'}, '-1', chk=(-2 - 4) / (5 + 1)),
+            P('c', 'Find the equation of the perpendicular bisector of $AB$.', 3, '18.perpendicular', {'t': 'eqn', 'a': 'y=x-1'}, 'y=x-1', 'line'),
+            P('d', 'Find the gradient of the line $2y=3x+7$.', 2, '18.equations', {'t': 'num', 'a': '3/2', 'wrong': [{'v': '3', 'msg': 'divide by 2 first: y = 1.5x + 3.5'}]}, '\\tfrac32', chk=1.5)],
+          stem='$A$ is the point $(-1,\\,4)$ and $B$ is the point $(5,\\,-2)$.'),
+        Q(15, [
+            P('', 'The probability that a spinner lands on red is 0.3. The spinner is spun twice. Find the probability that it lands on red at least once.', 3, '30.combined', {'t': 'num', 'a': '0.51', 'wrong': [{'v': '0.6', 'msg': 'adding counts red-red twice: use 1 − P(no red)'}]}, '1-0.7^2=0.51', chk=1 - 0.7 ** 2)]),
+        Q(16, [
+            P('a', 'Triangle $T$ is reflected in the line $x=-1$. Find the coordinates of the vertices of the image.', 2, '28.images', {'t': 'points', 'a': ['(-3, 1)', '(-5, 1)', '(-3, 4)']}, '(-3,1),\\ (-5,1),\\ (-3,4)', 'points'),
+            P('b', 'Triangle $T$ is mapped onto the triangle with vertices $(-1,\\,-1)$, $(-3,\\,-1)$ and $(-1,\\,-4)$ by a rotation of $180^\\circ$. Find the centre of the rotation.', 2, '28.describing', {'t': 'point', 'a': '(0,0)'}, '(0,\\,0)', 'point', pchk=[0, 0])],
+          stem='The diagram shows triangle $T$ on a coordinate grid. Its vertices are $(1,\\,1)$, $(3,\\,1)$ and $(1,\\,4)$.'),
+        Q(17, [
+            P('a', 'Find $\\overrightarrow{OP}$ in terms of $\\mathbf a$ and $\\mathbf b$. Give your answer in its simplest form.', 2, '29.geometry', {'t': 'expr', 'a': '3a/4+b/4', 'vars': ['a', 'b'], 'noX': True}, '\\tfrac34\\mathbf a+\\tfrac14\\mathbf b', 'ab', vx={'a': 1.3, 'b': 0.4}, chk=0.75 * 1.3 + 0.1),
+            P('b', '$\\mathbf p=\\begin{pmatrix}3\\\\-1\\end{pmatrix}$ and $\\mathbf q=\\begin{pmatrix}-2\\\\4\\end{pmatrix}$. Find $2\\mathbf p-\\mathbf q$ as a column vector.', 1, '29.column', {'t': 'vec', 'a': '(8, -6)'}, '\\begin{pmatrix}8\\\\-6\\end{pmatrix}', 'vec', chk=[8, -6])],
+          stem='$\\overrightarrow{OA}=\\mathbf a$ and $\\overrightarrow{OB}=\\mathbf b$. $P$ is the point on $AB$ such that $AP:PB=1:3$.'),
+        Q(18, [
+            P('a', 'A trapezium has parallel sides of 6 cm and 10 cm. The distance between them is 5 cm. Find its area.', 2, '23.area', {'t': 'num', 'a': '40'}, '40\\text{ cm}^2', 'num', chk=0.5 * 16 * 5),
+            P('b', 'Change 3.2 litres into $\\text{cm}^3$.', 1, '23.units', {'t': 'num', 'a': '3200'}, '3200', chk=3200)]),
+        Q(19, [
+            P('', 'The bearing of $B$ from $A$ is $064^\\circ$. Find the bearing of $A$ from $B$.', 2, '19.bearings', {'t': 'num', 'a': '244'}, '244^\\circ', 'num', chk=64 + 180)]),
+        Q(20, [
+            P('', 'Triangles $PQR$ and $XYZ$ are mathematically similar. $PQ=4$ cm, $XY=10$ cm and $QR=6$ cm. Find $YZ$.', 2, '20.similar', {'t': 'num', 'a': '15'}, '15\\text{ cm}', 'num', chk=6 * 10 / 4)]),
+        Q(21, [
+            P('', 'Find the size of each exterior angle of a regular polygon with 15 sides.', 2, '21.polygons', {'t': 'num', 'a': '24'}, '24^\\circ', 'num', chk=360 / 15)]),
+        Q(22, [
+            P('', '$A$, $B$ and $C$ lie on a circle with centre $O$, and $B$ is on the major arc $AC$. Angle $AOC=128^\\circ$. Find angle $ABC$.', 2, '22.angles', {'t': 'num', 'a': '64', 'wrong': [{'v': '128', 'msg': 'the angle at the circumference is half the angle at the centre'}]}, '64^\\circ', 'num', chk=128 / 2)]),
+        Q(23, [
+            P('', 'A cylinder has radius 5 cm and height 6 cm. Find its volume in terms of $\\pi$.', 2, '24.prisms', {'t': 'num', 'a': '150pi', 'exact': True}, '150\\pi\\text{ cm}^3', 'pi', chk=math.pi * 25 * 6)]),
+        Q(24, [
+            P('', 'A right-angled triangle has shorter sides 9 cm and 12 cm. Find the length of the hypotenuse.', 2, '25.pythagoras', {'t': 'num', 'a': '15'}, '15\\text{ cm}', 'num', chk=math.hypot(9, 12))]),
+        Q(25, [
+            P('', 'Solve $\\sin x=\\dfrac12$ for $0^\\circ\\leqslant x\\leqslant360^\\circ$.', 2, '26.graphs', {'t': 'list', 'a': ['30', '150']}, '30^\\circ,\\ 150^\\circ', 'list', chk=[30, 150])]),
+        Q(26, [
+            P('', 'The mean of five numbers is 8. Four of the numbers are 3, 7, 9 and 12. Find the fifth number.', 2, '31.averages', {'t': 'num', 'a': '9'}, '9', chk=5 * 8 - (3 + 7 + 9 + 12))]),
+        Q(27, [
+            P('', 'In a histogram, the class $20<t\\leqslant50$ has frequency 24. Find its frequency density.', 1, '32.histograms', {'t': 'num', 'a': '0.8'}, '0.8', chk=24 / 30)]),
+    ]}
+
+# ======================================================================== Mock Paper 4, version B (calculator, no Topic 16)
+_b_ci = 5000 * 1.035 ** 4
+_b_q1, _b_q2 = (5 + math.sqrt(73)) / 6, (5 - math.sqrt(73)) / 6
+_b_fr = math.sqrt(10)
+_b_QR = math.sqrt(8.5 ** 2 + 11.2 ** 2 - 2 * 8.5 * 11.2 * math.cos(47 * D))
+_b_Q = math.acos((8.5 ** 2 + _b_QR ** 2 - 11.2 ** 2) / (2 * 8.5 * _b_QR)) / D
+_b_area = 0.5 * 8.5 * 11.2 * math.sin(47 * D)
+_b_tan = math.atan(7 / 3) / D
+_b_diag = math.sqrt(100 + 36 + 16)
+_b_dang = math.asin(4 / _b_diag) / D
+_b_mean = (10 * 6 + 30 * 14 + 50 * 25 + 80 * 15) / 60
+M4B = {
+    'id': 'M4B', 'set': 'mock', 'paper': 4, 'version': 'B', 'calc': True, 'title': 'Paper 4', 'time': '2 hours', 'minutes': 120, 'total': 100,
+    'questions': [
+        Q(1, [
+            P('', '\\$3600 is shared between Lena and Omar in the ratio $4:5$. Find Lena\'s share.', 2, '5.ratio', {'t': 'num', 'a': '1600'}, '\\$1600', 'num', chk=3600 * 4 / 9)]),
+        Q(2, [
+            P('a', '\\$5000 is invested at 3.5% per year compound interest. Find its value after 4 years.', 3, '6.interest', {'t': 'num', 'a': f'{_b_ci:.2f}', 'within': 0.006, 'wrong': [{'v': '5700', 'msg': 'that is simple interest'}]}, f'\\${_b_ci:.2f}', 'money', chk=_b_ci, rel=1e-4),
+            P('b', 'In a sale, all prices are reduced by 12%. A coat costs \\$264 in the sale. Find its price before the sale.', 2, '6.reverse', {'t': 'num', 'a': '300', 'wrong': [{'v': num(264 * 1.12), 'msg': 'divide by 0.88: the sale price is 88% of the original', 'sf': True}]}, '\\$300', 'num', chk=264 / 0.88),
+            P('c', 'The number of members of a club increases from 45 to 54. Find the percentage increase.', 2, '6.change', {'t': 'num', 'a': '20'}, '20\\%', 'num', chk=9 / 45 * 100)]),
+        Q(3, [
+            P('a', 'Find the acceleration of the car during the first 8 seconds.', 1, '14.speed', {'t': 'num', 'a': '2.5'}, '2.5\\text{ m/s}^2', 'num', chk=20 / 8),
+            P('b', 'Find the total distance travelled.', 3, '14.speed', {'t': 'num', 'a': '600'}, '600\\text{ m}', 'num', chk=0.5 * 8 * 20 + 20 * 20 + 0.5 * 12 * 20),
+            P('c', 'Find the average speed for the whole journey.', 1, '14.speed', {'t': 'num', 'a': '15'}, '15\\text{ m/s}', 'num', chk=600 / 40)],
+          stem='The diagram shows the speed–time graph of a car\'s journey.'),
+        Q(4, [
+            P('', 'The length and width of a rectangle are 8.4 cm and 5.2 cm, each correct to the nearest 0.1 cm. Find the upper bound of the area of the rectangle.', 3, '4.bounds',
+              {'t': 'num', 'a': '44.3625', 'exact': True, 'wrong': [{'v': num(8.35 * 5.15), 'msg': 'that is the lower bound: use 8.45 and 5.25'}, {'v': num(8.4 * 5.2), 'msg': 'use the upper bounds of the length and the width'}]}, '8.45\\times5.25=44.3625\\text{ cm}^2', 'num', chk=8.45 * 5.25)]),
+        Q(5, [
+            P('a', 'Calculate an estimate of the mean mass.', 4, '31.averages', {'t': 'num', 'a': num(_b_mean)}, f'{_b_mean:.4g}\\text{{ g}}', 'sf', chk=_b_mean),
+            P('b', 'Find the frequency density for the class $60<m\\leqslant100$.', 1, '32.histograms', {'t': 'num', 'a': '0.375'}, '0.375', chk=15 / 40),
+            P('c', 'Find the cumulative frequency for $m\\leqslant40$.', 1, '32.cumulative', {'t': 'num', 'a': '20'}, '20', chk=6 + 14)],
+          stem='The table shows the masses, $m$ grams, of 60 apples. ' + tab([['\\text{Mass }(m)', '0<m\\leqslant20', '20<m\\leqslant40', '40<m\\leqslant60', '60<m\\leqslant100'], ['\\text{Frequency}', '6', '14', '25', '15']])),
+        Q(6, [
+            P('a', 'Solve $3x^2-5x-4=0$. Give your answers correct to 2 decimal places.', 3, '10.formula', {'t': 'list', 'a': [f'{_b_q1:.2f}', f'{_b_q2:.2f}'], 'exact': True}, f'{_b_q1:.2f},\\ {_b_q2:.2f}', 'dp2', chk=[round(_b_q1, 2), round(_b_q2, 2)]),
+            P('b', 'Solve $2x^2+7x-15=0$.', 2, '10.factorising', {'t': 'list', 'a': ['3/2', '-5']}, 'x=1.5,\\ x=-5', 'list', chk=[1.5, -5]),
+            P('c', 'A right-angled triangle has sides $x$ cm, $(x+7)$ cm and $(x+8)$ cm, where $(x+8)$ cm is the hypotenuse. Find the value of $x$.', 4, '10.forming', {'t': 'num', 'a': '5', 'wrong': [{'v': '-3', 'msg': 'reject x = −3: a length cannot be negative'}]}, 'x=5', chk=root(lambda x: x * x + (x + 7) ** 2 - (x + 8) ** 2, 0, 20)),
+            P('d', 'Solve the simultaneous equations $y=2x+1$ and $x^2+y^2=34$.', 5, '10.nonlinear', {'t': 'points', 'a': ['(2.2, 5.4)', '(-3, -5)']}, '(2.2,\\,5.4)\\text{ and }(-3,\\,-5)', 'points')]),
+        Q(7, [
+            P('a', 'Solve $\\dfrac{3}{x-1}-\\dfrac{2}{x+2}=1$. Give your answers correct to 2 decimal places.', 4, '9.fractional', {'t': 'list', 'a': [f'{_b_fr:.2f}', f'{-_b_fr:.2f}'], 'exact': True}, f'\\pm{_b_fr:.2f}', 'dp2', chk=[round(_b_fr, 2), round(-_b_fr, 2)]),
+            P('b', 'Make $x$ the subject of $y=\\dfrac{ax+3}{x-2}$.', 3, '9.subject', {'t': 'expr', 'a': '(2y+3)/(y-a)', 'vars': ['y', 'a'], 'noX': True, 'dom': [3, 5]}, 'x=\\dfrac{2y+3}{y-a}', vx={'y': 4.3, 'a': 1.6},
+              chk=root(lambda x: (1.6 * x + 3) / (x - 2) - 4.3, 2.0001, 100))]),
+        Q(8, [
+            P('a', 'Find $h(1.5)$.', 1, '17.notation', {'t': 'num', 'a': '8'}, '8', chk=4 ** 1.5),
+            P('b', 'Find $g^{-1}(x)$.', 2, '17.inverse', {'t': 'expr', 'a': '1/x-3', 'dom': [0.2, 2]}, 'g^{-1}(x)=\\dfrac1x-3', 'x', fx=lambda x: 1 / x - 3),
+            P('c', 'Find $fg(x)$. Give your answer as a single fraction.', 2, '17.composite', {'t': 'expr', 'a': '(-5x-13)/(x+3)', 'dom': [0, 3], 'form': {'re': r'^[^/]*/\(?[^()/]*\)?$', 'msg': 'Right expression. Now write it as a single fraction.'}}, '\\dfrac{-5x-13}{x+3}', 'x', fx=lambda x: 2 / (x + 3) - 5),
+            P('d', 'Solve $h(x)=\\dfrac{1}{16}$.', 2, '17.notation', {'t': 'num', 'a': '-2'}, 'x=-2', chk=math.log(1 / 16, 4))],
+          stem='$f(x)=2x-5$, $g(x)=\\dfrac{1}{x+3}$ and $h(x)=4^x$.'),
+        Q(9, [
+            P('a', 'Calculate $QR$.', 3, '26.cosine', {'t': 'num', 'a': num(_b_QR)}, f'{_b_QR:.3g}\\text{{ cm}}', 'sf', chk=_b_QR),
+            P('b', 'Calculate angle $PQR$.', 3, '26.sine', {'t': 'num', 'a': num(_b_Q)}, f'{_b_Q:.1f}^\\circ', 'deg', chk=180 - 47 - math.asin(8.5 * math.sin(47 * D) / _b_QR) / D),
+            P('c', 'Calculate the area of triangle $PQR$.', 2, '26.cosine', {'t': 'num', 'a': num(_b_area)}, f'{_b_area:.3g}\\text{{ cm}}^2', 'sf', chk=_b_area),
+            P('d', 'Solve $3\\tan x=7$ for $0^\\circ\\leqslant x\\leqslant360^\\circ$.', 3, '26.graphs', {'t': 'list', 'a': [num(_b_tan), num(180 + _b_tan)]}, f'{_b_tan:.1f}^\\circ,\\ {180 + _b_tan:.1f}^\\circ', 'list', chk=[_b_tan, 180 + _b_tan])],
+          stem='In triangle $PQR$, $PQ=8.5$ cm, $PR=11.2$ cm and angle $QPR=47^\\circ$.'),
+        Q(10, [
+            P('a', 'Calculate the length of the diagonal $AG$.', 3, '27.lengths', {'t': 'num', 'a': num(_b_diag)}, f'{_b_diag:.3g}\\text{{ cm}}', 'sf', chk=_b_diag),
+            P('b', 'Calculate the angle between $AG$ and the base $ABCD$.', 2, '27.angles', {'t': 'num', 'a': num(_b_dang)}, f'{_b_dang:.1f}^\\circ', 'deg', chk=math.atan(4 / math.hypot(10, 6)) / D)],
+          stem='The diagram shows a cuboid $ABCDEFGH$. $AB=10$ cm, $BC=6$ cm and $CG=4$ cm.'),
+        Q(11, [
+            P('a', 'A solid is made from a cylinder of radius 3 cm and height 8 cm, with a hemisphere of radius 3 cm on top. Find the volume of the solid.', 3, '24.compound', {'t': 'num', 'a': num(90 * math.pi)}, f'{90 * math.pi:.4g}\\text{{ cm}}^3', 'sf', chk=math.pi * 9 * 8 + 2 / 3 * math.pi * 27),
+            P('b', 'A cone has base radius 5 cm and slant height 13 cm. Find its curved surface area.', 2, '24.cones', {'t': 'num', 'a': num(65 * math.pi)}, f'{65 * math.pi:.4g}\\text{{ cm}}^2', 'sf', chk=math.pi * 5 * 13)]),
+        Q(12, [
+            P('a', 'Find how far up the wall the ladder reaches.', 2, '25.pythagoras', {'t': 'num', 'a': num(math.sqrt(6.5 ** 2 - 2.1 ** 2))}, f'{math.sqrt(6.5 ** 2 - 2.1 ** 2):.3g}\\text{{ m}}', 'sf', chk=math.sqrt(6.5 ** 2 - 2.1 ** 2)),
+            P('b', 'Find the angle between the ladder and the ground.', 2, '25.sohcahtoa', {'t': 'num', 'a': num(math.acos(2.1 / 6.5) / D)}, f'{math.acos(2.1 / 6.5) / D:.1f}^\\circ', 'deg', chk=math.acos(2.1 / 6.5) / D)],
+          stem='A ladder 6.5 m long leans against a vertical wall. The foot of the ladder is on horizontal ground, 2.1 m from the wall.'),
+        Q(13, [
+            P('a', 'Find the probability that both counters are green.', 2, '30.combined', {'t': 'num', 'a': '7/22', 'wrong': [{'v': '49/144', 'msg': 'the first counter is not replaced'}]}, '\\dfrac{7}{12}\\times\\dfrac{6}{11}=\\dfrac{7}{22}', chk=7 / 12 * 6 / 11),
+            P('b', 'Find the probability that at least one counter is white.', 2, '30.combined', {'t': 'num', 'a': '15/22'}, '1-\\dfrac{7}{22}=\\dfrac{15}{22}', chk=1 - 7 / 12 * 6 / 11),
+            P('c', 'The two counters are the same colour. Find the probability that they are both green.', 2, '30.conditional', {'t': 'num', 'a': '21/31'}, '\\dfrac{42}{42+20}=\\dfrac{21}{31}', chk=(7 * 6) / (7 * 6 + 5 * 4)),
+            P('d', 'Instead, three counters are taken at random without replacement. Find the probability that they are all the same colour.', 2, '30.combined', {'t': 'num', 'a': '9/44'}, '\\dfrac{210+60}{1320}=\\dfrac{9}{44}', chk=(7 * 6 * 5 + 5 * 4 * 3) / (12 * 11 * 10))],
+          stem='A bag contains 7 green counters and 5 white counters. Two counters are taken at random without replacement.'),
+        Q(14, [
+            P('a', 'Find the $n$th term of the sequence $2,\\ 9,\\ 16,\\ 23,\\ \\dots$', 1, '12.linear', {'t': 'expr', 'a': '7n-5', 'vars': ['n'], 'noX': True}, '7n-5', 'n', vx={'n': 2.3}, chk=7 * 2.3 - 5),
+            P('b', 'The $n$th term of another sequence is $4\\times3^{n-1}$. Find the first term of this sequence that is greater than 10\\,000.', 2, '12.nonlinear', {'t': 'num', 'a': '26244'}, '26\\,244', chk=next(4 * 3 ** (n - 1) for n in range(1, 30) if 4 * 3 ** (n - 1) > 10000))]),
+        Q(15, [
+            P('', '$y$ is directly proportional to $\\sqrt x$. When $x=16$, $y=12$. Find $x$ when $y=21$.', 3, '13.direct', {'t': 'num', 'a': '49'}, 'x=49', chk=(21 / 3) ** 2)]),
+        Q(16, [
+            P('', 'A line has gradient $-\\tfrac12$ and passes through the point $(2,\\,-3)$. Find the coordinates of the point where it crosses the $x$-axis.', 3, '18.equations', {'t': 'point', 'a': '(-4,0)'}, '(-4,\\,0)', 'point', pchk=[root(lambda x: -3 - 0.5 * (x - 2), -20, 20), 0])]),
+        Q(17, [
+            P('', 'Two mathematically similar jugs have volumes $54\\text{ cm}^3$ and $250\\text{ cm}^3$. The smaller jug is 6 cm tall. Find the height of the larger jug.', 3, '20.areavolume', {'t': 'num', 'a': '10', 'wrong': [{'v': num(6 * 250 / 54), 'msg': 'for volumes, the scale factor is cubed: take the cube root', 'sf': True}]}, '10\\text{ cm}', 'num', chk=6 * (250 / 54) ** (1 / 3))]),
+        Q(18, [
+            P('a', 'Find the value of $y$ when $x=-1.5$.', 1, '15.tables', {'t': 'num', 'a': '2.125'}, '2.125', chk=(-1.5) ** 3 + 4.5 + 1),
+            P('b', 'The graph of $y=x^3-3x+1$ is drawn. Find the equation of the straight line that you should draw on it to solve $x^3-5x+2=0$.', 1, '15.tables', {'t': 'eqn', 'a': 'y=2x-1'}, 'y=2x-1', 'line')],
+          stem='This question is about the curve $y=x^3-3x+1$.'),
+        Q(19, [
+            P('a', 'Find the magnitude of $\\begin{pmatrix}5\\\\-12\\end{pmatrix}$.', 1, '29.column', {'t': 'num', 'a': '13'}, '13', chk=math.hypot(5, 12)),
+            P('b', '$\\mathbf a=\\begin{pmatrix}2\\\\5\\end{pmatrix}$ and $\\mathbf b=\\begin{pmatrix}-1\\\\3\\end{pmatrix}$. Find $2\\mathbf a-3\\mathbf b$ as a column vector.', 1, '29.column', {'t': 'vec', 'a': '(7, 1)'}, '\\begin{pmatrix}7\\\\1\\end{pmatrix}', 'vec', chk=[7, 1])]),
+    ]}
+
+
 # Parts left out so that each paper is 100 marks (question number + part letter, or the question number alone).
 DROP = {
     'P2A': ['1b', '2b', '4d', '5a', '8b', '9a', '12c', '13d', '14', '16c', '17b', '18c', '20a', '22b', '24b', '26', '29'],
@@ -520,6 +701,8 @@ FIGS = {
     'P4A': {'3': 'p4a-speed', '10': 'p4a-triangle', '12': 'p4a-cuboid', '13b': 'p4a-sector', '16': 'p4a-tree', '17a': 'p4a-vectors', '25': 'p4a-bearing'},
     'M2A': {'14': 'm2a-vectors', '15': 'm2a-grid-S', '16b': 'm2a-diameter', '17a': 'm2a-sector', '17b': 'm2a-cylinder', '18c': 'm2a-right', '24': 'm2a-parallel'},
     'M4A': {'3': 'm4a-speed', '10': 'm4a-triangle', '12': 'm4a-pyramid', '13b': 'm4a-frustum', '17a': 'm4a-vectors', '24': 'm4a-tower'},
+    'M2B': {'16': 'm2b-grid-T', '17': 'm2b-vectors', '22': 'm2b-centre'},
+    'M4B': {'3': 'm4b-speed', '9': 'm4b-triangle', '10': 'm4b-cuboid', '11a': 'm4b-cylhemi', '12': 'm4b-ladder'},
 }
 
 
@@ -552,4 +735,4 @@ def trim(paper):
     return paper
 
 
-PAPERS = [trim(add_figs(p)) for p in (P2A, P4A, M2A, M4A)]
+PAPERS = [trim(add_figs(p)) for p in (P2A, P4A, M2A, M4A, M2B, M4B)]

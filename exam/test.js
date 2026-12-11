@@ -2,7 +2,7 @@
 // Every part accepts its own answer, tests a real skill, and each paper adds up to its total.
 const fs = require('fs');
 const Engine = require('../shared/engine.js');
-const { EXAM_PAPERS } = require('./papers.js');
+const { EXAM_PAPERS, EXAM_TYPING } = require('./papers.js');
 const skills = new Set(JSON.parse(fs.readFileSync(__dirname + '/../diagnostic/skill-map.json')).skills.map(s => s.id));
 let bad = 0;
 for (const p of EXAM_PAPERS) {
@@ -30,6 +30,11 @@ for (const p of EXAM_PAPERS) for (const q of p.questions) for (const pt of q.par
   if (pt.part.plusC) typed += ' + c';
   const r = Engine.check(typed, pt.part);
   if (r.status !== 'correct') { bad++; console.log('Typed form not accepted', p.id, q.n + pt.l, JSON.stringify(typed), r.status, r.msg || ''); }
+}
+// mock papers leave out differentiation, integration and kinematics (14a-14d), and every typing hint exists
+for (const p of EXAM_PAPERS) for (const q of p.questions) for (const pt of q.parts) {
+  if (p.set === 'mock' && /^14/.test(pt.skill)) { bad++; console.log('Left-out topic in a mock paper', p.id, q.n + pt.l, pt.skill); }
+  if (pt.type && !(pt.type in EXAM_TYPING)) { bad++; console.log('Unknown typing hint', p.id, q.n + pt.l, pt.type); }
 }
 console.log(bad ? `${bad} problems` : 'all good');
 process.exit(bad ? 1 : 0);

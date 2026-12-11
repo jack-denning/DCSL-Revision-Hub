@@ -3180,6 +3180,1674 @@ const EXAM_PAPERS = [
     ]
    }
   ]
+ },
+ {
+  "id": "M2B",
+  "set": "mock",
+  "paper": 2,
+  "version": "B",
+  "calc": false,
+  "title": "Paper 2",
+  "time": "2 hours",
+  "minutes": 120,
+  "total": 100,
+  "questions": [
+   {
+    "n": 1,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Work out $0.8\\times0.05$.",
+      "marks": 1,
+      "skill": "3.fractions",
+      "part": {
+       "t": "num",
+       "a": "0.04",
+       "wrong": [
+        {
+         "v": "0.4",
+         "msg": "count the decimal places: 8 × 5 = 40, then 3 places"
+        }
+       ]
+      },
+      "show": "0.04"
+     },
+     {
+      "l": "b",
+      "q": "Work out $5+12\\div(-3)$.",
+      "marks": 1,
+      "skill": "3.fractions",
+      "part": {
+       "t": "num",
+       "a": "1",
+       "wrong": [
+        {
+         "v": "-17/3",
+         "msg": "divide before you add"
+        }
+       ]
+      },
+      "show": "1"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the highest common factor (HCF) of 84 and 126.",
+      "marks": 1,
+      "skill": "1.types",
+      "part": {
+       "t": "num",
+       "a": "42"
+      },
+      "show": "42"
+     },
+     {
+      "l": "b",
+      "q": "Write 126 as a product of its prime factors.",
+      "marks": 2,
+      "skill": "1.types",
+      "part": {
+       "t": "num",
+       "a": "2*3^2*7",
+       "form": {
+        "re": "^((2|3|5|7|11|13|17|19)(\\^\\(?[0-9]+\\)?)?\\*)*(2|3|5|7|11|13|17|19)(\\^\\(?[0-9]+\\)?)?$",
+        "msg": "Right value. Now write it as a product of prime factors."
+       }
+      },
+      "show": "2\\times3^2\\times7",
+      "type": "pf"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stem": "$\\mathscr{E}=\\{\\text{integers from 1 to 12}\\}$, $A=\\{\\text{even numbers}\\}$ and $B=\\{\\text{multiples of }3\\}$.",
+    "parts": [
+     {
+      "l": "",
+      "q": "A number is chosen at random from $\\mathscr{E}$. Find the probability that it is in $A\\cap B$.",
+      "marks": 2,
+      "skill": "30.single",
+      "part": {
+       "t": "num",
+       "a": "1/6",
+       "wrong": [
+        {
+         "v": "2",
+         "msg": "that is the number of elements: give a probability"
+        }
+       ]
+      },
+      "show": "\\dfrac{2}{12}=\\dfrac16"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Simplify $\\left(2x^3y\\right)^4$.",
+      "marks": 2,
+      "skill": "2.algebra",
+      "part": {
+       "t": "expr",
+       "a": "16x^12*y^4",
+       "vars": [
+        "x",
+        "y"
+       ],
+       "dom": [
+        0.5,
+        1.5
+       ],
+       "hints": [
+        {
+         "e": "8x^12*y^4",
+         "msg": "2⁴ = 16"
+        }
+       ]
+      },
+      "show": "16x^{12}y^4"
+     },
+     {
+      "l": "b",
+      "q": "Find the value of $125^{\\frac23}$.",
+      "marks": 2,
+      "skill": "2.rules",
+      "part": {
+       "t": "num",
+       "a": "25"
+      },
+      "show": "25"
+     },
+     {
+      "l": "c",
+      "q": "Work out $\\left(6\\times10^{5}\\right)\\times\\left(4\\times10^{-2}\\right)$. Give your answer in standard form.",
+      "marks": 2,
+      "skill": "2.standard",
+      "part": {
+       "t": "num",
+       "a": "2.4*10^4",
+       "form": {
+        "re": "^-?[1-9](\\.\\d+)?\\*10\\^",
+        "msg": "Right value. Now write it in standard form."
+       }
+      },
+      "show": "2.4\\times10^{4}",
+      "type": "sform"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Work out $2\\tfrac23\\div1\\tfrac35$. Give your answer as a mixed number in its simplest form.",
+      "marks": 3,
+      "skill": "3.fractions",
+      "part": {
+       "t": "num",
+       "a": "1 2/3",
+       "exact": true,
+       "simplest": true
+      },
+      "show": "1\\tfrac23",
+      "type": "mixed"
+     },
+     {
+      "l": "b",
+      "q": "Write the recurring decimal $0.\\dot2\\dot7$ as a fraction in its simplest form.",
+      "marks": 3,
+      "skill": "3.recurring",
+      "part": {
+       "t": "num",
+       "a": "3/11",
+       "exact": true,
+       "simplest": true
+      },
+      "show": "\\dfrac{27}{99}=\\dfrac{3}{11}"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Simplify $\\sqrt{50}+\\sqrt{18}$.",
+      "marks": 2,
+      "skill": "7.simplify",
+      "part": {
+       "t": "num",
+       "a": "8sqrt(2)",
+       "exact": true,
+       "form": {
+        "re": "^(?:[^()]|sqrt\\(?[0-9]+\\)?)*$",
+        "msg": "Right value. Now simplify the surds."
+       }
+      },
+      "show": "8\\sqrt2",
+      "type": "exact"
+     },
+     {
+      "l": "b",
+      "q": "Rationalise the denominator and simplify $\\dfrac{\\sqrt5+1}{\\sqrt5-1}$.",
+      "marks": 2,
+      "skill": "7.rationalise",
+      "part": {
+       "t": "num",
+       "a": "(3+sqrt(5))/2",
+       "exact": true,
+       "form": {
+        "re": "^(?!.*/\\s*\\(?[^)]*sqrt).*$",
+        "msg": "Right value. Now rationalise the denominator."
+       }
+      },
+      "show": "\\dfrac{3+\\sqrt5}{2}",
+      "type": "exact"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Expand and simplify $(2x-3)(x+4)-(x-1)^2$.",
+      "marks": 2,
+      "skill": "8.expanding",
+      "part": {
+       "t": "expr",
+       "a": "x^2+7x-13",
+       "form": {
+        "re": "^(?:[^(]|\\^\\()*$",
+        "msg": "Right expression. Now expand the brackets and simplify."
+       }
+      },
+      "show": "x^2+7x-13",
+      "type": "x"
+     },
+     {
+      "l": "b",
+      "q": "Factorise $6x^2-x-2$.",
+      "marks": 2,
+      "skill": "8.factorising",
+      "part": {
+       "t": "expr",
+       "a": "(3x-2)(2x+1)",
+       "form": {
+        "re": "^-?[0-9]*\\([^()]+\\)\\([^()]+\\)$",
+        "msg": "Right expression, but not written as a product of two brackets."
+       }
+      },
+      "show": "(3x-2)(2x+1)"
+     },
+     {
+      "l": "c",
+      "q": "Factorise completely $2x^3-18x$.",
+      "marks": 2,
+      "skill": "8.factorising",
+      "part": {
+       "t": "expr",
+       "a": "2x(x-3)(x+3)",
+       "form": {
+        "re": "^2x\\(",
+        "msg": "Right expression, but not fully factorised."
+       }
+      },
+      "show": "2x(x-3)(x+3)"
+     },
+     {
+      "l": "d",
+      "q": "Simplify $\\dfrac{x^2-9}{x^2+x-6}$.",
+      "marks": 3,
+      "skill": "8.fractions",
+      "part": {
+       "t": "expr",
+       "a": "(x-3)/(x-2)",
+       "dom": [
+        3.5,
+        6
+       ],
+       "form": {
+        "re": "^[^/^]*/[^/^]*$",
+        "msg": "Right expression. Now factorise and cancel."
+       }
+      },
+      "show": "\\dfrac{x-3}{x-2}",
+      "type": "x"
+     },
+     {
+      "l": "e",
+      "q": "Find the value of $3a-b^2$ when $a=-2$ and $b=-3$.",
+      "marks": 1,
+      "skill": "8.substitution",
+      "part": {
+       "t": "num",
+       "a": "-15",
+       "wrong": [
+        {
+         "v": "3",
+         "msg": "(−3)² = 9, so 3a − b² = −6 − 9"
+        }
+       ]
+      },
+      "show": "-15"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Solve $5(x-2)=3x+4$.",
+      "marks": 2,
+      "skill": "9.linear",
+      "part": {
+       "t": "num",
+       "a": "7"
+      },
+      "show": "x=7"
+     },
+     {
+      "l": "b",
+      "q": "Make $r$ the subject of $V=\\tfrac13\\pi r^2h$.",
+      "marks": 2,
+      "skill": "9.subject",
+      "part": {
+       "t": "expr",
+       "a": "sqrt(3V/(pi*h))",
+       "vars": [
+        "V",
+        "h"
+       ],
+       "noX": true,
+       "dom": [
+        1,
+        4
+       ]
+      },
+      "show": "r=\\sqrt{\\dfrac{3V}{\\pi h}}"
+     },
+     {
+      "l": "c",
+      "q": "Solve the simultaneous equations $3x+2y=4$ and $5x-3y=13$.",
+      "marks": 3,
+      "skill": "9.simultaneous",
+      "part": {
+       "t": "point",
+       "a": "(2,-1)"
+      },
+      "show": "x=2,\\ y=-1",
+      "type": "point"
+     },
+     {
+      "l": "d",
+      "q": "Solve $\\dfrac{4}{x+1}=\\dfrac{3}{x-2}$.",
+      "marks": 2,
+      "skill": "9.fractional",
+      "part": {
+       "t": "num",
+       "a": "11"
+      },
+      "show": "x=11"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Solve $x^2+2x-15=0$.",
+      "marks": 2,
+      "skill": "10.factorising",
+      "part": {
+       "t": "list",
+       "a": [
+        "3",
+        "-5"
+       ]
+      },
+      "show": "x=3,\\ x=-5",
+      "type": "list"
+     },
+     {
+      "l": "b",
+      "q": "Write $x^2-8x+3$ in the form $(x+p)^2+q$.",
+      "marks": 2,
+      "skill": "10.square",
+      "part": {
+       "t": "expr",
+       "a": "(x-4)^2-13",
+       "form": {
+        "re": "^-?[0-9.]*\\*?\\(x[-+][^()]*\\)\\^\\(?2\\)?([-+][^()]+)?$",
+        "msg": "Right expression, but not in completed-square form."
+       }
+      },
+      "show": "(x-4)^2-13"
+     },
+     {
+      "l": "c",
+      "q": "Hence solve $x^2-8x+3=0$. Give your answers in surd form.",
+      "marks": 2,
+      "skill": "10.square",
+      "part": {
+       "t": "list",
+       "a": [
+        "4+sqrt(13)",
+        "4-sqrt(13)"
+       ],
+       "exact": true
+      },
+      "show": "4\\pm\\sqrt{13}",
+      "type": "list"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Solve $3-2x<11$.",
+      "marks": 2,
+      "skill": "11.solving",
+      "part": {
+       "t": "ineq",
+       "a": "x>-4",
+       "wrong": [
+        {
+         "v": "x<-4",
+         "msg": "dividing by −2 reverses the inequality"
+        }
+       ]
+      },
+      "show": "x>-4",
+      "type": "ineq"
+     },
+     {
+      "l": "b",
+      "q": "List the integer values of $n$ that satisfy $-3\\leqslant2n+1<7$.",
+      "marks": 2,
+      "skill": "11.numberline",
+      "part": {
+       "t": "list",
+       "a": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ]
+      },
+      "show": "-2,\\,-1,\\,0,\\,1,\\,2",
+      "type": "list"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "parts": [
+     {
+      "l": "",
+      "q": "Find the $n$th term of the sequence $5,\\ 8,\\ 13,\\ 20,\\ 29,\\ \\dots$",
+      "marks": 2,
+      "skill": "12.nonlinear",
+      "part": {
+       "t": "expr",
+       "a": "n^2+4",
+       "vars": [
+        "n"
+       ],
+       "noX": true
+      },
+      "show": "n^2+4",
+      "type": "n"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "parts": [
+     {
+      "l": "",
+      "q": "$y$ is inversely proportional to $x^2$. When $x=3$, $y=8$. Find $y$ when $x=6$.",
+      "marks": 3,
+      "skill": "13.direct",
+      "part": {
+       "t": "num",
+       "a": "2",
+       "wrong": [
+        {
+         "v": "4",
+         "msg": "inversely proportional to x²: doubling x divides y by 4"
+        }
+       ]
+      },
+      "show": "y=2"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "stem": "$f(x)=3x+2$ and $g(x)=x^2-1$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $f(-4)$.",
+      "marks": 1,
+      "skill": "17.notation",
+      "part": {
+       "t": "num",
+       "a": "-10"
+      },
+      "show": "-10"
+     },
+     {
+      "l": "b",
+      "q": "Find $f^{-1}(x)$.",
+      "marks": 2,
+      "skill": "17.inverse",
+      "part": {
+       "t": "expr",
+       "a": "(x-2)/3"
+      },
+      "show": "f^{-1}(x)=\\dfrac{x-2}{3}",
+      "type": "x"
+     },
+     {
+      "l": "c",
+      "q": "Find $gf(x)$. Give your answer in the form $ax^2+bx+c$.",
+      "marks": 3,
+      "skill": "17.composite",
+      "part": {
+       "t": "expr",
+       "a": "9x^2+12x+3",
+       "form": {
+        "re": "^(?:[^(]|\\^\\()*$",
+        "msg": "Right expression. Now expand the brackets and simplify."
+       },
+       "hints": [
+        {
+         "e": "3x^2-1",
+         "msg": "that is fg(x): gf(x) means do f first"
+        }
+       ]
+      },
+      "show": "9x^2+12x+3",
+      "type": "x"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "stem": "$A$ is the point $(-1,\\,4)$ and $B$ is the point $(5,\\,-2)$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the coordinates of the midpoint of $AB$.",
+      "marks": 1,
+      "skill": "18.gradient",
+      "part": {
+       "t": "point",
+       "a": "(2,1)"
+      },
+      "show": "(2,\\,1)",
+      "type": "point"
+     },
+     {
+      "l": "b",
+      "q": "Find the gradient of $AB$.",
+      "marks": 1,
+      "skill": "18.gradient",
+      "part": {
+       "t": "num",
+       "a": "-1"
+      },
+      "show": "-1"
+     },
+     {
+      "l": "c",
+      "q": "Find the equation of the perpendicular bisector of $AB$.",
+      "marks": 3,
+      "skill": "18.perpendicular",
+      "part": {
+       "t": "eqn",
+       "a": "y=x-1"
+      },
+      "show": "y=x-1",
+      "type": "line"
+     },
+     {
+      "l": "d",
+      "q": "Find the gradient of the line $2y=3x+7$.",
+      "marks": 2,
+      "skill": "18.equations",
+      "part": {
+       "t": "num",
+       "a": "3/2",
+       "wrong": [
+        {
+         "v": "3",
+         "msg": "divide by 2 first: y = 1.5x + 3.5"
+        }
+       ]
+      },
+      "show": "\\tfrac32"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "parts": [
+     {
+      "l": "",
+      "q": "The probability that a spinner lands on red is 0.3. The spinner is spun twice. Find the probability that it lands on red at least once.",
+      "marks": 3,
+      "skill": "30.combined",
+      "part": {
+       "t": "num",
+       "a": "0.51",
+       "wrong": [
+        {
+         "v": "0.6",
+         "msg": "adding counts red-red twice: use 1 − P(no red)"
+        }
+       ]
+      },
+      "show": "1-0.7^2=0.51"
+     }
+    ]
+   },
+   {
+    "n": 16,
+    "stem": "The diagram shows triangle $T$ on a coordinate grid. Its vertices are $(1,\\,1)$, $(3,\\,1)$ and $(1,\\,4)$.",
+    "fig": {
+     "src": "figs/m2b-grid-T.svg",
+     "alt": "A coordinate grid from x = −6 to 5 and y = −5 to 5 with triangle T drawn on it. T has vertices (1, 1), (3, 1) and (1, 4).",
+     "w": 358
+    },
+    "parts": [
+     {
+      "l": "a",
+      "q": "Triangle $T$ is reflected in the line $x=-1$. Find the coordinates of the vertices of the image.",
+      "marks": 2,
+      "skill": "28.images",
+      "part": {
+       "t": "points",
+       "a": [
+        "(-3, 1)",
+        "(-5, 1)",
+        "(-3, 4)"
+       ]
+      },
+      "show": "(-3,1),\\ (-5,1),\\ (-3,4)",
+      "type": "points"
+     },
+     {
+      "l": "b",
+      "q": "Triangle $T$ is mapped onto the triangle with vertices $(-1,\\,-1)$, $(-3,\\,-1)$ and $(-1,\\,-4)$ by a rotation of $180^\\circ$. Find the centre of the rotation.",
+      "marks": 2,
+      "skill": "28.describing",
+      "part": {
+       "t": "point",
+       "a": "(0,0)"
+      },
+      "show": "(0,\\,0)",
+      "type": "point"
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "stem": "$\\overrightarrow{OA}=\\mathbf a$ and $\\overrightarrow{OB}=\\mathbf b$. $P$ is the point on $AB$ such that $AP:PB=1:3$.",
+    "fig": {
+     "src": "figs/m2b-vectors.svg",
+     "alt": "Triangle OAB. OA is labelled a and OB is labelled b. P is a point on AB, nearer to A.",
+     "w": 285,
+     "cap": "NOT TO SCALE"
+    },
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $\\overrightarrow{OP}$ in terms of $\\mathbf a$ and $\\mathbf b$. Give your answer in its simplest form.",
+      "marks": 2,
+      "skill": "29.geometry",
+      "part": {
+       "t": "expr",
+       "a": "3a/4+b/4",
+       "vars": [
+        "a",
+        "b"
+       ],
+       "noX": true
+      },
+      "show": "\\tfrac34\\mathbf a+\\tfrac14\\mathbf b",
+      "type": "ab"
+     },
+     {
+      "l": "b",
+      "q": "$\\mathbf p=\\begin{pmatrix}3\\\\-1\\end{pmatrix}$ and $\\mathbf q=\\begin{pmatrix}-2\\\\4\\end{pmatrix}$. Find $2\\mathbf p-\\mathbf q$ as a column vector.",
+      "marks": 1,
+      "skill": "29.column",
+      "part": {
+       "t": "vec",
+       "a": "(8, -6)"
+      },
+      "show": "\\begin{pmatrix}8\\\\-6\\end{pmatrix}",
+      "type": "vec"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "parts": [
+     {
+      "l": "a",
+      "q": "A trapezium has parallel sides of 6 cm and 10 cm. The distance between them is 5 cm. Find its area.",
+      "marks": 2,
+      "skill": "23.area",
+      "part": {
+       "t": "num",
+       "a": "40"
+      },
+      "show": "40\\text{ cm}^2",
+      "type": "num"
+     },
+     {
+      "l": "b",
+      "q": "Change 3.2 litres into $\\text{cm}^3$.",
+      "marks": 1,
+      "skill": "23.units",
+      "part": {
+       "t": "num",
+       "a": "3200"
+      },
+      "show": "3200"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "parts": [
+     {
+      "l": "",
+      "q": "The bearing of $B$ from $A$ is $064^\\circ$. Find the bearing of $A$ from $B$.",
+      "marks": 2,
+      "skill": "19.bearings",
+      "part": {
+       "t": "num",
+       "a": "244"
+      },
+      "show": "244^\\circ",
+      "type": "num"
+     }
+    ]
+   },
+   {
+    "n": 20,
+    "parts": [
+     {
+      "l": "",
+      "q": "Triangles $PQR$ and $XYZ$ are mathematically similar. $PQ=4$ cm, $XY=10$ cm and $QR=6$ cm. Find $YZ$.",
+      "marks": 2,
+      "skill": "20.similar",
+      "part": {
+       "t": "num",
+       "a": "15"
+      },
+      "show": "15\\text{ cm}",
+      "type": "num"
+     }
+    ]
+   },
+   {
+    "n": 21,
+    "parts": [
+     {
+      "l": "",
+      "q": "Find the size of each exterior angle of a regular polygon with 15 sides.",
+      "marks": 2,
+      "skill": "21.polygons",
+      "part": {
+       "t": "num",
+       "a": "24"
+      },
+      "show": "24^\\circ",
+      "type": "num"
+     }
+    ]
+   },
+   {
+    "n": 22,
+    "fig": {
+     "src": "figs/m2b-centre.svg",
+     "alt": "A circle with centre O. A, B and C are on the circle, with B on the major arc. Angle AOC is 128°.",
+     "w": 205,
+     "cap": "NOT TO SCALE"
+    },
+    "parts": [
+     {
+      "l": "",
+      "q": "$A$, $B$ and $C$ lie on a circle with centre $O$, and $B$ is on the major arc $AC$. Angle $AOC=128^\\circ$. Find angle $ABC$.",
+      "marks": 2,
+      "skill": "22.angles",
+      "part": {
+       "t": "num",
+       "a": "64",
+       "wrong": [
+        {
+         "v": "128",
+         "msg": "the angle at the circumference is half the angle at the centre"
+        }
+       ]
+      },
+      "show": "64^\\circ",
+      "type": "num"
+     }
+    ]
+   },
+   {
+    "n": 23,
+    "parts": [
+     {
+      "l": "",
+      "q": "A cylinder has radius 5 cm and height 6 cm. Find its volume in terms of $\\pi$.",
+      "marks": 2,
+      "skill": "24.prisms",
+      "part": {
+       "t": "num",
+       "a": "150pi",
+       "exact": true
+      },
+      "show": "150\\pi\\text{ cm}^3",
+      "type": "pi"
+     }
+    ]
+   },
+   {
+    "n": 24,
+    "parts": [
+     {
+      "l": "",
+      "q": "A right-angled triangle has shorter sides 9 cm and 12 cm. Find the length of the hypotenuse.",
+      "marks": 2,
+      "skill": "25.pythagoras",
+      "part": {
+       "t": "num",
+       "a": "15"
+      },
+      "show": "15\\text{ cm}",
+      "type": "num"
+     }
+    ]
+   },
+   {
+    "n": 25,
+    "parts": [
+     {
+      "l": "",
+      "q": "Solve $\\sin x=\\dfrac12$ for $0^\\circ\\leqslant x\\leqslant360^\\circ$.",
+      "marks": 2,
+      "skill": "26.graphs",
+      "part": {
+       "t": "list",
+       "a": [
+        "30",
+        "150"
+       ]
+      },
+      "show": "30^\\circ,\\ 150^\\circ",
+      "type": "list"
+     }
+    ]
+   },
+   {
+    "n": 26,
+    "parts": [
+     {
+      "l": "",
+      "q": "The mean of five numbers is 8. Four of the numbers are 3, 7, 9 and 12. Find the fifth number.",
+      "marks": 2,
+      "skill": "31.averages",
+      "part": {
+       "t": "num",
+       "a": "9"
+      },
+      "show": "9"
+     }
+    ]
+   },
+   {
+    "n": 27,
+    "parts": [
+     {
+      "l": "",
+      "q": "In a histogram, the class $20<t\\leqslant50$ has frequency 24. Find its frequency density.",
+      "marks": 1,
+      "skill": "32.histograms",
+      "part": {
+       "t": "num",
+       "a": "0.8"
+      },
+      "show": "0.8"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M4B",
+  "set": "mock",
+  "paper": 4,
+  "version": "B",
+  "calc": true,
+  "title": "Paper 4",
+  "time": "2 hours",
+  "minutes": 120,
+  "total": 100,
+  "questions": [
+   {
+    "n": 1,
+    "parts": [
+     {
+      "l": "",
+      "q": "\\$3600 is shared between Lena and Omar in the ratio $4:5$. Find Lena's share.",
+      "marks": 2,
+      "skill": "5.ratio",
+      "part": {
+       "t": "num",
+       "a": "1600"
+      },
+      "show": "\\$1600",
+      "type": "num"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "parts": [
+     {
+      "l": "a",
+      "q": "\\$5000 is invested at 3.5% per year compound interest. Find its value after 4 years.",
+      "marks": 3,
+      "skill": "6.interest",
+      "part": {
+       "t": "num",
+       "a": "5737.62",
+       "within": 0.006,
+       "wrong": [
+        {
+         "v": "5700",
+         "msg": "that is simple interest"
+        }
+       ]
+      },
+      "show": "\\$5737.62",
+      "type": "money"
+     },
+     {
+      "l": "b",
+      "q": "In a sale, all prices are reduced by 12%. A coat costs \\$264 in the sale. Find its price before the sale.",
+      "marks": 2,
+      "skill": "6.reverse",
+      "part": {
+       "t": "num",
+       "a": "300",
+       "wrong": [
+        {
+         "v": "295.68",
+         "msg": "divide by 0.88: the sale price is 88% of the original",
+         "sf": true
+        }
+       ]
+      },
+      "show": "\\$300",
+      "type": "num"
+     },
+     {
+      "l": "c",
+      "q": "The number of members of a club increases from 45 to 54. Find the percentage increase.",
+      "marks": 2,
+      "skill": "6.change",
+      "part": {
+       "t": "num",
+       "a": "20"
+      },
+      "show": "20\\%",
+      "type": "num"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stem": "The diagram shows the speed–time graph of a car's journey.",
+    "fig": {
+     "src": "figs/m4b-speed.svg",
+     "alt": "Speed–time graph. The speed rises in a straight line from 0 m/s at 0 s to 20 m/s at 8 s, stays at 20 m/s until 28 s, then falls in a straight line to 0 m/s at 40 s.",
+     "w": 342
+    },
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the acceleration of the car during the first 8 seconds.",
+      "marks": 1,
+      "skill": "14.speed",
+      "part": {
+       "t": "num",
+       "a": "2.5"
+      },
+      "show": "2.5\\text{ m/s}^2",
+      "type": "num"
+     },
+     {
+      "l": "b",
+      "q": "Find the total distance travelled.",
+      "marks": 3,
+      "skill": "14.speed",
+      "part": {
+       "t": "num",
+       "a": "600"
+      },
+      "show": "600\\text{ m}",
+      "type": "num"
+     },
+     {
+      "l": "c",
+      "q": "Find the average speed for the whole journey.",
+      "marks": 1,
+      "skill": "14.speed",
+      "part": {
+       "t": "num",
+       "a": "15"
+      },
+      "show": "15\\text{ m/s}",
+      "type": "num"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "parts": [
+     {
+      "l": "",
+      "q": "The length and width of a rectangle are 8.4 cm and 5.2 cm, each correct to the nearest 0.1 cm. Find the upper bound of the area of the rectangle.",
+      "marks": 3,
+      "skill": "4.bounds",
+      "part": {
+       "t": "num",
+       "a": "44.3625",
+       "exact": true,
+       "wrong": [
+        {
+         "v": "43.0025",
+         "msg": "that is the lower bound: use 8.45 and 5.25"
+        },
+        {
+         "v": "43.68",
+         "msg": "use the upper bounds of the length and the width"
+        }
+       ]
+      },
+      "show": "8.45\\times5.25=44.3625\\text{ cm}^2",
+      "type": "num"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "stem": "The table shows the masses, $m$ grams, of 60 apples. $\\begin{array}{|c|c|c|c|c|}\\hline \\text{Mass }(m) & 0<m\\leqslant20 & 20<m\\leqslant40 & 40<m\\leqslant60 & 60<m\\leqslant100 \\\\ \\hline \\text{Frequency} & 6 & 14 & 25 & 15 \\\\ \\hline\\end{array}$",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Calculate an estimate of the mean mass.",
+      "marks": 4,
+      "skill": "31.averages",
+      "part": {
+       "t": "num",
+       "a": "48.8333333333"
+      },
+      "show": "48.83\\text{ g}",
+      "type": "sf"
+     },
+     {
+      "l": "b",
+      "q": "Find the frequency density for the class $60<m\\leqslant100$.",
+      "marks": 1,
+      "skill": "32.histograms",
+      "part": {
+       "t": "num",
+       "a": "0.375"
+      },
+      "show": "0.375"
+     },
+     {
+      "l": "c",
+      "q": "Find the cumulative frequency for $m\\leqslant40$.",
+      "marks": 1,
+      "skill": "32.cumulative",
+      "part": {
+       "t": "num",
+       "a": "20"
+      },
+      "show": "20"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Solve $3x^2-5x-4=0$. Give your answers correct to 2 decimal places.",
+      "marks": 3,
+      "skill": "10.formula",
+      "part": {
+       "t": "list",
+       "a": [
+        "2.26",
+        "-0.59"
+       ],
+       "exact": true
+      },
+      "show": "2.26,\\ -0.59",
+      "type": "dp2"
+     },
+     {
+      "l": "b",
+      "q": "Solve $2x^2+7x-15=0$.",
+      "marks": 2,
+      "skill": "10.factorising",
+      "part": {
+       "t": "list",
+       "a": [
+        "3/2",
+        "-5"
+       ]
+      },
+      "show": "x=1.5,\\ x=-5",
+      "type": "list"
+     },
+     {
+      "l": "c",
+      "q": "A right-angled triangle has sides $x$ cm, $(x+7)$ cm and $(x+8)$ cm, where $(x+8)$ cm is the hypotenuse. Find the value of $x$.",
+      "marks": 4,
+      "skill": "10.forming",
+      "part": {
+       "t": "num",
+       "a": "5",
+       "wrong": [
+        {
+         "v": "-3",
+         "msg": "reject x = −3: a length cannot be negative"
+        }
+       ]
+      },
+      "show": "x=5"
+     },
+     {
+      "l": "d",
+      "q": "Solve the simultaneous equations $y=2x+1$ and $x^2+y^2=34$.",
+      "marks": 5,
+      "skill": "10.nonlinear",
+      "part": {
+       "t": "points",
+       "a": [
+        "(2.2, 5.4)",
+        "(-3, -5)"
+       ]
+      },
+      "show": "(2.2,\\,5.4)\\text{ and }(-3,\\,-5)",
+      "type": "points"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Solve $\\dfrac{3}{x-1}-\\dfrac{2}{x+2}=1$. Give your answers correct to 2 decimal places.",
+      "marks": 4,
+      "skill": "9.fractional",
+      "part": {
+       "t": "list",
+       "a": [
+        "3.16",
+        "-3.16"
+       ],
+       "exact": true
+      },
+      "show": "\\pm3.16",
+      "type": "dp2"
+     },
+     {
+      "l": "b",
+      "q": "Make $x$ the subject of $y=\\dfrac{ax+3}{x-2}$.",
+      "marks": 3,
+      "skill": "9.subject",
+      "part": {
+       "t": "expr",
+       "a": "(2y+3)/(y-a)",
+       "vars": [
+        "y",
+        "a"
+       ],
+       "noX": true,
+       "dom": [
+        3,
+        5
+       ]
+      },
+      "show": "x=\\dfrac{2y+3}{y-a}"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "stem": "$f(x)=2x-5$, $g(x)=\\dfrac{1}{x+3}$ and $h(x)=4^x$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $h(1.5)$.",
+      "marks": 1,
+      "skill": "17.notation",
+      "part": {
+       "t": "num",
+       "a": "8"
+      },
+      "show": "8"
+     },
+     {
+      "l": "b",
+      "q": "Find $g^{-1}(x)$.",
+      "marks": 2,
+      "skill": "17.inverse",
+      "part": {
+       "t": "expr",
+       "a": "1/x-3",
+       "dom": [
+        0.2,
+        2
+       ]
+      },
+      "show": "g^{-1}(x)=\\dfrac1x-3",
+      "type": "x"
+     },
+     {
+      "l": "c",
+      "q": "Find $fg(x)$. Give your answer as a single fraction.",
+      "marks": 2,
+      "skill": "17.composite",
+      "part": {
+       "t": "expr",
+       "a": "(-5x-13)/(x+3)",
+       "dom": [
+        0,
+        3
+       ],
+       "form": {
+        "re": "^[^/]*/\\(?[^()/]*\\)?$",
+        "msg": "Right expression. Now write it as a single fraction."
+       }
+      },
+      "show": "\\dfrac{-5x-13}{x+3}",
+      "type": "x"
+     },
+     {
+      "l": "d",
+      "q": "Solve $h(x)=\\dfrac{1}{16}$.",
+      "marks": 2,
+      "skill": "17.notation",
+      "part": {
+       "t": "num",
+       "a": "-2"
+      },
+      "show": "x=-2"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "stem": "In triangle $PQR$, $PQ=8.5$ cm, $PR=11.2$ cm and angle $QPR=47^\\circ$.",
+    "fig": {
+     "src": "figs/m4b-triangle.svg",
+     "alt": "Triangle PQR with PQ = 8.5 cm, PR = 11.2 cm and angle QPR = 47°.",
+     "w": 272,
+     "cap": "NOT TO SCALE"
+    },
+    "parts": [
+     {
+      "l": "a",
+      "q": "Calculate $QR$.",
+      "marks": 3,
+      "skill": "26.cosine",
+      "part": {
+       "t": "num",
+       "a": "8.23635309127"
+      },
+      "show": "8.24\\text{ cm}",
+      "type": "sf"
+     },
+     {
+      "l": "b",
+      "q": "Calculate angle $PQR$.",
+      "marks": 3,
+      "skill": "26.sine",
+      "part": {
+       "t": "num",
+       "a": "83.9952083127"
+      },
+      "show": "84.0^\\circ",
+      "type": "deg"
+     },
+     {
+      "l": "c",
+      "q": "Calculate the area of triangle $PQR$.",
+      "marks": 2,
+      "skill": "26.cosine",
+      "part": {
+       "t": "num",
+       "a": "34.8124361971"
+      },
+      "show": "34.8\\text{ cm}^2",
+      "type": "sf"
+     },
+     {
+      "l": "d",
+      "q": "Solve $3\\tan x=7$ for $0^\\circ\\leqslant x\\leqslant360^\\circ$.",
+      "marks": 3,
+      "skill": "26.graphs",
+      "part": {
+       "t": "list",
+       "a": [
+        "66.8014094864",
+        "246.801409486"
+       ]
+      },
+      "show": "66.8^\\circ,\\ 246.8^\\circ",
+      "type": "list"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "stem": "The diagram shows a cuboid $ABCDEFGH$. $AB=10$ cm, $BC=6$ cm and $CG=4$ cm.",
+    "fig": {
+     "src": "figs/m4b-cuboid.svg",
+     "alt": "Cuboid ABCDEFGH with base ABCD. AB = 10 cm, BC = 6 cm and CG = 4 cm. The diagonal AG and the base diagonal AC are drawn.",
+     "w": 347,
+     "cap": "NOT TO SCALE"
+    },
+    "parts": [
+     {
+      "l": "a",
+      "q": "Calculate the length of the diagonal $AG$.",
+      "marks": 3,
+      "skill": "27.lengths",
+      "part": {
+       "t": "num",
+       "a": "12.3288280059"
+      },
+      "show": "12.3\\text{ cm}",
+      "type": "sf"
+     },
+     {
+      "l": "b",
+      "q": "Calculate the angle between $AG$ and the base $ABCD$.",
+      "marks": 2,
+      "skill": "27.angles",
+      "part": {
+       "t": "num",
+       "a": "18.9318231809"
+      },
+      "show": "18.9^\\circ",
+      "type": "deg"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "parts": [
+     {
+      "l": "a",
+      "q": "A solid is made from a cylinder of radius 3 cm and height 8 cm, with a hemisphere of radius 3 cm on top. Find the volume of the solid.",
+      "marks": 3,
+      "skill": "24.compound",
+      "part": {
+       "t": "num",
+       "a": "282.743338823"
+      },
+      "show": "282.7\\text{ cm}^3",
+      "type": "sf",
+      "fig": {
+       "src": "figs/m4b-cylhemi.svg",
+       "alt": "A solid made from a cylinder of radius 3 cm and height 8 cm with a hemisphere on top.",
+       "w": 153,
+       "cap": "NOT TO SCALE"
+      }
+     },
+     {
+      "l": "b",
+      "q": "A cone has base radius 5 cm and slant height 13 cm. Find its curved surface area.",
+      "marks": 2,
+      "skill": "24.cones",
+      "part": {
+       "t": "num",
+       "a": "204.203522483"
+      },
+      "show": "204.2\\text{ cm}^2",
+      "type": "sf"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "stem": "A ladder 6.5 m long leans against a vertical wall. The foot of the ladder is on horizontal ground, 2.1 m from the wall.",
+    "fig": {
+     "src": "figs/m4b-ladder.svg",
+     "alt": "A ladder 6.5 m long leans against a vertical wall. Its foot is 2.1 m from the wall.",
+     "w": 90,
+     "cap": "NOT TO SCALE"
+    },
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find how far up the wall the ladder reaches.",
+      "marks": 2,
+      "skill": "25.pythagoras",
+      "part": {
+       "t": "num",
+       "a": "6.15142259969"
+      },
+      "show": "6.15\\text{ m}",
+      "type": "sf"
+     },
+     {
+      "l": "b",
+      "q": "Find the angle between the ladder and the ground.",
+      "marks": 2,
+      "skill": "25.sohcahtoa",
+      "part": {
+       "t": "num",
+       "a": "71.1508934077"
+      },
+      "show": "71.2^\\circ",
+      "type": "deg"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "stem": "A bag contains 7 green counters and 5 white counters. Two counters are taken at random without replacement.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the probability that both counters are green.",
+      "marks": 2,
+      "skill": "30.combined",
+      "part": {
+       "t": "num",
+       "a": "7/22",
+       "wrong": [
+        {
+         "v": "49/144",
+         "msg": "the first counter is not replaced"
+        }
+       ]
+      },
+      "show": "\\dfrac{7}{12}\\times\\dfrac{6}{11}=\\dfrac{7}{22}"
+     },
+     {
+      "l": "b",
+      "q": "Find the probability that at least one counter is white.",
+      "marks": 2,
+      "skill": "30.combined",
+      "part": {
+       "t": "num",
+       "a": "15/22"
+      },
+      "show": "1-\\dfrac{7}{22}=\\dfrac{15}{22}"
+     },
+     {
+      "l": "c",
+      "q": "The two counters are the same colour. Find the probability that they are both green.",
+      "marks": 2,
+      "skill": "30.conditional",
+      "part": {
+       "t": "num",
+       "a": "21/31"
+      },
+      "show": "\\dfrac{42}{42+20}=\\dfrac{21}{31}"
+     },
+     {
+      "l": "d",
+      "q": "Instead, three counters are taken at random without replacement. Find the probability that they are all the same colour.",
+      "marks": 2,
+      "skill": "30.combined",
+      "part": {
+       "t": "num",
+       "a": "9/44"
+      },
+      "show": "\\dfrac{210+60}{1320}=\\dfrac{9}{44}"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the $n$th term of the sequence $2,\\ 9,\\ 16,\\ 23,\\ \\dots$",
+      "marks": 1,
+      "skill": "12.linear",
+      "part": {
+       "t": "expr",
+       "a": "7n-5",
+       "vars": [
+        "n"
+       ],
+       "noX": true
+      },
+      "show": "7n-5",
+      "type": "n"
+     },
+     {
+      "l": "b",
+      "q": "The $n$th term of another sequence is $4\\times3^{n-1}$. Find the first term of this sequence that is greater than 10\\,000.",
+      "marks": 2,
+      "skill": "12.nonlinear",
+      "part": {
+       "t": "num",
+       "a": "26244"
+      },
+      "show": "26\\,244"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "parts": [
+     {
+      "l": "",
+      "q": "$y$ is directly proportional to $\\sqrt x$. When $x=16$, $y=12$. Find $x$ when $y=21$.",
+      "marks": 3,
+      "skill": "13.direct",
+      "part": {
+       "t": "num",
+       "a": "49"
+      },
+      "show": "x=49"
+     }
+    ]
+   },
+   {
+    "n": 16,
+    "parts": [
+     {
+      "l": "",
+      "q": "A line has gradient $-\\tfrac12$ and passes through the point $(2,\\,-3)$. Find the coordinates of the point where it crosses the $x$-axis.",
+      "marks": 3,
+      "skill": "18.equations",
+      "part": {
+       "t": "point",
+       "a": "(-4,0)"
+      },
+      "show": "(-4,\\,0)",
+      "type": "point"
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "parts": [
+     {
+      "l": "",
+      "q": "Two mathematically similar jugs have volumes $54\\text{ cm}^3$ and $250\\text{ cm}^3$. The smaller jug is 6 cm tall. Find the height of the larger jug.",
+      "marks": 3,
+      "skill": "20.areavolume",
+      "part": {
+       "t": "num",
+       "a": "10",
+       "wrong": [
+        {
+         "v": "27.7777777778",
+         "msg": "for volumes, the scale factor is cubed: take the cube root",
+         "sf": true
+        }
+       ]
+      },
+      "show": "10\\text{ cm}",
+      "type": "num"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "stem": "This question is about the curve $y=x^3-3x+1$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the value of $y$ when $x=-1.5$.",
+      "marks": 1,
+      "skill": "15.tables",
+      "part": {
+       "t": "num",
+       "a": "2.125"
+      },
+      "show": "2.125"
+     },
+     {
+      "l": "b",
+      "q": "The graph of $y=x^3-3x+1$ is drawn. Find the equation of the straight line that you should draw on it to solve $x^3-5x+2=0$.",
+      "marks": 1,
+      "skill": "15.tables",
+      "part": {
+       "t": "eqn",
+       "a": "y=2x-1"
+      },
+      "show": "y=2x-1",
+      "type": "line"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the magnitude of $\\begin{pmatrix}5\\\\-12\\end{pmatrix}$.",
+      "marks": 1,
+      "skill": "29.column",
+      "part": {
+       "t": "num",
+       "a": "13"
+      },
+      "show": "13"
+     },
+     {
+      "l": "b",
+      "q": "$\\mathbf a=\\begin{pmatrix}2\\\\5\\end{pmatrix}$ and $\\mathbf b=\\begin{pmatrix}-1\\\\3\\end{pmatrix}$. Find $2\\mathbf a-3\\mathbf b$ as a column vector.",
+      "marks": 1,
+      "skill": "29.column",
+      "part": {
+       "t": "vec",
+       "a": "(7, 1)"
+      },
+      "show": "\\begin{pmatrix}7\\\\1\\end{pmatrix}",
+      "type": "vec"
+     }
+    ]
+   }
+  ]
  }
 ];
 

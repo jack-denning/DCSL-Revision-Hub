@@ -3104,9 +3104,1777 @@ const EXAM_PAPERS = [
     ]
    }
   ]
+ },
+ {
+  "id": "M1B",
+  "set": "mock",
+  "paper": 1,
+  "version": "B",
+  "calc": false,
+  "title": "Paper 1",
+  "time": "120 minutes",
+  "minutes": 120,
+  "total": 110,
+  "questions": [
+   {
+    "n": 1,
+    "section": "A",
+    "stem": "An arithmetic sequence has $u_3=11$. The sum of its first 10 terms is 185.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the first term and the common difference.",
+      "marks": 3,
+      "skill": "2.arithmetic",
+      "part": {
+       "t": "fill",
+       "pieces": [
+        {
+         "tex": "u_1="
+        },
+        {
+         "s": 0
+        },
+        {
+         "tex": ",\\quad d="
+        },
+        {
+         "s": 1
+        }
+       ],
+       "slots": [
+        {
+         "a": "5"
+        },
+        {
+         "a": "3"
+        }
+       ]
+      },
+      "show": "u_1=5,\\ d=3"
+     },
+     {
+      "l": "b",
+      "q": "Find the least value of $n$ for which $u_n>100$.",
+      "marks": 2,
+      "skill": "2.arithmetic",
+      "part": {
+       "t": "num",
+       "a": "33"
+      },
+      "show": "n=33"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "section": "A",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the value of $16^{\\frac34}$.",
+      "marks": 1,
+      "skill": "1.exponents",
+      "part": {
+       "t": "num",
+       "a": "8"
+      },
+      "show": "8"
+     },
+     {
+      "l": "b",
+      "q": "Solve $\\log_2x+\\log_2(x-6)=4$.",
+      "marks": 3,
+      "skill": "1.equations",
+      "part": {
+       "t": "list",
+       "a": [
+        "8"
+       ],
+       "reject": {
+        "-2": "x = −2 must be rejected: log₂(−2) is not defined"
+       }
+      },
+      "show": "x=8",
+      "type": "list"
+     },
+     {
+      "l": "c",
+      "q": "Given that $\\log_b3=p$, write $\\log_b\\left(27b^2\\right)$ in terms of $p$.",
+      "marks": 2,
+      "skill": "1.logs",
+      "part": {
+       "t": "expr",
+       "a": "3p+2",
+       "vars": [
+        "p"
+       ],
+       "noX": true
+      },
+      "show": "3p+2",
+      "type": "p"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "section": "A",
+    "parts": [
+     {
+      "l": "",
+      "q": "Find the first three terms in the expansion of $\\sqrt{1-4x}$ in ascending powers of $x$.",
+      "marks": 3,
+      "skill": "H1.binomial",
+      "part": {
+       "t": "expr",
+       "a": "1-2x-2x^2"
+      },
+      "show": "1-2x-2x^2",
+      "type": "x"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "section": "A",
+    "parts": [
+     {
+      "l": "a",
+      "q": "The line $y=mx-1$ is a tangent to the curve $y=x^2+3$. Find the possible values of $m$.",
+      "marks": 3,
+      "skill": "6.discriminant",
+      "part": {
+       "t": "list",
+       "a": [
+        "4",
+        "-4"
+       ]
+      },
+      "show": "m=\\pm4",
+      "type": "list"
+     },
+     {
+      "l": "b",
+      "q": "For $m=4$, find the coordinates of the point of contact.",
+      "marks": 1,
+      "skill": "6.discriminant",
+      "part": {
+       "t": "point",
+       "a": "(2,7)"
+      },
+      "show": "(2,\\,7)",
+      "type": "point"
+     },
+     {
+      "l": "c",
+      "q": "Solve $x^2-5x-14<0$.",
+      "marks": 2,
+      "skill": "6.equations",
+      "part": {
+       "t": "ineq",
+       "a": "-2<x<7"
+      },
+      "show": "-2<x<7",
+      "type": "ineq"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "section": "A",
+    "stem": "Let $z=-2+2\\sqrt3\\,i$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Write $z$ in the form $r\\operatorname{cis}\\theta$, where $r>0$ and $-\\pi<\\theta\\leqslant\\pi$.",
+      "marks": 3,
+      "skill": "H3.polar",
+      "part": {
+       "t": "cplx",
+       "a": "4cis(2pi/3)",
+       "form": "polar",
+       "principal": true,
+       "exact": true
+      },
+      "show": "4\\operatorname{cis}\\dfrac{2\\pi}{3}",
+      "type": "polar"
+     },
+     {
+      "l": "b",
+      "q": "Find $z^3$.",
+      "marks": 2,
+      "skill": "H3.demoivre",
+      "part": {
+       "t": "cplx",
+       "a": "64"
+      },
+      "show": "z^3=64",
+      "type": "cart"
+     },
+     {
+      "l": "c",
+      "q": "Find the two square roots of $z$, in the form $a+bi$.",
+      "marks": 3,
+      "skill": "H2.equations",
+      "part": {
+       "t": "cplx",
+       "a": [
+        "1+sqrt(3)i",
+        "-1-sqrt(3)i"
+       ],
+       "exact": true
+      },
+      "show": "\\pm\\left(1+\\sqrt3\\,i\\right)",
+      "type": "cart"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "section": "A",
+    "parts": [
+     {
+      "l": "a",
+      "q": "The angles $A$ and $B$ are acute, with $\\sin A=\\frac35$ and $\\cos B=\\frac{5}{13}$. Find the value of $\\sin(A+B)$.",
+      "marks": 3,
+      "skill": "H8.compound",
+      "part": {
+       "t": "num",
+       "a": "63/65"
+      },
+      "show": "\\tfrac{63}{65}"
+     },
+     {
+      "l": "b",
+      "q": "Solve $2\\sec^2x-3\\tan x-1=0$ for $0\\leqslant x<\\pi$.",
+      "marks": 5,
+      "skill": "H8.reciprocal",
+      "part": {
+       "t": "list",
+       "a": [
+        "pi/4",
+        "arctan(1/2)"
+       ],
+       "exact": true
+      },
+      "show": "x=\\dfrac{\\pi}{4},\\ \\arctan\\dfrac12",
+      "type": "list"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "section": "A",
+    "stem": "The polynomial $p(x)=x^3+ax^2+bx+12$ has a factor $x-2$. When $p(x)$ is divided by $x+2$ the remainder is 16.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the values of $a$ and $b$.",
+      "marks": 3,
+      "skill": "H5.factor",
+      "part": {
+       "t": "fill",
+       "pieces": [
+        {
+         "tex": "a="
+        },
+        {
+         "s": 0
+        },
+        {
+         "tex": ",\\quad b="
+        },
+        {
+         "s": 1
+        }
+       ],
+       "slots": [
+        {
+         "a": "-1"
+        },
+        {
+         "a": "-8"
+        }
+       ]
+      },
+      "show": "a=-1,\\ b=-8"
+     },
+     {
+      "l": "b",
+      "q": "Solve $p(x)=0$.",
+      "marks": 2,
+      "skill": "H5.factor",
+      "part": {
+       "t": "list",
+       "a": [
+        "2",
+        "-3"
+       ]
+      },
+      "show": "x=2,\\ x=-3",
+      "type": "list"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "section": "A",
+    "stem": "The equation $2x^3-5x^2+3x+7=0$ has roots $\\alpha$, $\\beta$ and $\\gamma$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Write down the value of $\\alpha+\\beta+\\gamma$.",
+      "marks": 1,
+      "skill": "H5.roots",
+      "part": {
+       "t": "num",
+       "a": "5/2"
+      },
+      "show": "\\tfrac52"
+     },
+     {
+      "l": "b",
+      "q": "Find the value of $\\alpha^2+\\beta^2+\\gamma^2$.",
+      "marks": 3,
+      "skill": "H5.roots",
+      "part": {
+       "t": "num",
+       "a": "13/4"
+      },
+      "show": "\\tfrac{25}{4}-2\\times\\tfrac32=\\tfrac{13}{4}"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "section": "A",
+    "parts": [
+     {
+      "l": "",
+      "q": "A curve has equation $x^3+y^3=6xy$. Find the equation of the tangent to the curve at the point $(3,\\,3)$.",
+      "marks": 5,
+      "skill": "H13.implicit",
+      "part": {
+       "t": "eqn",
+       "a": "y=-x+6",
+       "through": [
+        3,
+        3
+       ]
+      },
+      "show": "y=-x+6",
+      "type": "line"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "section": "A",
+    "stem": "30% of the emails a company receives are spam. A filter flags 90% of spam emails, and it also flags 5% of the emails that are not spam.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the probability that an email chosen at random is flagged.",
+      "marks": 2,
+      "skill": "14.combined",
+      "part": {
+       "t": "num",
+       "a": "0.305"
+      },
+      "show": "0.305"
+     },
+     {
+      "l": "b",
+      "q": "Given that an email is flagged, find the probability that it is spam.",
+      "marks": 3,
+      "skill": "H12.bayes",
+      "part": {
+       "t": "num",
+       "a": "54/61"
+      },
+      "show": "\\tfrac{0.27}{0.305}=\\tfrac{54}{61}"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "section": "B",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Solve $z^4=-16$, giving your answers in the form $a+bi$.",
+      "marks": 4,
+      "skill": "H3.demoivre",
+      "part": {
+       "t": "cplx",
+       "a": [
+        "sqrt(2)+sqrt(2)i",
+        "sqrt(2)-sqrt(2)i",
+        "-sqrt(2)+sqrt(2)i",
+        "-sqrt(2)-sqrt(2)i"
+       ],
+       "exact": true
+      },
+      "show": "\\pm\\sqrt2\\pm\\sqrt2\\,i",
+      "type": "cart"
+     },
+     {
+      "l": "b",
+      "q": "The roots of $z^4=-16$ are the vertices of a square on an Argand diagram. Find the area of the square.",
+      "marks": 2,
+      "skill": "H2.argand",
+      "part": {
+       "t": "num",
+       "a": "8"
+      },
+      "show": "8"
+     },
+     {
+      "l": "c",
+      "q": "Use De Moivre's theorem to express $\\sin3\\theta$ in terms of $s$, where $s=\\sin\\theta$.",
+      "marks": 4,
+      "skill": "H3.demoivre",
+      "part": {
+       "t": "expr",
+       "a": "3s-4s^3",
+       "vars": [
+        "s"
+       ],
+       "noX": true
+      },
+      "show": "3s-4s^3",
+      "type": "s"
+     },
+     {
+      "l": "d",
+      "q": "Let $z=\\cos\\theta+i\\sin\\theta$. It can be shown that $\\cos^4\\theta=\\dfrac18\\left(\\cos4\\theta+4\\cos2\\theta+3\\right)$. Use this to find the exact value of $\\displaystyle\\int_0^{\\pi/2}\\cos^4\\theta\\,\\mathrm{d}\\theta$.",
+      "marks": 4,
+      "skill": "H3.demoivre",
+      "part": {
+       "t": "num",
+       "a": "3pi/16",
+       "exact": true
+      },
+      "show": "\\dfrac{3\\pi}{16}",
+      "type": "pi"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "section": "B",
+    "stem": "Let $f(x)=x^2\\ln x$, for $x>0$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $f'(x)$.",
+      "marks": 2,
+      "skill": "18.productquotient",
+      "part": {
+       "t": "expr",
+       "a": "2x*ln(x)+x",
+       "dom": [
+        0.5,
+        3
+       ]
+      },
+      "show": "f'(x)=2x\\ln x+x",
+      "type": "x"
+     },
+     {
+      "l": "b",
+      "q": "Find the exact coordinates of the minimum point of the graph of $f$.",
+      "marks": 3,
+      "skill": "19.maxmin",
+      "part": {
+       "t": "point",
+       "a": "(e^(-1/2),-1/(2e))",
+       "exact": true
+      },
+      "show": "\\left(e^{-1/2},\\,-\\dfrac{1}{2e}\\right)",
+      "type": "point"
+     },
+     {
+      "l": "c",
+      "q": "Find $f''(x)$.",
+      "marks": 2,
+      "skill": "18.second",
+      "part": {
+       "t": "expr",
+       "a": "2ln(x)+3",
+       "dom": [
+        0.5,
+        3
+       ]
+      },
+      "show": "f''(x)=2\\ln x+3",
+      "type": "x"
+     },
+     {
+      "l": "d",
+      "q": "Find the exact $x$-coordinate of the point of inflexion of the graph of $f$.",
+      "marks": 2,
+      "skill": "19.inflexion",
+      "part": {
+       "t": "num",
+       "a": "e^(-3/2)",
+       "exact": true
+      },
+      "show": "x=e^{-3/2}",
+      "type": "exact"
+     },
+     {
+      "l": "e",
+      "q": "Use integration by parts to find $\\displaystyle\\int x^2\\ln x\\,\\mathrm{d}x$.",
+      "marks": 3,
+      "skill": "H14.parts",
+      "part": {
+       "t": "expr",
+       "a": "x^3*ln(x)/3-x^3/9",
+       "plusC": true,
+       "dom": [
+        0.5,
+        3
+       ]
+      },
+      "show": "\\dfrac{x^3}{3}\\ln x-\\dfrac{x^3}{9}+C",
+      "type": "plusc"
+     },
+     {
+      "l": "f",
+      "q": "Find the exact area of the region enclosed by the graph of $f$, the $x$-axis and the line $x=e$.",
+      "marks": 2,
+      "skill": "H14.parts",
+      "part": {
+       "t": "num",
+       "a": "(2e^3+1)/9",
+       "exact": true
+      },
+      "show": "\\dfrac{2e^3+1}{9}",
+      "type": "exact"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "section": "B",
+    "stem": "Let $f(x)=\\dfrac{x^2-4x+7}{x-2}$, for $x\\neq2$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the equation of the oblique asymptote of the graph of $f$.",
+      "marks": 2,
+      "skill": "H6.rational",
+      "part": {
+       "t": "eqn",
+       "a": "y=x-2",
+       "through": [
+        0,
+        -2
+       ]
+      },
+      "show": "y=x-2",
+      "type": "line"
+     },
+     {
+      "l": "b",
+      "q": "Write down the equation of the vertical asymptote of the graph of $f$.",
+      "marks": 1,
+      "skill": "H6.rational",
+      "part": {
+       "t": "line",
+       "a": "x=2"
+      },
+      "show": "x=2"
+     },
+     {
+      "l": "c",
+      "q": "Find the exact coordinates of the two stationary points of the graph of $f$.",
+      "marks": 4,
+      "skill": "19.maxmin",
+      "part": {
+       "t": "points",
+       "a": [
+        "(2+sqrt(3),2sqrt(3))",
+        "(2-sqrt(3),-2sqrt(3))"
+       ],
+       "exact": true
+      },
+      "show": "\\left(2+\\sqrt3,\\,2\\sqrt3\\right),\\ \\left(2-\\sqrt3,\\,-2\\sqrt3\\right)",
+      "type": "list"
+     },
+     {
+      "l": "d",
+      "q": "Write down the range of $f$.",
+      "marks": 2,
+      "skill": "H6.rational",
+      "part": {
+       "t": "ineqs",
+       "a": [
+        "y<=-2sqrt(3)",
+        "y>=2sqrt(3)"
+       ]
+      },
+      "show": "f(x)\\leqslant-2\\sqrt3\\ \\text{or}\\ f(x)\\geqslant2\\sqrt3",
+      "type": "ineq"
+     },
+     {
+      "l": "e",
+      "q": "Solve the inequality $f(x)>x$.",
+      "marks": 3,
+      "skill": "H7.modulus",
+      "part": {
+       "t": "ineq",
+       "a": "2<x<7/2"
+      },
+      "show": "2<x<\\tfrac72",
+      "type": "ineq"
+     },
+     {
+      "l": "f",
+      "q": "Find the equation of the tangent to the graph of $f$ at the point where $x=3$.",
+      "marks": 3,
+      "skill": "17.tangents",
+      "part": {
+       "t": "eqn",
+       "a": "y=-2x+10",
+       "through": [
+        3,
+        4.0
+       ]
+      },
+      "show": "y=-2x+10",
+      "type": "line"
+     },
+     {
+      "l": "g",
+      "q": "Find the exact value of $\\displaystyle\\int_3^5 f(x)\\,\\mathrm{d}x$.",
+      "marks": 2,
+      "skill": "H14.standard",
+      "part": {
+       "t": "num",
+       "a": "4+3ln(3)",
+       "exact": true
+      },
+      "show": "4+3\\ln3",
+      "type": "exact"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "section": "B",
+    "parts": [
+     {
+      "l": "a",
+      "q": "The region enclosed by the graph of $y=\\dfrac{1}{x+1}$, the coordinate axes and the line $x=2$ is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.",
+      "marks": 3,
+      "skill": "H15.xvolumes",
+      "part": {
+       "t": "num",
+       "a": "2pi/3",
+       "exact": true
+      },
+      "show": "\\dfrac{2\\pi}{3}",
+      "type": "pi"
+     },
+     {
+      "l": "b",
+      "q": "Find the exact area of this region.",
+      "marks": 2,
+      "skill": "20.definite",
+      "part": {
+       "t": "num",
+       "a": "ln(3)",
+       "exact": true
+      },
+      "show": "\\ln3",
+      "type": "exact"
+     },
+     {
+      "l": "c",
+      "q": "The region enclosed by the graph of $y=\\ln x$, the $y$-axis, the $x$-axis and the line $y=1$ is rotated through $2\\pi$ about the $y$-axis. Find the exact volume of the solid formed.",
+      "marks": 3,
+      "skill": "H15.yvolumes",
+      "part": {
+       "t": "num",
+       "a": "pi*(e^2-1)/2",
+       "exact": true
+      },
+      "show": "\\dfrac{\\pi\\left(e^2-1\\right)}{2}",
+      "type": "pi"
+     },
+     {
+      "l": "d",
+      "q": "Use the substitution $u=x^2+1$ to find the exact value of $\\displaystyle\\int_0^{\\sqrt3}\\frac{x}{x^2+1}\\,\\mathrm{d}x$.",
+      "marks": 2,
+      "skill": "H14.substitution",
+      "part": {
+       "t": "num",
+       "a": "ln(2)",
+       "exact": true
+      },
+      "show": "\\tfrac12\\ln4=\\ln2",
+      "type": "exact"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M2B",
+  "set": "mock",
+  "paper": 2,
+  "version": "B",
+  "calc": true,
+  "title": "Paper 2",
+  "time": "120 minutes",
+  "minutes": 120,
+  "total": 110,
+  "questions": [
+   {
+    "n": 1,
+    "section": "A",
+    "stem": "In triangle $ABC$, $AB=10$ cm, $BC=7$ cm and angle $BAC=40^\\circ$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the two possible values of angle $ACB$.",
+      "marks": 3,
+      "skill": "9.sine",
+      "part": {
+       "t": "list",
+       "a": [
+        "66.6741765214",
+        "113.325823479"
+       ]
+      },
+      "show": "66.7^\\circ,\\ 113.3^\\circ",
+      "type": "list"
+     },
+     {
+      "l": "b",
+      "q": "Find the smallest possible area of triangle $ABC$.",
+      "marks": 3,
+      "skill": "9.cosine",
+      "part": {
+       "t": "num",
+       "a": "15.7120707201"
+      },
+      "show": "15.7\\text{ cm}^2",
+      "type": "sf"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "section": "A",
+    "stem": "Leo borrows 180\\,000 dollars at a nominal annual interest rate of 4.2%, compounded monthly. He repays the loan with equal monthly payments over 25 years, starting one month after the loan.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the monthly payment, to the nearest cent.",
+      "marks": 3,
+      "skill": "2.finance",
+      "part": {
+       "t": "num",
+       "a": "970.096172137",
+       "within": 0.006
+      },
+      "show": "\\$970.10",
+      "type": "money"
+     },
+     {
+      "l": "b",
+      "q": "Find the amount Leo still owes after 10 years, to the nearest dollar.",
+      "marks": 3,
+      "skill": "2.finance",
+      "part": {
+       "t": "num",
+       "a": "129389",
+       "within": 0.6
+      },
+      "show": "\\$129\\,389"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "section": "A",
+    "stem": "The masses, in kg, of eight parcels are 12, 15, 9, 20, 17, 14, 11 and 18.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the mean mass.",
+      "marks": 1,
+      "skill": "13.averages",
+      "part": {
+       "t": "num",
+       "a": "14.5"
+      },
+      "show": "14.5\\text{ kg}"
+     },
+     {
+      "l": "b",
+      "q": "Find the standard deviation of the masses.",
+      "marks": 2,
+      "skill": "13.averages",
+      "part": {
+       "t": "num",
+       "a": "3.5"
+      },
+      "show": "3.5\\text{ kg}",
+      "type": "sf"
+     },
+     {
+      "l": "c",
+      "q": "Two more parcels, of masses $m$ kg and $2m$ kg, are added. The mean mass of the ten parcels is 14.6 kg. Find $m$.",
+      "marks": 3,
+      "skill": "13.averages",
+      "part": {
+       "t": "num",
+       "a": "10"
+      },
+      "show": "m=10"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "section": "A",
+    "stem": "The random variable $X$ is normally distributed with mean $\\mu$ and standard deviation 6. $P(X<50)=0.2$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $\\mu$.",
+      "marks": 3,
+      "skill": "16.unknown",
+      "part": {
+       "t": "num",
+       "a": "55.0497274014"
+      },
+      "show": "\\mu=55.05",
+      "type": "sf"
+     },
+     {
+      "l": "b",
+      "q": "Find $P(X>60)$.",
+      "marks": 1,
+      "skill": "16.probabilities",
+      "part": {
+       "t": "num",
+       "a": "0.204672898653"
+      },
+      "show": "0.205",
+      "type": "sf"
+     },
+     {
+      "l": "c",
+      "q": "Fifteen independent values of $X$ are taken. Find the probability that at most two of them are greater than 60.",
+      "marks": 2,
+      "skill": "15.binomial",
+      "part": {
+       "t": "num",
+       "a": "0.380697620874"
+      },
+      "show": "0.381",
+      "type": "sf"
+     },
+     {
+      "l": "d",
+      "q": "Find the expected number of these values that are greater than 60.",
+      "marks": 2,
+      "skill": "15.binomial",
+      "part": {
+       "t": "num",
+       "a": "3.0700934798"
+      },
+      "show": "3.07",
+      "type": "sf"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "section": "A",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the number of different arrangements of the 9 letters of the word COMMITTEE.",
+      "marks": 2,
+      "skill": "H1.counting",
+      "part": {
+       "t": "num",
+       "a": "45360"
+      },
+      "show": "\\dfrac{9!}{2!\\,2!\\,2!}=45\\,360"
+     },
+     {
+      "l": "b",
+      "q": "Find the number of these arrangements in which the two letters M are next to each other.",
+      "marks": 2,
+      "skill": "H1.counting",
+      "part": {
+       "t": "num",
+       "a": "10080"
+      },
+      "show": "\\dfrac{8!}{2!\\,2!}=10\\,080"
+     },
+     {
+      "l": "c",
+      "q": "Find the coefficient of $x^4$ in the expansion of $(1+x)^{-3}$.",
+      "marks": 2,
+      "skill": "H1.binomial",
+      "part": {
+       "t": "num",
+       "a": "15"
+      },
+      "show": "15"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "section": "A",
+    "parts": [
+     {
+      "l": "",
+      "q": "Water is pumped into a tank at a constant rate of $0.5\\text{ m}^3$ per minute. The tank is a cone with its vertex at the bottom; its radius is 3 m at the top and its height is 6 m. Find the rate at which the depth of the water is increasing when the depth is 2 m.",
+      "marks": 6,
+      "skill": "H13.rates",
+      "part": {
+       "t": "num",
+       "a": "0.159154943092"
+      },
+      "show": "\\dfrac{1}{2\\pi}\\approx0.159\\text{ m per minute}",
+      "type": "sf"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "section": "A",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Solve the system of equations $x+2y-z=1$, $\\ 2x-y+3z=12$, $\\ x+y+z=6$. Type your answer as $(x,\\,y,\\,z)$.",
+      "marks": 3,
+      "skill": "H4.systems",
+      "part": {
+       "t": "point3",
+       "a": "(2,1,3)"
+      },
+      "show": "(2,\\,1,\\,3)"
+     },
+     {
+      "l": "b",
+      "q": "Let $z=\\dfrac{3+4i}{1-2i}$. Find $\\arg z$.",
+      "marks": 2,
+      "skill": "H2.argand",
+      "part": {
+       "t": "num",
+       "a": "2.0344439358"
+      },
+      "show": "2.03",
+      "type": "sf"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "section": "A",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Solve $|x^3-4x|=2$.",
+      "marks": 3,
+      "skill": "H7.modulus",
+      "part": {
+       "t": "list",
+       "a": [
+        "-2.21431974338",
+        "-1.67513087057",
+        "-0.539188872811",
+        "0.539188872811",
+        "1.67513087057",
+        "2.21431974338"
+       ]
+      },
+      "show": "-2.21,\\ -1.68,\\ -0.539,\\ 0.539,\\ 1.68,\\ 2.21",
+      "type": "list"
+     },
+     {
+      "l": "b",
+      "q": "Let $g(x)=e^x-3x$, for $x\\in\\mathbb{R}$. Find the range of $g$.",
+      "marks": 2,
+      "skill": "4.functions",
+      "part": {
+       "t": "ineq",
+       "a": "g(x)>=-0.295836866004",
+       "approx": true
+      },
+      "show": "g(x)\\geqslant-0.296",
+      "type": "ineq"
+     },
+     {
+      "l": "c",
+      "q": "Solve $g(x)=0$.",
+      "marks": 2,
+      "skill": "7.solving",
+      "part": {
+       "t": "list",
+       "a": [
+        "0.619061286736",
+        "1.51213455166"
+       ]
+      },
+      "show": "0.619,\\ 1.51",
+      "type": "list"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "section": "A",
+    "stem": "For two events $A$ and $B$, $P(A)=0.5$, $P(B)=0.35$ and $P(A\\mid B)=0.4$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $P(A\\cup B)$.",
+      "marks": 2,
+      "skill": "14.combined",
+      "part": {
+       "t": "num",
+       "a": "0.71"
+      },
+      "show": "0.71"
+     },
+     {
+      "l": "b",
+      "q": "Find $P(B\\mid A')$.",
+      "marks": 2,
+      "skill": "14.conditional",
+      "part": {
+       "t": "num",
+       "a": "0.42"
+      },
+      "show": "\\dfrac{0.35-0.14}{0.5}=0.42"
+     },
+     {
+      "l": "c",
+      "q": "Are $A$ and $B$ independent?",
+      "marks": 1,
+      "skill": "14.combined",
+      "part": {
+       "t": "choice",
+       "a": 0,
+       "opts": [
+        "No, because $P(A\\mid B)\\neq P(A)$",
+        "Yes, because $P(A\\cap B)\\neq0$",
+        "Yes, because $P(A)+P(B)<1$"
+       ]
+      },
+      "show": "\\text{No: } P(A\\mid B)=0.4\\neq0.5"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "section": "B",
+    "stem": "The time, $X$ hours, that a battery lasts has probability density function $f(x)=kx^2(3-x)$ for $0\\leqslant x\\leqslant3$, and $f(x)=0$ otherwise.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the value of $k$.",
+      "marks": 2,
+      "skill": "H12.continuous",
+      "part": {
+       "t": "num",
+       "a": "4/27"
+      },
+      "show": "k=\\tfrac{4}{27}"
+     },
+     {
+      "l": "b",
+      "q": "Find the mode of $X$.",
+      "marks": 2,
+      "skill": "H12.continuous",
+      "part": {
+       "t": "num",
+       "a": "2"
+      },
+      "show": "2"
+     },
+     {
+      "l": "c",
+      "q": "Find $E(X)$.",
+      "marks": 2,
+      "skill": "H12.continuous",
+      "part": {
+       "t": "num",
+       "a": "1.8"
+      },
+      "show": "1.8"
+     },
+     {
+      "l": "d",
+      "q": "Find the median of $X$.",
+      "marks": 3,
+      "skill": "H12.continuous",
+      "part": {
+       "t": "num",
+       "a": "1.8428172956"
+      },
+      "show": "1.84",
+      "type": "sf"
+     },
+     {
+      "l": "e",
+      "q": "Find $\\operatorname{Var}(X)$.",
+      "marks": 2,
+      "skill": "H12.continuous",
+      "part": {
+       "t": "num",
+       "a": "0.36"
+      },
+      "show": "0.36"
+     },
+     {
+      "l": "f",
+      "q": "A second random variable $Y$ takes the values 1, 2, 3 and 4 with probabilities 0.1, 0.3, $a$ and 0.2. Find $a$.",
+      "marks": 1,
+      "skill": "15.drv",
+      "part": {
+       "t": "num",
+       "a": "0.4"
+      },
+      "show": "a=0.4"
+     },
+     {
+      "l": "g",
+      "q": "Find $\\operatorname{Var}(2Y-3)$.",
+      "marks": 2,
+      "skill": "H12.discrete",
+      "part": {
+       "t": "num",
+       "a": "3.24",
+       "wrong": [
+        {
+         "v": "1.62",
+         "msg": "Var(aY + b) = a²Var(Y): square the 2"
+        }
+       ]
+      },
+      "show": "4\\times0.81=3.24"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "section": "B",
+    "stem": "A particle moves in a straight line. Its velocity after $t$ seconds is $v(t)=3\\sin(1.2t)+0.5t-1\\ \\text{m s}^{-1}$, for $0\\leqslant t\\leqslant6$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the initial acceleration of the particle.",
+      "marks": 2,
+      "skill": "21.differentiating",
+      "part": {
+       "t": "num",
+       "a": "4.1"
+      },
+      "show": "4.1\\text{ m s}^{-2}"
+     },
+     {
+      "l": "b",
+      "q": "Find the times at which the particle is at rest.",
+      "marks": 3,
+      "skill": "21.differentiating",
+      "part": {
+       "t": "list",
+       "a": [
+        "0.247066634099",
+        "2.71794843971",
+        "4.82712405768"
+       ]
+      },
+      "show": "0.247,\\ 2.72,\\ 4.83\\text{ s}",
+      "type": "list"
+     },
+     {
+      "l": "c",
+      "q": "Find the displacement of the particle from its initial position when $t=6$.",
+      "marks": 2,
+      "skill": "21.integrating",
+      "part": {
+       "t": "num",
+       "a": "3.97912171367"
+      },
+      "show": "3.98\\text{ m}",
+      "type": "sf"
+     },
+     {
+      "l": "d",
+      "q": "Find the total distance travelled by the particle.",
+      "marks": 3,
+      "skill": "21.distance",
+      "part": {
+       "t": "num",
+       "a": "9.86023942602"
+      },
+      "show": "9.86\\text{ m}",
+      "type": "sf"
+     },
+     {
+      "l": "e",
+      "q": "Find the maximum velocity of the particle.",
+      "marks": 2,
+      "skill": "19.optimisation",
+      "part": {
+       "t": "num",
+       "a": "4.38100359155"
+      },
+      "show": "4.38\\text{ m s}^{-1}",
+      "type": "sf"
+     },
+     {
+      "l": "f",
+      "q": "Find the first time at which the acceleration of the particle is zero.",
+      "marks": 2,
+      "skill": "21.differentiating",
+      "part": {
+       "t": "num",
+       "a": "1.42511305629"
+      },
+      "show": "1.43\\text{ s}",
+      "type": "sf"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "section": "B",
+    "stem": "Let $f(x)=3\\cos2x+1$, for $0\\leqslant x\\leqslant\\pi$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Solve $f(x)=2.5$.",
+      "marks": 2,
+      "skill": "11.analytic",
+      "part": {
+       "t": "list",
+       "a": [
+        "pi/6",
+        "5pi/6"
+       ]
+      },
+      "show": "x=\\dfrac{\\pi}{6},\\ \\dfrac{5\\pi}{6}\\ (0.524,\\ 2.62)",
+      "type": "list"
+     },
+     {
+      "l": "b",
+      "q": "Solve $f(x)=x$.",
+      "marks": 2,
+      "skill": "11.analytic",
+      "part": {
+       "t": "list",
+       "a": [
+        "0.816072057347",
+        "2.64672290942"
+       ]
+      },
+      "show": "0.816,\\ 2.65",
+      "type": "list"
+     },
+     {
+      "l": "c",
+      "q": "The graph of $f$ crosses the $x$-axis at $x=p$ and $x=q$, where $p<q$. Find the area of the region enclosed by the graph of $f$ and the $x$-axis between $p$ and $q$.",
+      "marks": 3,
+      "skill": "20.definite",
+      "part": {
+       "t": "num",
+       "a": "1.59746770741"
+      },
+      "show": "1.6",
+      "type": "sf"
+     },
+     {
+      "l": "d",
+      "q": "The region enclosed by the graph of $f$, the $y$-axis and the $x$-axis, for $0\\leqslant x\\leqslant p$, is rotated through $2\\pi$ about the $x$-axis. Find the volume of the solid formed.",
+      "marks": 3,
+      "skill": "H15.xvolumes",
+      "part": {
+       "t": "num",
+       "a": "23.1710105887"
+      },
+      "show": "23.2",
+      "type": "sf"
+     },
+     {
+      "l": "e",
+      "q": "The tangent to the graph of $f$ at the point where $x=\\dfrac{\\pi}{4}$ meets the $x$-axis at $T$. Find the $x$-coordinate of $T$.",
+      "marks": 3,
+      "skill": "17.tangents",
+      "part": {
+       "t": "num",
+       "a": "0.952064830064"
+      },
+      "show": "0.952",
+      "type": "sf"
+     },
+     {
+      "l": "f",
+      "q": "Find the greatest value of $f'(x)$.",
+      "marks": 2,
+      "skill": "18.chain",
+      "part": {
+       "t": "num",
+       "a": "6"
+      },
+      "show": "6"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "section": "B",
+    "stem": "The number of fish in a lake after $t$ years is modelled by $P(t)=\\dfrac{500}{1+9e^{-0.4t}}$, for $t\\geqslant0$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Write down the number of fish when $t=0$.",
+      "marks": 1,
+      "skill": "B4",
+      "part": {
+       "t": "num",
+       "a": "50"
+      },
+      "show": "50"
+     },
+     {
+      "l": "b",
+      "q": "Find the time when there are 250 fish in the lake.",
+      "marks": 2,
+      "skill": "7.solving",
+      "part": {
+       "t": "num",
+       "a": "5.49306144334"
+      },
+      "show": "t=5.49",
+      "type": "sf"
+     },
+     {
+      "l": "c",
+      "q": "Write down the number of fish that the model predicts in the long term.",
+      "marks": 1,
+      "skill": "7.explog",
+      "part": {
+       "t": "num",
+       "a": "500"
+      },
+      "show": "500"
+     },
+     {
+      "l": "d",
+      "q": "Find the rate at which the number of fish is increasing when $t=3$.",
+      "marks": 2,
+      "skill": "18.chain",
+      "part": {
+       "t": "num",
+       "a": "39.3727930799"
+      },
+      "show": "39.4\\text{ fish per year}",
+      "type": "sf"
+     },
+     {
+      "l": "e",
+      "q": "Find the time at which the number of fish is increasing fastest.",
+      "marks": 2,
+      "skill": "19.optimisation",
+      "part": {
+       "t": "num",
+       "a": "5.49308337553"
+      },
+      "show": "t=5.49",
+      "type": "sf"
+     },
+     {
+      "l": "f",
+      "q": "In a second lake, the number of fish is modelled by $Q(t)=40\\times1.25^t$. Find the time when the two lakes first have the same number of fish.",
+      "marks": 2,
+      "skill": "7.solving",
+      "part": {
+       "t": "num",
+       "a": "10.8150608022"
+      },
+      "show": "t=10.8",
+      "type": "sf"
+     },
+     {
+      "l": "g",
+      "q": "Find $Q(0)+Q(1)+Q(2)+\\dots+Q(9)$.",
+      "marks": 2,
+      "skill": "2.geometric",
+      "part": {
+       "t": "num",
+       "a": "1330.11611938"
+      },
+      "show": "1330",
+      "type": "sf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M3B",
+  "set": "mock",
+  "paper": 3,
+  "version": "B",
+  "calc": true,
+  "title": "Paper 3",
+  "time": "60 minutes",
+  "minutes": 60,
+  "total": 55,
+  "questions": [
+   {
+    "n": 1,
+    "stem": "A derangement is an arrangement of $n$ objects in which no object is in its original position. For example, if $n$ letters are put into $n$ addressed envelopes at random, a derangement means no letter is in its correct envelope. Let $D_n$ be the number of derangements of $n$ objects, so $D_1=0$ and $D_2=1$.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find $D_3$.",
+      "marks": 1,
+      "skill": "H1.counting",
+      "part": {
+       "t": "num",
+       "a": "2"
+      },
+      "show": "D_3=2"
+     },
+     {
+      "l": "b",
+      "q": "Find $D_4$.",
+      "marks": 2,
+      "skill": "H1.counting",
+      "part": {
+       "t": "num",
+       "a": "9"
+      },
+      "show": "D_4=9"
+     },
+     {
+      "l": "c",
+      "q": "Four letters are put into their four envelopes at random. Find the number of ways in which exactly one letter is in its correct envelope.",
+      "marks": 2,
+      "skill": "H1.counting",
+      "part": {
+       "t": "num",
+       "a": "8"
+      },
+      "show": "4\\times D_3=8"
+     },
+     {
+      "l": "d",
+      "q": "For $n\\geqslant3$, $D_n=(n-1)\\left(D_{n-1}+D_{n-2}\\right)$. Find $D_5$ and $D_6$.",
+      "marks": 3,
+      "skill": "B4",
+      "part": {
+       "t": "fill",
+       "pieces": [
+        {
+         "tex": "D_5="
+        },
+        {
+         "s": 0
+        },
+        {
+         "tex": ",\\quad D_6="
+        },
+        {
+         "s": 1
+        }
+       ],
+       "slots": [
+        {
+         "a": "44"
+        },
+        {
+         "a": "265"
+        }
+       ]
+      },
+      "show": "D_5=44,\\ D_6=265"
+     },
+     {
+      "l": "e",
+      "q": "Six letters are put into their six envelopes at random. Find the probability that no letter is in its correct envelope, giving your answer as a fraction.",
+      "marks": 2,
+      "skill": "14.combined",
+      "part": {
+       "t": "num",
+       "a": "53/144"
+      },
+      "show": "\\dfrac{265}{720}=\\dfrac{53}{144}"
+     },
+     {
+      "l": "f",
+      "q": "It can also be shown that $D_n=nD_{n-1}+(-1)^n$. Use this to find $D_7$.",
+      "marks": 2,
+      "skill": "B4",
+      "part": {
+       "t": "num",
+       "a": "1854"
+      },
+      "show": "D_7=7\\times265-1=1854"
+     },
+     {
+      "l": "g",
+      "q": "Ten students each write their name on a card. The cards are shuffled and each student takes one at random. Find the probability that no student takes their own card, correct to 3 significant figures.",
+      "marks": 2,
+      "skill": "14.combined",
+      "part": {
+       "t": "num",
+       "a": "0.367879464286"
+      },
+      "show": "\\dfrac{1334961}{10!}\\approx0.368",
+      "type": "sf"
+     },
+     {
+      "l": "h",
+      "q": "The probability $\\dfrac{D_n}{n!}$ tends to a limit as $n\\to\\infty$. Use your answers to suggest the exact value of this limit.",
+      "marks": 2,
+      "skill": "2.infinity",
+      "part": {
+       "t": "num",
+       "a": "e^(-1)",
+       "exact": true
+      },
+      "show": "\\dfrac1e",
+      "type": "exact"
+     },
+     {
+      "l": "i",
+      "q": "Find the smallest value of $n$ for which $\\dfrac{D_n}{n!}$ and $\\dfrac{D_{n-1}}{(n-1)!}$ differ by less than 0.001.",
+      "marks": 2,
+      "skill": "7.solving",
+      "part": {
+       "t": "num",
+       "a": "7"
+      },
+      "show": "n=7"
+     },
+     {
+      "l": "j",
+      "q": "Let $X$ be the number of letters in their correct envelopes when four letters are put into their four envelopes at random. Find $P(X=2)$.",
+      "marks": 2,
+      "skill": "H1.counting",
+      "part": {
+       "t": "num",
+       "a": "1/4"
+      },
+      "show": "\\dfrac{6}{24}=\\dfrac14"
+     },
+     {
+      "l": "k",
+      "q": "Find $E(X)$.",
+      "marks": 2,
+      "skill": "H12.discrete",
+      "part": {
+       "t": "num",
+       "a": "1"
+      },
+      "show": "1"
+     },
+     {
+      "l": "l",
+      "q": "Find $\\operatorname{Var}(X)$.",
+      "marks": 3,
+      "skill": "H12.discrete",
+      "part": {
+       "t": "num",
+       "a": "1"
+      },
+      "show": "1"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stem": "This question looks at the family of functions $f_n(x)=x^n(1-x)$, for $0\\leqslant x\\leqslant1$, where $n$ is a positive integer.",
+    "parts": [
+     {
+      "l": "a",
+      "q": "Find the coordinates of the maximum point of the graph of $f_1$.",
+      "marks": 2,
+      "skill": "19.maxmin",
+      "part": {
+       "t": "point",
+       "a": "(0.5,0.25)"
+      },
+      "show": "(0.5,\\,0.25)",
+      "type": "point"
+     },
+     {
+      "l": "b",
+      "q": "Find, in terms of $n$, the $x$-coordinate of the maximum point of the graph of $f_n$.",
+      "marks": 3,
+      "skill": "19.maxmin",
+      "part": {
+       "t": "expr",
+       "a": "n/(n+1)",
+       "vars": [
+        "n"
+       ],
+       "noX": true
+      },
+      "show": "x=\\dfrac{n}{n+1}",
+      "type": "n"
+     },
+     {
+      "l": "c",
+      "q": "Find the maximum value of $f_2$.",
+      "marks": 2,
+      "skill": "19.maxmin",
+      "part": {
+       "t": "num",
+       "a": "4/27"
+      },
+      "show": "\\tfrac{4}{27}"
+     },
+     {
+      "l": "d",
+      "q": "Find the $x$-coordinate of the point of inflexion of the graph of $f_2$.",
+      "marks": 2,
+      "skill": "19.inflexion",
+      "part": {
+       "t": "num",
+       "a": "1/3"
+      },
+      "show": "x=\\tfrac13"
+     },
+     {
+      "l": "e",
+      "q": "Let $A_n=\\displaystyle\\int_0^1f_n(x)\\,\\mathrm{d}x$. Find $A_2$.",
+      "marks": 2,
+      "skill": "20.definite",
+      "part": {
+       "t": "num",
+       "a": "1/12"
+      },
+      "show": "\\tfrac{1}{12}"
+     },
+     {
+      "l": "f",
+      "q": "Find an expression for $A_n$ in terms of $n$, as a single fraction.",
+      "marks": 3,
+      "skill": "20.definite",
+      "part": {
+       "t": "expr",
+       "a": "1/((n+1)(n+2))",
+       "vars": [
+        "n"
+       ],
+       "noX": true
+      },
+      "show": "A_n=\\dfrac{1}{(n+1)(n+2)}",
+      "type": "n"
+     },
+     {
+      "l": "g",
+      "q": "Express $\\dfrac{1}{(n+1)(n+2)}$ in partial fractions.",
+      "marks": 2,
+      "skill": "H1.partial",
+      "part": {
+       "t": "expr",
+       "a": "1/(n+1)-1/(n+2)",
+       "vars": [
+        "n"
+       ],
+       "noX": true,
+       "form": {
+        "re": "^(?!.*\\)\\().*/.*/",
+        "msg": "Right expression. Now split it into partial fractions."
+       }
+      },
+      "show": "\\dfrac{1}{n+1}-\\dfrac{1}{n+2}",
+      "type": "n"
+     },
+     {
+      "l": "h",
+      "q": "Hence find the exact value of $A_1+A_2+A_3+\\dots$",
+      "marks": 2,
+      "skill": "2.infinity",
+      "part": {
+       "t": "num",
+       "a": "1/2"
+      },
+      "show": "\\tfrac12"
+     },
+     {
+      "l": "i",
+      "q": "Find the smallest value of $n$ for which $A_n<0.001$.",
+      "marks": 2,
+      "skill": "7.solving",
+      "part": {
+       "t": "num",
+       "a": "31"
+      },
+      "show": "n=31"
+     },
+     {
+      "l": "j",
+      "q": "The region enclosed by the graph of $f_1$ and the $x$-axis is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.",
+      "marks": 3,
+      "skill": "H15.xvolumes",
+      "part": {
+       "t": "num",
+       "a": "pi/30",
+       "exact": true
+      },
+      "show": "\\dfrac{\\pi}{30}",
+      "type": "pi"
+     },
+     {
+      "l": "k",
+      "q": "The function $g(x)=(n+1)(n+2)f_n(x)$, for $0\\leqslant x\\leqslant1$, is a probability density function. For $n=2$, find $E(X)$.",
+      "marks": 2,
+      "skill": "H12.continuous",
+      "part": {
+       "t": "num",
+       "a": "3/5"
+      },
+      "show": "\\tfrac35"
+     },
+     {
+      "l": "l",
+      "q": "For $n=2$, find $P\\left(X<\\frac12\\right)$.",
+      "marks": 2,
+      "skill": "H12.continuous",
+      "part": {
+       "t": "num",
+       "a": "5/16"
+      },
+      "show": "\\tfrac{5}{16}"
+     },
+     {
+      "l": "m",
+      "q": "For $n=2$, find the median of $X$.",
+      "marks": 3,
+      "skill": "H12.continuous",
+      "part": {
+       "t": "num",
+       "a": "0.614272431868"
+      },
+      "show": "0.614",
+      "type": "sf"
+     }
+    ]
+   }
+  ]
  }
 ];
 
-const EXAM_TYPING = {"list": "Type all the answers, separated by commas.", "ineq": "Type < or >, and <= or >= for ⩽ and ⩾.", "point": "Type a point as (x, y).", "line": "Type an equation, e.g. y = 2x − 5.", "sf": "Give your answer correct to 3 significant figures.", "deg": "Give your answer in degrees, correct to 3 significant figures (type the number only).", "money": "Give your answer to the nearest cent (type the number only).", "plusc": "Remember + C.", "x": "Type your answer in terms of x.", "yx": "Type y = ... in terms of x.", "exact": "Give an exact answer, e.g. 2sqrt3 or 3ln2 + 1.", "pi": "Give an exact answer. Type π as pi.", "pilist": "Type all the answers, separated by commas. Give exact answers: type π as pi, e.g. 3pi/4.", "cart": "Type complex numbers like 3 − 2i.", "polar": "Type complex numbers like 2cis(π/3): type π as pi.", "euler": "Type complex numbers like 2e^(iπ/3): type π as pi.", "cplxlist": "Type all the answers, separated by commas, like 2cis(π/3) or 2e^(iπ/3): type π as pi.", "vec": "Type the vector like (2, −1, 3) or 2i − j + 3k.", "pt3": "Type the point like (1, 2, −3).", "vline": "Type the line like r = (1, 2, 3) + λ(2, −1, 4). Type λ as lambda, or use t.", "plane": "Type the plane like 2x − y + 4z = 12.", "z": "Type your answer in terms of z.", "k": "Type your answer in terms of k.", "n": "Type your answer in terms of n.", "a": "Type your answer in terms of a.", "c": "Type your answer in terms of c."};
+const EXAM_TYPING = {"list": "Type all the answers, separated by commas.", "ineq": "Type < or >, and <= or >= for ⩽ and ⩾.", "point": "Type a point as (x, y).", "line": "Type an equation, e.g. y = 2x − 5.", "sf": "Give your answer correct to 3 significant figures.", "deg": "Give your answer in degrees, correct to 3 significant figures (type the number only).", "money": "Give your answer to the nearest cent (type the number only).", "plusc": "Remember + C.", "x": "Type your answer in terms of x.", "yx": "Type y = ... in terms of x.", "exact": "Give an exact answer, e.g. 2sqrt3 or 3ln2 + 1.", "pi": "Give an exact answer. Type π as pi.", "pilist": "Type all the answers, separated by commas. Give exact answers: type π as pi, e.g. 3pi/4.", "cart": "Type complex numbers like 3 − 2i.", "polar": "Type complex numbers like 2cis(π/3): type π as pi.", "euler": "Type complex numbers like 2e^(iπ/3): type π as pi.", "cplxlist": "Type all the answers, separated by commas, like 2cis(π/3) or 2e^(iπ/3): type π as pi.", "vec": "Type the vector like (2, −1, 3) or 2i − j + 3k.", "pt3": "Type the point like (1, 2, −3).", "vline": "Type the line like r = (1, 2, 3) + λ(2, −1, 4). Type λ as lambda, or use t.", "plane": "Type the plane like 2x − y + 4z = 12.", "z": "Type your answer in terms of z.", "k": "Type your answer in terms of k.", "n": "Type your answer in terms of n.", "a": "Type your answer in terms of a.", "c": "Type your answer in terms of c.", "p": "Type your answer in terms of p.", "s": "Type your answer in terms of s."};
 
 if (typeof module !== 'undefined') module.exports = { EXAM_SCHEMA, EXAM_PAPERS, EXAM_TYPING };

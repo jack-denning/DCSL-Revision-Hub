@@ -15,6 +15,8 @@
 | P2A (Paper 2, version A) | Yes | 13 | 80 |
 | M1A (Mock Exam Practice, Paper 1, version A) | No | 14 | 80 |
 | M2A (Mock Exam Practice, Paper 2, version A) | Yes | 11 | 80 |
+| M1B (Mock Exam Practice, Paper 1, version B) | No | 12 | 80 |
+| M2B (Mock Exam Practice, Paper 2, version B) | Yes | 10 | 80 |
 
 Topic marks follow the average of the 11 real Paper 1s and 11 real Paper 2s in `diagnostic/paper-tags.json`. Paper 1 leans on integration, logs, series and vectors. Paper 2 leans on trigonometry, series, applications of calculus, kinematics and permutations.
 
@@ -37,6 +39,8 @@ The papers with `set: 'mock'` (ids `M1A`, `M2A`, …) leave out differentiation,
 | 11 Permutations and combinations | 3.0 → 3 | 8.4 → 8 |
 | 12 Series | 9.8 → 10 | 14.9 → 15 |
 | 13 Vectors | 9.2 → 8 | 4.0 → 4 |
+
+Version B (M1B, M2B, added 11 Dec 2026) leaves out the same topics and has the same marks per topic as version A, with new questions. `node exam/test.js` also checks that no mock part uses a 14a–14d skill.
 
 On the home page the mock papers have their own section, "Mock Exam Practice", below the full papers. They have no "+ c" key, and their instructions say which topics are left out.
 

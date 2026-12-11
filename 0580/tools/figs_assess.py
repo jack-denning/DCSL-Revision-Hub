@@ -597,6 +597,49 @@ def f_d_frustum():
     return f_frustum(6, 12, 2, 4, ('6 cm', '12 cm', '4 cm'), scale=13)
 
 
+# ------------------------------------------------------------------ mock version B
+def f_m2b_vec():
+    O, A, B = (0, 0), (5.4, 0.4), (1.8, 3.4)
+    return vec_tri(O, A, B, ('O', 'A', 'B'), 'a', 'b', marks=[(mid(A, B, 1 / 4), 'P', 45)])
+
+
+def f_m2b_centre():
+    O = (0, 0); r = 2
+    A, C, B = pol(O, r, 206), pol(O, r, 334), pol(O, r, 95)
+    f = Fig(-r - 0.4, r + 0.4, -r - 0.4, r + 0.4, scale=44)
+    f.circle(O, r); f.dot(O, 2.4)
+    f.poly([A, O, C], close=False); f.poly([A, B, C], close=False)
+    f.angle(O, A, C, '128°', r=16, ldist=30)
+    for p, n, d in [(A, 'A', 206), (B, 'B', 95), (C, 'C', 334), (O, 'O', 90)]:
+        f.label(p, n, d, 14)
+    return f
+
+
+def f_m4b_tri():
+    P = (0, 0); R = (5.6, 0); Q = pol(P, 4.25, 47)
+    return triangle(P, Q, R, names=('P', 'Q', 'R'), sides={('P', 'Q'): '8.5 cm', ('P', 'R'): '11.2 cm'}, angles={'P': '47°'}, scale=40)
+
+
+def f_m4b_cylhemi():
+    r, h = 1.3, 2.6
+    f = Fig(-r - 0.3, r + 1.6, -0.6, h + r + 0.3, scale=40)
+    ry = r * 0.28
+    f.ellipse((0, h), r, ry, half='bottom')
+    f.ellipse((0, h), r, ry, half='top', dash=True)
+    f.ellipse((0, 0), r, ry, half='top', dash=True)
+    f.ellipse((0, 0), r, ry, half='bottom')
+    f.line((-r, 0), (-r, h)); f.line((r, 0), (r, h))
+    f.arc((0, h), r, 0, 180)
+    f.line((0, 0), (r, 0), w=1.2); f.text((r / 2, -ry), '3 cm', dy=19, size=14)
+    f.side((r, h), (r, 0), '8 cm', dist=8, away=(0, h / 2))
+    return f
+
+
+def f_m4b_ladder():
+    F, W, T = (0, 0), (2.1, 0), (2.1, math.sqrt(6.5 ** 2 - 2.1 ** 2))
+    return triangle(F, W, T, names=('F', 'W', 'T'), sides={('F', 'W'): '2.1 m', ('F', 'T'): '6.5 m'}, right='W', scale=30, show=False)
+
+
 # ------------------------------------------------------------------ registry: name -> (folder, draw, alt, caption)
 FIGS = {
     'p2a-vectors': ('exam', f_p2a_vec, 'Parallelogram OABC. OA is labelled a and OC is labelled c. M is the midpoint of AB and N is a point on the diagonal OB, joined to M.', NTS),
@@ -624,6 +667,14 @@ FIGS = {
     'm4a-frustum': ('exam', lambda: f_frustum(), 'A cone of radius 8 cm and height 20 cm. A small cone of height 10 cm is cut from the top, leaving a frustum.', NTS),
     'm4a-vectors': ('exam', f_m4a_vec, 'Triangle OAB. OA is labelled a and OB is labelled b. M is the midpoint of OA, N is the midpoint of OB, and MN is drawn.', NTS),
     'm4a-tower': ('exam', f_m4a_tower, 'A vertical tower 60 m tall. From the top, the angles of depression of two boats in a line with the tower are 52° and 35°.', NTS),
+    'm2b-grid-T': ('exam', lambda: grid_with([([(1, 1), (3, 1), (1, 4)], 'T', (1.55, 1.75))], -6, 5, -5, 5), 'A coordinate grid from x = −6 to 5 and y = −5 to 5 with triangle T drawn on it. T has vertices (1, 1), (3, 1) and (1, 4).', None),
+    'm2b-vectors': ('exam', f_m2b_vec, 'Triangle OAB. OA is labelled a and OB is labelled b. P is a point on AB, nearer to A.', NTS),
+    'm2b-centre': ('exam', f_m2b_centre, 'A circle with centre O. A, B and C are on the circle, with B on the major arc. Angle AOC is 128°.', NTS),
+    'm4b-speed': ('exam', lambda: speed_time([(0, 0), (8, 20), (28, 20), (40, 0)], 42, 24, 2, 2, 7, 8, tevery=4, vevery=2), 'Speed–time graph. The speed rises in a straight line from 0 m/s at 0 s to 20 m/s at 8 s, stays at 20 m/s until 28 s, then falls in a straight line to 0 m/s at 40 s.', None),
+    'm4b-triangle': ('exam', f_m4b_tri, 'Triangle PQR with PQ = 8.5 cm, PR = 11.2 cm and angle QPR = 47°.', NTS),
+    'm4b-cuboid': ('exam', lambda: cuboid(10, 6, 4, labels=('10 cm', '6 cm', '4 cm'), scale=22), 'Cuboid ABCDEFGH with base ABCD. AB = 10 cm, BC = 6 cm and CG = 4 cm. The diagonal AG and the base diagonal AC are drawn.', NTS),
+    'm4b-cylhemi': ('exam', f_m4b_cylhemi, 'A solid made from a cylinder of radius 3 cm and height 8 cm with a hemisphere on top.', NTS),
+    'm4b-ladder': ('exam', f_m4b_ladder, 'A ladder 6.5 m long leans against a vertical wall. Its foot is 2.1 m from the wall.', NTS),
     # diagnostic
     'd-line': ('diagnostic', f_d_line, 'Two angles on a straight line, (3x + 20)° and (2x + 10)°.', NTS),
     'd-isosceles': ('diagnostic', f_d_iso, 'Triangle ABC with AB = AC marked as equal and angle BAC = 48°.', NTS),

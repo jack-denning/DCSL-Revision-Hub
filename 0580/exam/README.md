@@ -19,5 +19,6 @@ M2A (no calculator) and M4A (calculator), 100 marks and 2 hours each. They cover
 
 - M2A: 8:10 9:9 3:8 18:7 2:6 10:6 17:6 30:5 7:4 11:4 28:4 1:3 13:3 23:3 29:3 12:2 19:2 20:2 21:2 22:2 24:2 25:2 26:2 31:2 32:1
 - M4A: 10:14 26:11 30:8 6:7 9:7 17:7 14:5 24:5 27:5 25:4 31:4 4:3 12:3 13:3 18:3 20:3 5:2 15:2 29:2 32:2
+- M2B and M4B (version B, 11 Dec 2026): the same marks per topic as M2A and M4A, with new questions and 8 new diagrams (`m2b-*`, `m4b-*`). They are written at exactly 100 marks, so they need no `DROP`.
 
 To add version B, add P2B / P4B (or M2B / M4B) to `specs_exam.py` and run the build.

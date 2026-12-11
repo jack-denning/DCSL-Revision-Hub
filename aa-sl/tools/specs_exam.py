@@ -327,3 +327,160 @@ M2 = {
     ]}
 
 PAPERS += [M1, M2]
+
+
+# ---------------------------------------------------------------- Mock Exam Practice, version B (same scope as version A)
+_f1b = lambda x: x ** 3 - 6 * x * x + 9 * x + 1  # noqa: E731
+M1B = {
+    'id': 'M1B', 'set': 'mock', 'paper': 1, 'version': 'B', 'calc': False, 'title': 'Paper 1', 'time': '90 minutes', 'minutes': 90, 'total': 80,
+    'questions': [
+        {'n': 1, 'section': 'A', 'parts': [
+            P('a', 'A geometric sequence has $u_1=48$ and $u_4=6$. Find the common ratio.', 2, '2.geometric', {'t': 'num', 'a': '1/2'}, 'r=\\dfrac12', chk=(6 / 48) ** (1 / 3)),
+            P('b', 'Find the sum to infinity of this sequence.', 2, '2.infinity', {'t': 'num', 'a': '96'}, 'S_\\infty=96', chk=48 / (1 - 0.5)),
+            P('c', 'An arithmetic sequence has first term 7 and common difference 3. Find the least value of $n$ for which $S_n>200$.', 3, '2.arithmetic', {'t': 'num', 'a': '10', 'wrong': [{'v': '9', 'msg': 'S₉ = 171, which is not more than 200'}]}, 'n=10',
+              chk=next(n for n in range(1, 50) if n / 2 * (14 + 3 * (n - 1)) > 200))]},
+        {'n': 2, 'section': 'A', 'parts': [
+            P('a', 'Find the value of $16^{-\\frac34}$.', 1, '1.exponents', {'t': 'num', 'a': '1/8'}, '\\dfrac18', chk=16 ** -0.75),
+            P('b', 'Find the value of $\\log_2 32-\\log_3\\dfrac19$.', 2, '1.logs', {'t': 'num', 'a': '7', 'wrong': [{'v': '3', 'msg': 'log₃(1/9) is −2, so subtracting it adds 2'}]}, '5-(-2)=7', chk=math.log2(32) - math.log(1 / 9, 3)),
+            P('c', 'Solve $3^{2x}=27^{x-1}$.', 2, '1.equations', {'t': 'num', 'a': '3'}, 'x=3', chk=root(lambda x: 2 * x - 3 * (x - 1), 0, 10))]},
+        {'n': 3, 'section': 'A', 'stem': 'Let $f(x)=4x-1$ and $g(x)=x^2+3$, for $x\\in\\mathbb{R}$.', 'parts': [
+            P('a', 'Find $f^{-1}(x)$.', 2, '4.inverse', {'t': 'expr', 'a': '(x+1)/4'}, 'f^{-1}(x)=\\dfrac{x+1}{4}', 'x', fx=lambda x: (x + 1) / 4),
+            P('b', 'Find $(g\\circ f)(1)$.', 2, '4.composite', {'t': 'num', 'a': '12', 'wrong': [{'v': '15', 'msg': 'found (f ∘ g)(1): g ∘ f means do f first'}]}, '(g\\circ f)(1)=12', chk=(4 * 1 - 1) ** 2 + 3),
+            P('c', 'Solve $(f\\circ g)(x)=27$.', 2, '4.composite', {'t': 'list', 'a': ['2', '-2']}, 'x=\\pm2', 'list', chk=[2, -2]),
+            P('d', 'The line $L$ passes through the points $(2,\\,5)$ and $(6,\\,-3)$. Find the equation of $L$ in the form $y=mx+c$.', 2, '4.lines', {'t': 'eqn', 'a': 'y=-2x+9', 'through': [2, 5]}, 'y=-2x+9', 'line')]},
+        {'n': 4, 'section': 'A', 'stem': 'Let $f(x)=-x^2+4x+5$.', 'parts': [
+            P('a', 'Write $f(x)$ in the form $a(x-h)^2+k$.', 2, '6.forms', {'t': 'expr', 'a': '-(x-2)^2+9', 'form': {'re': '^-1?\\(x-2\\)\\^\\(?2\\)?\\+9$', 'msg': 'not in the form a(x − h)² + k'}}, '-(x-2)^2+9', fx=lambda x: -x * x + 4 * x + 5),
+            P('b', 'Find the $x$-intercepts of the graph of $f$.', 2, '6.equations', {'t': 'list', 'a': ['-1', '5']}, 'x=-1,\\ x=5', 'list', chk=[-1, 5]),
+            P('c', 'Find the positive value of $k$ for which the equation $x^2+kx+9=0$ has two equal roots.', 2, '6.discriminant', {'t': 'num', 'a': '6', 'wrong': [{'v': '-6', 'msg': 'the question asks for the positive value'}]}, 'k=6', chk=math.sqrt(36))]},
+        {'n': 5, 'section': 'A', 'stem': 'A bag contains 5 red and 3 blue marbles. Two marbles are taken at random, without replacement.', 'parts': [
+            P('a', 'Find the probability that both marbles are red.', 2, '14.combined', {'t': 'num', 'a': '5/14', 'wrong': [{'v': '25/64', 'msg': 'the first marble is not replaced'}]}, '\\dfrac58\\times\\dfrac47=\\dfrac{5}{14}', chk=5 / 8 * 4 / 7),
+            P('b', 'Find the probability that the marbles are different colours.', 2, '14.combined', {'t': 'num', 'a': '15/28', 'wrong': [{'v': '15/56', 'msg': 'red then blue OR blue then red: two ways'}]}, '2\\times\\dfrac58\\times\\dfrac37=\\dfrac{15}{28}', chk=2 * 5 / 8 * 3 / 7),
+            P('c', 'Given that the two marbles are the same colour, find the probability that they are both red.', 2, '14.conditional', {'t': 'num', 'a': '10/13'}, '\\dfrac{5/14}{13/28}=\\dfrac{10}{13}', chk=(5 / 14) / (5 / 14 + 3 / 8 * 2 / 7))]},
+        {'n': 6, 'section': 'A', 'stem': 'Let $\\sin\\theta=\\dfrac{5}{13}$, where $\\dfrac{\\pi}{2}<\\theta<\\pi$.', 'parts': [
+            P('a', 'Find the value of $\\cos\\theta$.', 2, '10.unitcircle', {'t': 'num', 'a': '-12/13', 'wrong': [{'v': '12/13', 'msg': 'cosine is negative in the second quadrant'}]}, '-\\dfrac{12}{13}', chk=math.cos(math.pi - math.asin(5 / 13))),
+            P('b', 'Find the value of $\\sin2\\theta$.', 2, '10.identities', {'t': 'num', 'a': '-120/169'}, '-\\dfrac{120}{169}', chk=math.sin(2 * (math.pi - math.asin(5 / 13))))]},
+        {'n': 7, 'section': 'A', 'parts': [
+            P('', 'Solve $2\\cos^2x-\\cos x-1=0$ for $0\\leqslant x\\leqslant2\\pi$.', 4, '11.analytic', {'t': 'list', 'a': ['0', '2pi/3', '4pi/3', '2pi'], 'exact': True},
+              'x=0,\\ \\dfrac{2\\pi}{3},\\ \\dfrac{4\\pi}{3},\\ 2\\pi', 'pilist', chk=[0, 2 * math.pi / 3, 4 * math.pi / 3, 2 * math.pi])]},
+        {'n': 8, 'section': 'A', 'parts': [
+            P('a', 'A sector of a circle has radius 9 cm and angle $\\dfrac{2\\pi}{3}$. Find the exact length of its arc.', 2, '9.radians', {'t': 'num', 'a': '6pi', 'exact': True}, '6\\pi\\text{ cm}', 'pi', chk=9 * 2 * math.pi / 3),
+            P('b', 'Find the exact area of the sector.', 1, '9.radians', {'t': 'num', 'a': '27pi', 'exact': True}, '27\\pi\\text{ cm}^2', 'pi', chk=0.5 * 81 * 2 * math.pi / 3),
+            P('c', 'In triangle $ABC$, $AB=5$ cm, $BC=8$ cm and angle $ABC=60^\\circ$. Find $AC$.', 2, '9.cosine', {'t': 'num', 'a': '7'}, '7\\text{ cm}', chk=math.sqrt(25 + 64 - 80 * math.cos(60 * D)))]},
+        {'n': 9, 'section': 'A', 'parts': [
+            P('', 'Find the coefficient of $x^3$ in the expansion of $(2-x)^6$.', 2, '3.terms', {'t': 'num', 'a': '-160', 'wrong': [{'v': '160', 'msg': 'check the sign: (−x)³ is negative'}]}, '-160', chk=math.comb(6, 3) * 2 ** 3 * (-1) ** 3)]},
+        # ---------------- Section B
+        {'n': 10, 'section': 'B', 'stem': 'Let $f(x)=x^3-6x^2+9x+1$.', 'parts': [
+            P('a', 'Find $f\'(x)$.', 2, '17.differentiating', {'t': 'expr', 'a': '3x^2-12x+9'}, 'f\'(x)=3x^2-12x+9', 'x', dchk=_f1b),
+            P('b', 'Find the coordinates of the local minimum point of the graph of $f$.', 3, '19.maxmin', {'t': 'point', 'a': '(3,1)', 'wrong': [{'v': '(1,5)', 'msg': 'that is the local maximum'}]}, '(3,\\,1)', 'point',
+              pchk=[root(lambda x: deriv(_f1b, x), 2, 4), _f1b(3)]),
+            P('c', 'Find the coordinates of the point of inflexion of the graph of $f$.', 2, '19.inflexion', {'t': 'point', 'a': '(2,3)'}, '(2,\\,3)', 'point', pchk=[root(lambda x: 6 * x - 12, 0, 5), _f1b(2)]),
+            P('d', 'Find the set of values of $x$ for which $f\'(x)>0$.', 2, '17.increasing', {'t': 'ineqs', 'a': ['x<1', 'x>3']}, 'x<1\\ \\text{or}\\ x>3', 'ineq'),
+            P('e', 'Find the equation of the tangent to the graph of $f$ at the point where $x=4$.', 2, '17.tangents', {'t': 'eqn', 'a': 'y=9x-31', 'through': [4, 5]}, 'y=9x-31', 'line'),
+            P('f', 'Find the equation of the normal to the graph of $f$ at the point where $x=0$.', 2, '17.tangents', {'t': 'eqn', 'a': 'y=-x/9+1', 'through': [0, 1]}, 'y=-\\dfrac19x+1', 'line')]},
+        {'n': 11, 'section': 'B', 'parts': [
+            P('a', 'Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ for $y=\\sqrt{4x+1}$.', 2, '18.chain', {'t': 'expr', 'a': '2/sqrt(4x+1)', 'dom': [0.5, 3], 'hints': [{'e': '1/(2sqrt(4x+1))', 'msg': 'multiply by the derivative of the inside, 4'}]}, '\\dfrac{2}{\\sqrt{4x+1}}', 'x', dchk=lambda x: math.sqrt(4 * x + 1)),
+            P('b', 'Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ for $y=\\dfrac{x^2}{x-1}$.', 2, '18.productquotient', {'t': 'expr', 'a': '(x^2-2x)/(x-1)^2', 'dom': [1.5, 4]}, '\\dfrac{x^2-2x}{(x-1)^2}', 'x', dchk=lambda x: x * x / (x - 1)),
+            P('c', 'A farmer uses 60 m of fencing to make three sides of a rectangular pen. A long wall forms the fourth side. The two sides at right angles to the wall are each $x$ m long, so the area of the pen is $A=x(60-2x)$. Find the value of $x$ for which $A$ is a maximum.', 3, '19.optimisation', {'t': 'num', 'a': '15'}, 'x=15', chk=root(lambda x: 60 - 4 * x, 1, 29)),
+            P('d', 'Find the maximum area.', 2, '19.optimisation', {'t': 'num', 'a': '450'}, '450\\text{ m}^2', chk=15 * 30),
+            P('e', 'Write down the value of $\\dfrac{\\mathrm{d}^2A}{\\mathrm{d}x^2}$.', 1, '18.second', {'t': 'num', 'a': '-4'}, '-4', chk=deriv(lambda x: deriv(lambda u: u * (60 - 2 * u), x, 1e-4), 7, 1e-3), rel=1e-4)]},
+        {'n': 12, 'section': 'B', 'stem': 'Let $f(x)=\\dfrac{4x+3}{x-2}$, for $x\\neq2$.', 'parts': [
+            P('a', 'Write down the equation of the vertical asymptote of the graph of $f$.', 1, '7.rational', {'t': 'line', 'a': 'x=2'}, 'x=2'),
+            P('b', 'Write down the equation of the horizontal asymptote of the graph of $f$.', 1, '7.rational', {'t': 'line', 'a': 'y=4'}, 'y=4'),
+            P('c', 'Find the $y$-intercept of the graph of $f$.', 1, '7.rational', {'t': 'num', 'a': '-3/2'}, 'y=-\\tfrac32', chk=(0 + 3) / (0 - 2)),
+            P('d', 'Find $f^{-1}(x)$.', 3, '4.inverse', {'t': 'expr', 'a': '(2x+3)/(x-4)', 'dom': [4.5, 8]}, 'f^{-1}(x)=\\dfrac{2x+3}{x-4}', 'x', fx=lambda x: root(lambda t: (4 * t + 3) / (t - 2) - x, 2.0001, 1e6)),
+            P('e', 'The graph of $y=f(x)$ is translated to the graph of $y=f(x+3)-1$. Write down the equation of the vertical asymptote of the new graph.', 1, '5.transformations', {'t': 'line', 'a': 'x=-1'}, 'x=-1'),
+            P('f', 'Write down the equation of the horizontal asymptote of the new graph.', 1, '5.transformations', {'t': 'line', 'a': 'y=3'}, 'y=3'),
+            P('g', 'A second function is $h(x)=e^{x-1}+2$, for $x\\in\\mathbb{R}$. Find $h^{-1}(x)$.', 2, '7.explog', {'t': 'expr', 'a': '1+ln(x-2)', 'dom': [2.5, 6]}, 'h^{-1}(x)=\\ln(x-2)+1', 'x', fx=lambda x: 1 + math.log(x - 2))]},
+    ]}
+
+_b2BC = math.sqrt(49 + 121 - 154 * math.cos(48 * D))
+_b2C = math.asin(7 * math.sin(48 * D) / _b2BC) / D
+_b2inv = 12000 * (1 + 0.036 / 4) ** 32
+_b2yrs = next(n for n in range(1, 60) if 12000 * 1.009 ** (4 * n) > 18000)
+_rx2, _ry2 = [2, 4, 5, 7, 8, 10], [35, 48, 52, 63, 70, 82]
+_rmx, _rmy = sum(_rx2) / 6, sum(_ry2) / 6
+_rsxy = sum((x - _rmx) * (y - _rmy) for x, y in zip(_rx2, _ry2))
+_rsxx = sum((x - _rmx) ** 2 for x in _rx2)
+_rsyy = sum((y - _rmy) ** 2 for y in _ry2)
+_rsd = math.sqrt(_rsyy / 6)
+_rr2 = _rsxy / math.sqrt(_rsxx * _rsyy)
+_ry6 = _rmy + _rsxy / _rsxx * (6 - _rmx)
+_pyr_e = math.sqrt(32 + 100)
+_pyr_a = math.atan(10 / math.sqrt(32)) / D
+_ln1, _ln2 = root(lambda x: math.log(x + 2) - x + 1, -1.9999, 0), root(lambda x: math.log(x + 2) - x + 1, 1, 5)
+_T = lambda t: 15 - 7 * math.cos(math.pi * t / 12)  # noqa: E731
+_T2 = lambda t: 16 + 6 * math.sin(math.pi * (t - 8) / 12)  # noqa: E731
+_T18 = root(lambda t: _T(t) - 18, 0, 12)
+_Tmeet = root(lambda t: _T(t) - _T2(t), 0, 6)
+_s2 = lambda t: 2 * t ** 3 - 21 * t * t + 60 * t  # noqa: E731
+_s2dist = abs(_s2(2) - _s2(0)) + abs(_s2(5) - _s2(2)) + abs(_s2(8) - _s2(5))
+_sales10 = 2400 * 1.06 ** 9
+_salesS = 2400 * (1.06 ** 10 - 1) / 0.06
+_salesN = next(n for n in range(1, 60) if 2400 * 1.06 ** (n - 1) > 3000 + 150 * (n - 1))
+_cyl = lambda r: 2 * math.pi * r * r + 1000 / r  # noqa: E731
+_cylr = (250 / math.pi) ** (1 / 3)
+M2B = {
+    'id': 'M2B', 'set': 'mock', 'paper': 2, 'version': 'B', 'calc': True, 'title': 'Paper 2', 'time': '90 minutes', 'minutes': 90, 'total': 80,
+    'questions': [
+        {'n': 1, 'section': 'A', 'stem': 'In triangle $ABC$, $AB=7$ cm, $AC=11$ cm and angle $BAC=48^\\circ$.', 'parts': [
+            P('a', 'Find $BC$.', 3, '9.cosine', {'t': 'num', 'a': num(_b2BC)}, f'BC={_b2BC:.3g}' + '\\text{ cm}', 'sf', chk=_b2BC),
+            P('b', 'Find angle $ACB$.', 2, '9.sine', {'t': 'num', 'a': num(_b2C)}, f'{_b2C:.3g}' + '^\\circ', 'deg', chk=math.acos((121 + _b2BC ** 2 - 49) / (2 * 11 * _b2BC)) / D),
+            P('c', 'Find the area of the triangle.', 2, '9.cosine', {'t': 'num', 'a': num(38.5 * math.sin(48 * D))}, f'{38.5 * math.sin(48 * D):.3g}' + '\\text{ cm}^2', 'sf', chk=0.5 * 7 * 11 * math.sin(48 * D))]},
+        {'n': 2, 'section': 'A', 'stem': 'Points $A$ and $B$ lie on a circle with centre $O$ and radius 12 cm. Angle $AOB=1.3$ radians.', 'parts': [
+            P('a', 'Find the length of the minor arc $AB$.', 1, '9.radians', {'t': 'num', 'a': '15.6'}, '15.6\\text{ cm}', chk=12 * 1.3),
+            P('b', 'Find the length of the chord $AB$.', 2, '9.cosine', {'t': 'num', 'a': num(24 * math.sin(0.65))}, f'{24 * math.sin(0.65):.3g}' + '\\text{ cm}', 'sf', chk=math.sqrt(288 - 288 * math.cos(1.3))),
+            P('c', 'Find the area of the minor segment cut off by the chord $AB$.', 3, '9.radians', {'t': 'num', 'a': num(72 * (1.3 - math.sin(1.3)))}, f'{72 * (1.3 - math.sin(1.3)):.3g}' + '\\text{ cm}^2', 'sf', chk=0.5 * 144 * 1.3 - 0.5 * 144 * math.sin(1.3))]},
+        {'n': 3, 'section': 'A', 'parts': [
+            P('a', 'Sam invests $\\$12\\,000$ at an interest rate of 3.6% per year, compounded quarterly. Find the value of the investment after 8 years, to the nearest cent.', 3, '2.finance', {'t': 'num', 'a': num(_b2inv), 'within': 0.006},
+              f'\\${_b2inv:,.2f}'.replace(',', '\\,'), 'money', chk=_b2inv),
+            P('b', 'Find the least number of complete years after which the value of Sam\'s investment is more than $\\$18\\,000$.', 2, '2.finance', {'t': 'num', 'a': str(_b2yrs)}, f'{_b2yrs}\\text{{ years}}',
+              chk=math.ceil(math.log(1.5) / (4 * math.log(1.009))))]},
+        {'n': 4, 'section': 'A', 'stem': 'Six students record the hours they spent revising, $x$, and their test score, $y$: '
+         '$(2,\\,35)$, $(4,\\,48)$, $(5,\\,52)$, $(7,\\,63)$, $(8,\\,70)$ and $(10,\\,82)$.', 'parts': [
+            P('a', 'Find the standard deviation of the test scores.', 2, '13.averages', {'t': 'num', 'a': num(_rsd)}, f'{_rsd:.3g}', 'sf', chk=math.sqrt(sum(y * y for y in _ry2) / 6 - _rmy ** 2)),
+            P('b', 'Find Pearson\'s product-moment correlation coefficient, $r$.', 2, '13.regression', {'t': 'num', 'a': num(_rr2)}, f'r={_rr2:.3g}', 'sf', chk=_rr2),
+            P('c', 'Use the regression line of $y$ on $x$ to estimate the score of a student who revised for 6 hours.', 2, '13.regression', {'t': 'num', 'a': num(_ry6)}, f'{_ry6:.3g}', 'sf', chk=_ry6)]},
+        {'n': 5, 'section': 'A', 'stem': 'A right pyramid has a square base $ABCD$ of side 8 cm. Its vertex $V$ is 10 cm vertically above the centre of the base.', 'parts': [
+            P('a', 'Find the volume of the pyramid.', 2, '8.volume', {'t': 'num', 'a': num(640 / 3)}, f'{640 / 3:.4g}' + '\\text{ cm}^3', 'sf', chk=64 * 10 / 3),
+            P('b', 'Find the length of the diagonal $AC$ of the base.', 1, '8.distance', {'t': 'num', 'a': num(math.sqrt(128))}, f'{math.sqrt(128):.3g}' + '\\text{ cm}', 'sf', chk=math.hypot(8, 8)),
+            P('c', 'Find the length of the edge $VA$.', 2, '8.rightangled', {'t': 'num', 'a': num(_pyr_e)}, f'{_pyr_e:.3g}' + '\\text{ cm}', 'sf', chk=math.sqrt(4 ** 2 + 4 ** 2 + 10 ** 2)),
+            P('d', 'Find the angle between the edge $VA$ and the base.', 2, '8.rightangled', {'t': 'num', 'a': num(_pyr_a)}, f'{_pyr_a:.3g}' + '^\\circ', 'deg', chk=math.asin(10 / _pyr_e) / D)]},
+        {'n': 6, 'section': 'A', 'stem': 'For two events $A$ and $B$, $P(A)=0.45$, $P(B)=0.3$ and $P(A\\cap B)=0.12$.', 'parts': [
+            P('a', 'Find $P(A\\cup B)$.', 2, '14.combined', {'t': 'num', 'a': '0.63', 'wrong': [{'v': '0.75', 'msg': 'subtract P(A ∩ B): it was counted twice'}]}, '0.63', chk=0.45 + 0.3 - 0.12),
+            P('b', 'Find $P(B\\mid A)$.', 2, '14.conditional', {'t': 'num', 'a': num(0.12 / 0.45)}, '\\dfrac{0.12}{0.45}\\approx0.267', 'sf', chk=4 / 15),
+            P('c', 'Are the events $A$ and $B$ independent?', 1, '14.combined', {'t': 'choice', 'a': 2, 'opts': ['Yes, because $P(A\\cap B)\\neq0$', 'Yes, because $P(A)+P(B)<1$', 'No, because $P(A)\\times P(B)=0.135$, which is not $P(A\\cap B)$']},
+              '\\text{No: } 0.45\\times0.3=0.135\\neq0.12')]},
+        {'n': 7, 'section': 'A', 'parts': [
+            P('a', 'Find the term independent of $x$ in the expansion of $\\left(2x+\\dfrac3x\\right)^8$.', 3, '3.terms', {'t': 'num', 'a': '90720'}, '\\binom84(2x)^4\\left(\\tfrac3x\\right)^4=90\\,720', chk=math.comb(8, 4) * 2 ** 4 * 3 ** 4),
+            P('b', 'Solve $3^{x+2}=50$.', 2, '1.equations', {'t': 'num', 'a': num(math.log(50) / math.log(3) - 2)}, f'x={math.log(50) / math.log(3) - 2:.3g}', 'sf', chk=root(lambda x: 3 ** (x + 2) - 50, 0, 4))]},
+        {'n': 8, 'section': 'A', 'parts': [
+            P('a', 'Let $f(x)=2^x-3$, for $x\\in\\mathbb{R}$. Write down the range of $f$.', 2, '4.functions', {'t': 'ineq', 'a': 'f(x)>-3'}, 'f(x)>-3', 'ineq'),
+            P('b', 'Solve $\\ln(x+2)=x-1$.', 3, '7.solving', {'t': 'list', 'a': [num(_ln1), num(_ln2)]}, f'x={_ln1:.3g},\\ x={_ln2:.3g}', 'list', chk=[_ln1, _ln2]),
+            P('c', 'The graph of $y=x^2$ is translated by the vector $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$. Write down the equation of the new graph.', 2, '5.transformations', {'t': 'expr', 'a': '(x-3)^2-2', 'hints': [{'e': '(x+3)^2-2', 'msg': 'a translation 3 to the right replaces x with x − 3'}]}, 'y=(x-3)^2-2', 'x', fx=lambda x: (x - 3) ** 2 - 2)]},
+        # ---------------- Section B
+        {'n': 9, 'section': 'B', 'stem': 'The temperature in a city, $T$ °C, is modelled by $T(t)=15-7\\cos\\left(\\dfrac{\\pi t}{12}\\right)$, where $t$ is the time in hours after midnight, for $0\\leqslant t\\leqslant24$.', 'parts': [
+            P('a', 'Write down the minimum temperature.', 1, '11.graphs', {'t': 'num', 'a': '8'}, '8^\\circ\\text{C}', chk=15 - 7),
+            P('b', 'Write down the period of the model.', 1, '11.graphs', {'t': 'num', 'a': '24'}, '24\\text{ hours}', chk=2 * math.pi / (math.pi / 12)),
+            P('c', 'Find the first time after midnight when the temperature is 18 °C.', 2, '11.modelling', {'t': 'num', 'a': num(_T18)}, f't={_T18:.3g}', 'sf', chk=12 / math.pi * math.acos(-3 / 7)),
+            P('d', 'Find the length of time during the day for which the temperature is more than 18 °C.', 3, '11.modelling', {'t': 'num', 'a': num(24 - 2 * _T18)}, f'{24 - 2 * _T18:.3g}' + '\\text{ hours}', 'sf',
+              chk=sum(0.001 for i in range(24000) if _T(i * 0.001 + 0.0005) > 18), rel=1e-3),
+            P('e', 'The temperature in a second city is modelled by $T_2(t)=16+6\\sin\\left(\\dfrac{\\pi(t-8)}{12}\\right)$. Find the first time after midnight when the two cities have the same temperature.', 3, '11.modelling', {'t': 'num', 'a': num(_Tmeet)}, f't={_Tmeet:.3g}', 'sf',
+              chk=next(i * 1e-4 for i in range(1, 240000) if (_T(i * 1e-4) - _T2(i * 1e-4)) * (_T((i - 1) * 1e-4) - _T2((i - 1) * 1e-4)) <= 0), rel=1e-4)]},
+        {'n': 10, 'section': 'B', 'stem': 'A particle moves in a straight line. Its displacement from a fixed point $O$ after $t$ seconds is $s=2t^3-21t^2+60t$ metres, for $0\\leqslant t\\leqslant8$.', 'parts': [
+            P('a', 'Find an expression for the velocity $v$ in terms of $t$.', 1, '21.differentiating', {'t': 'expr', 'a': '6t^2-42t+60', 'vars': ['t'], 'noX': True}, 'v=6t^2-42t+60', 't', vx={'t': 1.7}, chk=deriv(_s2, 1.7), rel=1e-5),
+            P('b', 'Find the times when the particle is at rest.', 2, '21.differentiating', {'t': 'list', 'a': ['2', '5']}, 't=2,\\ t=5', 'list', chk=[2, 5]),
+            P('c', 'Find the acceleration of the particle when $t=1$.', 1, '21.differentiating', {'t': 'num', 'a': '-30'}, '-30\\text{ m s}^{-2}', chk=deriv(lambda t: deriv(_s2, t, 1e-4), 1, 1e-3), rel=1e-4),
+            P('d', 'Find the total distance travelled by the particle in the 8 seconds.', 3, '21.differentiating', {'t': 'num', 'a': str(int(_s2dist)), 'wrong': [{'v': '160', 'msg': 'that is the final displacement: the particle changes direction at t = 2 and t = 5'}]}, f'{int(_s2dist)}\\text{{ m}}',
+              chk=sum(abs(_s2((i + 1) * 0.0005) - _s2(i * 0.0005)) for i in range(16000)), rel=1e-6),
+            P('e', 'Find the greatest speed of the particle for $0\\leqslant t\\leqslant8$.', 2, '21.differentiating', {'t': 'num', 'a': '108'}, '108\\text{ m s}^{-1}', chk=max(abs(deriv(_s2, i * 0.001)) for i in range(8001)), rel=1e-4)]},
+        {'n': 11, 'section': 'B', 'stem': 'A company sells 2400 units in its first year. Its sales increase by 6% each year.', 'parts': [
+            P('a', 'Find the number of units it sells in its 10th year.', 2, '2.geometric', {'t': 'num', 'a': num(_sales10)}, f'{_sales10:.4g}', 'sf', chk=2400 * 1.06 ** 9),
+            P('b', 'Find the total number of units it sells in its first 10 years.', 2, '2.geometric', {'t': 'num', 'a': num(_salesS)}, f'{_salesS:.4g}', 'sf', chk=sum(2400 * 1.06 ** k for k in range(10))),
+            P('c', 'A rival company sells 3000 units in its first year, and 150 more units each year after that. Find the first year in which the first company sells more units than the rival.', 2, '2.arithmetic', {'t': 'num', 'a': str(_salesN)}, f'\\text{{year }}{_salesN}', chk=_salesN)]},
+        {'n': 12, 'section': 'B', 'parts': [
+            P('a', 'A closed cylinder has volume 500 cm³ and radius $r$ cm. Its surface area is $S=2\\pi r^2+\\dfrac{1000}{r}$. Find the value of $r$ for which $S$ is a minimum.', 2, '19.optimisation', {'t': 'num', 'a': num(_cylr)}, f'r={_cylr:.3g}', 'sf', chk=root(lambda r: deriv(_cyl, r), 1, 10)),
+            P('b', 'Find the minimum surface area.', 2, '19.optimisation', {'t': 'num', 'a': num(_cyl(_cylr))}, f'{_cyl(_cylr):.3g}' + '\\text{ cm}^2', 'sf', chk=min(_cyl(1 + i * 1e-4) for i in range(90000)), rel=1e-6),
+            P('c', 'The volume of water in a tank after $t$ minutes is $V=(2t+1)^{\\frac32}$ litres. Find the rate at which the volume is increasing when $t=4$.', 3, '18.chain', {'t': 'num', 'a': '9'}, '9\\text{ litres per minute}', chk=deriv(lambda t: (2 * t + 1) ** 1.5, 4), rel=1e-6)]},
+    ]}
+
+PAPERS += [M1B, M2B]

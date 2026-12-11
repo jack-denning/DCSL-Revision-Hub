@@ -20,4 +20,6 @@ M1A (Paper 1, no technology) and M2A (Paper 2, GDC) each have 80 marks and 90 mi
 - **Spread of marks:** the included topics share the 80 marks roughly in proportion to their marks on the real papers.
   - M1A: 19:12 4:9 2:7 17:7 6:6 14:6 18:6 1:5 7:5 9:5 10:4 11:4 3:2 5:2
   - M2A: 9:13 2:11 11:10 21:9 8:7 13:6 14:5 19:4 3:3 7:3 18:3 1:2 4:2 5:2
+  - M1B (version B, 11 Dec 2026): 4:11 19:10 17:8 2:7 6:6 14:6 1:5 7:5 9:5 18:5 10:4 11:4 3:2 5:2
+  - M2B (version B, 11 Dec 2026): the same spread as M2A, with new questions.
 - **On the page:** the mocks are marked `set: 'mock'` in the specs and appear in their own section. Each paper says which topics are left out, and there is no + C key.

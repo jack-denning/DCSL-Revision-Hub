@@ -42,6 +42,8 @@ TYPING = {
     'n': 'Type your answer in terms of n.',
     'a': 'Type your answer in terms of a.',
     'c': 'Type your answer in terms of c.',
+    'p': 'Type your answer in terms of p.',
+    's': 'Type your answer in terms of s.',
 }
 
 
@@ -343,6 +345,6 @@ P3 = {
 
 PAPERS = [P1, P2, P3]
 
-from specs_exam_mock import M1, M2, M3  # noqa: E402
+from specs_exam_mock import M1, M2, M3, M1B, M2B, M3B  # noqa: E402
 
-PAPERS += [M1, M2, M3]
+PAPERS += [M1, M2, M3, M1B, M2B, M3B]

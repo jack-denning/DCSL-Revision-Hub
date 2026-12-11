@@ -19,7 +19,7 @@ Papers 1 and 2 have Section A short questions followed by Section B longer ones.
 
 ## Mock Exam Practice (10 Dec 2026)
 
-M1A, M2A and M3A have the same formats as P1A, P2A and P3A.
+M1A, M2A and M3A have the same formats as P1A, P2A and P3A. Version B (M1B, M2B, M3B, added 11 Dec 2026) has the same scope and formats, with new questions.
 - **Scope:** they cover Units 1 to 9 of the department's HL scheme of work (`IB_AA_order_and_hours_of_teaching_HL_Only.xlsx`). The last two units are left out:
   - Unit 10, HL ODEs and limits: l'Hôpital's rule (AHL 5.13), differential equations (5.18) and Maclaurin series (5.19).
   - Unit 11, HL vectors: AHL 3.12–3.18.
@@ -28,5 +28,8 @@ M1A, M2A and M3A have the same formats as P1A, P2A and P3A.
   - **M1A:** H3:17 19:12 H5:9 H8:8 H14:7 H6:7 1:6 6:6 2:5 18:5 H13:5 H7:4 17:3 H1:3 H12:3 H2:3 H15:3 14:2 20:2
   - **M2A:** H12:13 21:12 7:8 11:7 2:6 9:6 13:6 H1:6 H13:6 14:5 20:5 15:4 16:4 19:4 17:3 H4:3 H15:3 4:2 18:2 H7:2 H2:2 B4:1
   - **M3A:** Q1 is about counting ways to climb stairs (Fibonacci numbers, combinations, a probability recurrence). Q2 is about the family x³ − 3k²x + 2 (stationary points, roots, area and volume).
+  - **M1B:** H3:17 19:9 H5:9 H14:9 H8:8 1:6 6:6 H15:6 2:5 H2:5 H13:5 H6:5 18:4 17:3 H1:3 H12:3 H7:3 14:2 20:2
+  - **M2B:** H12:13 21:12 2:8 7:7 9:6 13:6 H1:6 H13:6 14:5 15:5 11:4 16:4 18:4 19:4 17:3 20:3 H4:3 H7:3 H15:3 4:2 H2:2 B4:1
+  - **M3B:** Q1 is about derangements (counting, a recurrence, probability and the limit 1/e). Q2 is about the family xⁿ(1 − x) (maximum points, areas, a telescoping sum, volume and a probability density function).
 - **On the page:** the mocks appear in their own section. Each says which topics are left out, and the mock papers have no vector or λ keys.
 - **Adding version B:** add P1B and the other papers to the specs and run the build. They slot into the page automatically.
