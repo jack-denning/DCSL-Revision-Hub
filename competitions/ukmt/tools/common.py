@@ -28,3 +28,20 @@ def mcq(band, stem, opts, a, show, hint, chk, val):
     assert len(opts) == 5 and len(set(opts)) == 5
     return {"stem": f'<span class="band">Like Questions {band}</span><br>{stem}', "calc": False, "hint": hint,
             "parts": [{"l": "", "q": "", "t": "choice", "opts": [f"{x})  {o}" for x, o in zip("ABCDE", opts)], "a": i, "show": show, "chk": chk, "chkv": val}]}
+
+
+RULES = ("No calculator. Choose one answer. "
+         "In the real paper, a wrong answer to Questions 16–20 loses 1 mark and to Questions 21–25 loses 2 marks. ")
+
+
+def challenge(tip, *qs):
+    return {"id": "challenge-style", "tab": "Challenge style", "title": "Challenge style questions", "note": {"text": RULES + tip}, "examples": [], "qs": list(qs)}
+
+
+def section(id, tab, title, text, example, *qs, **note):
+    q, rows = example
+    return {"id": id, "tab": tab, "title": title, "note": {"text": text, **note}, "examples": [{"q": q, "rows": [list(r) for r in rows]}], "qs": list(qs)}
+
+
+def poly_area(P):
+    return abs(sum(P[i - 1][0] * P[i][1] - P[i][0] * P[i - 1][1] for i in range(len(P)))) / 2

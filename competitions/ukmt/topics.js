@@ -13,17 +13,17 @@ const AREAS = {
 };
 
 const TOPICS = [
-  { id: '1', num: '1', name: 'Smart arithmetic', area: 'num', file: '' },
+  { id: '1', num: '1', name: 'Smart arithmetic', area: 'num', file: 'booklets/01-smart-arithmetic.js' },
   { id: '2', num: '2', name: 'Fractions and decimals', area: 'num', file: '' },
   { id: '3', num: '3', name: 'Percentages, ratio and rates', area: 'num', file: '' },
-  { id: '4', num: '4', name: 'Factors, primes and remainders', area: 'num', file: '' },
+  { id: '4', num: '4', name: 'Factors, primes and remainders', area: 'num', file: 'booklets/04-factors-primes-and-remainders.js' },
   { id: '5', num: '5', name: 'Powers and roots', area: 'num', file: '' },
   { id: '6', num: '6', name: 'Setting up equations', area: 'alg', file: '' },
   { id: '7', num: '7', name: 'Algebraic shortcuts', area: 'alg', file: '' },
   { id: '8', num: '8', name: 'Whole-number solutions', area: 'alg', file: '' },
   { id: '9', num: '9', name: 'Averages', area: 'alg', file: '' },
   { id: '10', num: '10', name: 'Angles and polygons', area: 'geo', file: '' },
-  { id: '11', num: '11', name: 'Area', area: 'geo', file: '' },
+  { id: '11', num: '11', name: 'Area', area: 'geo', file: 'booklets/11-area.js' },
   { id: '12', num: '12', name: 'Pythagoras and lengths', area: 'geo', file: '' },
   { id: '13', num: '13', name: 'Circles', area: 'geo', file: 'booklets/13-circles.js' },
   { id: '14', num: '14', name: 'Coordinates and reflections', area: 'geo', file: '' },

@@ -206,8 +206,128 @@ def three_semi():
 
 
 
+# ---- Area
+def _sq(n, scale=22, pad=22):
+    f = Fig(0, n, 0, n, scale=scale, pad=pad)
+    return f, [(0, 0), (n, 0), (n, n), (0, n)]
+
+
+def rect_tri():
+    f = Fig(0, 8, 0, 5, scale=30); f.poly([(0, 0), (8, 0), (2.7, 5)], fill=SH); f.poly([(0, 0), (8, 0), (8, 5), (0, 5)])
+    return f
+
+
+def corner_tri():
+    f, S = _sq(8); f.poly([(0, 0), (8, 4), (4, 8)], fill=SH); f.poly(S)
+    f.ticks((8, 0), (8, 4)); f.ticks((8, 4), (8, 8)); f.ticks((0, 8), (4, 8), 2); f.ticks((4, 8), (8, 8), 2); f.side((0, 0), (8, 0), '8', away=(4, 4))
+    return f
+
+
+def ceva():
+    B, C, A = (0, 0), (9, 0), (3.6, 5.4)
+    D = (3, 0); E = ((A[0] + D[0]) / 2, 2.7)
+    f = Fig(0, 9, 0, 5.4, scale=30)
+    f.poly([B, C, A]); f.line(A, D); f.line(B, E); f.line(E, C); f.dot(E)
+    f.label(A, '*A*', 90, 12); f.label(B, '*B*', 200, 13); f.label(C, '*C*', -20, 13); f.label(D, '*D*', 270, 13); f.label(E, '*E*', 15, 15)
+    return f
+
+
+def four_rects():
+    f = Fig(0, 10, 0, 6.4, scale=24); f.poly([(0, 0), (10, 0), (10, 6.4), (0, 6.4)]); f.line((4, 0), (4, 6.4)); f.line((0, 4), (10, 4))
+    f.text((2, 5.2), '6'); f.text((7, 5.2), '9'); f.text((2, 2), '10'); f.text((7, 2), '?')
+    return f
+
+
+def tilted():
+    f, S = _sq(4, 42); f.poly(S); f.poly([(1, 0), (4, 1), (3, 4), (0, 3)], fill=SH)
+    f.side((0, 0), (1, 0), '1', away=(2, 2)); f.side((1, 0), (4, 0), '3', away=(2, 2))
+    return f
+
+
+def overlap_sq():
+    f = Fig(0, 9, 0, 7.5, scale=24); a = [(0, 0), (6, 0), (6, 6), (0, 6)]; b = [(4, 2.5), (9, 2.5), (9, 7.5), (4, 7.5)]
+    f.poly(a, fill=SH); f.poly(b, fill=SH); f.poly([(4, 2.5), (6, 2.5), (6, 6), (4, 6)], fill=WHITE)
+    return f
+
+
+def paths():
+    f = Fig(0, 12, 0, 8, scale=22); f.poly([(0, 0), (12, 0), (12, 8), (0, 8)], fill=SH)
+    f.poly([(0, 3), (12, 3), (12, 5), (0, 5)], fill=WHITE, w=1); f.poly([(7, 0), (9, 0), (9, 8), (7, 8)], fill=WHITE, w=1)
+    f.poly([(7.06, 2.8), (8.94, 2.8), (8.94, 5.2), (7.06, 5.2)], fill=WHITE, w=0); f.poly([(0, 0), (12, 0), (12, 8), (0, 8)])
+    f.side((0, 0), (12, 0), '12 m', away=(6, 4)); f.side((12, 0), (12, 8), '8 m', away=(6, 4))
+    return f
+
+
+def grid_quad():
+    f = Fig(0, 5, 0, 5, scale=36); f.grid(0, 5, 0, 5); f.poly([(0, 1), (4, 0), (5, 4), (1, 5)], fill=SH)
+    return f
+
+
+def half_line():
+    f = Fig(0, 8, 0, 6, scale=28); f.poly([(0, 0), (8, 0), (6.5, 3), (2.5, 3)], fill=SH); f.poly([(0, 0), (8, 0), (5, 6)])
+    f.ticks((0, 0), (2.5, 3)); f.ticks((2.5, 3), (5, 6)); f.ticks((8, 0), (6.5, 3), 2); f.ticks((6.5, 3), (5, 6), 2)
+    return f
+
+
+def hexagon():
+    H = [(math.cos(math.radians(60 * k)), math.sin(math.radians(60 * k))) for k in range(6)]
+    f = Fig(-1, 1, -1, 1, scale=88); f.poly([H[0], H[2], H[4]], fill=SH); f.poly(H)
+    return f
+
+
+def seven():
+    f = Fig(0, 12, 0, 7, scale=20)
+    f.poly([(0, 0), (12, 0), (12, 7), (0, 7)]); f.line((0, 3), (12, 3))
+    for x in (4, 8):
+        f.line((x, 0), (x, 3))
+    for x in (3, 6, 9):
+        f.line((x, 3), (x, 7))
+    return f
+
+
+def diag_mid():
+    f, S = _sq(8); f.poly([(4, 4), (4, 0), (8, 0)], fill=SH); f.poly(S); f.line((0, 0), (8, 8)); f.line((0, 8), (8, 0)); f.line((4, 0), (4, 8))
+    return f
+
+
+def midpoints():
+    P = [(0, 0), (8, 0.8), (6.4, 5.6), (1.4, 4.4)]
+    M = [((P[i][0] + P[(i + 1) % 4][0]) / 2, (P[i][1] + P[(i + 1) % 4][1]) / 2) for i in range(4)]
+    f = Fig(0, 8, 0, 5.6, scale=30); f.poly(P); f.poly(M, fill=SH)
+    return f
+
+
+def trapezium():
+    A, B, C, D = (0, 0), (9, 0), (7, 5), (1, 5); X = (3.6 + 0.6, 3)
+    X = (A[0] + (C[0] - A[0]) * 0.6, 3)
+    f = Fig(0, 9, 0, 5, scale=30); f.poly([A, B, X], fill=SH); f.poly([C, D, X], fill=SH); f.poly([A, B, C, D]); f.line(A, C); f.line(B, D)
+    f.text((X[0] + 0.2, 1.1), '18'); f.text((X[0] - 0.1, 4.25), '8')
+    return f
+
+
+def viviani():
+    s = 12 / math.sqrt(3); h = 6
+    A, B, C = (0, 0), (s, 0), (s / 2, h)
+    x = 1 / math.sqrt(3) + 2 * 2 / math.sqrt(3)      # 1 from AB, 2 from AC, 3 from BC
+    P = (x, 1)
+    foot = lambda p, q: (lambda t: (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))(((P[0] - p[0]) * (q[0] - p[0]) + (P[1] - p[1]) * (q[1] - p[1])) / ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2))
+    f = Fig(0, s, 0, h, scale=34); f.poly([A, B, C]); f.dot(P)
+    for (p, q), t, d in (((A, B), '1', (0.3, 0)), ((A, C), '2', (0, 0.35)), ((B, C), '3', (0, 0.35))):
+        F = foot(p, q); f.line(P, F, w=1.3); f.right(F, P, q, 8); f.text(((P[0] + F[0]) / 2 + d[0], (P[1] + F[1]) / 2 + d[1]), t, size=14)
+    return f
+
+
+def pinwheel():
+    f, S = _sq(10, 18)
+    f.poly([(4, 2), (8, 4), (6, 8), (2, 6)], fill=SH)
+    f.poly(S)
+    for a, b in (((0, 0), (10, 5)), ((10, 0), (5, 10)), ((10, 10), (0, 5)), ((0, 10), (5, 0))):
+        f.line(a, b)
+    return f
+
+
 FIGS = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', None) == __name__
-        and k not in ('arcpts', 'sectors', 'on_line')}
+        and k not in ('arcpts', 'sectors', 'on_line', '_sq')}
 
 
 def save_all():

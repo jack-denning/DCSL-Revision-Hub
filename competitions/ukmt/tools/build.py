@@ -1,9 +1,10 @@
-"""Build the UKMT booklets (competitions/ukmt/booklets/*.js) and their diagrams from specs_toolkit.py and specs_topics.py.
+"""Build the UKMT booklets (competitions/ukmt/booklets/*.js) and their diagrams from every specs_*.py here.
 
 Run from the repository folder:  python3 competitions/ukmt/tools/build.py
 Then check them:                  node competitions/ukmt/tools/test.js
 Uses the 0580 booklet writer (0580/tools/build.py). Every 'chk' is compared with the answer before anything is written.
 """
+import importlib
 import importlib.util
 import pathlib
 import re
@@ -19,10 +20,9 @@ B.COURSE = 'UKMT challenges'
 del sys.modules['common']                      # 0580 has its own common.py
 sys.path.insert(0, str(HERE))
 import figs  # noqa: E402
-import specs_toolkit  # noqa: E402
-import specs_topics  # noqa: E402
+MODS = [importlib.import_module(p.stem) for p in sorted(HERE.glob('specs_*.py'))]   # ids starting T are the toolkit
 
-books = [(b, True) for b in specs_toolkit.BOOKLETS] + [(b, False) for b in specs_topics.BOOKLETS]
+books = [(b, b['id'].startswith('T')) for m in MODS for b in m.BOOKLETS]
 outs = {b['file']: B.web_booklet(b, f) for b, f in books}
 missing = [b['id'] + ' ' + (q['stem'] or '')[:40] for b, _ in books for s in b['sections'] for q in s['qs'] for p in q['parts'] if 'chk' not in p]
 if missing:
