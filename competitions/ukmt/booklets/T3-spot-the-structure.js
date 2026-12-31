@@ -65,14 +65,14 @@ const WORKSHEET = {
      "parts": [
       {
        "l": "a",
-       "q": "$(2+4+6+\\dots+100)-(1+3+5+\\dots+99)$",
+       "q": "$(2+4+6+\\dots+100)$ $-\\,(1+3+5+\\dots+99)$",
        "t": "num",
        "a": "50",
        "show": "50\\times1=50"
       },
       {
        "l": "b",
-       "q": "$20^2-19^2+18^2-17^2+\\dots+2^2-1^2$",
+       "q": "$20^2-19^2+18^2-17^2$ $+\\dots+2^2-1^2$",
        "t": "num",
        "a": "210",
        "show": "39+35+\\dots+3=210",
@@ -442,7 +442,7 @@ const WORKSHEET = {
     },
     {
      "n": 16,
-     "stem": "<span class=\"band\">Like Questions 16–20</span><br>What is the value of $\\;\\dfrac1{1\\times2}+\\dfrac1{2\\times3}+\\dfrac1{3\\times4}+\\dots+\\dfrac1{19\\times20}$?",
+     "stem": "<span class=\"band\">Like Questions 16–20</span><br>What is the value of $\\dfrac1{1\\times2}+\\dfrac1{2\\times3}$ $+\\,\\dfrac1{3\\times4}+\\dots+\\dfrac1{19\\times20}$?",
      "calc": false,
      "hint": "$\\frac1{2\\times3}=\\frac12-\\frac13$. Do the others split in the same way?",
      "parts": [
@@ -486,7 +486,7 @@ const WORKSHEET = {
     },
     {
      "n": 18,
-     "stem": "<span class=\"band\">Like Questions 21–25</span><br>What is the value of $\\;\\dfrac1{\\sqrt1+\\sqrt2}+\\dfrac1{\\sqrt2+\\sqrt3}+\\dots+\\dfrac1{\\sqrt{99}+\\sqrt{100}}$?",
+     "stem": "<span class=\"band\">Like Questions 21–25</span><br>What is the value of $\\dfrac1{\\sqrt1+\\sqrt2}+\\dfrac1{\\sqrt2+\\sqrt3}$ $+\\,\\dots+\\dfrac1{\\sqrt{99}+\\sqrt{100}}$?",
      "calc": false,
      "hint": "Multiply the top and bottom of the second fraction by $\\sqrt3-\\sqrt2$.",
      "parts": [

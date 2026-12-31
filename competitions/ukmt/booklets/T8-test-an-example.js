@@ -122,7 +122,7 @@ const WORKSHEET = {
     },
     {
      "n": 3,
-     "stem": "$a$ and $b$ are positive numbers and $a\\lt b$. How many of these must be true? $\\quad a^2\\lt b^2\\quad \\dfrac1a\\lt\\dfrac1b\\quad a-b\\lt0\\quad a+1\\lt b+1\\quad \\dfrac ab\\gt1$",
+     "stem": "$a$ and $b$ are positive numbers and $a\\lt b$. How many of these must be true? <br>$a^2\\lt b^2\\quad$ $\\dfrac1a\\lt\\dfrac1b\\quad$ $a-b\\lt0\\quad$ $a+1\\lt b+1\\quad$ $\\dfrac ab\\gt1$",
      "calc": false,
      "hint": "Try $a=1$, $b=2$, then try fractions.",
      "parts": [
@@ -449,7 +449,7 @@ const WORKSHEET = {
     },
     {
      "n": 17,
-     "stem": "<span class=\"band\">Like Questions 21–25</span><br>$a$, $b$ and $c$ are integers and $a+b+c$ is even. How many of these must be even? $\\quad abc\\quad a^2+b^2+c^2\\quad ab+bc+ca\\quad (a-b)(b-c)(c-a)$",
+     "stem": "<span class=\"band\">Like Questions 21–25</span><br>$a$, $b$ and $c$ are integers and $a+b+c$ is even. How many of these must be even? <br>$abc\\quad$ $a^2+b^2+c^2\\quad$ $ab+bc+ca\\quad$ $(a-b)(b-c)(c-a)$",
      "calc": false,
      "hint": "Try three even numbers, then one even and two odd.",
      "parts": [
