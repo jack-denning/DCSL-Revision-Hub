@@ -80,3 +80,10 @@ Students asked for an alternative to the blue colour scheme, so the top bar has 
 - **Rules boxes:** formula lines in `<div class="dm">` are split at their top-level `\qquad` / `\quad` gaps into separate formulas that wrap (`wrapRules` in ui.js), so rules boxes never scroll.
 - **Worked examples** start closed.
 - **Hints:** a hint button disappears once its question part is answered correctly.
+
+## UKMT challenges (`competitions/ukmt/`)
+
+- **Pages:** `index.html` (topic list), `booklet.html?t=<id>`, `topics.js`. Progress keys start `ukmt-`. They use the same engine, styles and `ui.js` as every other hub.
+- **Booklets:** T1–T8 are the problem-solving toolkit (listed in `FOUNDATIONS`), 1–16 are the skill topics. Specs are in `tools/specs_toolkit.py` and `tools/specs_topics.py`, diagrams in `tools/figs.py`.
+- **Build:** `python3 competitions/ukmt/tools/build.py`, then `node competitions/ukmt/tools/test.js`. Every part must have a `chk`, a second working of the answer.
+- **Questions are all our own.** Never copy a UKMT question or solution into this public repository.

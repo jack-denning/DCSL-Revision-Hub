@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UKMT challenges</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/style.css?v=2026-12-11c">
+<style>.band{display:inline-block;font-size:12.5px;font-weight:700;color:#5d6874;background:#eef0f3;border-radius:20px;padding:2px 10px;margin-bottom:6px}</style>
+</head>
+<body>
+<script src="../../shared/nav.js" data-base="../../" data-home="../" data-active="practice" data-course="comp" data-brand="Competitions" data-short="Competitions" data-links=""></script>
+<header class="top">
+  <div class="top-in">
+    <div class="titlebar">
+      <a class="back" href="index.html">← All topics</a>
+      <h1><span class="n" id="tnum"></span><span id="ttitle">Loading…</span></h1>
+      <a class="pdfbtn" id="pdf" href="#" target="_blank" rel="noopener">PDF booklet</a>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+  </div>
+  <div class="toolbar"><div class="toolbar-in" id="keys"><button class="helpbtn" id="helpbtn" aria-expanded="false" type="button">How to type answers</button></div>
+    <div class="help" id="help" hidden>
+      <table>
+        <tr><td>Fractions</td><td><code>1/8</code> · <code>3/2</code> · <code>(x+2)/5</code></td></tr>
+        <tr><td>Powers</td><td><code>x^2</code> · <code>(2x)^3</code> · <code>2^-3</code></td></tr>
+        <tr><td>Using π</td><td><code>9pi</code> becomes 9π · <code>100-25pi</code></td></tr>
+        <tr><td>Roots</td><td><code>sqrt(30)</code> or <code>√30</code> · <code>2±√3</code></td></tr>
+      </table>
+      <p style="margin:8px 0 0">As you type, the box tidies your answer: <code>x^2</code> becomes x², <code>sqrt</code> becomes √ and <code>&gt;=</code> becomes ⩾. Fractions, roots and longer powers are also shown as written maths under the box, so you can check them. Press <b>Enter</b> to check a single answer. If an answer is wrong, a <b>Need a hint?</b> button appears under it.</p>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer>Answers are checked by value, so any equivalent form is accepted unless the question asks for an exact answer or a particular form. Your answers and progress are saved in this browser.</footer>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/engine.js?v=2026-12-09c"></script>
+<script src="topics.js"></script>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get('t');
+  var t = TOPICS.concat(typeof FOUNDATIONS !== 'undefined' ? FOUNDATIONS : []).find(function (x) { return x.id === id && x.file; });
+  if (!t) {
+    document.getElementById('ttitle').textContent = 'Booklet not found';
+    document.getElementById('pdf').hidden = true;
+    document.getElementById('main').innerHTML = '<p class="missing">This booklet isn’t available yet. <a href="index.html">Back to all topics</a></p>';
+    return;
+  }
+  var s = document.createElement('script');
+  s.src = t.file + '?v=' + SITE_VERSION;
+  if (!t.pdf) document.getElementById('pdf').hidden = true;
+  s.onload = function () {
+    var u = document.createElement('script');
+    u.src = '../../shared/ui.js?v=' + SITE_VERSION;
+    document.body.appendChild(u);
+  };
+  s.onerror = function () { document.getElementById('main').innerHTML = '<p class="missing">This booklet could not be loaded. Check that <code>' + t.file + '</code> has been uploaded.</p>'; };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
