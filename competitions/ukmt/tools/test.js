@@ -19,5 +19,15 @@ const typed = [
   ['13.15b', '169π-240', 'correct'], ['13.16a', '2√5', 'correct'], ['13.16a', '√20', 'correct'], ['T6.6c', '9/14', 'correct'], ['T6.7', '1.2', 'correct'], ['T6.7', '1.20', 'correct'], ['T6.9b', '6π', 'correct']
 ];
 for (const [k, v, want] of typed) { const r = Engine.check(v, parts[k]); if (r.status !== want) { fails++; console.log('FAIL typed', k, v, r.status, 'wanted', want); } }
+// practice papers: 25 questions each, five different options, a solution and a real topic; every PDF named in the site exists
+const site = path.join(__dirname, '..');
+const PAPERS = new Function(fs.readFileSync(path.join(site, 'exam/papers.js'), 'utf8') + '; return IMC_PAPERS;')();
+const { TOPICS, FOUNDATIONS } = new Function(fs.readFileSync(path.join(site, 'topics.js'), 'utf8') + '; return { TOPICS, FOUNDATIONS };')();
+for (const p of PAPERS) {
+  if (p.qs.length !== 25) { fails++; console.log('FAIL paper length', p.id); }
+  if (!fs.existsSync(path.join(site, `pdfs/ukmt-imc-practice-paper-${p.id.toLowerCase()}.pdf`))) { fails++; console.log('FAIL no PDF', p.id); }
+  for (const q of p.qs) if (new Set(q.opts).size !== 5 || !(q.a >= 0 && q.a < 5) || !q.sol || !TOPICS.some(t => t.id === q.topic)) { fails++; console.log('FAIL paper question', p.id, q.n); }
+}
+for (const t of [...TOPICS, ...FOUNDATIONS]) if (!t.file || !t.pdf || !fs.existsSync(path.join(site, t.file)) || !fs.existsSync(path.join(site, t.pdf))) { fails++; console.log('FAIL file or PDF missing', t.id); }
 console.log(fails ? `${fails} problems` : `all good: ${n} parts, ${typed.length} typed checks`);
 process.exit(fails ? 1 : 0);

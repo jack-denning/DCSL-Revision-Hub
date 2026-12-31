@@ -86,4 +86,6 @@ Students asked for an alternative to the blue colour scheme, so the top bar has 
 - **Pages:** `index.html` (topic list), `booklet.html?t=<id>`, `topics.js`. Progress keys start `ukmt-`. They use the same engine, styles and `ui.js` as every other hub.
 - **Booklets:** T1–T8 are the problem-solving toolkit (listed in `FOUNDATIONS`), 1–16 are the skill topics. Specs are in `tools/specs_*.py`, diagrams in `tools/figs.py`.
 - **Build:** `python3 competitions/ukmt/tools/build.py`, then `node competitions/ukmt/tools/test.js`. Every part must have a `chk`, a second working of the answer.
+- **Practice papers:** `exam/index.html` shows the two papers in `exam/papers.js`, written by the build from `tools/papers_imc.py`. Marking follows the Intermediate challenge (Q1–15: 5; Q16–25: 6; wrong answers lose 1 in Q16–20 and 2 in Q21–25). Attempts are saved under `ukmt-papers`.
+- **PDFs:** after a build, run `python3 competitions/ukmt/tools/pdfs.py` (needs Chrome and Playwright) to print every booklet and paper to `pdfs/`.
 - **Questions are all our own.** Never copy a UKMT question or solution into this public repository.

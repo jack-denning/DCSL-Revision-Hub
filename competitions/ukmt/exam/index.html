@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UKMT practice papers</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../shared/katex/katex.min.css">
+<style>
+:root{--ink:#1d2733;--muted:#5d6874;--faint:#6b7580;--accent:#1f4e79;--bg:#f4f5f7;--card:#fff;--line:#e2e5e9;--ok:#1a7f37;--warn:#8a5800;--bad:#b42318}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.course{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+h1{margin:2px 0 0;font-size:26px;line-height:1.15}
+main{padding-top:26px;padding-bottom:40px;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+h2{margin:0 0 6px;font-size:21px}
+h3{margin:0;font-size:17px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:650;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#173d60}
+.btn.ghost{background:#fff;color:var(--accent);border-color:#cfd4da}
+.btn.ghost:hover{border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* home */
+.set{margin-top:26px}
+.sethead{margin:0 4px 12px}
+.sethead h2{margin:0 0 2px}
+.sethead p{margin:0}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;gap:12px}
+.pcard .top{display:flex;align-items:center;gap:12px}
+.pcard .ic{flex:0 0 auto;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:#eef4fa}
+.pcard .sub{font-size:14px;color:var(--muted)}
+.ver{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fbfbfc}
+.ver .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ver .vh b{font-size:16px}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap;background:#eef0f3;color:var(--muted)}
+.tag.done{background:#e9f6ed;color:var(--ok)}
+.tag.prog{background:#fff5e1;color:var(--warn)}
+.score{font-size:30px;font-weight:700;line-height:1}
+.score span{font-size:15px;font-weight:600;color:var(--muted)}
+.recs{display:flex;flex-wrap:wrap;gap:6px}
+.rec{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:5px 10px 5px 6px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.rec:hover{border-color:var(--accent)}
+.rec i{font-style:normal;color:#fff;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 7px}
+/* paper */
+.info{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14.5px;color:var(--muted);margin-top:4px}
+.info b{color:var(--ink)}
+.rules{margin:12px 0 0;padding-left:20px;font-size:14.5px}
+.rules li{margin:3px 0}
+.q{display:grid;grid-template-columns:34px 1fr;gap:4px 12px}
+.q .qn{font-weight:700;font-size:18px}
+.q .stem{margin:0 0 8px;font-size:17px}
+.pt{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:10px 0;border-top:1px dashed #e3e6ea}
+.pt:first-of-type{border-top:0}
+.pt .pl{font-weight:600}
+.pt .pq{font-size:17px}
+.pt .pm{font-size:14px;color:var(--muted);white-space:nowrap}
+.pt .ans{grid-column:2 / 4;margin-top:8px}
+.eqs{display:inline-flex;flex-direction:column;gap:4px;margin:6px 0 0 24px;vertical-align:top}
+input.text{font:inherit;font-size:16.5px;padding:9px 12px;border:1.5px solid #cfd4da;border-radius:9px;width:100%;max-width:460px;background:#fff;color:var(--ink)}
+input.text:focus,input.slot:focus{outline:3px solid #9fc0e3;outline-offset:1px;border-color:var(--accent)}
+input.slot{font:inherit;font-size:16px;width:80px;padding:6px 8px;border:1.5px solid #cfd4da;border-radius:8px;margin:0 4px;text-align:center}
+.fill{display:flex;align-items:center;flex-wrap:wrap;gap:2px;font-size:17px}
+.typing{font-size:13px;color:var(--muted);margin-top:4px}
+.pv{margin-top:6px}
+.pv:empty{display:none}
+.pv .katex{display:inline-block;font-size:1.12em;background:#f3f6fa;border:1px solid #e3e8ef;border-radius:6px;padding:4px 10px;line-height:1.2}
+.choice{display:flex;flex-direction:column;gap:6px}
+.choice label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1.5px solid #cfd4da;border-radius:9px;cursor:pointer;background:#fff;max-width:460px}
+.choice input{width:18px;height:18px}
+.choice label:has(input:checked){border-color:var(--accent);background:#eef4fa}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:25;width:min(1320px,calc(100% - 24px));background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(16,24,40,.16)}
+.bar .in{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px}
+.keys{display:flex;gap:4px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+.key{flex:0 0 auto;min-width:34px;height:32px;padding:0 7px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
+.key:hover{border-color:var(--accent);color:var(--accent)}
+.helpbtn{flex:0 0 auto;border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;padding:4px 6px;white-space:nowrap}
+.bar .sep{flex:0 0 1px;align-self:stretch;background:var(--line);margin:2px 2px}
+.bar .btn{flex:0 0 auto;padding:8px 14px;font-size:14.5px;white-space:nowrap}
+.bar .sh{display:none}
+.bar .help{margin:10px 12px 0;max-height:min(50vh,340px);overflow:auto}
+.barpad{height:96px}
+@media (max-width:1180px){.bar .count{display:none}}
+@media (max-width:900px){.bar .lg{display:none}.bar .sh{display:inline}}
+@media (max-width:1100px){.helpbtn{font-size:0;padding:4px}.helpbtn::before{content:'?';font-size:16px;display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%}}
+@media (max-width:700px){.bar .save{display:none}}
+@media (max-width:560px){.bar .btn{padding:8px 11px}.bar .in{gap:6px;padding:7px 8px}}
+.count{flex:0 0 auto;font-size:14px;color:var(--muted);white-space:nowrap}
+.help{font-size:13.5px;color:var(--muted);background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.help table{border-collapse:collapse}
+.help td{padding:2px 14px 2px 0;vertical-align:top}
+.help td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.help code{background:#eef0f3;padding:1px 6px;border-radius:4px;color:var(--ink)}
+/* results */
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big .score{font-size:54px}
+.topics{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.trow{display:grid;grid-template-columns:46px minmax(140px,260px) 1fr 70px;gap:12px;align-items:center;font-size:15px}
+.trow .id{height:28px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.trow .tb{height:12px;border-radius:6px;background:#eceff3;overflow:hidden}
+.trow .tb i{display:block;height:100%}
+.trow .tm{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.recbox{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.recrow{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:var(--ink)}
+.recrow:hover{border-color:#9fb3c8}
+.recrow .id{min-width:40px;height:28px;padding:0 6px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.recrow .nm{flex:1 1 auto}
+.recrow .nm small{display:block;color:var(--muted);font-size:13px}
+.review .rq{border-top:1px solid var(--line);padding:12px 0}
+.review .rq:first-child{border-top:0}
+.rp{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:6px 0;font-size:15px}
+.rp .mk{font-weight:700;white-space:nowrap}
+.rp .mk.full{color:var(--ok)} .rp .mk.part{color:var(--warn)} .rp .mk.none{color:var(--bad)}
+.rp .yours{grid-column:2 / 4;font-size:14px;color:var(--muted)}
+.rp .yours b{color:var(--ink);font-weight:600}
+.rstem{margin:6px 0 2px;font-size:15px}
+.rp .rqq{font-size:15px}
+details.rv summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6px 0}
+@media (max-width:640px){.wrap{padding-left:14px;padding-right:14px}.card{padding:18px}.q{grid-template-columns:26px 1fr}.trow{grid-template-columns:40px 1fr 56px}.trow .tb{grid-column:1 / 4}.big .score{font-size:44px}}
+
+/* floating timer (optional; students start, pause and reset it) */
+.tmr{position:fixed;right:16px;top:64px;z-index:30;font-family:inherit}
+.tmr-pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:600 14px/1 inherit;color:var(--accent);cursor:pointer;box-shadow:0 4px 14px rgba(16,24,40,.12)}
+.tmr-pill .t{font-variant-numeric:tabular-nums;color:var(--ink)}
+.tmr-pill.run .dot{width:8px;height:8px;border-radius:50%;background:#1a7f37}
+.tmr-box{width:228px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px 14px;box-shadow:0 8px 28px rgba(16,24,40,.16)}
+.tmr-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650;color:var(--muted)}
+.tmr-min{border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:0 2px}
+.tmr-time{font-size:34px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.5px;margin:6px 0 2px;color:var(--ink)}
+.tmr-note{font-size:12.5px;color:var(--muted);min-height:16px}
+.tmr.over .tmr-time,.tmr.over .tmr-pill .t{color:#b42318}
+.tmr-btns{display:flex;gap:8px;margin-top:10px}
+.tmr-btns .btn{padding:8px 12px;font-size:14px;flex:1 1 auto}
+@media (max-width:640px){.tmr{top:auto;bottom:76px;right:10px}.tmr-box{width:210px}}
+@media print{.tmr{display:none}}
+/* typing examples in instructions: what to type, in a keyboard chip, then how it looks */
+.typed kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#f1f4f8;border:1px solid #d5dde7;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink);white-space:pre}
+.typed-as{color:var(--muted);white-space:nowrap}
+h2.sechead{margin:8px 0 -4px;font-size:20px}
+
+.back{margin:0;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #cfd4da;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.opt b{color:var(--muted)}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible{outline:3px solid #9fc0e3;outline-offset:1px}
+.opt[aria-pressed=true]{border-color:var(--accent);background:#eef4fa;box-shadow:inset 0 0 0 1px var(--accent)}
+.opt[aria-pressed=true] b{color:var(--accent)}
+.marks{border-collapse:collapse;margin:12px 0 0;font-size:15px}
+.marks th,.marks td{border:1px solid var(--line);padding:7px 14px;text-align:center}
+.marks th{background:#f4f6f9;font-weight:650}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px;font-size:15.5px}
+.rq2{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:34px 1fr auto;gap:4px 10px}
+.rq2:first-of-type{border-top:0}
+.rq2 .qn{font-weight:700}
+.rq2 .res{font-weight:700;white-space:nowrap}
+.rq2 .ok{color:var(--ok)}.rq2 .no{color:var(--bad)}.rq2 .bl{color:var(--muted)}
+.rq2 .more{grid-column:2/4;font-size:15px}
+.rq2 .more p{margin:5px 0}
+html.mono .opt[aria-pressed=true]{background:#111;color:var(--hl);border-color:#111}
+html.mono .opt[aria-pressed=true] b{color:var(--hl)}
+.warn{margin:12px 0 0;padding:12px 14px;border:1.5px solid #ecc56b;background:#fff5e1;border-radius:10px;font-size:15px}
+@media (max-width:640px){.opt{padding:0 11px}.marks th,.marks td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<script src="../../../shared/nav.js" data-base="../../../" data-home="../../" data-active="exam" data-course="comp" data-brand="Competitions" data-short="Competitions" data-links=""></script>
+<header><div class="wrap hd"><div><a class="course" href="../index.html">UKMT challenges</a><h1 id="h1">Practice papers</h1></div></div></header>
+<main class="wrap" id="main"></main>
+<div id="barslot"></div>
+<div id="timerslot"></div>
+<script src="../topics.js"></script>
+<script src="../../../shared/katex/katex.min.js"></script>
+<script>document.write('<script src="papers.js?v=' + SITE_VERSION + '"><\/script>');</script>
+<script>
+(function () {
+  // Intermediate Mathematical Challenge marking: Q1-15 are worth 5, Q16-25 are worth 6. A wrong answer loses 1 in Q16-20 and 2 in Q21-25.
+  const KEY = STORE + 'papers', MINUTES = 60, MAX = 135;
+  const worth = n => n <= 15 ? 5 : 6, lose = n => n <= 15 ? 0 : n <= 20 ? 1 : 2;
+  const $ = id => document.getElementById(id), L = 'ABCDE';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const md = s => s.split('$').map((t, i) => i % 2 ? katex.renderToString(t, { throwOnError: false }) : esc(t)).join('');
+  const T = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+  let D = {};
+  try { D = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+  const rec = id => (D[id] = D[id] || { ans: {}, done: false, date: '', timer: { ms: 0, at: null, open: false } });
+  const nAns = r => Object.keys(r.ans).length;
+
+  function mark(p, r) {
+    const out = { score: 0, right: 0, wrong: 0, blank: 0, lost: 0, topics: {} };
+    p.qs.forEach(q => {
+      const v = r.ans[q.n], ok = v === q.a;
+      if (v == null) out.blank++; else if (ok) { out.right++; out.score += worth(q.n); } else { out.wrong++; out.lost += lose(q.n); out.score -= lose(q.n); }
+      const t = out.topics[q.topic] = out.topics[q.topic] || { n: 0, miss: 0 };
+      t.n++; if (!ok) t.miss++;
+    });
+    out.follow = Object.entries(out.topics).filter(([, t]) => t.miss).sort((a, b) => b[1].miss - a[1].miss || b[1].miss / b[1].n - a[1].miss / a[1].n).slice(0, 4).map(([id]) => id);
+    return out;
+  }
+  const chips = ids => ids.length ? `<div class="recs">${ids.map(id => `<a class="rec" href="../booklet.html?t=${id}"><i style="background:${AREAS[T[id].area].color}">${id}</i>${esc(T[id].name)}</a>`).join('')}</div>` : '<p class="small muted" style="margin:0">Nothing to follow up. Well done!</p>';
+  const MARKS = `<table class="marks"><tr><th>Questions</th><th>Right</th><th>Left blank</th><th>Wrong</th></tr>
+    <tr><td>1–15</td><td>5</td><td>0</td><td>0</td></tr><tr><td>16–20</td><td>6</td><td>0</td><td>−1</td></tr><tr><td>21–25</td><td>6</td><td>0</td><td>−2</td></tr></table>`;
+
+  // ---------- optional timer (never ends the paper by itself)
+  let tick = null;
+  const stopTimer = () => { clearInterval(tick); tick = null; $('timerslot').innerHTML = ''; };
+  const fmt = ms => { const t = Math.floor(Math.abs(ms) / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  function mountTimer(r) {
+    const slot = $('timerslot'), t = r.timer, used = () => t.ms + (t.at ? Date.now() - t.at : 0);
+    let sure = false;
+    const draw = () => {
+      const left = MINUTES * 60000 - used(), over = left < 0, run = !!t.at, begun = used() > 0, shown = (over ? '+' : '') + fmt(left);
+      slot.innerHTML = `<div class="tmr${over ? ' over' : ''}" role="timer" aria-live="off">${t.open
+        ? `<div class="tmr-box"><div class="tmr-top"><span>Time left</span><button type="button" class="tmr-min" data-a="min" aria-label="Minimise the timer">−</button></div>
+          <div class="tmr-time">${shown}</div><div class="tmr-note">${over ? "Time's up. You can keep going." : run ? 'Running' : begun ? 'Paused' : '60 minutes for this paper'}</div>
+          <div class="tmr-btns"><button type="button" class="btn" data-a="go">${run ? 'Pause' : begun ? 'Resume' : 'Start'}</button><button type="button" class="btn ghost" data-a="reset"${begun ? '' : ' disabled'}>${sure ? 'Sure?' : 'Reset'}</button></div></div>`
+        : `<button type="button" class="tmr-pill${run ? ' run' : ''}" data-a="open" aria-label="Show the timer">${run ? '<span class="dot"></span>' : '<span aria-hidden="true">⏱</span>'}${begun ? `<span class="t">${shown}</span>` : 'Timer'}</button>`}</div>`;
+    };
+    slot.onclick = e => {
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      const a = b.dataset.a;
+      if (a === 'open') t.open = true;
+      if (a === 'min') t.open = false;
+      if (a === 'go') { if (t.at) { t.ms = used(); t.at = null; } else t.at = Date.now(); }
+      if (a === 'reset') { if (!sure) { sure = true; draw(); return; } t.ms = 0; t.at = null; }
+      sure = false; save(); draw();
+    };
+    draw(); tick = setInterval(() => { if (t.at) draw(); }, 1000);
+  }
+
+  // ---------- pages: #A = sit the paper, or its results once it is finished
+  function route() {
+    $('barslot').innerHTML = ''; stopTimer();
+    const p = IMC_PAPERS.find(x => x.id === location.hash.slice(1));
+    if (!p) home(); else if (rec(p.id).done) results(p); else sit(p);
+  }
+  window.addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+
+  function home() {
+    $('h1').textContent = 'Practice papers';
+    $('main').innerHTML = `<div class="card"><h2>Practise under challenge conditions</h2>
+      <p>Each paper has the same format as the Intermediate Mathematical Challenge: 25 multiple-choice questions in 60 minutes, with no calculator. All the questions are our own.</p>${MARKS}
+      <p class="small muted">The highest possible score is ${MAX}. Your answers are saved on this device, so you can stop and come back.</p></div>
+      <div class="papers">${IMC_PAPERS.map(p => {
+        const r = D[p.id], n = r ? nAns(r) : 0, pdf = `<a class="btn ghost" href="../pdfs/ukmt-imc-practice-paper-${p.id.toLowerCase()}.pdf" target="_blank" rel="noopener">PDF paper</a>`;
+        if (r && r.done) { const m = mark(p, r);
+          return `<section class="card pcard"><div class="vh"><h2 style="margin:0">${p.name}</h2><span class="tag done">Finished ${esc(r.date)}</span></div><div class="score">${m.score}<span> / ${MAX}</span></div>
+            <div><div class="small" style="font-weight:650;margin-bottom:6px">Topics to follow up</div>${chips(m.follow)}</div>
+            <div class="row"><a class="btn" href="#${p.id}">See the results</a><button type="button" class="btn ghost" data-again="${p.id}">Try again</button>${pdf}</div></section>`; }
+        return `<section class="card pcard"><div class="vh"><h2 style="margin:0">${p.name}</h2><span class="tag${n ? ' prog' : ''}">${n ? `${n} of 25 answered` : 'Not started'}</span></div>
+          <div class="row"><a class="btn" href="#${p.id}">${n ? 'Continue' : 'Start'} paper</a>${pdf}</div></section>`;
+      }).join('')}</div>`;
+    $('main').querySelectorAll('[data-again]').forEach(b => b.onclick = () => again(b, b.dataset.again));
+  }
+  function again(b, id) {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Click again to clear your answers'; return; }
+    delete D[id]; save(); if (location.hash === '#' + id) { route(); scrollTo(0, 0); } else location.hash = id;
+  }
+
+  function sit(p) {
+    const r = rec(p.id);
+    $('h1').textContent = p.name;
+    const heads = { 1: 'Questions 1–15', 16: 'Questions 16–20', 21: 'Questions 21–25' };
+    const subs = { 1: '5 marks each. A wrong answer loses nothing, so answer them all.', 16: '6 marks each. A wrong answer loses 1 mark.', 21: '6 marks each. A wrong answer loses 2 marks.' };
+    $('main').innerHTML = `<p class="back"><a href="#">← Back to the practice papers</a></p>
+      <div class="card"><h2>60 minutes · 25 questions · no calculator</h2><ul class="rules">
+        <li>Do your working on paper. You may use a ruler and compasses, but no protractor or squared paper.</li>
+        <li>Choose one answer for each question. To clear an answer, click it again.</li>
+        <li>In Questions 16–25, leave a question blank if you have no idea. Wrong answers lose marks.</li>
+        <li>Open the <b>Timer</b> in the corner if you want to time yourself. It won't end the paper.</li></ul></div>
+      ${p.qs.map(q => `${heads[q.n] ? `<div><h2 class="sechead">${heads[q.n]}</h2><p class="small muted" style="margin:4px 0 0">${subs[q.n]}</p></div>` : ''}
+        <section class="card q" aria-label="Question ${q.n}"><div class="qn">${q.n}</div><div><p class="stem">${md(q.q)}</p>${q.fig || ''}
+        <div class="opts" role="group" aria-label="Answers to question ${q.n}">${q.opts.map((o, i) => `<button type="button" class="opt" data-n="${q.n}" data-i="${i}" aria-pressed="${r.ans[q.n] === i}"><b>${L[i]}</b> ${esc(o)}</button>`).join('')}</div></div></section>`).join('')}
+      <div id="warn"></div><div class="barpad"></div>`;
+    $('barslot').innerHTML = `<div class="bar" role="region" aria-label="Paper tools"><div class="in"><span id="count" style="flex:1 1 auto;padding-left:6px;font-size:14.5px;color:var(--muted)"></span><button type="button" class="btn" id="finish">Finish paper</button></div></div>`;
+    const btn = $('finish');
+    const count = () => { $('count').textContent = `${nAns(r)} of 25 answered`; btn.textContent = 'Finish paper'; delete btn.dataset.sure; $('warn').innerHTML = ''; };
+    count();
+    $('main').onclick = e => {
+      const b = e.target.closest('.opt'); if (!b) return;
+      const n = +b.dataset.n, i = +b.dataset.i;
+      if (r.ans[n] === i) delete r.ans[n]; else r.ans[n] = i;
+      b.parentNode.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', r.ans[n] === +x.dataset.i));
+      save(); count();
+    };
+    btn.onclick = () => {
+      const blank = p.qs.filter(q => r.ans[q.n] == null).map(q => q.n);
+      if (!btn.dataset.sure) {
+        btn.dataset.sure = 1; btn.textContent = 'Yes, finish';
+        $('warn').innerHTML = `<div class="warn" role="status">${blank.length ? `You haven't answered Question${blank.length > 1 ? 's' : ''} ${blank.join(', ')}. ` : ''}After you finish, you can't change your answers. Press <b>Yes, finish</b> to see your results.</div>`;
+        $('warn').scrollIntoView({ block: 'center' }); return;
+      }
+      if (r.timer.at) { r.timer.ms += Date.now() - r.timer.at; r.timer.at = null; }
+      const d = new Date();
+      r.done = true; r.date = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); save(); route(); scrollTo(0, 0);
+    };
+    mountTimer(r);
+  }
+
+  function results(p) {
+    const r = rec(p.id), m = mark(p, r);
+    $('main').onclick = null;
+    $('h1').textContent = p.name + ': results';
+    const row = q => {
+      const v = r.ans[q.n], ok = v === q.a, res = v == null ? '<span class="res bl">Blank · 0</span>' : ok ? `<span class="res ok">✓ +${worth(q.n)}</span>` : `<span class="res no">✗ ${lose(q.n) ? '−' + lose(q.n) : '0'}</span>`;
+      return `<div class="rq2"><span class="qn">${q.n}</span><div>${md(q.q)}${q.fig || ''}</div>${res}<div class="more">
+        <p>${v != null && !ok ? `Your answer: <b>${L[v]}</b> (${esc(q.opts[v])}). ` : ''}Correct answer: <b>${L[q.a]}</b> (${esc(q.opts[q.a])}).</p>
+        <details class="rv"${v != null && !ok ? ' open' : ''}><summary>Solution</summary><p>${md(q.sol)}</p><p><a href="../booklet.html?t=${q.topic}">Practise ${esc(T[q.topic].name)}</a></p></details></div></div>`;
+    };
+    $('main').innerHTML = `<p class="back"><a href="#">← Back to the practice papers</a></p>
+      <div class="card"><div class="big"><div class="score">${m.score}<span> / ${MAX}</span></div></div>
+        <div class="stats"><span><b>${m.right}</b> right</span><span><b>${m.wrong}</b> wrong</span><span><b>${m.blank}</b> left blank</span><span><b>${m.lost}</b> mark${m.lost === 1 ? '' : 's'} lost through wrong answers</span>${r.timer.ms ? `<span><b>${fmt(r.timer.ms)}</b> on the timer</span>` : ''}</div>
+        <h3 style="margin:18px 0 8px">Topics to follow up</h3>${chips(m.follow)}
+        <div class="row" style="margin-top:18px"><button type="button" class="btn ghost" id="again">Try this paper again</button></div></div>
+      <div class="card review"><h2>Your answers</h2>${p.qs.map(row).join('')}</div>`;
+    $('again').onclick = e => again(e.currentTarget, p.id);
+  }
+  route();
+})();
+</script>
+</body>
+</html>
