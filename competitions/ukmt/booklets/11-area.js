@@ -419,7 +419,7 @@ const WORKSHEET = {
    "qs": [
     {
      "n": 16,
-     "stem": "<span class=\"band\">Like Questions 1–15</span><br>The diagram shows a square, its two diagonals, and a line joining the midpoints of two opposite sides. What fraction of the square is shaded?",
+     "stem": "<span class=\"band\">Like Questions 1–15</span><br>Three lines are drawn across a square: both diagonals, and a line through the middle, parallel to two of the sides. What fraction of the square is shaded?",
      "calc": false,
      "hint": "What fraction of the square is each of the four large triangles?",
      "parts": [
