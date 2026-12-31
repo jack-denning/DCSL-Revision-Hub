@@ -326,8 +326,174 @@ def pinwheel():
     return f
 
 
+# ---- Toolkit
+def _dirp(p, deg, L):
+    return (p[0] + L * math.cos(math.radians(deg)), p[1] + L * math.sin(math.radians(deg)))
+
+
+def _zig(angs, labels, L=3.2):
+    """Two parallel lines joined by a zigzag. angs: how steep each piece is; labels: at the top line, each bend, the bottom line."""
+    P = [(0, 0)]
+    for k, a in enumerate(angs):
+        P.append(_dirp(P[-1], -a if k % 2 == 0 else 180 + a, L))
+    lo = min(p[0] for p in P) - 1.2; hi = max(p[0] for p in P) + 1.6
+    f = Fig(lo, hi, P[-1][1], 0, scale=34)
+    f.line((lo, 0), (hi, 0)); f.line((lo, P[-1][1]), (hi, P[-1][1]))
+    for x in (0, P[-1][1]):
+        f.chevron((hi - 1.2, x), (hi, x))
+    f.poly(P, close=False)
+    f.angle(P[0], (hi, 0), P[1], labels[0], r=26)
+    for k in range(1, len(P) - 1):
+        f.angle(P[k], P[k - 1], P[k + 1], labels[k], r=20)
+    end = (hi, P[-1][1]) if len(angs) % 2 == 0 else (lo, P[-1][1])
+    f.angle(P[-1], end, P[-2], labels[-1], r=26)
+    return f
+
+
+def zig_ex():
+    return _zig([35, 50], ['35°', '?', '50°'])
+
+
+def zig_one():
+    return _zig([40, 55], ['40°', '95°', '?'])
+
+
+def zig_two():
+    return _zig([30, 40, 25], ['30°', '70°', '?', '25°'])
+
+
+def dart():
+    A = (0, 0); D = (2.6, 1.15)
+    B = _dirp(D, -10, 3.4); C = _dirp(D, 85, 2.6)
+    f = Fig(0, B[0], 0, C[1], scale=42); f.poly([A, B, D, C])
+    f.angle(A, B, C, '30°', r=30); f.angle(B, A, D, '25°', r=44, ldist=66); f.angle(C, A, D, '40°', r=26); f.angle(D, B, C, '?', r=16)
+    return f
+
+
+H6 = [(math.cos(math.radians(60 * k)), math.sin(math.radians(60 * k))) for k in range(6)]
+
+
+def hex_corner():
+    f = Fig(-1, 1, -1, 1, scale=80); f.poly([H6[1], H6[2], H6[3]], fill=SH); f.poly(H6)
+    return f
+
+
+def oct_grid():
+    f = Fig(0, 3, 0, 3, scale=56)
+    f.poly([(1, 0), (2, 0), (3, 1), (3, 2), (2, 3), (1, 3), (0, 2), (0, 1)], fill=SH)
+    for k in range(4):
+        f.line((k, 0), (k, 3), w=0.8); f.line((0, k), (3, k), w=0.8)
+    return f
+
+
+def quad_right():
+    A, B, C = (0, 3), (0, 0), (4, 0)
+    D = (4 + 12 * 0.6, 12 * 0.8)
+    f = Fig(0, D[0], 0, D[1], scale=21); f.poly([A, B, C, D]); f.right(B, A, C, 8)
+    f.side(A, B, '3', away=(3, 2)); f.side(B, C, '4', away=(3, 3)); f.side(C, D, '12', away=(3, 6)); f.side(D, A, '13', away=(5, 1))
+    return f
+
+
+def trap_iso():
+    P = [(0, 0), (16, 0), (11, 12), (5, 12)]
+    f = Fig(0, 16, 0, 12, scale=14); f.poly(P); c = (8, 6)
+    f.side(P[0], P[1], '16', away=c); f.side(P[1], P[2], '13', away=c); f.side(P[2], P[3], '6', away=c); f.side(P[3], P[0], '13', away=c)
+    return f
+
+
+def tangents():
+    r = 2; d = r / math.sin(math.radians(25)); P = (d, 0)
+    T = _dirp((0, 0), 65, r); U = _dirp((0, 0), -65, r)
+    f = Fig(-r, d, -r, r, scale=34); f.circle((0, 0), r); f.line(P, _dirp(P, math.degrees(math.atan2(T[1], T[0] - d)), 5)); f.line(P, _dirp(P, math.degrees(math.atan2(U[1], U[0] - d)), 5))
+    f.line((0, 0), T); f.line((0, 0), U); f.dot((0, 0)); f.angle(P, T, U, '50°', r=30); f.angle((0, 0), U, T, '?', r=16)
+    return f
+
+
+def quarter_rect():
+    f = Fig(0, 10, 0, 10, scale=18); f.poly([(0, 0)] + arcpts((0, 0), 10, 0, 90)); f.poly([(0, 0), (8, 0), (8, 6), (0, 6)], fill=SH)
+    f.line((0, 6), (8, 0), dash=True); f.side((0, 0), (10, 0), '10', away=(5, 5))
+    return f
+
+
+def sq_tri():
+    s = 4; E = (2, 4 + 2 * math.sqrt(3)); A, B, C, D = (0, 4), (4, 4), (4, 0), (0, 0)
+    f = Fig(0, 4, 0, E[1], scale=26); f.poly([A, B, C, D]); f.poly([A, B, E]); f.line(E, D); f.line(E, C)
+    for p, n, a in ((A, '*A*', 180), (B, '*B*', 0), (C, '*C*', 0), (D, '*D*', 180), (E, '*E*', 90)):
+        f.label(p, n, a, 12)
+    return f
+
+
+def plus():
+    f = Fig(0, 3, 0, 3, scale=54); f.poly([(1, 0), (2, 0), (2, 1), (3, 1), (3, 2), (2, 2), (2, 3), (1, 3), (1, 2), (0, 2), (0, 1), (1, 1)], fill=SH)
+    return f
+
+
+def two_squares():
+    f = Fig(0, 10, 0, 6, scale=26); f.poly([(0, 0), (6, 6), (10, 4)], fill=SH); f.poly([(0, 0), (6, 0), (6, 6), (0, 6)]); f.poly([(6, 0), (10, 0), (10, 4), (6, 4)])
+    f.side((0, 0), (6, 0), '6', away=(5, 5)); f.side((6, 0), (10, 0), '4', away=(5, 5))
+    return f
+
+
+O8 = [(math.cos(math.radians(22.5 + 45 * k)), math.sin(math.radians(22.5 + 45 * k))) for k in range(8)]
+
+
+def octagon():
+    f = Fig(-1, 1, -1, 1, scale=84); f.poly([O8[0], O8[3], O8[4], O8[7]], fill=SH); f.poly(O8)
+    return f
+
+
+def right_square():
+    f = Fig(0, 6, 0, 3, scale=44); f.poly([(0, 0), (2, 0), (2, 2), (0, 2)], fill=SH); f.poly([(0, 0), (6, 0), (0, 3)])
+    f.side((0, 0), (6, 0), '6', away=(1, 1)); f.side((0, 0), (0, 3), '3', away=(1, 1))
+    return f
+
+
+def star5():
+    P = [(0, 4.4), (5.6, 5.4), (1.2, 0), (3.4, 6.8), (6, 0.8)]
+    f = Fig(0, 6, 0, 6.8, scale=30); f.poly(P)
+    n = 5
+    for i, a in enumerate('abcde'):
+        f.angle(P[i], P[i - 1], P[(i + 1) % n], f'*{a}*', r=22, ldist=33, size=13)
+    return f
+
+
+def iso36():
+    A = (0, 0); B = _dirp(A, 18, 5); C = _dirp(A, -18, 5)
+    s = 5 * 2 * math.sin(math.radians(18)); D = _dirp(A, -18, s)
+    rot = lambda p: (-p[1], -p[0])
+    A, B, C, D = map(rot, (A, C, B, _dirp((0, 0), 18, s)))
+    f = Fig(min(B[0], C[0]), max(B[0], C[0]), B[1], 0, scale=42); f.poly([A, B, C]); f.line(B, D)
+    f.ticks(A, D); f.ticks(D, B); f.ticks(B, C)
+    for p, n, a in ((A, '*A*', 90), (B, '*B*', -20), (C, '*C*', 200), (D, '*D*', 160)):
+        f.label(p, n, a, 13)
+    return f
+
+
+def fold():
+    A, E, F_, D2, R = (0, 0), (5, 0), (4, 3), (1.8, -2.4), (0, 3)
+    f = Fig(0, 9, -2.4, 3, scale=30); f.poly([E, (9, 0), (9, 3), F_], dash=True, w=1.2)
+    f.poly([A, F_, R], fill=WHITE); f.poly([A, D2, E, F_], fill=SH)
+    return f
+
+
+def rot_square():
+    f = Fig(-2, 5.2, -2, 4.6, scale=32); f.poly([(-2, -2), (2, -2), (2, 2), (-2, 2)])
+    a = 25; Q = [(0, 0), _dirp((0, 0), a, 4), _dirp(_dirp((0, 0), a, 4), a + 90, 4), _dirp((0, 0), a + 90, 4)]
+    t = 2 * math.tan(math.radians(a)); f.poly([(0, 0), (2, t), (2, 2), (-t, 2)], fill=SH); f.poly(Q); f.dot((0, 0))
+    return f
+
+
+def match_squares():
+    f = Fig(0, 4, 0, 1, scale=50); f.poly([(0, 0), (4, 0), (4, 1), (0, 1)], w=2.4)
+    for x in (1, 2, 3):
+        f.line((x, 0), (x, 1), w=2.4)
+    for x in range(5):
+        f.dot((x, 0), 3.6); f.dot((x, 1), 3.6)
+    return f
+
+
 FIGS = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', None) == __name__
-        and k not in ('arcpts', 'sectors', 'on_line', '_sq')}
+        and k not in ('arcpts', 'sectors', 'on_line', '_sq', '_zig', '_dirp')}
 
 
 def save_all():

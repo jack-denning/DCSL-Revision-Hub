@@ -35,12 +35,12 @@ const TOPICS = [
 const FOUNDATION_AREA = { name: 'Problem-solving toolkit', color: '#4b5563', tint: '#e5e7eb' };
 
 const FOUNDATIONS = [
-  { id: 'T1', num: 'T1', name: 'Name the unknown', file: '' },
-  { id: 'T2', num: 'T2', name: 'Add a line or cut up the diagram', file: '' },
-  { id: 'T3', num: 'T3', name: 'Spot the structure', file: '' },
-  { id: 'T4', num: 'T4', name: 'List cases systematically', file: '' },
-  { id: 'T5', num: 'T5', name: 'Multiples, last digits and factor pairs', file: '' },
+  { id: 'T1', num: 'T1', name: 'Name the unknown', file: 'booklets/T1-name-the-unknown.js' },
+  { id: 'T2', num: 'T2', name: 'Add a line or cut up the diagram', file: 'booklets/T2-add-a-line.js' },
+  { id: 'T3', num: 'T3', name: 'Spot the structure', file: 'booklets/T3-spot-the-structure.js' },
+  { id: 'T4', num: 'T4', name: 'List cases systematically', file: 'booklets/T4-list-cases-systematically.js' },
+  { id: 'T5', num: 'T5', name: 'Multiples, last digits and factor pairs', file: 'booklets/T5-multiples-last-digits-and-factor-pairs.js' },
   { id: 'T6', num: 'T6', name: 'Find the total without finding each part', file: 'booklets/T6-find-the-total.js' },
-  { id: 'T7', num: 'T7', name: 'Use the options or work backwards', file: '' },
-  { id: 'T8', num: 'T8', name: 'Test an example or special case', file: '' }
+  { id: 'T7', num: 'T7', name: 'Use the options or work backwards', file: 'booklets/T7-use-the-options-or-work-backwards.js' },
+  { id: 'T8', num: 'T8', name: 'Test an example or special case', file: 'booklets/T8-test-an-example.js' }
 ];
