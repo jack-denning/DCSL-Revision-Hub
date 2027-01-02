@@ -1,7 +1,7 @@
 /* Site navigation bar: course name with the course menu, then Practice · Diagnostic · Exam style.
    It also checks the IGCSE / IB choice made on welcome.html (see "Course lock" below).
    Include straight after <body>:  <script src="shared/nav.js" data-base="" data-active="practice"></script>
-   data-base is the path back to the site root ("" or "../"); data-active is practice, diagnostic or exam.
+   data-base is the path back to the site root ("" or "../"); data-active is learn, practice, diagnostic or exam.
    It also holds the Black & white switch, which loads shared/theme-mono.css on every page. */
 (function () {
   const me = document.currentScript;
@@ -41,11 +41,13 @@
     return;
   }
   if (pageTrack && track !== 'all' && track !== pageTrack) { go(base + HOME_OF[track]); return; }
-  const links = [
-    { k: 'practice', label: 'Practice', href: hub + 'index.html' },
+  // Courses with a Learn section (lessons in teaching order) get a Learn link, and Practice is called Revise there.
+  const learn = course === 'aasl';
+  const links = (learn ? [{ k: 'learn', label: 'Learn', href: hub + 'learn.html' }] : []).concat([
+    { k: 'practice', label: learn ? 'Revise' : 'Practice', href: hub + 'index.html' },
     { k: 'diagnostic', label: 'Diagnostic', href: hub + 'diagnostic/index.html' },
     { k: 'exam', label: 'Exam style', href: hub + 'exam/index.html' }
-  ].filter(l => !only || only.includes(l.k));
+  ]).filter(l => !only || only.includes(l.k));
   // ---------- Black & white theme: remembered on this device (key 'theme-0606', which Reset doesn't clear).
   // The class goes on <html> straight away; the page stays hidden until the theme stylesheet has loaded, so it never flashes.
   const THEME_KEY = 'theme-0606', THEME_V = '2026-12-08a';
@@ -53,7 +55,7 @@
   try { mono = localStorage.getItem(THEME_KEY) === 'mono'; } catch (e) {}
   const root = document.documentElement;
   if (mono) root.classList.add('mono');
-  root.setAttribute('data-page', active);   // lets the theme tell the hub/booklets apart from the diagnostic and exam pages
+  root.setAttribute('data-page', active === 'learn' ? 'practice' : active);   // lets the theme tell the hub/booklets apart from the diagnostic and exam pages
   const link = document.createElement('link');
   link.rel = 'stylesheet'; link.href = base + 'shared/theme-mono.css?v=' + THEME_V;
   const ready = () => root.classList.add('theme-ready');
@@ -101,6 +103,7 @@ html.mono .sitenav .sn-mi svg{stroke:#111 !important}
 .sitenav .sn-theme[aria-pressed=true]{border-color:#ffc68a;color:#ffc68a}
 .sitenav .sn-theme[aria-pressed=true] .sn-sw{background:#ffc68a}
 .sitenav .sn-theme[aria-pressed=true] .sn-sw i{left:14px;background:#111}
+@media (max-width:860px){.sitenav.sn-four .sn-theme{margin-left:4px;padding:6px}.sitenav.sn-four .sn-theme .sn-tl{display:none}}
 @media (max-width:600px){.sitenav .sn-theme{margin-left:4px;padding:6px}.sitenav .sn-theme .sn-tl{display:none}}
 @media (max-width:600px){.sitenav .sn-in{padding:4px 10px;gap:2px;flex-wrap:wrap}.sitenav .sn-bl{display:none}.sitenav .sn-bs{display:inline}.sitenav a.sn-l{padding:8px 10px}.sitenav .sn-brand{padding:7px 6px}}
 @media (max-width:420px){.sitenav .sn-in{padding:4px 6px;gap:0}.sitenav a.sn-l{padding:8px 6px}.sitenav .sn-theme{margin-left:2px}.sitenav .sn-arw{width:28px}}
@@ -109,7 +112,7 @@ html.mono .sitenav .sn-mi svg{stroke:#111 !important}
   st.textContent = css;
   document.head.appendChild(st);
   const nav = document.createElement('nav');
-  nav.className = 'sitenav';
+  nav.className = 'sitenav' + (links.length > 3 ? ' sn-four' : '');
   nav.setAttribute('aria-label', 'Site');
   // ---------- Course menu: the small arrow next to the course name. Each track only lists its own courses.
   const CHECK = '<svg class="sn-ck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>';

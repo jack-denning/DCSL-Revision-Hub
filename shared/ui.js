@@ -9,9 +9,12 @@
   const PREFIX = typeof STORE !== 'undefined' ? STORE : '0606-';
   const SHORT = typeof COURSE_SHORT !== 'undefined' ? COURSE_SHORT : '0606';
   const STORE_KEY = PREFIX + 'answers-' + W.id;
-  const state = { values: {}, self: {}, status: {}, unlocked: {}, checked: {} };
-  try { Object.assign(state, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); state.status = {}; state.unlocked = state.unlocked || {}; state.checked = state.checked || {}; } catch (e) {}
-  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify({ values: state.values, self: state.self, unlocked: state.unlocked, checked: state.checked })); } catch (e) {} };
+  // Learn units (aa-sl/learn-unit.html) set learn: true. They add stepped examples, guided questions whose steps open one
+  // at a time, progress for each lesson, and 'look again at' links after a unit check. Nothing changes for booklets.
+  const LEARN = !!W.learn;
+  const state = { values: {}, self: {}, status: {}, unlocked: {}, checked: {}, done: {}, tries: {}, shown: {} };
+  try { Object.assign(state, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); state.status = {}; state.unlocked = state.unlocked || {}; state.checked = state.checked || {}; ['done', 'tries', 'shown'].forEach(k => { state[k] = state[k] || {}; }); } catch (e) {}
+  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify({ values: state.values, self: state.self, unlocked: state.unlocked, checked: state.checked, ...(LEARN ? { done: state.done, tries: state.tries, shown: state.shown } : {}) })); } catch (e) {} };
 
   // page header
   const TOPIC = W.topic.replace(/:\s*learning booklet$/i, '');
@@ -152,6 +155,42 @@
     return d;
   }
 
+  // Learn: a worked example that students step through. Each step asks a question first, then shows the working.
+  function buildSteps(ex) {
+    const d = el('article', 'steps');
+    d.appendChild(el('div', 'steps-q', rich(ex.q)));
+    if (ex.fig) d.appendChild(el('div', 'qfig', ex.fig));
+    if (ex.graph) d.appendChild(plot(GRAPHS[ex.graph], 'st' + (++exNo)));
+    const list = el('ol', 'steps-l'); d.appendChild(list);
+    const ask = el('div', 'steps-ask'); d.appendChild(ask);
+    let k = 0;
+    const draw = focus => {
+      list.innerHTML = '';
+      ex.steps.slice(0, k).forEach(s => list.appendChild(el('li', '', `<div class="st-a">${rich(s[0])}</div><div class="st-m">${K('\\displaystyle ' + s[1])}</div>${s[2] ? `<div class="st-n">${rich(s[2])}</div>` : ''}`)));
+      ask.innerHTML = '';
+      const done = k >= ex.steps.length;
+      if (!done) ask.appendChild(el('div', 'st-next', `<b>Step ${k + 1}.</b> ${rich(ex.steps[k][0])}`));
+      const b = el('button', 'btn' + (done ? ' small' : ' primary'), done ? 'Start again' : 'Show this step'); b.type = 'button';
+      b.addEventListener('click', () => { k = done ? 0 : k + 1; draw(true); });
+      ask.appendChild(b);
+      if (focus) b.focus({ preventScroll: true });
+    };
+    draw(false);
+    return d;
+  }
+  // Learn: open the steps of a guided question one at a time. A step stays open once it has been reached.
+  const isDone = id => state.status[id] === 'correct' || state.done[id] || state.shown[id];
+  function gate(q) {
+    if (!q || !q.guided) return;
+    let open = true;
+    q.parts.forEach((p, pi) => { const r = registry[`${q.id}-${pi}`]; if (!r) return; r.row.hidden = !open; if (!isDone(`${q.id}-${pi}`)) open = false; });
+  }
+  function showStep(id) {
+    const r = registry[id]; if (!r.stepBox) return;
+    r.stepBox.innerHTML = `<span class="hint-k">This step</span> ${K(r.part.showStep || r.part.show)}${r.part.why ? '<div>' + rich(r.part.why) + '</div>' : ''}`;
+    r.stepBox.hidden = false; r.stepBtn.hidden = true;
+  }
+
   /* ---------- build ---------- */
   W.sections.forEach(sec => {
     const b = el('button', 'tab', `<span class="tab-num">${sec.num}</span><span class="tab-label">${esc(sec.tab)}</span><span class="badge" hidden></span>`);
@@ -162,29 +201,38 @@
 
     const panel = el('section', 'panel'); panel.id = 'panel-' + sec.id; panel.setAttribute('role', 'tabpanel');
     panel.appendChild(el('h2', 'sec-title', `<span class="sec-num">${sec.num}</span>${esc(sec.title)}`));
+    if (sec.intro) panel.appendChild(el('p', 'lsn-links', sec.intro));
     if (sec.note) panel.appendChild(el('div', 'note', rich(wrapRules(bulletNotes(sec.note)))));
     if (sec.noteGraph) { const g = el('div', 'notegraph'); g.appendChild(plot(GRAPHS[sec.noteGraph], 'n' + sec.id)); panel.appendChild(g); }
     const exs = sec.examples || [];
-    exs.filter(e => !e.at).forEach(e => panel.appendChild(buildExample(e)));
+    if (LEARN && exs.length) panel.appendChild(el('h3', 'lsn-h', 'Step through an example'));
+    exs.filter(e => !e.at).forEach(e => panel.appendChild(e.steps ? buildSteps(e) : buildExample(e)));
+    let prevKind = null;
 
     sec.qs.forEach(q => {
       exs.filter(e => e.at === q.n).forEach(e => panel.appendChild(buildExample(e)));
-      const qd = el('article', 'q');
+      if (LEARN && !sec.isCheck) {
+        const kind = q.guided ? 'g' : 'p';
+        if (kind !== prevKind) panel.appendChild(el('h3', 'lsn-h', q.guided ? 'Try one with help' : 'Practice'));
+        prevKind = kind;
+      }
+      const qd = el('article', 'q' + (q.guided ? ' guided' : ''));
       qd.appendChild(el('div', 'qn', `<span>${q.n}</span><span class="calc" title="${q.calc ? 'Calculator allowed' : 'No calculator'}">${q.calc ? CALC : NOCALC}</span>`));
       const body = el('div', 'qbody');
       if (q.stem) body.appendChild(el('div', 'stem', rich(q.stem)));
       if (q.fig) body.appendChild(el('div', 'qfig', q.fig));   // a diagram given in the question (SVG)
-      if (q.graph) { const g = el('div', 'notegraph'); g.appendChild(plot(GRAPHS[q.graph], 'q' + q.n)); body.appendChild(g); }   // a graph given in the question
+      if (q.graph) { const g = el('div', 'notegraph'); g.appendChild(plot(GRAPHS[q.graph], q.id || 'q' + q.n)); body.appendChild(g); }   // a graph given in the question
       const partsEl = el('div', 'parts');
       let prevL = null;
       q.parts.forEach((p, pi) => {
-        const id = `q${q.n}-${pi}`;
+        const id = `${q.id || 'q' + q.n}-${pi}`;
         const showLabel = p.l && p.l !== prevL; prevL = p.l;
         partsEl.appendChild(buildPart(p, q, id, showLabel, sec.id));
       });
       body.appendChild(partsEl);
       qd.appendChild(body);
       panel.appendChild(qd);
+      gate(q);
     });
 
     const bar = el('div', 'actions');
@@ -197,6 +245,13 @@
       if (act === 'check') checkSection(sec.id, true);
       if (act === 'clear') clearSection(sec.id, e.target.closest('button'));
     });
+    if (LEARN) {
+      const next = W.sections[W.sections.indexOf(sec) + 1];
+      panel.appendChild(el('div', 'lookback'));
+      if (sec.outro) panel.appendChild(el('p', 'lsn-links', sec.outro));
+      const nb = el('a', 'btn nextl', next ? `Next<span class="nl">: ${esc(next.tab)}</span> →` : 'Back to all units'); nb.href = next ? '#' + next.id : 'learn.html';
+      bar.insertBefore(nb, bar.querySelector('.score'));
+    }
     panel.appendChild(bar);
     panels[sec.id] = panel; main.appendChild(panel);
   });
@@ -393,6 +448,20 @@
       reg.hintBar = hb; reg.hintBox = box; reg.hintBtn = btn;
       if (state.unlocked[id]) hb.hidden = false;
     }
+    if (q.guided) {
+      const gb = el('div', 'gbar');
+      if (p.t !== 'graph' && p.t !== 'self') {
+        const cb = el('button', 'btn small primary', 'Check this step'); cb.type = 'button';
+        cb.addEventListener('click', () => { checkPart(id); updateScore(secId, false); saveProgress(); });
+        gb.appendChild(cb);
+      }
+      const sb = el('button', 'btn small', 'Show me this step'); sb.type = 'button'; sb.hidden = true;
+      const box = el('div', 'hint'); box.hidden = true;
+      reg.stepBtn = sb; reg.stepBox = box;
+      sb.addEventListener('click', () => { state.shown[id] = 1; save(); showStep(id); gate(q); });
+      gb.appendChild(sb); pb.appendChild(gb); pb.appendChild(box);
+      if (state.shown[id]) showStep(id); else if ((state.tries[id] || 0) >= 2 && !state.done[id]) sb.hidden = false;
+    }
     row.appendChild(pb);
     return row;
   }
@@ -452,7 +521,17 @@
     if (r.part.t === 'self') { r.fb.innerHTML = res.status === 'empty' ? `<span class="fb-k">${LABEL.empty}</span> ${rich(res.msg)}` : ''; return; }
     const txt = res.msg ? rich(res.msg) : (res.status === 'wrong' ? 'Have another go.' : '');
     r.fb.innerHTML = ((res.status === 'correct' && r.part.t !== 'graph') || (res.status === 'empty' && !res.msg)) ? '' : `<span class="fb-k">${LABEL[res.status]}</span> ${txt}`;
+    if (LEARN) {
+      if (res.status === 'correct') {
+        if (r.part.why) r.fb.innerHTML = `<span class="fb-k">Correct</span> ${rich(r.part.why)}`;
+        if (r.q.guided) { if (!state.done[id]) { state.done[id] = 1; save(); } r.stepBtn.hidden = true; r.stepBox.hidden = true; gate(r.q); }
+      } else if (!restoring && (res.status === 'wrong' || res.status === 'partial')) {
+        state.tries[id] = (state.tries[id] || 0) + 1; save();
+        if (r.q.guided && state.tries[id] >= 2 && !state.shown[id]) r.stepBtn.hidden = false;
+      }
+    }
   }
+  let restoring = false;
   function checkPart(id) {
     const r = registry[id]; const p = r.part;
     if (p.t === 'graph') {
@@ -479,6 +558,7 @@
     const tried = ids.filter(id => state.checked[id]).length;
     const rec = { c, t: ids.length, tried, at: Date.now() };
     if (chIds.length) rec.ch = { c: chIds.filter(id => state.status[id] === 'correct').length, t: chIds.length };
+    if (LEARN) { rec.sec = {}; W.sections.forEach(s => { const l = partsOf(s.id); rec.sec[s.id] = { c: l.filter(id => state.status[id] === 'correct').length, t: l.length, tried: l.filter(id => state.checked[id]).length }; }); }
     try { localStorage.setItem(PREFIX + 'progress-' + W.id, JSON.stringify(rec)); } catch (e) {}
   }
   function partsOf(secId) { return Object.keys(registry).filter(id => registry[id].secId === secId); }
@@ -486,6 +566,15 @@
     partsOf(secId).forEach(checkPart);
     updateScore(secId, true);
     saveProgress();
+    if (LEARN) lookBack(secId);
+  }
+  // Learn: after checking a unit check, link to the lessons behind the answers that aren't right yet
+  function lookBack(secId) {
+    const sec = W.sections.find(s => s.id === secId), box = panels[secId].querySelector('.lookback');
+    if (!sec || !sec.isCheck) return;
+    const miss = new Map();
+    partsOf(secId).forEach(id => { const q = registry[id].q; if (q.from && state.status[id] !== 'correct') miss.set(q.from.href, q.from.name); });
+    box.innerHTML = miss.size ? `<b>Look again at:</b> ${[...miss].map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}` : '';
   }
   function updateScore(secId, announce) {
     const ids = partsOf(secId);
@@ -508,14 +597,16 @@
     btn.classList.remove('confirm'); btn.textContent = 'Clear tab';
     Object.keys(registry).filter(id => registry[id].secId === secId).forEach(id => {
       const r = registry[id];
-      delete state.values[id]; delete state.self[id]; delete state.unlocked[id]; delete state.checked[id]; setStatus(id, null);
+      delete state.values[id]; delete state.self[id]; delete state.unlocked[id]; delete state.checked[id]; delete state.done[id]; delete state.tries[id]; delete state.shown[id]; setStatus(id, null);
       if (r.input) { r.input.value = ''; updatePreview(id, ''); }
       if (r.slots) { r.slots.forEach(s => { if (s) s.value = ''; }); r.pv.innerHTML = ''; }
       if (r.graph) { state.values[id] = []; r.marks = []; r.draw(); }
       if (r.hintBar) { r.hintBar.hidden = true; r.hintBox.hidden = true; r.hintBtn.textContent = '💡 Need a hint?'; }
       r.row.querySelectorAll('.choice.on').forEach(b => b.classList.remove('on'));
       const ta = r.row.querySelector('textarea'); if (ta) ta.value = '';
+      if (r.stepBtn) { r.stepBtn.hidden = true; r.stepBox.hidden = true; gate(r.q); }
     });
+    if (LEARN) panels[secId].querySelector('.lookback').innerHTML = '';
     save(); updateScore(secId, false); saveProgress();
   }
 
@@ -523,7 +614,7 @@
   function show(id) {
     if (!panels[id]) id = W.sections[0].id;
     const sec = W.sections.find(x => x.id === id);
-    try { localStorage.setItem(PREFIX + 'last', JSON.stringify({ t: W.id, sec: id, title: sec ? `${sec.num} ${sec.title}` : '' })); } catch (e) {}
+    try { localStorage.setItem(PREFIX + (LEARN ? 'learn-last' : 'last'), JSON.stringify({ t: W.id, sec: id, title: sec ? `${sec.num} ${sec.title}` : '' })); } catch (e) {}
     Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== id; tabBtns[k].classList.toggle('on', k === id); tabBtns[k].setAttribute('aria-selected', k === id); });
     window.scrollTo(0, 0);
     try { tabBtns[id].scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
@@ -582,7 +673,9 @@
 
   /* ---------- restore ticks and crosses from earlier visits ---------- */
   setTimeout(() => {
+    restoring = true;
     Object.keys(state.checked).forEach(id => { if (registry[id]) checkPart(id); });
+    restoring = false;
     W.sections.forEach(sec => updateScore(sec.id, false));
     saveProgress();
   });

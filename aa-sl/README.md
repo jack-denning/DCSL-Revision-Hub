@@ -66,3 +66,13 @@ Foundations are the department's IGCSE→IB bridging booklets: B1 Number, B2 Ind
 - `exam/`: Paper 1 and Paper 2, version A, with an approximate IB grade (see `exam/README.md`).
 - Both are built by `python3 aa-sl/tools/build_assess.py` from `tools/specs_diagnostic.py` and `tools/specs_exam.py`. Then run `node aa-sl/diagnostic/test.js` and `node aa-sl/exam/test.js`.
 - The AA pages' top bar now shows Practice · Diagnostic · Exam style, and the hub has a diagnostic card.
+
+## Learn: the course in teaching order (Jan 2027)
+
+- `learn.html` lists the units in the order of the department's SoW (SL content only). `learn-unit.html?u=U1#lesson` shows one unit. Units 1-4 are built and 5-12 show as "Coming soon".
+- Each lesson: key ideas, an example to step through (each step asks a question first), one guided question whose steps open one at a time, then practice. Each unit ends with a check, which links back to the lessons behind any wrong answers.
+- In guided questions only, "Show me this step" appears after two wrong tries, so nobody gets stuck. A step shown this way doesn't count as correct. Practice questions have hints only, as on the revision pages.
+- Content: `tools/specs_learn_u1.py` to `specs_learn_u4.py`, with helpers in `learn_dsl.py`. Build: `python3 aa-sl/tools/build_learn.py`. Test: `node aa-sl/tools/test_learn.js`, which also lists possible overlaps with the booklets, challenges, diagnostic and exam papers. Then bump `LEARN_VERSION` in `learn-unit.html` and the `?v=` on `units.js` in `learn.html`.
+- `shared/ui.js` does the Learn features only when a WORKSHEET has `learn: true`. `shared/nav.js` shows the Learn link for `aasl` and calls Practice "Revise" there.
+- Storage: `aasl-answers-U1`, `aasl-progress-U1` (with `sec`, the progress for each lesson) and `aasl-learn-last`.
+- Limits from the SoW: Unit 1 has no laws of logs or equations that need logs; Unit 2 leaves out AHL 2.14; Unit 3 is in degrees, with no ambiguous case.

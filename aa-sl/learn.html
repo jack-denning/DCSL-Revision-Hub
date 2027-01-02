@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AA SL Learn</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#1d2733;--muted:#5d6874;--faint:#6b7580;--accent:#1f4e79;--bg:#f4f5f7;--card:#fff;--line:#e2e5e9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.course{font-size:13px;font-weight:600;color:var(--accent)}
+h1{margin:2px 0 0;font-size:26px;line-height:1.15}
+.saved{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+main{padding-top:28px;padding-bottom:40px;display:flex;flex-direction:column;gap:24px}
+.summary{display:flex;flex-wrap:wrap;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.overall{flex:999 1 520px;display:flex;flex-direction:column;gap:14px}
+.ov-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.ov-top b{font-weight:600}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big .pct{font-size:52px;font-weight:700;line-height:1}
+.big span{font-size:15px;color:var(--muted)}
+.bar{height:14px;border-radius:7px;background:#e9edf2;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cont{flex:1 1 300px;background:var(--accent);color:#fff;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.cont .k{font-size:13px;font-weight:600;color:#c9dcef}
+.cont .t{font-size:22px;font-weight:700;line-height:1.2}
+.cont .s{font-size:14px;color:#dbe7f3}
+.go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;background:#fff;color:var(--accent);font-weight:650;font-size:15px;text-decoration:none}
+.go:hover{background:#eef4fa}
+.diag{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 22px}
+.diag .ic{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:#eef4fa;display:grid;place-items:center}
+.diag .tx{flex:1 1 320px;display:flex;flex-direction:column;gap:2px}
+.diag .tx b{font-size:18px}
+.diag .tx span{font-size:14.5px;color:var(--muted)}
+.diag .btn2{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;background:var(--accent);color:#fff;font-weight:650;font-size:15px;text-decoration:none;white-space:nowrap}
+.diag .btn2:hover{background:#173d60}
+.top2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h2{margin:0;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:#fff;color:var(--ink);border:1.5px solid #cfd4da}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip .n{opacity:.7}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{position:relative;display:block;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+a.row:hover{border-color:#9fb3c8;box-shadow:0 2px 8px rgba(29,39,51,.08)}
+a.row:focus-visible{outline:3px solid #9fc0e3;outline-offset:2px}
+.fill{position:absolute;top:0;bottom:0;left:0}
+.in{position:relative;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;min-height:60px}
+.num{flex:0 0 auto;min-width:44px;height:36px;padding:0 8px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.nm{flex:1 1 auto;display:flex;flex-direction:column;gap:1px}
+.nm b{font-size:16px;font-weight:600;line-height:1.3}
+.nm small{font-size:12.5px;font-weight:600}
+.rt{flex:0 0 auto;display:flex;align-items:center;gap:14px}
+.st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.pc{width:48px;text-align:right;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.soon{color:#8a939d}
+.dtag{display:inline-block;vertical-align:2px;margin-left:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap;letter-spacing:.01em}
+.dtag.priority{background:#fdecea;color:#b42318;box-shadow:inset 0 0 0 1.5px #b42318}
+.dtag.recommended{background:#fff5e1;color:#8a5800;box-shadow:inset 0 0 0 1.5px #ecc56b}
+.dtag.secure{background:#e9f6ed;color:#1a7f37}
+.dtag.worked{background:#eef0f3;color:#5d6874}
+.diag .pri{color:var(--ink);font-weight:600}
+.sub{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.fgrid .in{min-height:56px;padding:10px 14px 10px 10px;gap:12px}
+.fgrid .nm b{font-size:15px}
+.fgrid .pc{width:40px;font-size:15px}
+.soon .num{opacity:.45}
+footer{padding-bottom:36px;font-size:13px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.reset{font:inherit;font-size:13px;color:var(--faint);background:none;border:1px solid transparent;border-radius:8px;padding:6px 10px;cursor:pointer}
+.reset:hover{color:#c0392b}
+.reset.confirm{border-color:#c0392b;color:#c0392b}
+@media (max-width:600px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .big .pct{font-size:42px}
+  .in{gap:10px;padding:10px 12px 10px 10px}
+  .rt{flex-direction:column;align-items:flex-end;gap:2px}
+  .st{padding:2px 8px;font-size:12px}
+  .nm small{display:none}
+}
+/* Learn page */
+.units{display:flex;flex-direction:column;gap:12px}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.unit summary{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;list-style:none;min-height:64px}
+.unit summary::-webkit-details-marker{display:none}
+.unit summary:focus-visible,.les a:focus-visible{outline:3px solid #9fc0e3;outline-offset:-3px}
+.unit summary .arr{flex:0 0 auto;transition:transform .15s;color:var(--muted)}
+.unit[open] summary .arr{transform:rotate(180deg)}
+.unit .num{min-width:40px;height:40px;font-size:17px}
+.unit .ttl{flex:1 1 auto;display:flex;flex-direction:column}
+.unit .ttl b{font-size:18px;line-height:1.3}
+.unit .ttl span{font-size:13.5px;color:var(--muted)}
+.ubar{height:5px;background:#e9edf2}.ubar i{display:block;height:100%}
+.les{list-style:none;margin:0;padding:6px 10px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:2px 12px}
+.les a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px;border-radius:9px;text-decoration:none;color:var(--ink)}
+.les a:hover{background:var(--bg)}
+.les .dot{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:2px solid #cfd4da;color:var(--muted)}
+.les .dot.part{border-color:#c98a1b;color:#8a5800;background:#fff5e1}
+.les .dot.full{border-color:#1a7f37;background:#1a7f37;color:#fff}
+.les .lt{flex:1 1 auto;display:flex;flex-direction:column;line-height:1.3}
+.les .lt b{font-weight:600;font-size:15.5px}
+.les small{font-size:12.5px;color:var(--muted)}
+.les .ls{flex:0 0 auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.unit.later{opacity:.75}.unit.later .in2{display:flex;align-items:center;gap:14px;padding:12px 18px}
+html.mono .unit .num{background:#111 !important;color:var(--hl)}
+html.mono .ubar i{background:#111 !important}
+html.mono .les .dot.part{border-color:var(--hl-edge);background:var(--hl-soft);color:#111}
+html.mono .les .dot.full{border-color:#111;background:#111;color:var(--hl)}
+@media (max-width:600px){.unit summary{padding:12px;gap:10px}.les{padding:4px 2px 8px}}
+</style>
+</head>
+<body>
+<script src="../shared/nav.js" data-base="../" data-home="" data-active="learn" data-course="aasl" data-brand="Analysis and Approaches SL" data-short="AA SL"></script>
+<header>
+  <div class="wrap hd">
+    <div><span class="course">Test version</span><h1>Learn the course</h1></div>
+    <div class="saved"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>Progress saved on this device</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="summary">
+    <div class="card overall">
+      <b style="font-size:18px">Follow along as you are taught</b>
+      <span style="color:var(--muted)">The units are in the same order as your lessons. Each lesson has the key ideas, an example to step through, a question to try with help, and practice. To revise the whole course later, use <a href="index.html">Revise</a>.</span>
+    </div>
+    <div class="cont">
+      <div style="display:flex;flex-direction:column;gap:6px"><span class="k" id="contK">Start here</span><span class="t" id="contT"></span><span class="s" id="contS"></span></div>
+      <a class="go" id="contGo" href="#"><span id="contB">Start</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:12px"><h2>Units</h2><div class="units" id="units"></div></section>
+</main>
+<footer class="wrap">
+  <span>Your answers are saved in this browser, on this device only.</span>
+  <button class="reset" id="reset" type="button">Reset my Learn progress</button>
+</footer>
+<script src="topics.js"></script>
+<script src="learn/units.js?v=2027-01-02b"></script>
+<script>
+{
+  const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const live = UNITS.filter(u => u.lessons.length);
+  const prog = (u, l) => { const p = read(STORE + 'progress-' + u.id); return (p && p.sec && p.sec[l.id]) || { c: 0, tried: 0 }; };
+  const href = (u, l) => `learn-unit.html?u=${u.id}#${l.id}`;
+  // continue card: the last lesson opened, or the one after it if that lesson is finished
+  const all = live.flatMap(u => u.lessons.map(l => [u, l]));
+  const last = read(STORE + 'learn-last');
+  let i = last ? all.findIndex(([u, l]) => u.id === last.t && l.id === last.sec) : -1;
+  const begun = i >= 0;
+  if (!begun) i = 0;
+  while (begun && i < all.length - 1 && prog(...all[i]).c >= all[i][1].t) i++;
+  const [cu, cl] = all[i];
+  document.getElementById('contK').textContent = begun ? 'Pick up where you left off' : 'Start here';
+  document.getElementById('contT').textContent = cl.title;
+  document.getElementById('contS').textContent = `Unit ${cu.num} ${cu.name}`;
+  document.getElementById('contB').textContent = begun ? 'Continue' : 'Start';
+  document.getElementById('contGo').href = href(cu, cl);
+  document.getElementById('units').innerHTML = UNITS.map(u => {
+    const col = AREAS[u.area].color, num = `<span class="num" style="background:${col}">${u.num}</span>`;
+    if (!u.lessons.length) return `<div class="unit later"><div class="in2">${num}<span class="ttl"><b>${esc(u.name)}</b><span>Coming soon</span></span></div></div>`;
+    const ls = u.lessons.filter(l => l.id !== 'check'), done = ls.filter(l => prog(u, l).c >= l.t).length;
+    const c = u.lessons.reduce((s, l) => s + prog(u, l).c, 0), t = u.lessons.reduce((s, l) => s + l.t, 0);
+    return `<details class="unit"${u === cu ? ' open' : ''}><summary>${num}<span class="ttl"><b>${esc(u.name)}</b><span>${done} of ${ls.length} lessons complete</span></span><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <div class="ubar"><i style="width:${Math.round(100 * c / t)}%;background:${col}"></i></div>
+      <ul class="les">${u.lessons.map((l, k) => { const p = prog(u, l), full = p.c >= l.t, n = l.id === 'check' ? '★' : k + 1;
+        return `<li><a href="${href(u, l)}"><span class="dot${full ? ' full' : p.tried ? ' part' : ''}">${full ? '✓' : n}</span><span class="lt"><b>${esc(l.title)}</b>${l.refs ? `<small>${esc(l.refs)}</small>` : ''}</span><span class="ls">${p.tried ? `${p.c}/${l.t}` : ''}</span></a></li>`; }).join('')}</ul></details>`;
+  }).join('');
+  const reset = document.getElementById('reset');
+  reset.addEventListener('click', () => {
+    if (!reset.classList.contains('confirm')) {
+      reset.classList.add('confirm'); reset.textContent = 'Click again to delete your Learn answers';
+      setTimeout(() => { reset.classList.remove('confirm'); reset.textContent = 'Reset my Learn progress'; }, 4000);
+      return;
+    }
+    try { UNITS.forEach(u => ['answers-', 'progress-'].forEach(k => localStorage.removeItem(STORE + k + u.id))); localStorage.removeItem(STORE + 'learn-last'); } catch (e) {}
+    location.reload();
+  });
+}
+</script>
+</body>
+</html>
