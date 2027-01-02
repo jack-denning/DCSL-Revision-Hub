@@ -777,6 +777,97 @@ def in_circle():
     return f
 
 
+# ---- Diagnostic test
+def dg_lshape():
+    f = Fig(0, 9, 0, 7, scale=26); P = [(0, 0), (9, 0), (9, 3), (4, 3), (4, 7), (0, 7)]; f.poly(P)
+    f.side((0, 0), (9, 0), '9', out=-1, away=(4, 3)); f.side((9, 0), (9, 3), '3', away=(2, 1)); f.side((4, 7), (0, 7), '4', away=(2, 2)); f.side((0, 7), (0, 0), '7', away=(4, 3))
+    return f
+
+
+def dg_ext():
+    h = 3 * math.tan(math.radians(62)); P, Q, R, S = (3, h), (0, 0), (6, 0), (9.5, 0)
+    f = Fig(0, 9.5, 0, h, scale=28); f.poly([P, Q, R]); f.line(R, S); f.ticks(P, Q); f.ticks(P, R)
+    f.angle(R, P, S, '118°', 18); f.angle(P, Q, R, '?', 22)
+    for p, t, d in [(P, '*P*', 90), (Q, '*Q*', 200), (R, '*R*', 270), (S, '*S*', 0)]:
+        f.label(p, t, d)
+    return f
+
+
+def dg_hexsq():
+    P = [(0, 0), (0, 3)]; d = 90
+    for _ in range(4):
+        d += 60; P.append(_dirp(P[-1], d, 3))
+    f = Fig(-5.2, 3, -1.5, 4.5, scale=28); f.poly(P); f.poly([(0, 0), (3, 0), (3, 3), (0, 3)]); f.angle((0, 3), P[2], (3, 3), '?', 18)
+    return f
+
+
+def dg_radii():
+    O = (0, 0); A, B = _pt(O, 4, 208), _pt(O, 4, 332); f = Fig(-4, 4, -4, 4, scale=22); f.circle(O, 4); f.poly([O, A, B]); f.dot(O)
+    f.angle(A, O, B, '28°', 28); f.angle(O, A, B, '?', 16)
+    for p, t, d in [(A, '*A*', 208), (B, '*B*', 332), (O, '*O*', 90)]:
+        f.label(p, t, d)
+    return f
+
+
+def dg_cevian():
+    A, B, C, D = (3.2, 5), (0, 0), (8, 0), (2, 0); f = Fig(0, 8, 0, 5, scale=32); f.poly([A, B, D], fill=SH); f.poly([A, B, C]); f.line(A, D)
+    for p, t, d in [(A, '*A*', 90), (B, '*B*', 200), (C, '*C*', 340), (D, '*D*', 270)]:
+        f.label(p, t, d)
+    return f
+
+
+def dg_sub():
+    A, E, C, F_ = (0, 0), (8, 5), (8, 8), (3, 8); f = Fig(0, 8, 0, 8, scale=25); f.poly([(0, 0), (8, 0), (8, 8), (0, 8)]); f.poly([A, E, C, F_], fill=SH)
+    f.side((0, 0), (8, 0), '8', away=(4, 4)); f.side((8, 0), E, '5', away=(4, 4)); f.side((0, 8), F_, '3', away=(4, 4))
+    return f
+
+
+def dg_par():
+    A, B, C = (2.4, 5), (0, 0), (9, 0); D, E = [(A[0] + (p[0] - A[0]) / 3, A[1] + (p[1] - A[1]) / 3) for p in (B, C)]
+    f = Fig(0, 9, 0, 5, scale=32); f.poly([A, B, C]); f.line(D, E); f.chevron(D, E, at=.6); f.chevron(B, C)
+    f.side(A, D, '3', away=C); f.side(D, B, '6', away=C); f.side(D, E, '4', away=(4, 0), t=.35); f.side(B, C, '?', away=A)
+    for p, t, d in [(A, '*A*', 90), (B, '*B*', 200), (C, '*C*', 340), (D, '*D*', 170), (E, '*E*', 20)]:
+        f.label(p, t, d)
+    return f
+
+
+def dg_touch():
+    f = Fig(-4, 5.3, 0, 8, scale=26); f.line((-4.6, 0), (6, 0)); f.circle((0, 4), 4); f.circle((4, 1), 1); f.dot((0, 4)); f.dot((4, 1))
+    f.line((0, 4), (0, 0), dash=True); f.line((4, 1), (4, 0), dash=True); f.side((0, 4), (0, 0), '4', out=-1, away=(2, 2)); f.text((2, 0), '?', dy=17)
+    return f
+
+
+def dg_row():
+    f = Fig(0, 30, 0, 10, scale=9); f.poly([(0, 0), (30, 0), (30, 10), (0, 10)])
+    for k in (5, 15, 25):
+        f.circle((k, 5), 5)
+    return f
+
+
+def dg_corner():
+    f = Fig(0, 8, 0, 8, scale=22); f.poly([(0, 0), (8, 0), (8, 8), (0, 8)], fill=SH); f.poly([(0, 0)] + arcpts((0, 0), 8, 0, 90), fill=WHITE); f.side((0, 0), (8, 0), '8', away=(4, 4))
+    return f
+
+
+def dg_semi():
+    f = Fig(-6, 6, 0, 6, scale=22); f.poly(arcpts((0, 0), 6, 0, 180), fill=SH); f.circle((0, 3), 3, fill=WHITE); f.side((-6, 0), (6, 0), '12', away=(0, 3))
+    return f
+
+
+def dg_chord():
+    O = (0, 0); A, B = (-12, 5), (12, 5); f = Fig(-13, 13, -13, 13, scale=7); f.circle(O, 13); f.line(A, B); f.line(O, B); f.line(O, (0, 5), dash=True); f.dot(O)
+    f.side(O, B, '13', away=(0, 8), dist=12); f.side(A, B, '24', away=O, dist=12); f.text((-1.6, 2.2), '?')
+    return f
+
+
+def dg_bricks():
+    f = Fig(0, 6, 0, 3, scale=34); rows = [[4, '*x*', 6], ['', ''], [30]]
+    for i, r in enumerate(rows):
+        for j, v in enumerate(r):
+            a = i + 2 * j; f.poly([(a, i), (a + 2, i), (a + 2, i + 1), (a, i + 1)], fill=WHITE); f.text((a + 1, i + .5), str(v), size=15)
+    return f
+
+
 FIGS = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', None) == __name__
         and k not in ('arcpts', 'sectors', 'on_line', '_sq', '_zig', '_dirp', '_pt', '_cells')}
 
