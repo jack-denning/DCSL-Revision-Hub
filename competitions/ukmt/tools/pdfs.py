@@ -129,7 +129,7 @@ def booklet(W):
 
 
 def paper(p):
-    b = [f'<div class="k">UKMT challenges · Intermediate</div><h1>{p["name"]}</h1><div><b class="sans">60 minutes. 25 questions. No calculator.</b> You may use a ruler and compasses, but no protractor or squared paper. Each question has five options, and only one of them is correct. All the questions are our own.</div>'
+    b = [f'<div class="k">UKMT challenges · Intermediate</div><h1>{p["name"]}</h1><div><b class="sans">60 minutes. 25 questions. No calculator.</b> Do your working on blank or lined paper. As in the real challenge, you can’t use squared paper, a ruler, a protractor or any other measuring instrument. Each question has five options, and only one of them is correct. All the questions are our own.</div>'
          '<table><tr><th>Questions</th><th>Right</th><th>Left blank</th><th>Wrong</th></tr><tr><td>1–15</td><td>5</td><td>0</td><td>0</td></tr><tr><td>16–20</td><td>6</td><td>0</td><td>−1</td></tr><tr><td>21–25</td><td>6</td><td>0</td><td>−2</td></tr></table>']
     for q in p['qs']:
         if q['n'] in (1, 16, 21):
