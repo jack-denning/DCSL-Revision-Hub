@@ -12,6 +12,8 @@
   const home = (me && me.dataset.home !== undefined) ? me.dataset.home : base;
   const brand = (me && me.dataset.brand) || 'Additional Mathematics 0606';
   const only = me && me.dataset.links !== undefined ? me.dataset.links.split(',') : null;
+  // data-hub is the folder the top bar links point to, if that isn't data-home (the UKMT pages sit one level below Competitions).
+  const hub = (me && me.dataset.hub !== undefined) ? me.dataset.hub : home;
   // data-course says which course the page belongs to: 0606 (default), 0580, aasl or comp (competitions, open to everyone).
   // data-short is a shorter name for the brand on phones.
   const course = (me && me.dataset.course) || '0606';
@@ -40,9 +42,9 @@
   }
   if (pageTrack && track !== 'all' && track !== pageTrack) { go(base + HOME_OF[track]); return; }
   const links = [
-    { k: 'practice', label: 'Practice', href: home + 'index.html' },
-    { k: 'diagnostic', label: 'Diagnostic', href: home + 'diagnostic/index.html' },
-    { k: 'exam', label: 'Exam style', href: home + 'exam/index.html' }
+    { k: 'practice', label: 'Practice', href: hub + 'index.html' },
+    { k: 'diagnostic', label: 'Diagnostic', href: hub + 'diagnostic/index.html' },
+    { k: 'exam', label: 'Exam style', href: hub + 'exam/index.html' }
   ].filter(l => !only || only.includes(l.k));
   // ---------- Black & white theme: remembered on this device (key 'theme-0606', which Reset doesn't clear).
   // The class goes on <html> straight away; the page stays hidden until the theme stylesheet has loaded, so it never flashes.

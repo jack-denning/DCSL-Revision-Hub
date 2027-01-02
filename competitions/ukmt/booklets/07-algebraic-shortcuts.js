@@ -187,7 +187,8 @@ const WORKSHEET = {
        "q": "$\\dfrac x{x-3}=4$",
        "t": "num",
        "a": "4",
-       "show": "x=4x-12"
+       "show": "x=4x-12",
+       "hint": "Multiply both sides by $x-3$."
       }
      ]
     },

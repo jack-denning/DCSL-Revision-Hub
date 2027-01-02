@@ -98,8 +98,13 @@ def answer(p):
         m = re.match(r'([A-E])\)\s+(.*)', x)
         return f'{m.group(1)} &nbsp;({m.group(2)})' if m else x
     s = str(p['a'])
-    s = re.sub(r'sqrt\((\d+)\)', r'√\1', s).replace('pi', 'π').replace('*', '')
+    s = re.sub(r'sqrt\((\d+)\)', r'√\1', s).replace('pi', 'π').replace('*', ' × ')
+    s = re.sub(r'\^(\d+)', r'<sup>\1</sup>', s)
     return s.replace('-', '−')
+
+
+def on_paper(s):
+    return re.sub(r'\s*Type (it like .*?|the number)\.(?=\s|$)', '', s or '')
 
 
 def booklet(W):
@@ -115,10 +120,10 @@ def booklet(W):
             ps, plain = '', max(len(re.sub(r'\\[a-z]+|[${}]|<[^>]*>', '', p['q'])) for p in q['parts'])
             for p in q['parts']:
                 o = opts(p['opts']) if p['t'] == 'choice' else ''
-                ps += f'<div class="p"><span>({p["l"]})</span><div>{maths(p["q"])}{o}</div></div>' if p['l'] else f'<div class="p x">{maths(p["q"])}{o}</div>'
+                ps += f'<div class="p"><span>({p["l"]})</span><div>{maths(on_paper(p["q"]))}{o}</div></div>' if p['l'] else f'<div class="p x">{maths(on_paper(p["q"]))}{o}</div>'
                 ans.append((f'{q["n"]}{p["l"]}', answer(p)))
             c = 'c3' if len(q['parts']) > 2 and plain < 22 else 'c2' if len(q['parts']) > 1 and plain < 36 else ''
-            b.append(f'<div class="q"><span class="n">{q["n"]}</span><div>{maths(q["stem"] or "")}{q.get("fig", "")}<div class="ps {c}">{ps}</div></div></div>')
+            b.append(f'<div class="q"><span class="n">{q["n"]}</span><div>{maths(on_paper(q["stem"]))}{q.get("fig", "")}<div class="ps {c}">{ps}</div></div></div>')
     b.append('<h2 class="new">Answers</h2><div class="ans">' + ''.join(f'<div><b>{n}</b><span>{a}</span></div>' for n, a in ans) + '</div>')
     return ''.join(b).replace('<br>', '<br>')
 

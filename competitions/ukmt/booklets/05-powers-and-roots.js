@@ -314,7 +314,8 @@ const WORKSHEET = {
        "q": "Find the smallest integer $n$ for which $2^n\\gt1000$.",
        "t": "num",
        "a": "10",
-       "show": "10"
+       "show": "10",
+       "hint": "Keep doubling: 2, 4, 8, 16, …"
       },
       {
        "l": "b",

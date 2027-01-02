@@ -239,7 +239,7 @@ const WORKSHEET = {
        "q": "",
        "t": "num",
        "a": "4",
-       "show": "1"
+       "show": "4"
       }
      ],
      "fig": "<img class=\"qimg\" src=\"figs/latin.svg\" alt=\"A 4 by 4 grid with some numbers filled in. The square marked x is in the third row and second column.\" style=\"display:block;width:190px;max-width:100%;margin:8px 0\">"

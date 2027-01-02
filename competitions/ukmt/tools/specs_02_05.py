@@ -145,7 +145,7 @@ T5 = {"id": "5", "file": "booklets/05-powers-and-roots.js", "pdf": "", "name": "
     parts("", "Square the whole numbers and compare.",
           num("a", "$n\\lt\\sqrt{200}\\lt n+1$, where $n$ is an integer. Find $n$.", 14, "196\\lt200\\lt225", isqrt(200)), num("b", "How many integers are between $\\sqrt{10}$ and $\\sqrt{90}$?", 6, "4,5,6,7,8,9", sum(10 < n * n < 90 for n in rng(1, 20)))),
     parts("", "Look for powers of 10.",
-          num("a", "Find the smallest integer $n$ for which $2^n\\gt1000$.", 10, "10", first(n for n in rng(40) if 2 ** n > 1000)), num("b", "How many digits does $2^{10}\\times5^8$ have?", 9, "4\\times10^8", len(str(2 ** 10 * 5 ** 8))))),
+          num("a", "Find the smallest integer $n$ for which $2^n\\gt1000$.", 10, "10", first(n for n in rng(40) if 2 ** n > 1000), hint="Keep doubling: 2, 4, 8, 16, …"), num("b", "How many digits does $2^{10}\\times5^8$ have?", 9, "4\\times10^8", len(str(2 ** 10 * 5 ** 8))))),
   section("squares", "Squares and cubes", "Square and cube numbers",
     "Know the squares up to $15^2=225$ and the cubes up to $5^3=125$. "
     "A number is a square when all its prime factors have even powers. "

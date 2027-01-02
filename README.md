@@ -17,7 +17,7 @@ Open `index.html` (the hub) to see every topic and your progress. Each booklet o
 | `tools/foundations/` | Builds the seven Foundations booklets (F1–F7), web and PDF, from `specs.py` |
 | `diagnostic/` | Past-paper analysis, the skill map and the diagnostic test |
 | `exam/` | Exam-style papers with marking and a breakdown (see `exam/README.md`) |
-| `shared/nav.js` | The top bar on every page: course name and course menu, Practice · Diagnostic · Exam style, the Black & white switch. It also enforces the IGCSE / IB choice |
+| `shared/nav.js` | The top bar on every page: course name and course menu, Practice · Diagnostic · Exam style, the Black & white switch. Optional `data-hub` says which folder those links point to (used by the UKMT pages, which have Practice and Exam style). It also enforces the IGCSE / IB choice |
 | `welcome.html` | Landing page: students choose IGCSE or IB once |
 | `teacher.html` | Teacher page to clear a student's choice, or give a device access to both courses |
 | `competitions/` | Competitions page (UKMT, WMC), open to every student |

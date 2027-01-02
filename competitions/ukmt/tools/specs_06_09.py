@@ -86,7 +86,7 @@ T7 = {"id": "7", "file": "booklets/07-algebraic-shortcuts.js", "pdf": "", "name"
     parts("Find the value of", "Factorise and cancel first.",
           num("a", "$\\dfrac{x^2-25}{x+5}\\;$ when $x=105$", 100, "x-5=100", (105 ** 2 - 25) / 110), num("b", "$\\dfrac{x^2+7x}x\\;$ when $x=93$", 100, "x+7=100", (93 ** 2 + 651) / 93), num("c", "$\\dfrac{x^3-x}{x^2-x}\\;$ when $x=99$", 100, "x+1=100", (99 ** 3 - 99) / (99 ** 2 - 99))),
     parts("Find $x$.", "Work out the other side as one fraction. Then turn both sides upside down.",
-          num("a", "$\\dfrac1x=\\dfrac12-\\dfrac15$", "10/3", "\\tfrac{10}3", 1 / .3), num("b", "$\\dfrac2x+3=7$", "1/2", "\\tfrac12", 2 / 4), num("c", "$\\dfrac x{x-3}=4$", 4, "x=4x-12", first(x for x in rng(4, 99) if x == 4 * (x - 3)))),
+          num("a", "$\\dfrac1x=\\dfrac12-\\dfrac15$", "10/3", "\\tfrac{10}3", 1 / .3), num("b", "$\\dfrac2x+3=7$", "1/2", "\\tfrac12", 2 / 4), num("c", "$\\dfrac x{x-3}=4$", 4, "x=4x-12", first(x for x in rng(4, 99) if x == 4 * (x - 3)), hint="Multiply both sides by $x-3$.")),
     one("$x+y=6$ and $xy=4$. Find the value of $\\;\\dfrac xy+\\dfrac yx$.", 7, "\\tfrac{x^2+y^2}{xy}=\\tfrac{36-8}4=7", "Write it as a single fraction. How can you get $x^2+y^2$?", (lambda x, y: x / y + y / x)(3 + sqrt(5), 3 - sqrt(5)))),
   section("multiply", "Multiply equations", "Multiply or divide equations",
     "You can add equations, but you can also <b>multiply</b> or <b>divide</b> them. "

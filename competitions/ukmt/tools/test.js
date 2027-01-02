@@ -10,6 +10,11 @@ for (const f of fs.readdirSync(dir)) {
     const r = Engine.check(String(p.a), p);
     if (r.status !== 'correct') { fails++; console.log('FAIL own answer', W.id, q.n, p.l, p.a, r.status, r.msg || ''); }
     if (p.t === 'choice') p.opts.forEach((o, i) => { if (i !== p.a && Engine.check(String(i), p).status === 'correct') { fails++; console.log('FAIL two right options', W.id, q.n); } });
+    // a shown solution that is only a number, fraction or letter must be the marked answer
+    const shown = String(p.show || '').replace(/\\[dt]?frac(?:\{(\d+)\}|(\d))(?:\{(\d+)\}|(\d))/g, (m, a, b, c, d) => (a || b) + '/' + (c || d)).replace(/\\,|\s/g, '');
+    if (p.t !== 'choice' && /^-?[\d.]+(\/\d+)?$/.test(shown) && !/^(738|583|6264|63|91|169)$/.test(shown) && Engine.check(shown, p).status !== 'correct') { fails++; console.log('FAIL solution shown', W.id, q.n, p.l, shown, p.a); }
+    const letter = /^([A-E])\)/.exec(p.t === 'choice' ? p.opts[p.a] : '');
+    if (letter && !String(p.show).startsWith(`\\text{${letter[1]}}`)) { fails++; console.log('FAIL letter shown', W.id, q.n); }
     if (!p.hint && !q.hint) { fails++; console.log('FAIL no hint', W.id, q.n); }
   }
 }

@@ -64,7 +64,8 @@ const WORKSHEET = {
        "q": "$a=2$ and $b=\\sqrt5$. Find $c$.",
        "t": "num",
        "a": "3",
-       "show": "\\sqrt{4+5}=3"
+       "show": "\\sqrt{4+5}=3",
+       "hint": "Square both lengths and add. What is $\\left(\\sqrt5\\right)^2$?"
       }
      ]
     },

@@ -387,7 +387,7 @@ const WORKSHEET = {
    "qs": [
     {
      "n": 11,
-     "stem": "$n$ is an odd number. How many of these five expressions must be odd? $\\quad n+1\\quad n^2\\quad 3n+2\\quad n^2+n\\quad 5n-2$",
+     "stem": "$n$ is an odd number. How many of these five expressions must be odd? $\\quad{n+1}$ $\\quad n^2$ $\\quad{3n+2}$ $\\quad{n^2+n}$ $\\quad{5n-2}$",
      "calc": false,
      "hint": "Try $n=1$, then check that $n=3$ gives the same result.",
      "parts": [

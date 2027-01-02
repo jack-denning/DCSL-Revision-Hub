@@ -64,7 +64,7 @@ BOOKLETS = [{
     "$a^2-b^2=(a+b)(a-b)$ turns a difference of squares into a factor problem. "
     "If a product of two integers is prime, one of them is 1.",
     ("Find positive integers $a$ and $b$ with $a^2-b^2=7$.", [("(a+b)(a-b)=7", "factorise"), ("a+b=7,\\quad a-b=1", "7 is prime"), ("a=4,\\quad b=3", "add the equations")]),
-    one("$n$ is an odd number. How many of these five expressions must be odd? $\\quad n+1\\quad n^2\\quad 3n+2\\quad n^2+n\\quad 5n-2$", 3, "n^2,\\ 3n+2,\\ 5n-2", "Try $n=1$, then check that $n=3$ gives the same result.", sum(v % 2 for v in (6, 25, 17, 30, 23))),
+    one("$n$ is an odd number. How many of these five expressions must be odd? $\\quad{n+1}$ $\\quad n^2$ $\\quad{3n+2}$ $\\quad{n^2+n}$ $\\quad{5n-2}$", 3, "n^2,\\ 3n+2,\\ 5n-2", "Try $n=1$, then check that $n=3$ gives the same result.", sum(v % 2 for v in (6, 25, 17, 30, 23))),
     one("Three different prime numbers add up to 40. What is the largest of them?", 31, "2+7+31", "40 is even, so the three primes can't all be odd.", next(c for a in range(2, 40) for b in range(a + 1, 40) for c in [40 - a - b] if c > b and isp(a) and isp(b) and isp(c))),
     parts("", "Use the difference of two squares, or look at last digits.",
           num("a", "A square number is 9 more than a prime. Find the square number.", 16, "16=7+9", next(n * n for n in range(4, 100) if isp(n * n - 9)), hint="$n^2-9=(n+3)(n-3)$. When can this be prime?"),

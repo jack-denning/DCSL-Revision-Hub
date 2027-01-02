@@ -1,7 +1,7 @@
 /* UKMT challenges: the skill topics and the problem-solving toolkit shown on this hub.
    Progress keys start with "ukmt-", so no other hub's Reset button touches them.
    A booklet appears once its "file" is filled in: python3 competitions/ukmt/tools/build.py does that. */
-const SITE_VERSION = '2026-12-31b';
+const SITE_VERSION = '2027-01-02b';
 const STORE = 'ukmt-';
 const COURSE_SHORT = 'UKMT';
 
