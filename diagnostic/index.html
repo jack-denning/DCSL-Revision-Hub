@@ -392,7 +392,7 @@ a.skill:hover{border-color:#9fb3c8}
     const done = doneSkills();
     const val = id => model.val[model.ix[id]];
     const weak = new Set(done.filter(isWeak));
-    const blockers = id => SK[id].needs.filter(isWeak);
+    const blockers = id => SK[id].needs.filter(n => weak.has(n)); // only skills in the sections done so far
     const start = [...weak].filter(id => !blockers(id).length).sort((a, b) => (1 - P(b)) * val(b) - (1 - P(a)) * val(a));
     const top = start.slice(0, 3);
     const later = [...weak].filter(id => !top.includes(id));
